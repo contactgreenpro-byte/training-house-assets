@@ -1347,20 +1347,38 @@
     {
      "file": "pipes_supply__water_heater-garage_hybrid+garage_gas_tank_and_plumbing-cpvc__r4z.glb",
      "tag": "water_heater=garage_hybrid|garage_gas_tank&plumbing=cpvc",
-     "nodes": 10,
-     "bytes": 95712
+     "nodes": 5,
+     "bytes": 50716
     },
     {
      "file": "pipes_supply__water_heater-garage_hybrid+garage_gas_tank_and_plumbing-galvanized__r4z.glb",
      "tag": "water_heater=garage_hybrid|garage_gas_tank&plumbing=galvanized",
-     "nodes": 10,
-     "bytes": 146940
+     "nodes": 5,
+     "bytes": 77404
     },
     {
      "file": "pipes_supply__water_heater-garage_hybrid+garage_gas_tank_and_plumbing-pex__r4z.glb",
      "tag": "water_heater=garage_hybrid|garage_gas_tank&plumbing=pex",
-     "nodes": 6,
-     "bytes": 80620
+     "nodes": 3,
+     "bytes": 42404
+    },
+    {
+     "file": "pipes_supply__water_heater-garage_hybrid+garage_gas_tank_and_plumbing-cpvc__r4za.glb",
+     "tag": "water_heater=garage_hybrid|garage_gas_tank&plumbing=cpvc",
+     "nodes": 4,
+     "bytes": 39672
+    },
+    {
+     "file": "pipes_supply__water_heater-garage_hybrid+garage_gas_tank_and_plumbing-galvanized__r4za.glb",
+     "tag": "water_heater=garage_hybrid|garage_gas_tank&plumbing=galvanized",
+     "nodes": 4,
+     "bytes": 59692
+    },
+    {
+     "file": "pipes_supply__water_heater-garage_hybrid+garage_gas_tank_and_plumbing-pex__r4za.glb",
+     "tag": "water_heater=garage_hybrid|garage_gas_tank&plumbing=pex",
+     "nodes": 3,
+     "bytes": 37784
     }
    ]
   },
@@ -2722,20 +2740,38 @@
     {
      "file": "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-copper__r4z.glb",
      "tag": "water_heater=garage_hybrid&plumbing=copper",
-     "nodes": 12,
-     "bytes": 110848
+     "nodes": 6,
+     "bytes": 57932
     },
     {
      "file": "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-pex+attic_repipe__r4z.glb",
      "tag": "water_heater=garage_hybrid&plumbing=pex|attic_repipe",
-     "nodes": 8,
-     "bytes": 105288
+     "nodes": 4,
+     "bytes": 53144
     },
     {
      "file": "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-pex_branch__r4z.glb",
      "tag": "water_heater=garage_hybrid&plumbing=pex_branch",
-     "nodes": 8,
-     "bytes": 101520
+     "nodes": 4,
+     "bytes": 49964
+    },
+    {
+     "file": "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-copper__r4za.glb",
+     "tag": "water_heater=garage_hybrid&plumbing=copper",
+     "nodes": 4,
+     "bytes": 36176
+    },
+    {
+     "file": "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-pex+attic_repipe__r4za.glb",
+     "tag": "water_heater=garage_hybrid&plumbing=pex|attic_repipe",
+     "nodes": 3,
+     "bytes": 36940
+    },
+    {
+     "file": "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-pex_branch__r4za.glb",
+     "tag": "water_heater=garage_hybrid&plumbing=pex_branch",
+     "nodes": 3,
+     "bytes": 36956
     }
    ]
   },

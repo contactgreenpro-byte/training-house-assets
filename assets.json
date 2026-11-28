@@ -1,7 +1,7 @@
 {
- "published": "2026-11-28T06:32:26",
- "house": "r100a4z",
- "note": "r100a4z: the hybrid heaters rebuilt (hot on the left, cold on the right), the scale inhibitor on the new cold side, the expansion tank on a wall clamp, the house's hybrid runs swapped to match",
+ "published": "2026-11-28T12:27:37",
+ "house": "r100a4za",
+ "note": "r100a4za: the hybrid's cold run in one pass, no loop out and back (the house's cold out of the garage wall as a stub, the tee and the expansion tank at the wall, down through the valve, once through the cartridge, into the heater)",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -252,16 +252,16 @@
    "bytes": 144456
   },
   "hybrid_water_heater.glb": {
-   "v": "1684acaf55",
-   "bytes": 1449948
+   "v": "c7d8442b64",
+   "bytes": 1449312
   },
   "hybrid_water_heater_slab.glb": {
-   "v": "e3a373dbf8",
-   "bytes": 1444012
+   "v": "9b415eff7a",
+   "bytes": 1443384
   },
   "index.html": {
-   "v": "4ec37876bb",
-   "bytes": 43629
+   "v": "6f36a6e5c7",
+   "bytes": 43630
   },
   "induct_purifier.glb": {
    "v": "1a2cebb5af",
@@ -564,8 +564,8 @@
    "bytes": 36388
   },
   "pipes_groups.json": {
-   "v": "3648fa4307",
-   "bytes": 124145
+   "v": "c024c11201",
+   "bytes": 125481
   },
   "pipes_hvac__common.glb": {
    "v": "f2bb3860a1",
@@ -1344,8 +1344,8 @@
    "bytes": 13164
   },
   "placements.json": {
-   "v": "42b445ab46",
-   "bytes": 222607
+   "v": "ae09371aed",
+   "bytes": 223629
   },
   "playset.glb": {
    "v": "ef2b756173",
@@ -3260,28 +3260,52 @@
    "bytes": 32140
   },
   "pipes_supply__water_heater-garage_hybrid+garage_gas_tank_and_plumbing-cpvc__r4z.glb": {
-   "v": "a1712b240b",
-   "bytes": 95712
+   "v": "98ed514cb4",
+   "bytes": 50716
   },
   "pipes_supply__water_heater-garage_hybrid+garage_gas_tank_and_plumbing-galvanized__r4z.glb": {
-   "v": "7ab121b506",
-   "bytes": 146940
+   "v": "8895cf8264",
+   "bytes": 77404
   },
   "pipes_supply__water_heater-garage_hybrid+garage_gas_tank_and_plumbing-pex__r4z.glb": {
-   "v": "f6c0faa709",
-   "bytes": 80620
+   "v": "5a87b875f4",
+   "bytes": 42404
   },
   "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-copper__r4z.glb": {
-   "v": "e659d9f26a",
-   "bytes": 110848
+   "v": "1eb993fe87",
+   "bytes": 57932
   },
   "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-pex+attic_repipe__r4z.glb": {
-   "v": "5b08264e31",
-   "bytes": 105288
+   "v": "83927f3ffa",
+   "bytes": 53144
   },
   "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-pex_branch__r4z.glb": {
-   "v": "5b96aa45eb",
-   "bytes": 101520
+   "v": "c75892b59e",
+   "bytes": 49964
+  },
+  "pipes_supply__water_heater-garage_hybrid+garage_gas_tank_and_plumbing-cpvc__r4za.glb": {
+   "v": "2114b703ba",
+   "bytes": 39672
+  },
+  "pipes_supply__water_heater-garage_hybrid+garage_gas_tank_and_plumbing-galvanized__r4za.glb": {
+   "v": "7d904e8a63",
+   "bytes": 59692
+  },
+  "pipes_supply__water_heater-garage_hybrid+garage_gas_tank_and_plumbing-pex__r4za.glb": {
+   "v": "fa33ddd663",
+   "bytes": 37784
+  },
+  "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-copper__r4za.glb": {
+   "v": "409d501074",
+   "bytes": 36176
+  },
+  "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-pex+attic_repipe__r4za.glb": {
+   "v": "ac862d15f4",
+   "bytes": 36940
+  },
+  "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-pex_branch__r4za.glb": {
+   "v": "befba7b909",
+   "bytes": 36956
   }
  },
  "menu_art": {
