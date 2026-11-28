@@ -1739,6 +1739,45 @@
    },
    "cartridge_spent": {
     "work": "cartridge_spent"
+   },
+   "upper_cavity_foam": {
+    "look": "clip:panels_off"
+   },
+   "lower_cavity_foam": {
+    "look": "clip:panels_off"
+   },
+   "hp_front_panel_screw_bl": {
+    "look": "clip:hp_panel_off"
+   },
+   "hp_front_panel_screw_br": {
+    "look": "clip:hp_panel_off"
+   },
+   "hp_front_panel_screw_tl": {
+    "look": "clip:hp_panel_off"
+   },
+   "hp_front_panel_screw_tr": {
+    "look": "clip:hp_panel_off"
+   },
+   "anode_access_cover_screw_a": {
+    "look": "clip:anode_cover_off"
+   },
+   "anode_access_cover_screw_b": {
+    "look": "clip:anode_cover_off"
+   },
+   "outer_jacket": {
+    "look": "section"
+   },
+   "insulation": {
+    "look": "section"
+   },
+   "tank_condenser": {
+    "look": "section"
+   },
+   "inner_tank": {
+    "look": "section"
+   },
+   "cold_line_mid": {
+    "look": "cut"
    }
   },
   "kitchen_sink.glb": {

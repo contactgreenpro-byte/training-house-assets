@@ -1014,11 +1014,12 @@
     "scale_inhibitor_rig",
     "scale_inhibitor",
     "scale_inhibitor_loop",
-    "cold_supply_line_si"
+    "cold_supply_line_si",
+    "anode_rod_link"
    ],
    "config": "water_heater=garage_hybrid&foundation=crawl",
    "alternate": true,
-   "note": "Round 29 (Jake: the hybrid does not look like a hybrid): hybrid_water_heater/scripts/build_hybrid.py, the heat pump module on the tank: grilles, the pull out filter (filter_out), the front panel off (hp_panel_off) to the compressor, coil and fan, fan_run with the air in and out, the condensate hose to the pan, the duct collar cover, the junction box on top where the house whip lands. Same socket and offset as the electric tank it replaces; its lines rise to 2.05 like the tank's. Round 108 (Jake 2026-11-03, Scale Inhibitor): the scale inhibitor is an in-line cartridge (head with a flow arrow, clear bowl of white polyphosphate crystals, unions both sides) on the cold line after the shutoff, arrow toward the heater, room under the bowl; no brand. Below the cold ball valve, out over the front clear of the display; cold_supply_line_si (the line above the valve and the dielectric nipple) and scale_inhibitor_loop replace cold_supply_line.",
+   "note": "Round 29 (Jake: the hybrid does not look like a hybrid): hybrid_water_heater/scripts/build_hybrid.py, the heat pump module on the tank: grilles, the pull out filter (filter_out), the front panel off (hp_panel_off) to the compressor, coil and fan, fan_run with the air in and out, the condensate hose to the pan, the duct collar cover, the junction box on top where the house whip lands. Same socket and offset as the electric tank it replaces; its lines rise to 2.05 like the tank's. Round 108 (Jake 2026-11-03, Scale Inhibitor): the scale inhibitor is an in-line cartridge (head with a flow arrow, clear bowl of white polyphosphate crystals, unions both sides) on the cold line after the shutoff, arrow toward the heater, room under the bowl; no brand. Below the cold ball valve, out to the east past the heater's whip, its label to the front (r100a4z, 2026-11-28: the R1 hybrid has its cold on the right); cold_supply_line_si (the line above the valve and the dielectric nipple) and scale_inhibitor_loop replace cold_supply_line. r100a4z (2026-11-28): the expansion tank hangs on the garage wall on a band clamp with a screwed plate (expansion_bracket; the expansion tank clips' repair brought home), its tee's branch run over to it; the cross arm off the riser is gone.",
    "offset": [
     0,
     -0.36,
@@ -1031,7 +1032,9 @@
       "expansion_tee",
       "expansion_bracket"
      ],
-     "hide": []
+     "hide": [
+      "cold_line_mid"
+     ]
     },
     "scale_inhibitor": {
      "show": [
@@ -1047,7 +1050,16 @@
    },
    "states": [
     "cartridge_spent"
-   ]
+   ],
+   "section_set": {
+    "pairs": {
+     "outer_jacket": "outer_jacket_section",
+     "insulation": "insulation_section",
+     "tank_condenser": "tank_condenser_section",
+     "inner_tank": "inner_tank_section",
+     "water_volume": "water_volume_section"
+    }
+   }
   },
   {
    "socket": "sock_wh_garage",
@@ -1062,11 +1074,12 @@
     "scale_inhibitor_rig",
     "scale_inhibitor",
     "scale_inhibitor_loop",
-    "cold_supply_line_si"
+    "cold_supply_line_si",
+    "anode_rod_link"
    ],
    "config": "water_heater=garage_hybrid&foundation=slab",
    "alternate": true,
-   "note": "Round 29 (Jake: the hybrid does not look like a hybrid): hybrid_water_heater/scripts/build_hybrid.py, the heat pump module on the tank: grilles, the pull out filter (filter_out), the front panel off (hp_panel_off) to the compressor, coil and fan, fan_run with the air in and out, the condensate hose to the pan, the duct collar cover, the junction box on top where the house whip lands. Same socket and offset as the electric tank it replaces; its lines rise to 2.05 like the tank's. Round 108 (Jake 2026-11-03, Scale Inhibitor): the scale inhibitor is an in-line cartridge (head with a flow arrow, clear bowl of white polyphosphate crystals, unions both sides) on the cold line after the shutoff, arrow toward the heater, room under the bowl; no brand. Below the cold ball valve, out over the front clear of the display; cold_supply_line_si (the line above the valve and the dielectric nipple) and scale_inhibitor_loop replace cold_supply_line.",
+   "note": "Round 29 (Jake: the hybrid does not look like a hybrid): hybrid_water_heater/scripts/build_hybrid.py, the heat pump module on the tank: grilles, the pull out filter (filter_out), the front panel off (hp_panel_off) to the compressor, coil and fan, fan_run with the air in and out, the condensate hose to the pan, the duct collar cover, the junction box on top where the house whip lands. Same socket and offset as the electric tank it replaces; its lines rise to 2.05 like the tank's. Round 108 (Jake 2026-11-03, Scale Inhibitor): the scale inhibitor is an in-line cartridge (head with a flow arrow, clear bowl of white polyphosphate crystals, unions both sides) on the cold line after the shutoff, arrow toward the heater, room under the bowl; no brand. Below the cold ball valve, out to the east past the heater's whip, its label to the front (r100a4z, 2026-11-28: the R1 hybrid has its cold on the right); cold_supply_line_si (the line above the valve and the dielectric nipple) and scale_inhibitor_loop replace cold_supply_line. r100a4z (2026-11-28): the expansion tank hangs on the garage wall on a band clamp with a screwed plate (expansion_bracket; the expansion tank clips' repair brought home), its tee's branch run over to it; the cross arm off the riser is gone.",
    "offset": [
     0,
     -0.36,
@@ -1079,7 +1092,9 @@
       "expansion_tee",
       "expansion_bracket"
      ],
-     "hide": []
+     "hide": [
+      "cold_line_mid"
+     ]
     },
     "scale_inhibitor": {
      "show": [
@@ -1096,7 +1111,16 @@
    "slab_of": "hybrid_water_heater.glb",
    "states": [
     "cartridge_spent"
-   ]
+   ],
+   "section_set": {
+    "pairs": {
+     "outer_jacket": "outer_jacket_section",
+     "insulation": "insulation_section",
+     "tank_condenser": "tank_condenser_section",
+     "inner_tank": "inner_tank_section",
+     "water_volume": "water_volume_section"
+    }
+   }
   },
   {
    "socket": "sock_wh_garage",
