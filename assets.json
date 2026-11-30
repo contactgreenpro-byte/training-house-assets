@@ -4301,6 +4301,1580 @@
   }
  },
  "homeowner_clips": {
+  "homeowner-clips/aerobic_septic__AS-1.mp4": {
+   "v": "50d56991bf",
+   "bytes": 29009114,
+   "topic": "aerobic_septic",
+   "shot": "AS-1",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/aerobic_septic__AS-1_poster.jpg",
+   "poster_v": "052c080eb7",
+   "title": "Walking up to the aerobic plant's lids",
+   "shows": "A slow walk across the side yard up to three green lids in the grass, with the air pump on its pad at the house wall.",
+   "roles": [
+    "establish",
+    "name"
+   ],
+   "setting": "west side yard of a crawl space house, Lee 520 aerobic plant lids and the Hiblow air pump at the wall",
+   "lighting": "clear Mississippi afternoon, sun out of the south west",
+   "mood": "neutral",
+   "camera_move": "slow eased walk in at eye level",
+   "lens": "24 to 20 mm",
+   "has_people": false,
+   "scene_file": "_cards/aerobic_septic/homeowner_clips/scripts/shot_as1.py as1 on work/aerobic_set.blend (copy of training_house.blend, sewer=septic_spray)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26T09:00:08Z",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     8,
+     "the walk up to the lids and the air pump"
+    ]
+   ],
+   "made_by": "Blender local session, training house, shot AS-1",
+   "notes": "No cutaway in this one.",
+   "roles_rank": {
+    "establish": 1,
+    "name": 2
+   },
+   "camera": "slow eased walk in at eye level",
+   "file": "aerobic_septic__AS-1.mp4",
+   "lesson": "aerobic_septic"
+  },
+  "homeowner-clips/aerobic_septic__AS-2.mp4": {
+   "v": "7633e44d45",
+   "bytes": 12002164,
+   "topic": "aerobic_septic",
+   "shot": "AS-2",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/aerobic_septic__AS-2_poster.jpg",
+   "poster_v": "0374437ea8",
+   "title": "Air bubbling through the aeration room",
+   "shows": "The yard cut away down the middle of the plant, then the air pump's bubbles rising through the brown water of the aeration room.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "cutaway of the Lee 520 aerobic plant in the side yard, aeration room",
+   "lighting": "afternoon daylight, soft fill into the dug pit",
+   "mood": "neutral",
+   "camera_move": "eased crane down into the cut, settling in",
+   "lens": "30 to 24 mm",
+   "has_people": false,
+   "scene_file": "_cards/aerobic_septic/homeowner_clips/scripts/shot_as2.py as2 on work/aerobic_set.blend",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26T09:00:08Z",
+   "location": "tank",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     3,
+     "down into the cutaway"
+    ],
+    [
+     3,
+     10,
+     "bubbles working the aeration room"
+    ]
+   ],
+   "made_by": "Blender local session, training house, shot AS-2",
+   "notes": "Cutaway: the section keeps the plant's south half, seen from the north.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "eased crane down into the cut, settling in",
+   "file": "aerobic_septic__AS-2.mp4",
+   "lesson": "aerobic_septic"
+  },
+  "homeowner-clips/aerobic_septic__AS-3.mp4": {
+   "v": "e5cab7291c",
+   "bytes": 6918658,
+   "topic": "aerobic_septic",
+   "shot": "AS-3",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/aerobic_septic__AS-3_poster.jpg",
+   "poster_v": "825babd7ec",
+   "title": "Air pump stops, the plant goes septic",
+   "shows": "The bubbles in the aeration room die away and the brown water turns grey-black as the light goes cool.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "cutaway of the aeration room of the Lee 520 aerobic plant",
+   "lighting": "daylight fill that cools and dims as the water turns",
+   "mood": "problem",
+   "camera_move": "very slow push in",
+   "lens": "24 to 26 mm",
+   "has_people": false,
+   "scene_file": "_cards/aerobic_septic/homeowner_clips/scripts/shot_as3.py as3 on work/aerobic_set.blend",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26T09:00:08Z",
+   "location": "tank",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     3,
+     "bubbling as normal"
+    ],
+    [
+     3,
+     6,
+     "the air stops, the bubbles die"
+    ],
+    [
+     6,
+     10,
+     "the water goes septic grey-black"
+    ]
+   ],
+   "made_by": "Blender local session, training house, shot AS-3",
+   "notes": "Same room and camera as the end of AS-2.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "very slow push in",
+   "file": "aerobic_septic__AS-3.mp4",
+   "lesson": "aerobic_septic"
+  },
+  "homeowner-clips/aerobic_septic__AS-4.mp4": {
+   "v": "8a0f59854a",
+   "bytes": 7012798,
+   "topic": "aerobic_septic",
+   "shot": "AS-4",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/aerobic_septic__AS-4_poster.jpg",
+   "poster_v": "15421beef4",
+   "title": "Pump room float rises and the spray pump starts",
+   "shows": "Treated water fills the pump room, the float rides up with it and tips, and the spray pump starts and the level begins to drop.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "cutaway of the pump and chlorine contact room of the Lee 520 plant",
+   "lighting": "afternoon daylight, soft fill into the dug pit",
+   "mood": "neutral",
+   "camera_move": "slow push in",
+   "lens": "30 to 32 mm",
+   "has_people": false,
+   "scene_file": "_cards/aerobic_septic/homeowner_clips/scripts/shot_as4.py as4 on work/aerobic_set.blend",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26T09:00:08Z",
+   "location": "tank",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     3.5,
+     "the water rises and the float rides up with it"
+    ],
+    [
+     3.5,
+     6,
+     "the float rides higher and tips past its on angle"
+    ],
+    [
+     6,
+     10,
+     "the spray pump runs, the level starts down"
+    ]
+   ],
+   "made_by": "Blender local session, training house, shot AS-4",
+   "notes": "Wide angle float, on at 140 degrees from hanging (Jake's float ruling 2026-09-20). Time is compressed: a real room fills far slower. The float rides about two thirds under the surface.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "slow push in",
+   "file": "aerobic_septic__AS-4.mp4",
+   "lesson": "aerobic_septic"
+  },
+  "homeowner-clips/aerobic_septic__AS-5.mp4": {
+   "v": "5a05ece575",
+   "bytes": 18770946,
+   "topic": "aerobic_septic",
+   "shot": "AS-5",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/aerobic_septic__AS-5_poster.jpg",
+   "poster_v": "5722e09e46",
+   "title": "Spray heads watering the back lawn",
+   "shows": "A rotor head in the back lawn throws an arc of clear treated water across the grass, the house behind.",
+   "roles": [
+    "result"
+   ],
+   "setting": "back lot of the training house, looking back at the house over the first of three 30 ft rotors",
+   "lighting": "clear late afternoon sun",
+   "mood": "solved",
+   "camera_move": "slow eased drift",
+   "lens": "28 to 30 mm",
+   "has_people": false,
+   "scene_file": "_cards/aerobic_septic/homeowner_clips/scripts/shot_as5.py as5 on work/aerobic_set.blend",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26T09:00:08Z",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     8,
+     "the rotors throwing clear water over the lawn"
+    ]
+   ],
+   "made_by": "Blender local session, training house, shot AS-5",
+   "notes": "Spray drops are drawn analytically (ballistic arcs, a 30 ft throw). Only the first head is in view.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "slow eased drift",
+   "file": "aerobic_septic__AS-5.mp4",
+   "lesson": "aerobic_septic"
+  },
+  "homeowner-clips/air_filter__af1_dirty_filter.mp4": {
+   "v": "d54c25c6fb",
+   "bytes": 4564907,
+   "topic": "air_filter",
+   "shot": "af1_dirty_filter",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/air_filter__af1_dirty_filter_poster.jpg",
+   "poster_v": "fd47184f11",
+   "title": "The old filter: pleats packed with dust",
+   "shows": "In the attic, the air handler's return filter slid out of its base: the pleats grey and felted with dust and lint.",
+   "roles": [
+    "problem",
+    "establish"
+   ],
+   "setting": "attic, the air handler on its service platform, the filter base door off",
+   "lighting": "work light on a rafter, cool fill",
+   "mood": "problem",
+   "camera_move": "one slow eased push in on the filter face",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/air_filter/homeowner_clips/scripts/hv_shots.py (on a copy of training_house_assembled.blend switched to hvac=electric_attic; the house's RH2TY air handler at sock_ahu_attic, from hvac_air_handler_rheem/coil_fix/hvac_air_handler_rheem_rh2ty36_house_coilfix.glb: the live file with the coil piped the factory way, 2026-11-28; the condenser's thermostat cable re-routed on the copy)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "the dirty filter slid out"
+    ]
+   ],
+   "made_by": "Claude (air filter and indoor coil homeowner clips session), training house",
+   "notes": "The house's own RH2TY air handler and RXHF filter base; the filter is the model's own filter_dirty part with dust laid over it. No printed arrow.",
+   "roles_rank": {
+    "problem": 1,
+    "establish": 2
+   },
+   "camera": "one slow eased push in on the filter face",
+   "file": "air_filter__af1_dirty_filter.mp4",
+   "lesson": "air_filter"
+  },
+  "homeowner-clips/air_filter__af2_air_choking.mp4": {
+   "v": "720cdbf440",
+   "bytes": 4273457,
+   "topic": "air_filter",
+   "shot": "af2_air_choking",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/air_filter__af2_air_choking_poster.jpg",
+   "poster_v": "ee403b2f98",
+   "title": "A clogged filter chokes the air",
+   "shows": "The return box and filter base cut open: return air rises out of the hall grille's drop, crowds against the clogged filter, and only a few streaks get through to the coil and blower.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "attic, the return box and filter base cut open on the platform side",
+   "lighting": "work light, a soft glow up the drop from the hall",
+   "mood": "neutral",
+   "camera_move": "one slow eased push in toward the filter",
+   "lens": "24 mm",
+   "has_people": false,
+   "scene_file": "_cards/air_filter/homeowner_clips/scripts/hv_shots.py (on a copy of training_house_assembled.blend switched to hvac=electric_attic; the house's RH2TY air handler at sock_ahu_attic, from hvac_air_handler_rheem/coil_fix/hvac_air_handler_rheem_rh2ty36_house_coilfix.glb: the live file with the coil piped the factory way, 2026-11-28; the condenser's thermostat cable re-routed on the copy)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     3,
+     "the filter base"
+    ],
+    [
+     3,
+     10,
+     "air choking at the filter"
+    ]
+   ],
+   "made_by": "Claude (air filter and indoor coil homeowner clips session), training house",
+   "notes": "Return box cut by shader on its west half; filter and blower doors off. Streaks fade in from 3 s. Air paths follow the house's return: drop, box, filter, coil, blower.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow eased push in toward the filter",
+   "file": "air_filter__af2_air_choking.mp4",
+   "lesson": "air_filter"
+  },
+  "homeowner-clips/air_filter__af3_clean_filter.mp4": {
+   "v": "7c5a9378a5",
+   "bytes": 2861283,
+   "topic": "air_filter",
+   "shot": "af3_clean_filter",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/air_filter__af3_clean_filter_poster.jpg",
+   "poster_v": "a06b330ee9",
+   "title": "A clean filter in, the door back on",
+   "shows": "A clean white filter slides home in the rack and the filter base's door goes back on.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "attic, the air handler's filter base on the service platform",
+   "lighting": "work light on a rafter, cool fill",
+   "mood": "solved",
+   "camera_move": "one slow eased drift in",
+   "lens": "26 mm",
+   "has_people": false,
+   "scene_file": "_cards/air_filter/homeowner_clips/scripts/hv_shots.py (on a copy of training_house_assembled.blend switched to hvac=electric_attic; the house's RH2TY air handler at sock_ahu_attic, from hvac_air_handler_rheem/coil_fix/hvac_air_handler_rheem_rh2ty36_house_coilfix.glb: the live file with the coil piped the factory way, 2026-11-28; the condenser's thermostat cable re-routed on the copy)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "clean filter in, door on"
+    ]
+   ],
+   "made_by": "Claude (air filter and indoor coil homeowner clips session), training house",
+   "notes": "The model's own filter and filter_door parts moved along the pull line in the contract. The printed arrow is hidden (no text or arrows).",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "one slow eased drift in",
+   "file": "air_filter__af3_clean_filter.mp4",
+   "lesson": "air_filter"
+  },
+  "homeowner-clips/air_purifier__pc1_stale_sunbeam.mp4": {
+   "v": "85c70a2954",
+   "bytes": 4372235,
+   "topic": "air_purifier",
+   "shot": "pc1_stale_sunbeam",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/air_purifier__pc1_stale_sunbeam_poster.jpg",
+   "poster_v": "b99da26654",
+   "title": "Stale air at home: dust in the sunbeam",
+   "shows": "The living room in late afternoon: a shaft of sun through the front window, full of slow drifting dust specks.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "living room, sofa and rug, the sun through the south window",
+   "lighting": "low warm sun through the window, soft sky fill, a thin haze that shows the sun shaft",
+   "mood": "problem",
+   "camera_move": "one slow eased drift in toward the window",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/air_purifier/homeowner_clips/scripts/pc_shots.py (on a read only open of training_house_assembled.blend; the house's induct_purifier.glb placed at sock_ahu_closet_hall)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-27T10:02:18Z",
+   "location": "room",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     8,
+     "dust specks drifting in the sunbeam"
+    ]
+   ],
+   "made_by": "Claude (air purifier homeowner clips session), training house",
+   "notes": "Same room, sun and camera height as PC-3. The haze is thin and only shows in the shaft; specks are sparse grains, no fog.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased drift in toward the window",
+   "file": "air_purifier__pc1_stale_sunbeam.mp4",
+   "lesson": "air_purifier"
+  },
+  "homeowner-clips/air_purifier__pc2_cell_cutaway.mp4": {
+   "v": "8e44d8f709",
+   "bytes": 8523152,
+   "topic": "air_purifier",
+   "shot": "pc2_cell_cutaway",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/air_purifier__pc2_cell_cutaway_poster.jpg",
+   "poster_v": "635dfbec75",
+   "title": "The purifier cell in the supply duct",
+   "shows": "The furnace's supply plenum cut open: air rises out of the coil, past the purifier cell set into the duct, and on up the riser, dull below the cell and clean past it.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "hall closet furnace, supply plenum and riser cut open on the near half, furnace alone on a plain dark backdrop",
+   "lighting": "cool and quiet, rim light on the plenum",
+   "mood": "neutral",
+   "camera_move": "one slow eased push in to the cell",
+   "lens": "40 mm",
+   "has_people": false,
+   "scene_file": "_cards/air_purifier/homeowner_clips/scripts/pc_shots.py (on a read only open of training_house_assembled.blend; the house's induct_purifier.glb placed at sock_ahu_closet_hall)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "closet",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0,
+     3,
+     "into the duct"
+    ],
+    [
+     3,
+     10,
+     "air through the cell"
+    ]
+   ],
+   "made_by": "Claude (air purifier homeowner clips session), training house",
+   "notes": "The house's own purifier (REME HALO class, round 89) on the plenum front, its probe cut through. The air streaks fade in from 2.8 s. No text.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow eased push in to the cell",
+   "file": "air_purifier__pc2_cell_cutaway.mp4",
+   "lesson": "air_purifier"
+  },
+  "homeowner-clips/air_purifier__pc3_clear_sunbeam.mp4": {
+   "v": "2e781e9adb",
+   "bytes": 3070496,
+   "topic": "air_purifier",
+   "shot": "pc3_clear_sunbeam",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/air_purifier__pc3_clear_sunbeam_poster.jpg",
+   "poster_v": "69fdce3c5b",
+   "title": "Clear air at home: the sunbeam clean",
+   "shows": "The same living room and sunbeam, the air clear, almost no specks.",
+   "roles": [
+    "result"
+   ],
+   "setting": "living room, sofa and rug, the sun through the south window",
+   "lighting": "low warm sun through the window, soft sky fill",
+   "mood": "solved",
+   "camera_move": "one slow eased drift back from the window",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/air_purifier/homeowner_clips/scripts/pc_shots.py (on a read only open of training_house_assembled.blend; the house's induct_purifier.glb placed at sock_ahu_closet_hall)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-27T11:50:25Z",
+   "location": "room",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     8,
+     "the sunbeam clear"
+    ]
+   ],
+   "made_by": "Claude (air purifier homeowner clips session), training house",
+   "notes": "Same room, sun and lens as PC-1, a few specks left so it reads as real air.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased drift back from the window",
+   "file": "air_purifier__pc3_clear_sunbeam.mp4",
+   "lesson": "air_purifier"
+  },
+  "homeowner-clips/air_quality_monitor__aq1_stuffy_night.mp4": {
+   "v": "2065570215",
+   "bytes": 2117411,
+   "topic": "air_quality_monitor",
+   "shot": "aq1_stuffy_night",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/air_quality_monitor__aq1_stuffy_night_poster.jpg",
+   "poster_v": "f15940afb6",
+   "title": "Stuffy air at night: the thermostat glows amber",
+   "shows": "The bedrooms' hall at night, the master bedroom door open on a dim lamp: the smart thermostat on the wall shows an amber light bar in a faint haze.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "the hall outside the bedrooms at night, the smart thermostat on the hall wall, the master bedroom door open",
+   "lighting": "night: ceiling lights off, cool spill from the living room at the far end, a warm lamp light through the bedroom door, the thermostat's own glow",
+   "mood": "problem",
+   "camera_move": "one slow eased push in down the hall",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/air_quality_monitor/homeowner_clips/scripts/aqm_shots.py (on a copy of training_house_assembled.blend, work/house_copy.blend; the hall thermostat swapped for the house's thermostat_smart_ecobee.glb at sock_stat_hall)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-29",
+   "location": "hallway",
+   "lighting_kind": "night",
+   "phases": [
+    [
+     0,
+     8,
+     "the thermostat glowing amber in stale air"
+    ]
+   ],
+   "made_by": "Claude (air quality monitor homeowner clips session), training house",
+   "notes": "Jake 2026-11-28: the air quality sensing is the ecobee style thermostat's, not a separate box. The house's ecobee class stat (round 45) at sock_stat_hall on the set copy; the thermostat is in the hall, so the shot is the bedrooms' hall. Its screen shows colour only: a thin light bar and a faint wash, every number, word and key off.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased push in down the hall",
+   "file": "air_quality_monitor__aq1_stuffy_night.mp4",
+   "lesson": "air_quality_monitor"
+  },
+  "homeowner-clips/air_quality_monitor__aq2_glow_steps.mp4": {
+   "v": "ff6a748562",
+   "bytes": 2923599,
+   "topic": "air_quality_monitor",
+   "shot": "aq2_glow_steps",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/air_quality_monitor__aq2_glow_steps_poster.jpg",
+   "poster_v": "03da0070be",
+   "title": "The thermostat's light steps green to amber to red",
+   "shows": "Close on the smart thermostat at night: its light bar glows green, then turns amber and then red while a faint haze thickens in the hall around it.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "the hall wall at night, the smart thermostat close",
+   "lighting": "night, the thermostat's own glow lighting the wall and the haze",
+   "mood": "neutral",
+   "camera_move": "one slow eased push in",
+   "lens": "50 mm",
+   "has_people": false,
+   "scene_file": "_cards/air_quality_monitor/homeowner_clips/scripts/aqm_shots.py (on a copy of training_house_assembled.blend, work/house_copy.blend; the hall thermostat swapped for the house's thermostat_smart_ecobee.glb at sock_stat_hall)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-29",
+   "location": "hallway",
+   "lighting_kind": "night",
+   "phases": [
+    [
+     0,
+     4,
+     "green"
+    ],
+    [
+     4,
+     10,
+     "amber to red, haze building"
+    ]
+   ],
+   "made_by": "Claude (air quality monitor homeowner clips session), training house",
+   "notes": "Colour only on the screen (a thin light bar and a faint wash), no digits or text. Green to frame 120, amber by 160, red by 250; the haze density rises from frame 120.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow eased push in",
+   "file": "air_quality_monitor__aq2_glow_steps.mp4",
+   "lesson": "air_quality_monitor"
+  },
+  "homeowner-clips/air_quality_monitor__aq3_clear_night.mp4": {
+   "v": "71bc1a2411",
+   "bytes": 2013514,
+   "topic": "air_quality_monitor",
+   "shot": "aq3_clear_night",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/air_quality_monitor__aq3_clear_night_poster.jpg",
+   "poster_v": "434e9ea898",
+   "title": "Clear air: the thermostat steady green",
+   "shows": "The same hall at night, the air clear, the thermostat's light bar a steady green.",
+   "roles": [
+    "result"
+   ],
+   "setting": "the hall outside the bedrooms at night, the smart thermostat on the hall wall, the master bedroom door open",
+   "lighting": "night, as AQ-1, no haze",
+   "mood": "solved",
+   "camera_move": "one slow eased push in down the hall",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/air_quality_monitor/homeowner_clips/scripts/aqm_shots.py (on a copy of training_house_assembled.blend, work/house_copy.blend; the hall thermostat swapped for the house's thermostat_smart_ecobee.glb at sock_stat_hall)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-29",
+   "location": "hallway",
+   "lighting_kind": "night",
+   "phases": [
+    [
+     0,
+     8,
+     "clear air, steady green"
+    ]
+   ],
+   "made_by": "Claude (air quality monitor homeowner clips session), training house",
+   "notes": "Same camera, lights and door as AQ-1; no haze, green glow.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased push in down the hall",
+   "file": "air_quality_monitor__aq3_clear_night.mp4",
+   "lesson": "air_quality_monitor"
+  },
+  "homeowner-clips/anode_rods__ar1_rusty_hot_water.mp4": {
+   "v": "64d43698c6",
+   "bytes": 2361329,
+   "topic": "anode_rods",
+   "shot": "ar1_rusty_hot_water",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/anode_rods__ar1_rusty_hot_water_poster.jpg",
+   "poster_v": "d25ba9d137",
+   "title": "Rusty hot water at the sink",
+   "shows": "The kitchen's hot tap running: the stream comes out slightly rusty tinted and runs across the white bowl to the drain.",
+   "roles": [
+    "establish",
+    "problem"
+   ],
+   "setting": "the kitchen: a white double bowl sink under the window, pull down faucet, quartz counter",
+   "lighting": "a warm ceiling light over the sink, soft room light behind",
+   "mood": "problem",
+   "camera_move": "one slow lean in over the sink",
+   "lens": "34 mm",
+   "has_people": false,
+   "scene_file": "_cards/anode_rods/homeowner_clips/scripts/ar_shots.py (work/anode_set.blend: the expansion tank clips' closet set, a copy of training_house.blend with the coat closet gas water heater layout, plus the house's own kitchen_sink.glb)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "kitchen",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "the hot tap runs slightly rusty water into the white sink"
+    ]
+   ],
+   "made_by": "Blender local session, training house, anode rod set",
+   "notes": "The house's own kitchen sink model, its enamelled cast iron bowl shown in place of the stainless one so the tint reads. The stream is the model's own pulldown_stream; the spout swung over the left bowl it is drawn for. No fluid sim.",
+   "roles_rank": {
+    "establish": 1,
+    "problem": 2
+   },
+   "camera": "one slow lean in over the sink",
+   "file": "anode_rods__ar1_rusty_hot_water.mp4",
+   "lesson": "anode_rods"
+  },
+  "homeowner-clips/anode_rods__ar2_rod_eaten.mp4": {
+   "v": "c700b154ea",
+   "bytes": 5358479,
+   "topic": "anode_rods",
+   "shot": "ar2_rod_eaten",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/anode_rods__ar2_rod_eaten_poster.jpg",
+   "poster_v": "a4f68bdcb5",
+   "title": "The anode rod is used up",
+   "shows": "The water heater opened up: the anode rod hanging from the top is eaten down to its thin steel core wire, and rust is starting through the glass lining on the tank wall.",
+   "roles": [
+    "mechanism",
+    "problem"
+   ],
+   "setting": "the coat closet off the foyer: 50 gal atmospheric gas water heater in its drain pan, opened up on its own section set",
+   "lighting": "the closet's warm ceiling bulb, soft fill into the cut",
+   "mood": "problem",
+   "camera_move": "one slow move in, then tilting down the rod",
+   "lens": "26 mm",
+   "has_people": false,
+   "scene_file": "_cards/anode_rods/homeowner_clips/scripts/ar_shots.py (work/anode_set.blend: the expansion tank clips' closet set, a copy of training_house.blend with the coat closet gas water heater layout, plus the house's own kitchen_sink.glb)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     4,
+     "the tank opened up"
+    ],
+    [
+     4,
+     10,
+     "down the rod: only its core wire left, rust spots on the wall"
+    ]
+   ],
+   "made_by": "Blender local session, training house, anode rod set",
+   "notes": "The heater's own section set and its own anode_rod_bare part (the core wire). The glass lining and the rust spots are drawn on the inside of the steel; the rust grows a little through the clip. Dip tube and sediment off so nothing reads as a second rod.",
+   "roles_rank": {
+    "mechanism": 1,
+    "problem": 2
+   },
+   "camera": "one slow move in, then tilting down the rod",
+   "file": "anode_rods__ar2_rod_eaten.mp4",
+   "lesson": "anode_rods"
+  },
+  "homeowner-clips/anode_rods__ar3_new_rod.mp4": {
+   "v": "b7673f714a",
+   "bytes": 3597902,
+   "topic": "anode_rods",
+   "shot": "ar3_new_rod",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/anode_rods__ar3_new_rod_poster.jpg",
+   "poster_v": "53a8ad12ed",
+   "title": "A new anode rod",
+   "shows": "The same opened tank with a new full anode rod hanging from the top and a clean glass lining.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "the coat closet off the foyer: 50 gal atmospheric gas water heater in its drain pan, opened up on its own section set",
+   "lighting": "the closet's warm ceiling bulb, soft fill into the cut",
+   "mood": "solved",
+   "camera_move": "one slow push in",
+   "lens": "26 mm",
+   "has_people": false,
+   "scene_file": "_cards/anode_rods/homeowner_clips/scripts/ar_shots.py (work/anode_set.blend: the expansion tank clips' closet set, a copy of training_house.blend with the coat closet gas water heater layout, plus the house's own kitchen_sink.glb)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "a new full rod, clean lining"
+    ]
+   ],
+   "made_by": "Blender local session, training house, anode rod set",
+   "notes": "The heater's own anode_rod part at full size (no wear), in a darker magnesium grey so it reads against the glass.",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "one slow push in",
+   "file": "anode_rods__ar3_new_rod.mp4",
+   "lesson": "anode_rods"
+  },
+  "homeowner-clips/co_alarm__co1_night_hall.mp4": {
+   "v": "e491ea0c15",
+   "bytes": 4254420,
+   "topic": "co_alarm",
+   "shot": "co1_night_hall",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/co_alarm__co1_night_hall_poster.jpg",
+   "poster_v": "b974a2fe06",
+   "title": "The hallway by the bedrooms at night",
+   "shows": "Night in the hallway outside the bedrooms: a slow walk toward the furnace closet, the furnace running behind its louvered door, its warm light flickering through the louvers.",
+   "roles": [
+    "establish"
+   ],
+   "setting": "hallway outside the bedrooms, the furnace closet's louvered door",
+   "lighting": "night: cool moonlight down the hall from the window, the furnace's warm flicker through the louvers",
+   "mood": "neutral",
+   "camera_move": "one slow eased walk toward the closet door, the look settling on the louvers",
+   "lens": "24 mm",
+   "has_people": false,
+   "scene_file": "_cards/co_alarm/homeowner_clips/scripts/co_shots.py (on a copy of training_house.blend, house models placed as walk.js does)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-27T12:13:22Z",
+   "location": "hallway",
+   "lighting_kind": "night",
+   "phases": [
+    [
+     0,
+     8,
+     "night hallway, the furnace running behind its louvers"
+    ]
+   ],
+   "made_by": "Claude (CO alarm homeowner clips session), training house set",
+   "notes": "The training house's hall closet gas furnace (Rheem R801T, 80 %) and its louvered door; the CO alarm is on the wall just past the door.",
+   "roles_rank": {
+    "establish": 1
+   },
+   "camera": "one slow eased walk toward the closet door, the look settling on the louvers",
+   "file": "co_alarm__co1_night_hall.mp4",
+   "lesson": "co_alarm"
+  },
+  "homeowner-clips/co_alarm__co2_vent_spill.mp4": {
+   "v": "c82b0c65ab",
+   "bytes": 4011709,
+   "topic": "co_alarm",
+   "shot": "co2_vent_spill",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/co_alarm__co2_vent_spill_poster.jpg",
+   "poster_v": "0702a04052",
+   "title": "A furnace vent pulled apart",
+   "shows": "Inside the furnace closet: the furnace's metal vent pipe has slipped off its outlet at the joint; from the open joint a faint grey vapor and heat shimmer rise and spill into the closet.",
+   "roles": [
+    "problem",
+    "mechanism"
+   ],
+   "setting": "furnace closet, door open, at the furnace's vent connector",
+   "lighting": "warm hall light into the closet, the burners' warm glow",
+   "mood": "problem",
+   "camera_move": "one slow eased push in on the open vent joint",
+   "lens": "30 mm to 36 mm",
+   "has_people": false,
+   "scene_file": "_cards/co_alarm/homeowner_clips/scripts/co_shots.py (on a copy of training_house.blend, house models placed as walk.js does)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28T23:08:58-06:00",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     4,
+     "the vent pipe pulled off its outlet"
+    ],
+    [
+     4,
+     10,
+     "a faint vapor spilling from the open joint"
+    ]
+   ],
+   "made_by": "Claude (CO alarm homeowner clips session), training house set",
+   "notes": "Carbon monoxide is invisible: the spill is shown only as a faint grey vapor with a slight heat shimmer, never smoke. The coil's condensate drain is hidden in this shot (the house runs it through the vent). The furnace's own 3 in B vent connector, slipped up and off the inducer collar on the set copy; the house is not changed.",
+   "roles_rank": {
+    "problem": 1,
+    "mechanism": 2
+   },
+   "camera": "one slow eased push in on the open vent joint",
+   "file": "co_alarm__co2_vent_spill.mp4",
+   "lesson": "co_alarm"
+  },
+  "homeowner-clips/co_alarm__co3_alarm_blinks.mp4": {
+   "v": "9e6ec3eb91",
+   "bytes": 2071511,
+   "topic": "co_alarm",
+   "shot": "co3_alarm_blinks",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/co_alarm__co3_alarm_blinks_poster.jpg",
+   "poster_v": "3200b20bc7",
+   "title": "The CO alarm's light turns red",
+   "shows": "Night in the hallway: the carbon monoxide alarm high on the wall beside the furnace closet, quiet with its small green light, then its light turns red and blinks.",
+   "roles": [
+    "result",
+    "check"
+   ],
+   "setting": "hallway wall beside the furnace closet, outside the bedrooms",
+   "lighting": "night, cool moonlight; the alarm's own red light on the wall",
+   "mood": "solved",
+   "camera_move": "one slow eased push in on the alarm",
+   "lens": "35 mm to 46 mm",
+   "has_people": false,
+   "scene_file": "_cards/co_alarm/homeowner_clips/scripts/co_shots.py (on a copy of training_house.blend, house models placed as walk.js does)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-27T13:02:38Z",
+   "location": "hallway",
+   "lighting_kind": "night",
+   "phases": [
+    [
+     0,
+     3,
+     "quiet: the alarm's small green light"
+    ],
+    [
+     3,
+     8,
+     "the alarm's light red and blinking"
+    ]
+   ],
+   "made_by": "Claude (CO alarm homeowner clips session), training house set",
+   "notes": "The house's own CO alarm (the furnace placement's co_detector add on). Plain LED, no text on the face (its label strip painted the body's white).",
+   "roles_rank": {
+    "result": 1,
+    "check": 2
+   },
+   "camera": "one slow eased push in on the alarm",
+   "file": "co_alarm__co3_alarm_blinks.mp4",
+   "lesson": "co_alarm"
+  },
+  "homeowner-clips/dehumidifier__dh1_damp_window.mp4": {
+   "v": "6686043298",
+   "bytes": 16740863,
+   "topic": "dehumidifier",
+   "shot": "dh1_damp_window",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/dehumidifier__dh1_damp_window_poster.jpg",
+   "poster_v": "024be9418a",
+   "title": "Condensation on a bedroom window",
+   "shows": "Inside a bedroom on a cool morning: fine beads of condensation all over the window glass, thickest along the bottom, and a faint damp shadow in the corner of the sill.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "bedroom, at the window",
+   "lighting": "cool early morning light through the window, soft warm room light",
+   "mood": "problem",
+   "camera_move": "one slow eased push in toward the bottom corner of the glass",
+   "lens": "32 mm",
+   "has_people": false,
+   "scene_file": "_cards/dehumidifier/homeowner_clips/scripts/dh_shots.py (on a copy of training_house.blend, house models placed as walk.js does)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-27T14:22:20Z",
+   "location": "room",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0,
+     8,
+     "damp: beads on the glass, a damp shadow in the sill corner"
+    ]
+   ],
+   "made_by": "Claude (dehumidifier homeowner clips session), training house set",
+   "notes": "Fine, clean beads (no runs of dirty water); the damp shadow is faint. The house's own bedroom 2 window.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased push in toward the bottom corner of the glass",
+   "file": "dehumidifier__dh1_damp_window.mp4",
+   "lesson": "dehumidifier"
+  },
+  "homeowner-clips/dehumidifier__dh2_unit_draining.mp4": {
+   "v": "d864b301d7",
+   "bytes": 5422319,
+   "topic": "dehumidifier",
+   "shot": "dh2_unit_draining",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/dehumidifier__dh2_unit_draining_poster.jpg",
+   "poster_v": "a536b426c4",
+   "title": "The whole house dehumidifier at work",
+   "shows": "In the attic: the whole house dehumidifier on its stand beside the air handler, ducted to the air system; the view moves down to its drain line, opened up, where the water it pulled out of the air trickles to the air handler's condensate line.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "attic, on the air handler platform",
+   "lighting": "a warm work light, a little daylight from the gable",
+   "mood": "neutral",
+   "camera_move": "one slow eased push toward the unit, then down to its drain line",
+   "lens": "24 mm to 34 mm",
+   "has_people": false,
+   "scene_file": "_cards/dehumidifier/homeowner_clips/scripts/dh_shots.py (on a copy of training_house.blend, house models placed as walk.js does)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28T06:52:25Z",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     4,
+     "the dehumidifier on its stand"
+    ],
+    [
+     4,
+     10,
+     "water trickling down its drain line"
+    ]
+   ],
+   "made_by": "Claude (dehumidifier homeowner clips session), training house set",
+   "notes": "The training house's own dehumidifier add on on the attic air handler (Rheem RH2TY, electric_attic layout), its drain wyed into the air handler's condensate line as the house builds it (condensate_tie=outside). The drain is cut open from above for the shot (shader cut, nothing invented); the water is a clean stream, no fluid sim.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow eased push toward the unit, then down to its drain line",
+   "file": "dehumidifier__dh2_unit_draining.mp4",
+   "lesson": "dehumidifier"
+  },
+  "homeowner-clips/dehumidifier__dh3_dry_window.mp4": {
+   "v": "1e974b6aa2",
+   "bytes": 1879297,
+   "topic": "dehumidifier",
+   "shot": "dh3_dry_window",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/dehumidifier__dh3_dry_window_poster.jpg",
+   "poster_v": "fedd5fdeb8",
+   "title": "The same window, dry and clear",
+   "shows": "The same bedroom window later: the glass dry and clear, the sill clean, a bright calm day outside.",
+   "roles": [
+    "result"
+   ],
+   "setting": "bedroom, at the window",
+   "lighting": "clear daylight through the window, soft room light",
+   "mood": "solved",
+   "camera_move": "one slow eased push in on the sill corner, the same move as DH-1",
+   "lens": "32 mm",
+   "has_people": false,
+   "scene_file": "_cards/dehumidifier/homeowner_clips/scripts/dh_shots.py (on a copy of training_house.blend, house models placed as walk.js does)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28T06:52:25Z",
+   "location": "room",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     8,
+     "dry, clear glass and a clean sill"
+    ]
+   ],
+   "made_by": "Claude (dehumidifier homeowner clips session), training house set",
+   "notes": "Same window and framing as DH-1.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased push in on the sill corner, the same move as DH-1",
+   "file": "dehumidifier__dh3_dry_window.mp4",
+   "lesson": "dehumidifier"
+  },
+  "homeowner-clips/expansion_tank__et1_closet_no_tank.mp4": {
+   "v": "23cbb53428",
+   "bytes": 3928903,
+   "topic": "expansion_tank",
+   "shot": "et1_closet_no_tank",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/expansion_tank__et1_closet_no_tank_poster.jpg",
+   "poster_v": "2cd07c54a4",
+   "title": "The water heater closet",
+   "shows": "From the foyer the closet door swings open on a gas water heater; a slow lean in to the pipes on top. No expansion tank on the cold line.",
+   "roles": [
+    "establish",
+    "problem"
+   ],
+   "setting": "the coat closet off the foyer: 50 gal atmospheric gas water heater in its drain pan, B vent up, gas drop with drip leg, relief valve piped down into the pan",
+   "lighting": "the closet's warm ceiling bulb, soft foyer light through the open door",
+   "mood": "neutral",
+   "camera_move": "door opens, then one slow lean in and tilt to the top of the heater",
+   "lens": "26 mm",
+   "has_people": false,
+   "scene_file": "_cards/expansion_tank/homeowner_clips/scripts/et_shots.py (work/expansion_set.blend: a copy of training_house.blend, coat closet gas water heater layout)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     3,
+     "the closet door opens"
+    ],
+    [
+     3,
+     8,
+     "the pipes on top of the heater, no expansion tank"
+    ]
+   ],
+   "made_by": "Blender local session, training house, expansion tank set",
+   "notes": "Homeowner's eyes from the foyer. The cold line runs straight into the heater with nothing on it.",
+   "roles_rank": {
+    "establish": 1,
+    "problem": 2
+   },
+   "camera": "door opens, then one slow lean in and tilt to the top of the heater",
+   "file": "expansion_tank__et1_closet_no_tank.mp4",
+   "lesson": "expansion_tank"
+  },
+  "homeowner-clips/expansion_tank__et2_water_expands.mp4": {
+   "v": "942f756ec6",
+   "bytes": 4335111,
+   "topic": "expansion_tank",
+   "shot": "et2_water_expands",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/expansion_tank__et2_water_expands_poster.jpg",
+   "poster_v": "71f351a353",
+   "title": "Heated water grows",
+   "shows": "The heater opened up: the burner is on, the water warms from cool to warm and its level swells a little.",
+   "roles": [
+    "mechanism",
+    "problem"
+   ],
+   "setting": "the coat closet off the foyer: 50 gal atmospheric gas water heater in its drain pan, B vent up, gas drop with drip leg, relief valve piped down into the pan",
+   "lighting": "the closet's warm ceiling bulb, soft foyer light through the open door",
+   "mood": "neutral",
+   "camera_move": "one slow push in",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/expansion_tank/homeowner_clips/scripts/et_shots.py (work/expansion_set.blend: a copy of training_house.blend, coat closet gas water heater layout)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     4,
+     "cold water in the tank, burner on"
+    ],
+    [
+     4,
+     10,
+     "the water warms and its level rises a little"
+    ]
+   ],
+   "made_by": "Blender local session, training house, expansion tank set",
+   "notes": "A cut away of the heater (the model's own section set). A real tank is always full: the 2 cm rise at the top is drawn so the eye can see the water grow; the narration carries that it pushes back on the house's pipes.",
+   "roles_rank": {
+    "mechanism": 1,
+    "problem": 2
+   },
+   "camera": "one slow push in",
+   "file": "expansion_tank__et2_water_expands.mp4",
+   "lesson": "expansion_tank"
+  },
+  "homeowner-clips/expansion_tank__et3_relief_drips.mp4": {
+   "v": "a294921222",
+   "bytes": 3442681,
+   "topic": "expansion_tank",
+   "shot": "et3_relief_drips",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/expansion_tank__et3_relief_drips_poster.jpg",
+   "poster_v": "ebd449b11b",
+   "title": "The relief valve drips",
+   "shows": "Drops form at the end of the relief valve's discharge pipe and fall into the drain pan, a small puddle spreading.",
+   "roles": [
+    "problem",
+    "check"
+   ],
+   "setting": "the coat closet off the foyer: 50 gal atmospheric gas water heater in its drain pan, B vent up, gas drop with drip leg, relief valve piped down into the pan",
+   "lighting": "the closet's warm ceiling bulb, soft foyer light through the open door",
+   "mood": "problem",
+   "camera_move": "one slow tilt down and lean in from the valve to the pan",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/expansion_tank/homeowner_clips/scripts/et_shots.py (work/expansion_set.blend: a copy of training_house.blend, coat closet gas water heater layout)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "the relief valve's pipe drips into the pan"
+    ]
+   ],
+   "made_by": "Blender local session, training house, expansion tank set",
+   "notes": "No expansion tank. A drop about every 1.1 s, falling true to gravity; the water is plain geometry with a water shader (no fluid sim).",
+   "roles_rank": {
+    "problem": 1,
+    "check": 2
+   },
+   "camera": "one slow tilt down and lean in from the valve to the pan",
+   "file": "expansion_tank__et3_relief_drips.mp4",
+   "lesson": "expansion_tank"
+  },
+  "homeowner-clips/expansion_tank__et4_tank_absorbs.mp4": {
+   "v": "25bbf0b54b",
+   "bytes": 3646581,
+   "topic": "expansion_tank",
+   "shot": "et4_tank_absorbs",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/expansion_tank__et4_tank_absorbs_poster.jpg",
+   "poster_v": "a277a437b4",
+   "title": "The expansion tank takes it",
+   "shows": "The same closet with an expansion tank on the cold line, strapped to the wall; its front opens and the diaphragm inside is pushed down as the warm water comes in, the air below it squeezing smaller.",
+   "roles": [
+    "fix",
+    "mechanism",
+    "result"
+   ],
+   "setting": "the coat closet off the foyer: 50 gal atmospheric gas water heater in its drain pan, B vent up, gas drop with drip leg, relief valve piped down into the pan",
+   "lighting": "the closet's warm ceiling bulb, soft foyer light through the open door",
+   "mood": "solved",
+   "camera_move": "one slow push in to the tank",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/expansion_tank/homeowner_clips/scripts/et_shots.py (work/expansion_set.blend: a copy of training_house.blend, coat closet gas water heater layout)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     3,
+     "the expansion tank on its wall bracket, the front opens"
+    ],
+    [
+     3,
+     10,
+     "the diaphragm moves down, the air compresses"
+    ]
+   ],
+   "made_by": "Blender local session, training house, expansion tank set",
+   "notes": "The tank sits on a tee in the cold supply above the heater with a band clamp and arm to the wall, so it never hangs on the pipe (the house's own add on hangs it beside the relief valve; that was moved on the set copy only, see the README). Water above the diaphragm, air below.",
+   "roles_rank": {
+    "fix": 1,
+    "mechanism": 2,
+    "result": 3
+   },
+   "camera": "one slow push in to the tank",
+   "file": "expansion_tank__et4_tank_absorbs.mp4",
+   "lesson": "expansion_tank"
+  },
+  "homeowner-clips/float_switch__fs1_ceiling_stain.mp4": {
+   "v": "a2c8c87bf1",
+   "bytes": 1844573,
+   "topic": "float_switch",
+   "shot": "fs1_ceiling_stain",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/float_switch__fs1_ceiling_stain_poster.jpg",
+   "poster_v": "5977089008",
+   "title": "A water stain on the hall ceiling",
+   "shows": "Inside the house, the ceiling of the little hall to the bedrooms, right under the attic air handler: a brown water stain with a darker ring at its edge, slowly spreading across the drywall.",
+   "roles": [
+    "establish",
+    "problem"
+   ],
+   "setting": "hallway to the bedrooms, looking up at the ceiling",
+   "lighting": "flat grey daylight from the rooms, no lamps on",
+   "mood": "problem",
+   "camera_move": "one slow eased push in toward the stain",
+   "lens": "24 mm",
+   "has_people": false,
+   "scene_file": "_cards/float_switch/homeowner_clips/scripts/fs_shots.py (on a copy of training_house.blend, house models placed as walk.js does)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28T14:00:20Z",
+   "location": "hallway",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0,
+     8,
+     "a brown water stain spreading on the ceiling"
+    ]
+   ],
+   "made_by": "Claude (float switch homeowner clips session), training house set",
+   "notes": "The training house's nook to bedrooms 2 and 3, under the attic air handler's overflow pan. The stain is a surface on the ceiling (tan patch, darker tide lines), no sag, no drips.",
+   "roles_rank": {
+    "establish": 1,
+    "problem": 2
+   },
+   "camera": "one slow eased push in toward the stain",
+   "file": "float_switch__fs1_ceiling_stain.mp4",
+   "lesson": "float_switch"
+  },
+  "homeowner-clips/float_switch__fs2_float_trips.mp4": {
+   "v": "a852a8711b",
+   "bytes": 3827533,
+   "topic": "float_switch",
+   "shot": "fs2_float_trips",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/float_switch__fs2_float_trips_poster.jpg",
+   "poster_v": "e50ed6568d",
+   "title": "The float switch lifts and the blower stops",
+   "shows": "In the attic, close on the float switch clipped to the air handler's overflow pan: water rises in the pan, the float under the switch head rises with it, then the view eases back as the blower wheel inside the open unit winds down to a stop.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "attic, at the air handler's overflow pan",
+   "lighting": "a warm work light, a little daylight from the gable",
+   "mood": "neutral",
+   "camera_move": "one slow eased move: close and low on the float switch at the pan rim, then easing back and up to bring in the open blower compartment",
+   "lens": "35 mm easing to 24 mm",
+   "has_people": false,
+   "scene_file": "_cards/float_switch/homeowner_clips/scripts/fs_shots.py (on a copy of training_house.blend, house models placed as walk.js does)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28T14:33:08Z",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     4,
+     "water rising in the overflow pan"
+    ],
+    [
+     4,
+     10,
+     "the float up, the blower winding down to a stop"
+    ]
+   ],
+   "made_by": "Claude (float switch homeowner clips session), training house set",
+   "notes": "The house's own float switch (float_switch_hvac_ahu) clipped on the overflow pan's west rim of the attic air handler (Rheem RH2TY, electric_attic). Its float rises with the water (Jake's float ruling) and stops 9 mm up inside the switch head at about 5.8 s; the blower wheel then winds down from 6.2 s to a stop at 9.7 s. A notch is cut out of the pan's wall in front of the float and the blower door is off so the float and the wheel show (cutaway, shader only, nothing invented). Clean water, no sim.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow eased move: close and low on the float switch at the pan rim, then easing back and up to bring in the open blower compartment",
+   "file": "float_switch__fs2_float_trips.mp4",
+   "lesson": "float_switch"
+  },
+  "homeowner-clips/float_switch__fs3_ceiling_dry.mp4": {
+   "v": "fa486ad45d",
+   "bytes": 1690913,
+   "topic": "float_switch",
+   "shot": "fs3_ceiling_dry",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/float_switch__fs3_ceiling_dry_poster.jpg",
+   "poster_v": "91791bf19d",
+   "title": "The same ceiling, clean and dry",
+   "shows": "The same hall ceiling later: clean, dry, even white drywall, a calm bright day.",
+   "roles": [
+    "result"
+   ],
+   "setting": "hallway to the bedrooms, looking up at the ceiling",
+   "lighting": "soft daylight from the rooms",
+   "mood": "solved",
+   "camera_move": "one slow eased push in, the same move as FS-1",
+   "lens": "24 mm",
+   "has_people": false,
+   "scene_file": "_cards/float_switch/homeowner_clips/scripts/fs_shots.py (on a copy of training_house.blend, house models placed as walk.js does)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28T14:33:08Z",
+   "location": "hallway",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     8,
+     "the ceiling clean and dry"
+    ]
+   ],
+   "made_by": "Claude (float switch homeowner clips session), training house set",
+   "notes": "Same ceiling and framing as FS-1. The nook has no supply register of its own (the house's registers are in the rooms), so none is in frame.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased push in, the same move as FS-1",
+   "file": "float_switch__fs3_ceiling_dry.mp4",
+   "lesson": "float_switch"
+  },
+  "homeowner-clips/fresh_air__erv1_kitchen_haze.mp4": {
+   "v": "9ca1e70d11",
+   "bytes": 3508906,
+   "topic": "fresh_air",
+   "shot": "erv1_kitchen_haze",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/fresh_air__erv1_kitchen_haze_poster.jpg",
+   "poster_v": "cbd5d08bce",
+   "title": "A closed up kitchen: cooking haze under the light",
+   "shows": "The kitchen in the evening, windows shut: a faint haze from cooking hangs under the ceiling light.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "kitchen, range and hood on the north wall, the ceiling light on",
+   "lighting": "evening, warm ceiling light, dusk at the window",
+   "mood": "problem",
+   "camera_move": "one slow eased push in toward the range",
+   "lens": "24 mm",
+   "has_people": false,
+   "scene_file": "_cards/fresh_air/homeowner_clips/scripts/erv_shots.py (on a read only open of training_house_assembled.blend; the house's erv.glb placed at sock_ahu_attic)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "kitchen",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "haze hanging under the ceiling light"
+    ]
+   ],
+   "made_by": "Claude (fresh air ventilator homeowner clips session), training house",
+   "notes": "The haze is a thin layer, thickest at the ceiling, drifting slowly. The ERV is not installed in this shot.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased push in toward the range",
+   "file": "fresh_air__erv1_kitchen_haze.mp4",
+   "lesson": "fresh_air"
+  },
+  "homeowner-clips/fresh_air__erv2_core_cross.mp4": {
+   "v": "39b42c6d7c",
+   "bytes": 7651836,
+   "topic": "fresh_air",
+   "shot": "erv2_core_cross",
+   "seconds": 11.97,
+   "poster": "homeowner-clips/fresh_air__erv2_core_cross_poster.jpg",
+   "poster_v": "26ace298fd",
+   "title": "Inside the ventilator: two air streams cross without mixing",
+   "shows": "The attic ventilator cut open, every duct joined to its collar: first the fresh outdoor air alone (cool tone) from the intake collar through the core to the supply collar, then the stale house air alone (warm tone) from the return collar through the core to the exhaust collar, then both crossing in the core in their own layers. Both blower wheels turn while the air moves.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "attic, the ventilator hanging from the rafters, cut open through its middle",
+   "lighting": "work light, cool fill",
+   "mood": "neutral",
+   "camera_move": "one slow eased push in toward the unit",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/fresh_air/homeowner_clips/scripts/erv_shots.py (on a read only open of training_house_assembled.blend; the house's erv.glb placed at sock_ahu_attic)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-27T08:26:54Z",
+   "location": "attic",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0,
+     2.5,
+     "the unit"
+    ],
+    [
+     2.5,
+     5.5,
+     "fresh outdoor air in to the house"
+    ],
+    [
+     5.5,
+     8.5,
+     "stale house air out"
+    ],
+    [
+     8.5,
+     11.9,
+     "both streams crossing in the core"
+    ]
+   ],
+   "made_by": "Claude (fresh air ventilator homeowner clips session), training house",
+   "notes": "The house's own ERV (round 90). Redone 2026-11-26 on Jake's notes: all four ducts run onto their collars (end walls kept whole, ducts cut lengthwise with the house's _section halves), both blower wheels turn with motion blur, streams taught one at a time then together. Streams follow the unit's own air paths.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow eased push in toward the unit",
+   "file": "fresh_air__erv2_core_cross.mp4",
+   "lesson": "fresh_air"
+  },
+  "homeowner-clips/fresh_air__erv3_roof_caps.mp4": {
+   "v": "b07e381d82",
+   "bytes": 4097811,
+   "topic": "fresh_air",
+   "shot": "erv3_roof_caps",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/fresh_air__erv3_roof_caps_poster.jpg",
+   "poster_v": "c7e536579f",
+   "title": "Fresh air in, stale air out: the two roof caps",
+   "shows": "Outside on a calm day: the two caps on the front roof slope, fresh air in lower down, stale air out near the ridge.",
+   "roles": [
+    "result"
+   ],
+   "setting": "front yard, looking up at the south roof slope",
+   "lighting": "calm sunny day, soft sky",
+   "mood": "solved",
+   "camera_move": "one slow eased push in from the front yard",
+   "lens": "32 mm",
+   "has_people": false,
+   "scene_file": "_cards/fresh_air/homeowner_clips/scripts/erv_shots.py (on a read only open of training_house_assembled.blend; the house's erv.glb placed at sock_ahu_attic)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     8,
+     "the two roof caps on a calm day"
+    ]
+   ],
+   "made_by": "Claude (fresh air ventilator homeowner clips session), training house",
+   "notes": "The brief asked for two wall hoods on the siding; the house's ERV uses two roof caps, so the clip shows those.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased push in from the front yard",
+   "file": "fresh_air__erv3_roof_caps.mp4",
+   "lesson": "fresh_air"
+  },
+  "homeowner-clips/heater_age__wa1_rust_and_stain.mp4": {
+   "v": "0272ae6116",
+   "bytes": 4301931,
+   "topic": "heater_age",
+   "shot": "wa1_rust_and_stain",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/heater_age__wa1_rust_and_stain_poster.jpg",
+   "poster_v": "b34d71a9d7",
+   "title": "An old water heater's tell tale signs",
+   "shows": "From the closet doorway a slow walk in and down to an old gas water heater: its paint dulled and grimy, rust bleeding from the bottom seam and under the drain valve, a dried water stain ringing the drain pan.",
+   "roles": [
+    "problem",
+    "check"
+   ],
+   "setting": "the coat closet off the foyer: 50 gal atmospheric gas water heater in its drain pan, B vent up, gas drop with drip leg, relief valve piped down into the pan",
+   "lighting": "the closet's warm ceiling bulb, soft foyer light through the open door",
+   "mood": "problem",
+   "camera_move": "one slow walk in from the doorway and down to the bottom of the heater",
+   "lens": "26 mm",
+   "has_people": false,
+   "scene_file": "_cards/heater_age/homeowner_clips/scripts/ha_shots.py (work/heater_set.blend: a copy of the expansion tank clips' set, itself a copy of training_house.blend with the coat closet gas water heater layout)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-29",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "walk in to the heater's bottom: rust at the seam, the stain in the pan"
+    ]
+   ],
+   "made_by": "Claude (heater age homeowner clips session), training house closet set",
+   "notes": "The house's own heater and pan, aged in the materials only: dulled, desaturated paint, grime, rust streaks from the bottom seam and a rust run under the drain valve, a rusted base ring, a tide mark with a pale mineral edge in the pan. The rating plate shows only blurred print, nothing readable.",
+   "roles_rank": {
+    "problem": 1,
+    "check": 2
+   },
+   "camera": "one slow walk in from the doorway and down to the bottom of the heater",
+   "file": "heater_age__wa1_rust_and_stain.mp4",
+   "lesson": "heater_age"
+  },
+  "homeowner-clips/heater_age__wa2_sediment_inside.mp4": {
+   "v": "d5d63204f0",
+   "bytes": 4684304,
+   "topic": "heater_age",
+   "shot": "wa2_sediment_inside",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/heater_age__wa2_sediment_inside_poster.jpg",
+   "poster_v": "26a8fc8398",
+   "title": "Inside an old tank: sediment and rust",
+   "shows": "Close on the bottom of the old heater; its lower front corner opens away to show inside: a pile of sediment on the tank's base and rust starting through the lining.",
+   "roles": [
+    "mechanism",
+    "problem"
+   ],
+   "setting": "the coat closet off the foyer: 50 gal atmospheric gas water heater in its drain pan, B vent up, gas drop with drip leg, relief valve piped down into the pan",
+   "lighting": "the closet's warm ceiling bulb, soft foyer light through the open door",
+   "mood": "problem",
+   "camera_move": "one slow move down and in to the bottom of the tank",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/heater_age/homeowner_clips/scripts/ha_shots.py (work/heater_set.blend: a copy of the expansion tank clips' set, itself a copy of training_house.blend with the coat closet gas water heater layout)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-29",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     4,
+     "the old tank, outside"
+    ],
+    [
+     4,
+     10,
+     "sediment piled on the base, rust through the lining"
+    ]
+   ],
+   "made_by": "Claude (heater age homeowner clips session), training house closet set",
+   "notes": "A cutaway of the shells only (jacket, insulation, tank, combustion chamber, base) in the tank's lower front left quarter, opening from 2.9 to 4.3 s; nothing outside the tank is cut. The sediment is the model's own sediment layer, piled higher; the water is left out so the bottom can be seen.",
+   "roles_rank": {
+    "mechanism": 1,
+    "problem": 2
+   },
+   "camera": "one slow move down and in to the bottom of the tank",
+   "file": "heater_age__wa2_sediment_inside.mp4",
+   "lesson": "heater_age"
+  },
+  "homeowner-clips/heater_age__wa3_new_heater.mp4": {
+   "v": "9218379d6d",
+   "bytes": 3195723,
+   "topic": "heater_age",
+   "shot": "wa3_new_heater",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/heater_age__wa3_new_heater_poster.jpg",
+   "poster_v": "00dcc3b692",
+   "title": "A new water heater in the same closet",
+   "shows": "The same closet with a new heater of the same model: clean, even paint, bright fittings, a dry pan.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "the coat closet off the foyer: 50 gal atmospheric gas water heater in its drain pan, B vent up, gas drop with drip leg, relief valve piped down into the pan",
+   "lighting": "the closet's warm ceiling bulb, soft foyer light through the open door",
+   "mood": "solved",
+   "camera_move": "one slow push in from the doorway",
+   "lens": "24 mm",
+   "has_people": false,
+   "scene_file": "_cards/heater_age/homeowner_clips/scripts/ha_shots.py (work/heater_set.blend: a copy of the expansion tank clips' set, itself a copy of training_house.blend with the coat closet gas water heater layout)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-29",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "the new heater, clean jacket, dry pan"
+    ]
+   ],
+   "made_by": "Claude (heater age homeowner clips session), training house closet set",
+   "notes": "Same model as the old one, placed exactly as installed (gas drop with drip leg and flex, relief valve piped to the pan, B vent). The rating plate shows only blurred print.",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "one slow push in from the doorway",
+   "file": "heater_age__wa3_new_heater.mp4",
+   "lesson": "heater_age"
+  },
   "homeowner-clips/heat__HT-1.mp4": {
    "v": "bc48942be8",
    "bytes": 22941342,
@@ -4773,6 +6347,821 @@
    "file": "heat__HT-7.mp4",
    "lesson": "heat"
   },
+  "homeowner-clips/indoor_coil__ic1_dirty_coil.mp4": {
+   "v": "ecf3d55227",
+   "bytes": 5014433,
+   "topic": "indoor_coil",
+   "shot": "ic1_dirty_coil",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/indoor_coil__ic1_dirty_coil_poster.jpg",
+   "poster_v": "8167b75cdf",
+   "title": "The indoor coil felted with dust",
+   "shows": "Through the air handler's open coil door: the coil's fins felted grey with dust, a dark film of growth along the bottom.",
+   "roles": [
+    "problem",
+    "establish"
+   ],
+   "setting": "attic, the air handler with its coil door off",
+   "lighting": "work light on a rafter, cool fill",
+   "mood": "problem",
+   "camera_move": "one slow eased push in to the coil",
+   "lens": "26 mm",
+   "has_people": false,
+   "scene_file": "_cards/air_filter/homeowner_clips/scripts/hv_shots.py (on a copy of training_house_assembled.blend switched to hvac=electric_attic; the house's RH2TY air handler at sock_ahu_attic, from hvac_air_handler_rheem/coil_fix/hvac_air_handler_rheem_rh2ty36_house_coilfix.glb: the live file with the coil piped the factory way, 2026-11-28; the condenser's thermostat cable re-routed on the copy)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "dust and growth on the coil"
+    ]
+   ],
+   "made_by": "Claude (air filter and indoor coil homeowner clips session), training house",
+   "notes": "The house's own N coil (seen from the coil door, as a tech sees it: hairpin end, slab faces between). Dust is the model's coil_dust part plus a felt shader on the fins; growth along the low side.",
+   "roles_rank": {
+    "problem": 1,
+    "establish": 2
+   },
+   "camera": "one slow eased push in to the coil",
+   "file": "indoor_coil__ic1_dirty_coil.mp4",
+   "lesson": "indoor_coil"
+  },
+  "homeowner-clips/indoor_coil__ic2_air_blocked.mp4": {
+   "v": "771af92991",
+   "bytes": 4520728,
+   "topic": "indoor_coil",
+   "shot": "ic2_air_blocked",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/indoor_coil__ic2_air_blocked_poster.jpg",
+   "poster_v": "7e58b231ac",
+   "title": "A matted coil blocks the air",
+   "shows": "The same coil with faint air streaks: most hit the matted face and turn back, a few squeeze through.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "attic, the air handler with its coil door off",
+   "lighting": "work light, cool fill",
+   "mood": "neutral",
+   "camera_move": "one slow eased push in",
+   "lens": "26 mm",
+   "has_people": false,
+   "scene_file": "_cards/air_filter/homeowner_clips/scripts/hv_shots.py (on a copy of training_house_assembled.blend switched to hvac=electric_attic; the house's RH2TY air handler at sock_ahu_attic, from hvac_air_handler_rheem/coil_fix/hvac_air_handler_rheem_rh2ty36_house_coilfix.glb: the live file with the coil piped the factory way, 2026-11-28; the condenser's thermostat cable re-routed on the copy)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     3,
+     "the coil"
+    ],
+    [
+     3,
+     10,
+     "air blocked at the coil face"
+    ]
+   ],
+   "made_by": "Claude (air filter and indoor coil homeowner clips session), training house",
+   "notes": "Streaks start on the coil faces the camera sees (ray cast from the camera) and fade in from 3 s.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow eased push in",
+   "file": "indoor_coil__ic2_air_blocked.mp4",
+   "lesson": "indoor_coil"
+  },
+  "homeowner-clips/indoor_coil__ic3_clean_coil.mp4": {
+   "v": "94cf6e38d8",
+   "bytes": 12760491,
+   "topic": "indoor_coil",
+   "shot": "ic3_clean_coil",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/indoor_coil__ic3_clean_coil_poster.jpg",
+   "poster_v": "a9b5d7e823",
+   "title": "The coil clean",
+   "shows": "Looking into the clean coil through the gap between two slabs: bright fins beaded with fine condensate, a steady scatter of beads running down the fin face and off its low edge toward the pan.",
+   "roles": [
+    "result"
+   ],
+   "setting": "attic, the air handler with its coil door off, a flashlight beam into the coil",
+   "lighting": "flashlight beam into the coil, work light, soft warm fill",
+   "mood": "solved",
+   "camera_move": "one slow eased push in",
+   "lens": "60 mm",
+   "has_people": false,
+   "scene_file": "_cards/air_filter/homeowner_clips/scripts/hv_shots.py (on a copy of training_house_assembled.blend switched to hvac=electric_attic; the house's RH2TY air handler at sock_ahu_attic, from hvac_air_handler_rheem/coil_fix/hvac_air_handler_rheem_rh2ty36_house_coilfix.glb: the live file with the coil piped the factory way, 2026-11-28; the condenser's thermostat cable re-routed on the copy)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "clean coil, condensate beading and running off"
+    ]
+   ],
+   "made_by": "Claude (air filter and indoor coil homeowner clips session), training house",
+   "notes": "Re-angled 2026-11-28 on Jake's note (bad angle; smaller drops, more of them): the N coil lies flat, so the fin face is seen through the open mouth of the wedge between the top and middle slabs; end plate hairpins and one header frame the edges. 520 beads 1.8 to 4.4 mm across sit on the fins; 70 beads run down the face's own slope (paths on the coil mesh) and let go at its low edge.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased push in",
+   "file": "indoor_coil__ic3_clean_coil.mp4",
+   "lesson": "indoor_coil"
+  },
+  "homeowner-clips/low_refrigerant__lr1_weak_supply.mp4": {
+   "v": "793f8d47de",
+   "bytes": 4699498,
+   "topic": "low_refrigerant",
+   "shot": "lr1_weak_supply",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/low_refrigerant__lr1_weak_supply_poster.jpg",
+   "poster_v": "89c6c77b11",
+   "title": "Warm air from the ceiling register",
+   "shows": "A bright, hot afternoon living room; under the ceiling supply register only a thin warm shimmer, no cool air falling.",
+   "roles": [
+    "establish"
+   ],
+   "setting": "the living room, its ceiling supply register by the front windows",
+   "lighting": "hot afternoon sun through the living room windows, lamps off",
+   "mood": "problem",
+   "camera_move": "slow eased drift from the kitchen opening toward the window wall, standing, looking up a little at the register",
+   "lens": "24 mm",
+   "has_people": false,
+   "scene_file": "_cards/surge/homeowner_clips/work/surge_set.blend (the surge series' set) + this folder's scripts/shot_lrN.py",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "room",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the living room on a hot afternoon, the register's air faint and warm"
+    ]
+   ],
+   "made_by": "Claude (low refrigerant homeowner clips session)",
+   "notes": "The house's own register_hvac_living_1. The shimmer is a refracting haze under the register (no simulation), strongest at the grille, gone within 35 cm.",
+   "roles_rank": {
+    "establish": 1
+   },
+   "camera": "slow eased drift from the kitchen opening toward the window wall, standing, looking up a little at the register",
+   "file": "low_refrigerant__lr1_weak_supply.mp4",
+   "lesson": "low_refrigerant"
+  },
+  "homeowner-clips/low_refrigerant__lr2_suction_frost.mp4": {
+   "v": "850f8a176b",
+   "bytes": 6925052,
+   "topic": "low_refrigerant",
+   "shot": "lr2_suction_frost",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/low_refrigerant__lr2_suction_frost_poster.jpg",
+   "poster_v": "a2beb2fb1e",
+   "title": "Frost on the suction line",
+   "shows": "The line set at the outdoor unit's service valves; frost creeps along the bare suction line and over the suction valve body.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "side yard: the outdoor unit on its pad beside the garage, at its service valves where the line set comes in",
+   "lighting": "hot summer afternoon, high warm sun from the service side",
+   "mood": "problem",
+   "camera_move": "slow eased push in, standing between the unit and the house wall, looking down at the service valves",
+   "lens": "70 mm",
+   "has_people": false,
+   "scene_file": "_cards/surge/homeowner_clips/work/surge_set.blend (the surge series' set) + this folder's scripts/shot_lrN.py",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     4.0,
+     "the line set at the service valves"
+    ],
+    [
+     4.0,
+     10.0,
+     "frost spreading along the bare suction and the valve body"
+    ]
+   ],
+   "made_by": "Claude (low refrigerant homeowner clips session)",
+   "notes": "Frost only on the bare suction copper, its braze joint and the suction valve body and caps; the liquid line, the insulation and the cabinet stay dry. Shader frost (no simulation), creeping from the valve back to the insulation. Line set as Jake ruled (2026-11-28): no cover, lines not taped, up off the ground from the valves into the wall.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "slow eased push in, standing between the unit and the house wall, looking down at the service valves",
+   "file": "low_refrigerant__lr2_suction_frost.mp4",
+   "lesson": "low_refrigerant"
+  },
+  "homeowner-clips/low_refrigerant__lr3_lines_sweating.mp4": {
+   "v": "aa63e52c02",
+   "bytes": 5286681,
+   "topic": "low_refrigerant",
+   "shot": "lr3_lines_sweating",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/low_refrigerant__lr3_lines_sweating_poster.jpg",
+   "poster_v": "86f2b1a97f",
+   "title": "The suction line sweating, as it should",
+   "shows": "The same service valves with the system charged right: the suction line and its valve cold and sweating lightly, no frost, the fan running.",
+   "roles": [
+    "result"
+   ],
+   "setting": "side yard: the outdoor unit on its pad beside the garage, at its service valves where the line set comes in",
+   "lighting": "hot summer afternoon, high warm sun from the service side",
+   "mood": "solved",
+   "camera_move": "slow eased push in from the same place as the frost clip",
+   "lens": "70 mm",
+   "has_people": false,
+   "scene_file": "_cards/surge/homeowner_clips/work/surge_set.blend (the surge series' set) + this folder's scripts/shot_lrN.py",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-28",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the lines dry of frost, the suction sweating lightly, the fan running"
+    ]
+   ],
+   "made_by": "Claude (low refrigerant homeowner clips session)",
+   "notes": "Small water beads on the bare suction copper and its valve body only; the fan turns at about 840 rpm with motion blur.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "slow eased push in from the same place as the frost clip",
+   "file": "low_refrigerant__lr3_lines_sweating.mp4",
+   "lesson": "low_refrigerant"
+  },
+  "homeowner-clips/outdoor_coil__oc1_clippings_walkup.mp4": {
+   "v": "242a96087d",
+   "bytes": 14562031,
+   "topic": "outdoor_coil",
+   "shot": "oc1_clippings_walkup",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/outdoor_coil__oc1_clippings_walkup_poster.jpg",
+   "poster_v": "87873c2147",
+   "title": "Walking up to a clogged outdoor unit",
+   "shows": "A hot afternoon; walking up to the outdoor unit beside the house: grass clippings piled against its base, its coil behind the louvers matted grey with dust and cottonwood fuzz, the fan running.",
+   "roles": [
+    "establish"
+   ],
+   "setting": "side yard: the outdoor unit (Rheem RP14AY36 heat pump cabinet, badge and print off) on its pad beside the garage",
+   "lighting": "hot summer afternoon, high hard warm sun",
+   "mood": "problem",
+   "camera_move": "slow eased walk up at standing eye height, 3.9 m to 1.8 m from the unit's yard corner",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/surge/homeowner_clips/work/surge_set.blend (the surge series' set) + this folder's scripts/shot_ocN.py",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-27 05:37 Israel",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "walk up to the unit: clippings piled at its base, the coil matted behind the louvers"
+    ]
+   ],
+   "made_by": "Claude (outdoor coil homeowner clips session)",
+   "notes": "Dirt is geometry and hair, not a texture: a dust felt on the coil's face, cottonwood fuzz strands, real size grass clippings on the coil, in the louver slots and banked on the pad.",
+   "roles_rank": {
+    "establish": 1
+   },
+   "camera": "slow eased walk up at standing eye height, 3.9 m to 1.8 m from the unit's yard corner",
+   "file": "outdoor_coil__oc1_clippings_walkup.mp4",
+   "lesson": "outdoor_coil"
+  },
+  "homeowner-clips/outdoor_coil__oc2_matted_fins.mp4": {
+   "v": "82b0f47bd1",
+   "bytes": 24698509,
+   "topic": "outdoor_coil",
+   "shot": "oc2_matted_fins",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/outdoor_coil__oc2_matted_fins_poster.jpg",
+   "poster_v": "d794f53b0e",
+   "title": "Matted coil, fan running, heat rising",
+   "shows": "Close over the unit's yard corner: the coil behind the louvers matted with dust, fuzz and clippings, the fan turning under its grille and heat shimmering up out of the top.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "side yard: the outdoor unit (Rheem RP14AY36 heat pump cabinet, badge and print off) on its pad beside the garage",
+   "lighting": "hot summer afternoon, high hard warm sun",
+   "mood": "problem",
+   "camera_move": "slow eased push in from above the unit's corner, looking down across the top and the corner louvers",
+   "lens": "32 mm",
+   "has_people": false,
+   "scene_file": "_cards/surge/homeowner_clips/work/surge_set.blend (the surge series' set) + this folder's scripts/shot_ocN.py",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-27 08:50 Israel",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the matted coil, the fan running, heat shimmer rising out of the top"
+    ]
+   ],
+   "made_by": "Claude (outdoor coil homeowner clips session)",
+   "notes": "Heat shimmer is a refracting column over the grille (no simulation); the fan turns at about 840 rpm with motion blur.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "slow eased push in from above the unit's corner, looking down across the top and the corner louvers",
+   "file": "outdoor_coil__oc2_matted_fins.mp4",
+   "lesson": "outdoor_coil"
+  },
+  "homeowner-clips/outdoor_coil__oc3_coil_clean.mp4": {
+   "v": "89d7868773",
+   "bytes": 7406938,
+   "topic": "outdoor_coil",
+   "shot": "oc3_coil_clean",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/outdoor_coil__oc3_coil_clean_poster.jpg",
+   "poster_v": "30d4318b0a",
+   "title": "The coil rinsed clean",
+   "shows": "The same corner of the unit after a rinse: bright clean fins behind the louvers, the panels wet, a few water drops running down, the base cleared.",
+   "roles": [
+    "result"
+   ],
+   "setting": "side yard: the outdoor unit (Rheem RP14AY36 heat pump cabinet, badge and print off) on its pad beside the garage",
+   "lighting": "hot summer afternoon, high hard warm sun",
+   "mood": "solved",
+   "camera_move": "slow eased push in on the unit's yard corner at louver height",
+   "lens": "35 mm",
+   "has_people": false,
+   "scene_file": "_cards/surge/homeowner_clips/work/surge_set.blend (the surge series' set) + this folder's scripts/shot_ocN.py",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-27 08:50 Israel",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "clean: bright fins, wet panels, drops running down"
+    ]
+   ],
+   "made_by": "Claude (outdoor coil homeowner clips session)",
+   "notes": "Same unit and light as OC-1 and OC-2; no dirt objects at all; wet panel streaks are a roughness/coat change.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "slow eased push in on the unit's yard corner at louver height",
+   "file": "outdoor_coil__oc3_coil_clean.mp4",
+   "lesson": "outdoor_coil"
+  },
+  "homeowner-clips/scale_inhibitor__si1_crusted_shower.mp4": {
+   "v": "3ad29e9242",
+   "bytes": 3667477,
+   "topic": "scale_inhibitor",
+   "shot": "si1_crusted_shower",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/scale_inhibitor__si1_crusted_shower_poster.jpg",
+   "poster_v": "70c702a1fb",
+   "title": "A shower head crusted with scale",
+   "shows": "Looking up at the shower head: a chalky white film of scale over its face and round the spray holes, some holes blocked, and thin, crooked streams and drips falling into the tub.",
+   "roles": [
+    "establish",
+    "problem"
+   ],
+   "setting": "the hall bath: tub and shower, white tile, the shower head on its arm",
+   "lighting": "the bath's warm ceiling light, soft room light",
+   "mood": "problem",
+   "camera_move": "one slow lean in under the head",
+   "lens": "38 mm",
+   "has_people": false,
+   "scene_file": "_cards/scale_inhibitor/homeowner_clips/scripts/si_shots.py (work/si_set.blend: the expansion tank clips' closet set, a copy of training_house.blend with the coat closet gas water heater layout, its heater carrying the round 108 scale inhibitor rig, plus the hall bath's own shower_two.glb and bath_vanity.glb)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-30",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "the crusted head spits a weak, uneven spray"
+    ]
+   ],
+   "made_by": "Blender local session, training house, scale inhibitor set",
+   "notes": "The house's own hall bath shower model (redo of 2026-11-29, check8). The crust is a chalky white to pale tan film drawn on the nozzle face, thickest round and over the holes: of 106 nozzles 51 open, 28 part crusted, 27 capped. The spray is thin streams from the open and part crusted ones and drips from a few capped ones (82 in all), leaving slow and off line and falling true to gravity (no fluid sim). The vanity faucet's aerator stands on the other side of the tub's end wall, so it does not share this frame.",
+   "roles_rank": {
+    "establish": 1,
+    "problem": 2
+   },
+   "camera": "one slow lean in under the head",
+   "file": "scale_inhibitor__si1_crusted_shower.mp4",
+   "lesson": "scale_inhibitor"
+  },
+  "homeowner-clips/scale_inhibitor__si2_spent_cartridge.mp4": {
+   "v": "63649d46fc",
+   "bytes": 3182325,
+   "topic": "scale_inhibitor",
+   "shot": "si2_spent_cartridge",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/scale_inhibitor__si2_spent_cartridge_poster.jpg",
+   "poster_v": "6dae92f828",
+   "title": "A spent scale inhibitor",
+   "shows": "The scale inhibitor on the heater's cold line, its bowl clouded; then its front is cut away to show the cartridge used up, only a thin layer of crystals left.",
+   "roles": [
+    "mechanism",
+    "problem"
+   ],
+   "setting": "the coat closet off the foyer: gas water heater with an in line scale inhibitor on its cold inlet (head, clear bowl, unions both sides)",
+   "lighting": "the closet's warm ceiling bulb, a small soft key on the unit",
+   "mood": "neutral",
+   "camera_move": "one slow push in",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/scale_inhibitor/homeowner_clips/scripts/si_shots.py (work/si_set.blend: the expansion tank clips' closet set, a copy of training_house.blend with the coat closet gas water heater layout, its heater carrying the round 108 scale inhibitor rig, plus the hall bath's own shower_two.glb and bath_vanity.glb)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-29",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     4,
+     "the unit on the cold line, the bowl clouded"
+    ],
+    [
+     4,
+     10,
+     "the front cut away: the spent cartridge"
+    ]
+   ],
+   "made_by": "Blender local session, training house, scale inhibitor set",
+   "notes": "The house's round 108 rig: the housing, its own section part, and the end state of its cartridge_spent clip (crystals gone, the spent layer at full size). The front is wiped away by a cut that moves front to back.",
+   "roles_rank": {
+    "mechanism": 1,
+    "problem": 2
+   },
+   "camera": "one slow push in",
+   "file": "scale_inhibitor__si2_spent_cartridge.mp4",
+   "lesson": "scale_inhibitor"
+  },
+  "homeowner-clips/scale_inhibitor__si3_fresh_cartridge.mp4": {
+   "v": "ca8096e8f6",
+   "bytes": 2353133,
+   "topic": "scale_inhibitor",
+   "shot": "si3_fresh_cartridge",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/scale_inhibitor__si3_fresh_cartridge_poster.jpg",
+   "poster_v": "f03de3d2d2",
+   "title": "A fresh cartridge",
+   "shows": "The same scale inhibitor with a fresh cartridge seated: the bowl clear and full of white crystals.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "the coat closet off the foyer: gas water heater with an in line scale inhibitor on its cold inlet (head, clear bowl, unions both sides)",
+   "lighting": "the closet's warm ceiling bulb, a small soft key on the unit",
+   "mood": "solved",
+   "camera_move": "one slow push in",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/scale_inhibitor/homeowner_clips/scripts/si_shots.py (work/si_set.blend: the expansion tank clips' closet set, a copy of training_house.blend with the coat closet gas water heater layout, its heater carrying the round 108 scale inhibitor rig, plus the hall bath's own shower_two.glb and bath_vanity.glb)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-29",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "a fresh cartridge, the bowl clear"
+    ]
+   ],
+   "made_by": "Blender local session, training house, scale inhibitor set",
+   "notes": "The rig as the house shows it at rest, the bowl drawn as clear plastic.",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "one slow push in",
+   "file": "scale_inhibitor__si3_fresh_cartridge.mp4",
+   "lesson": "scale_inhibitor"
+  },
+  "homeowner-clips/sediment_trap__st1_no_drip_leg.mp4": {
+   "v": "668a7dbcdc",
+   "bytes": 2653291,
+   "topic": "sediment_trap",
+   "shot": "st1_no_drip_leg",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/sediment_trap__st1_no_drip_leg_poster.jpg",
+   "poster_v": "339446565f",
+   "title": "Gas line with no sediment trap",
+   "shows": "The water heater's gas supply with no drip leg: the yellow flex runs straight from the shutoff valve into the gas control.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "the coat closet off the foyer: the black iron gas drop down the corner to the 50 gal atmospheric gas water heater",
+   "lighting": "the closet's warm ceiling bulb, a soft fill from the doorway",
+   "mood": "problem",
+   "camera_move": "one slow push in from the doorway",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/sediment_trap/homeowner_clips/scripts/st_shots.py (work/st_set.blend: the expansion tank clips' closet set, a copy of training_house.blend with the coat closet gas water heater layout, water_heater=closet_gas_tank)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-29",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "the shutoff, the flex straight off it into the control, no tee and no capped leg"
+    ]
+   ],
+   "made_by": "Blender local session, training house, sediment trap set",
+   "notes": "The heater model's own shutoff, control and control end flare nut. The flex off the shutoff (a brass male flare adapter, the flex's own supply nut turned down, a new flex of the same yellow coat and size round one bend) is built for this clip; every joint is made up.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow push in from the doorway",
+   "file": "sediment_trap__st1_no_drip_leg.mp4",
+   "lesson": "sediment_trap"
+  },
+  "homeowner-clips/sediment_trap__st2_grit_into_control.mp4": {
+   "v": "5254adbbeb",
+   "bytes": 3790797,
+   "topic": "sediment_trap",
+   "shot": "st2_grit_into_control",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/sediment_trap__st2_grit_into_control_poster.jpg",
+   "poster_v": "af3c200d2f",
+   "title": "Grit rides the gas into the control",
+   "shows": "The gas line cut open with no sediment trap: now and then a flake of rust or scale drifts down the pipe, through the shutoff, along the flex and into the water heater's gas control.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "the coat closet off the foyer: the black iron gas drop down the corner to the 50 gal atmospheric gas water heater",
+   "lighting": "the closet's warm ceiling bulb, a soft fill from the doorway",
+   "mood": "neutral",
+   "camera_move": "one slow push in along the cut line to the control's inlet",
+   "lens": "27 mm",
+   "has_people": false,
+   "scene_file": "_cards/sediment_trap/homeowner_clips/scripts/st_shots.py (work/st_set.blend: the expansion tank clips' closet set, a copy of training_house.blend with the coat closet gas water heater layout, water_heater=closet_gas_tank)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-30",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     3,
+     "the line, cut open down its middle"
+    ],
+    [
+     3,
+     10,
+     "a few flakes, one at a time, drift into the control"
+    ]
+   ],
+   "made_by": "Blender local session, training house, sediment trap set",
+   "notes": "Section on the line's axis, the half toward the door cut away (the closet clips' own section material, the inside drawn darker). Seven rust and scale flakes 3 to 4 mm across, one or two in view at a time (Jake 2026-11-29: a light trickle, not a flood), keyed along the line (no sim), gone into the control past its flare nut; the shutoff's lever is not cut.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow push in along the cut line to the control's inlet",
+   "file": "sediment_trap__st2_grit_into_control.mp4",
+   "lesson": "sediment_trap"
+  },
+  "homeowner-clips/sediment_trap__st3_grit_in_drip_leg.mp4": {
+   "v": "9d42ddcd50",
+   "bytes": 2221276,
+   "topic": "sediment_trap",
+   "shot": "st3_grit_in_drip_leg",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/sediment_trap__st3_grit_in_drip_leg_poster.jpg",
+   "poster_v": "afa2ed711c",
+   "title": "The drip leg catches the grit",
+   "shows": "The same cut open line with the tee and its capped drip leg: a few flakes drop straight down past the tee into the capped leg and settle there while the gas turns into the flex.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "the coat closet off the foyer: the black iron gas drop down the corner to the 50 gal atmospheric gas water heater",
+   "lighting": "the closet's warm ceiling bulb, a soft fill from the doorway",
+   "mood": "solved",
+   "camera_move": "one slow drift down and in",
+   "lens": "32 mm",
+   "has_people": false,
+   "scene_file": "_cards/sediment_trap/homeowner_clips/scripts/st_shots.py (work/st_set.blend: the expansion tank clips' closet set, a copy of training_house.blend with the coat closet gas water heater layout, water_heater=closet_gas_tank)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-30",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "flakes fall one or two at a time past the tee and settle in the capped leg"
+    ]
+   ],
+   "made_by": "Blender local session, training house, sediment trap set",
+   "notes": "The heater model's own gas_drip_tee and drip_cap, only the straight run, the drip leg and the cap are cut; the side branch, brass adapter, flex nut and flex stay whole and made up. The flex is the model's yellow coat and size swept straight out of the supply nut on the tee's side outlet axis, one gentle bend down, straight into the control nut (the model's own flex bows sideways and read crooked, Jake 2026-11-29). Seven flakes 3 to 4 mm across, no sim: each is keyed down the line and eased onto a small pile on the cap.",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "one slow drift down and in",
+   "file": "sediment_trap__st3_grit_in_drip_leg.mp4",
+   "lesson": "sediment_trap"
+  },
+  "homeowner-clips/septic_pump__SP-1.mp4": {
+   "v": "9a83ed733f",
+   "bytes": 2272438,
+   "topic": "septic_pump",
+   "shot": "SP-1",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/septic_pump__SP-1_poster.jpg",
+   "poster_v": "39b13d44ca",
+   "title": "Kitchen sink draining slow, one gurgle",
+   "shows": "Grey dishwater sits in the kitchen sink and creeps down; a big bubble comes up out of the drain and pops.",
+   "roles": [
+    "problem",
+    "hook"
+   ],
+   "setting": "kitchen sink, right bowl, window over the sink",
+   "lighting": "cool, dim daylight through the window over the sink, kitchen ceiling lights low",
+   "mood": "problem",
+   "camera_move": "slow push in, leaning over the counter",
+   "lens": "35 mm",
+   "has_people": false,
+   "scene_file": "_cards/septic_pump/homeowner_clips/work/septic_set.blend",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26",
+   "location": "kitchen",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0.0,
+     4.3,
+     "dishwater sits and creeps down"
+    ],
+    [
+     4.3,
+     8.0,
+     "a bubble gurgles up, domes and pops; the water keeps creeping down"
+    ]
+   ],
+   "made_by": "Claude (septic pumping session), render_queue GPU lane, Cycles 64 spp",
+   "notes": "The gurgle and the bubble are 4.3 to 5.5 s; phases are held 2.5 s or more, so the bubble sits inside the second.",
+   "roles_rank": {
+    "problem": 1,
+    "hook": 2
+   },
+   "camera": "slow push in, leaning over the counter",
+   "file": "septic_pump__SP-1.mp4",
+   "lesson": "septic_pump"
+  },
+  "homeowner-clips/septic_pump__SP-2.mp4": {
+   "v": "527e377973",
+   "bytes": 26448196,
+   "topic": "septic_pump",
+   "shot": "SP-2",
+   "seconds": 12.07,
+   "poster": "homeowner-clips/septic_pump__SP-2_poster.jpg",
+   "poster_v": "d115ff7594",
+   "title": "Out to the tank, down into the cutaway",
+   "shows": "From the back stoop to the two green lids in the lawn, then the tank cut open: thick crust on top, high sludge below, solids drifting to the outlet.",
+   "roles": [
+    "establish",
+    "mechanism",
+    "problem"
+   ],
+   "setting": "back yard over the septic tank, then the tank cut in half",
+   "lighting": "cool midday, sky and a soft fill into the cut",
+   "mood": "problem",
+   "camera_move": "steps down off the stoop toward the lids; hard cut; slow move down and in toward the outlet tee",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/septic_pump/homeowner_clips/work/septic_set.blend",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26",
+   "location": "tank",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     4.0,
+     "the yard: two green riser lids in the lawn"
+    ],
+    [
+     4.0,
+     12.0,
+     "the cutaway: crust, sludge, solids slipping under the outlet tee"
+    ]
+   ],
+   "made_by": "Claude (septic pumping session), render_queue GPU lane, Cycles 64 spp",
+   "notes": "Jake 2026-11-26: Tuf-Tite round risers and screw-down lids; the baffles are Charlotte 4 in sanitary tees, open on top, cut to show the water standing in the outlet leg; liquid at the outlet invert with airspace; light grey clear zone.",
+   "roles_rank": {
+    "establish": 1,
+    "mechanism": 2,
+    "problem": 3
+   },
+   "camera": "steps down off the stoop toward the lids; hard cut; slow move down and in toward the outlet tee",
+   "file": "septic_pump__SP-2.mp4",
+   "lesson": "septic_pump"
+  },
+  "homeowner-clips/septic_pump__SP-3.mp4": {
+   "v": "ad4da43275",
+   "bytes": 18497931,
+   "topic": "septic_pump",
+   "shot": "SP-3",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/septic_pump__SP-3_poster.jpg",
+   "poster_v": "8151ffe3e3",
+   "title": "The pump truck hose empties the tank",
+   "shows": "The inlet lid is off, the truck's suction hose goes down the riser, and the tank is pumped down to a few inches.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "back yard at the open inlet riser, then the tank cut in half",
+   "lighting": "warm midday, warming as it empties",
+   "mood": "solved",
+   "camera_move": "slow push toward the open riser; hard cut; slow pull back to the whole tank",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/septic_pump/homeowner_clips/work/septic_set.blend",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26",
+   "location": "tank",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     3.0,
+     "the hose in the open riser"
+    ],
+    [
+     3.0,
+     10.0,
+     "crust, liquid and sludge drawn down to a few inches"
+    ]
+   ],
+   "made_by": "Claude (septic pumping session), render_queue GPU lane, Cycles 64 spp",
+   "notes": "No truck on screen: the hose runs off frame across the lawn. Jake 2026-11-26: Tuf-Tite riser and lid, open Charlotte tees; the water in the inlet tee leg falls with the tank.",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "slow push toward the open riser; hard cut; slow pull back to the whole tank",
+   "file": "septic_pump__SP-3.mp4",
+   "lesson": "septic_pump"
+  },
+  "homeowner-clips/septic_pump__SP-4.mp4": {
+   "v": "49a975cc86",
+   "bytes": 13234267,
+   "topic": "septic_pump",
+   "shot": "SP-4",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/septic_pump__SP-4_poster.jpg",
+   "poster_v": "b97d0be7ad",
+   "title": "Soggy ground over the drain field",
+   "shows": "One soggy low spot over the drain field with standing water and grass poking through it; the rest of the field dry, the house beyond.",
+   "roles": [
+    "problem",
+    "doubt"
+   ],
+   "setting": "back yard over the chamber field, looking back toward the house",
+   "lighting": "hazy, soft day",
+   "mood": "problem",
+   "camera_move": "slow push forward",
+   "lens": "26 mm",
+   "has_people": false,
+   "scene_file": "_cards/septic_pump/homeowner_clips/work/septic_set.blend",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "one blowout at the low spot, standing water, the rest dry"
+    ]
+   ],
+   "made_by": "Claude (septic pumping session), render_queue GPU lane, Cycles 64 spp",
+   "notes": "Jake 2026-11-26: a failing field shows as one blowout at the lowest spot of the yard, never stripes along the rows. Two chamber rows off a level header (Jake, round 27).",
+   "roles_rank": {
+    "problem": 1,
+    "doubt": 2
+   },
+   "camera": "slow push forward",
+   "file": "septic_pump__SP-4.mp4",
+   "lesson": "septic_pump"
+  },
   "homeowner-clips/backflow__bf1_walkup.mp4": {
    "v": "6985b10939",
    "bytes": 22885320,
@@ -5079,6 +7468,480 @@
    "file": "backflow__bf6_yard_wet_patch.mp4",
    "lesson": "backflow"
   },
+  "homeowner-clips/soft_start__ss1_lights_dip.mp4": {
+   "v": "57a9201a42",
+   "bytes": 3297884,
+   "topic": "soft_start",
+   "shot": "ss1_lights_dip",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/soft_start__ss1_lights_dip_poster.jpg",
+   "poster_v": "955ec4e25b",
+   "title": "The lights dip when the AC kicks on",
+   "shows": "A kitchen on a hot evening, ceiling lights on. At 3 s the AC starts outside and every light in the house sags to about half for a moment, shivers, then comes back.",
+   "roles": [
+    "problem",
+    "hook"
+   ],
+   "setting": "the kitchen at dusk, island and stools, the window going blue outside, both ceiling lights on",
+   "lighting": "warm ceiling lights inside, blue evening past the window",
+   "mood": "problem",
+   "camera_move": "one slow eased push in at eye level",
+   "lens": "22 mm",
+   "has_people": false,
+   "scene_file": "_cards/soft_start/homeowner_clips/work/softstart_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/ss_shots.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26",
+   "location": "kitchen",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     3.0,
+     "steady: the kitchen lit"
+    ],
+    [
+     3.0,
+     5.5,
+     "dip: the lights sag and shiver as the AC starts (3.0 to 3.9 s)"
+    ],
+    [
+     5.5,
+     8.0,
+     "recover: the lights steady again"
+    ]
+   ],
+   "made_by": "Claude (soft start homeowner clips session)",
+   "notes": "The brief's split was 0-3 steady, 3-5 dip, 5-8 recover; the dip phase runs to 5.5 s so every phase holds 2.5 s. The dip itself is under a second, the way a locked rotor start sags the lights.",
+   "roles_rank": {
+    "problem": 1,
+    "hook": 2
+   },
+   "camera": "one slow eased push in at eye level",
+   "file": "soft_start__ss1_lights_dip.mp4",
+   "lesson": "soft_start"
+  },
+  "homeowner-clips/soft_start__ss2_hard_start_shake.mp4": {
+   "v": "698d6f715e",
+   "bytes": 5966068,
+   "topic": "soft_start",
+   "shot": "ss2_hard_start_shake",
+   "seconds": 8.57,
+   "poster": "homeowner-clips/soft_start__ss2_hard_start_shake_poster.jpg",
+   "poster_v": "22c114b438",
+   "title": "The AC starts hard",
+   "shows": "The outdoor AC unit beside the house at dusk, no soft start. At 3 s it starts hard: the cabinet jolts and rocks on its pad and the fan stutters, then it spins up and runs.",
+   "roles": [
+    "problem",
+    "mechanism"
+   ],
+   "setting": "side yard by the garage: the condenser on its pad, the disconnect and the line set on the siding",
+   "lighting": "dusk, the sun just down, warm sky light",
+   "mood": "problem",
+   "camera_move": "one slow eased push in at eye level",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/soft_start/homeowner_clips/work/softstart_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/ss_shots.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26",
+   "location": "yard",
+   "lighting_kind": "night",
+   "phases": [
+    [
+     0.0,
+     3.0,
+     "still: the unit off"
+    ],
+    [
+     3.0,
+     6.0,
+     "shudder: the hard start, the cabinet rocks, the fan stutters then spins up"
+    ],
+    [
+     6.0,
+     8.5,
+     "running: fan at speed, the unit steady"
+    ]
+   ],
+   "made_by": "Claude (soft start homeowner clips session)",
+   "notes": "The brief's split was 0-3, 3-6, 6-8; run as 8.5 s so the last phase holds 2.5 s. The shake is the whole unit on its pad (about 2 degrees and up to a centimetre, dying out in under 2 s). No soft start in this clip (the EasyStart is off the wall).",
+   "roles_rank": {
+    "problem": 1,
+    "mechanism": 2
+   },
+   "camera": "one slow eased push in at eye level",
+   "file": "soft_start__ss2_hard_start_shake.mp4",
+   "lesson": "soft_start"
+  },
+  "homeowner-clips/soft_start__ss3_smooth_start.mp4": {
+   "v": "27d2770c9d",
+   "bytes": 3965731,
+   "topic": "soft_start",
+   "shot": "ss3_smooth_start",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/soft_start__ss3_smooth_start_poster.jpg",
+   "poster_v": "88dd0db17c",
+   "title": "With a soft start: smooth and steady",
+   "shows": "The same AC unit with the soft start on the wall beside it: the fan comes up smooth with no jolt; the look turns to the bedroom window, its lamps steady.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "side yard by the garage at dusk: the condenser, the EasyStart on the wall under the disconnect, then the master bedroom window",
+   "lighting": "dusk, warm lamps in the bedroom window",
+   "mood": "solved",
+   "camera_move": "hold on the unit, then one slow eased pan to the lit window",
+   "lens": "26 mm",
+   "has_people": false,
+   "scene_file": "_cards/soft_start/homeowner_clips/work/softstart_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/ss_shots.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26",
+   "location": "yard",
+   "lighting_kind": "night",
+   "phases": [
+    [
+     0.0,
+     4.0,
+     "smooth start: the fan comes up from 1 s, no shake"
+    ],
+    [
+     4.0,
+     8.0,
+     "steady lights: the bedroom window lit and steady"
+    ]
+   ],
+   "made_by": "Claude (soft start homeowner clips session)",
+   "notes": "No cut: the kitchen is on the far side of the house, so the steady lights are the master bedroom's, the nearest lit window to the unit. The EasyStart and its cable are the training house's own (easystart_rheem.glb).",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "hold on the unit, then one slow eased pan to the lit window",
+   "file": "soft_start__ss3_smooth_start.mp4",
+   "lesson": "soft_start"
+  },
+  "homeowner-clips/surge__SU-1.mp4": {
+   "v": "0479458270",
+   "bytes": 11890204,
+   "topic": "surge",
+   "shot": "SU-1",
+   "seconds": 9.07,
+   "poster": "homeowner-clips/surge__SU-1_poster.jpg",
+   "poster_v": "36a743f1f2",
+   "title": "Lightning hits the power line in front of the house",
+   "shows": "At night in the rain, lightning strikes the power line by the street and a surge runs down the line and the service wire toward the house.",
+   "roles": [
+    "problem",
+    "mechanism"
+   ],
+   "setting": "front of the house at the street: the utility pole, its transformer, the line and the service drop",
+   "lighting": "night storm, rain, cloud flicker, a white lightning flash",
+   "mood": "problem",
+   "camera_move": "slow eased step forward at eye level looking up at the pole and the line",
+   "lens": "20 mm",
+   "has_people": false,
+   "scene_file": "_cards/surge/homeowner_clips/work/surge_set.blend (copy of training_house_assembled.blend + scripts/build_set.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26",
+   "location": "street",
+   "lighting_kind": "night",
+   "phases": [
+    [
+     0.0,
+     4.0,
+     "storm: rain, cloud flicker, the pole and the line"
+    ],
+    [
+     4.0,
+     6.5,
+     "strike: the bolt hits the line, the street flashes, a pulse runs to the transformer and down the service drop"
+    ],
+    [
+     6.5,
+     9.0,
+     "aftermath: dark and rain again, a last glow where it hit"
+    ]
+   ],
+   "made_by": "Claude (surge homeowner clips session)",
+   "notes": "The brief's split was 0-4 storm, 4-5 strike, 5-8 aftermath (8 s); run as 9 s so every phase holds 2.5 s. The bolt is at 4.0 s, the pulse runs 4.6 to 6.0 s.",
+   "roles_rank": {
+    "problem": 1,
+    "mechanism": 2
+   },
+   "camera": "slow eased step forward at eye level looking up at the pole and the line",
+   "file": "surge__SU-1.mp4",
+   "lesson": "surge"
+  },
+  "homeowner-clips/surge__SU-2.mp4": {
+   "v": "a90d143e64",
+   "bytes": 3810255,
+   "topic": "surge",
+   "shot": "SU-2",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/surge__SU-2_poster.jpg",
+   "poster_v": "b61ff98de6",
+   "title": "The surge stops at the protector beside the panel",
+   "shows": "In the garage, a flash comes into the electrical panel and runs to the whole house surge protector beside it, where it stops; the rest of the panel stays calm.",
+   "roles": [
+    "mechanism",
+    "fix"
+   ],
+   "setting": "garage: the main panel, door open, cover on, the surge protector flush on the wall beside it",
+   "lighting": "garage shop light, warm",
+   "mood": "solved",
+   "camera_move": "slow eased step in from the panel to the protector at eye level",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/surge/homeowner_clips/work/surge_set.blend (copy of training_house_assembled.blend + scripts/build_set.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26",
+   "location": "garage",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     4.0,
+     "the panel and the protector, both green lights on"
+    ],
+    [
+     4.0,
+     6.5,
+     "a flash runs in from above, through the main breaker, down to the surge breaker and into the protector"
+    ],
+    [
+     6.5,
+     10.0,
+     "stopped: the protector's lights steady, the panel calm"
+    ]
+   ],
+   "made_by": "Claude (surge homeowner clips session)",
+   "notes": "Protector flush mounted beside the panel (Eaton flush kit way), wired to a 2 pole 20 A breaker; panel print painted out (no text).",
+   "roles_rank": {
+    "mechanism": 1,
+    "fix": 2
+   },
+   "camera": "slow eased step in from the panel to the protector at eye level",
+   "file": "surge__SU-2.mp4",
+   "lesson": "surge"
+  },
+  "homeowner-clips/surge__SU-3.mp4": {
+   "v": "66a790459f",
+   "bytes": 14366936,
+   "topic": "surge",
+   "shot": "SU-3",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/surge__SU-3_poster.jpg",
+   "poster_v": "64fc61df40",
+   "title": "Lights on, AC running: protected",
+   "shows": "The kitchen lights are on in the evening, then the outdoor AC is running fine in warm late light.",
+   "roles": [
+    "result"
+   ],
+   "setting": "kitchen, then the side yard at the AC condenser beside the garage",
+   "lighting": "evening kitchen lights, then low warm sun on the side of the house",
+   "mood": "solved",
+   "camera_move": "slow eased push in, cut at 5 s to the same slow push in on the AC",
+   "lens": "20 mm, then 20 mm",
+   "has_people": false,
+   "scene_file": "_cards/surge/homeowner_clips/work/surge_set.blend (copy of training_house_assembled.blend + scripts/build_set.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26",
+   "location": "kitchen",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     5.0,
+     "the kitchen in the evening, lights on"
+    ],
+    [
+     5.0,
+     10.0,
+     "the AC outside running fine, fan turning, warm light"
+    ]
+   ],
+   "made_by": "Claude (surge homeowner clips session)",
+   "notes": "A straight cut at 5 s (kitchen and yard are on opposite sides of the house). Condenser badge and print hidden.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "slow eased push in, cut at 5 s to the same slow push in on the AC",
+   "file": "surge__SU-3.mp4",
+   "lesson": "surge"
+  },
+  "homeowner-clips/surge__su4_board_scorched.mp4": {
+   "v": "1b4a15a099",
+   "bytes": 12828065,
+   "topic": "surge",
+   "shot": "su4_board_scorched",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/surge__su4_board_scorched_poster.jpg",
+   "poster_v": "e051c72356",
+   "title": "No protector: the outdoor unit's control board scorched",
+   "shows": "The outdoor unit beside the garage with its control panel cover off; up close, its control board is burnt round the surge part, soot up the box behind it.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "side yard: the outdoor unit on its pad beside the garage, control panel cover off",
+   "lighting": "daylight, soft sun, fill at unit height",
+   "mood": "problem",
+   "camera_move": "slow eased push in and down from standing at the unit's corner to the board",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/surge/homeowner_clips/work/surge_set.blend (copy of training_house_assembled.blend + scripts/build_set.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     3.0,
+     "the outdoor unit with its control panel cover off, the control box open"
+    ],
+    [
+     3.0,
+     8.0,
+     "close: the control board scorched round its surge part, soot up the box wall"
+    ]
+   ],
+   "made_by": "Claude (surge homeowner clips session)",
+   "notes": "The real board: the RP14AY36 heat pump (same cabinet as the RA14AY36 in SU-3) with its Rheem demand defrost control, built part by part; burnt round its MOV. All print off.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "slow eased push in and down from standing at the unit's corner to the board",
+   "file": "surge__su4_board_scorched.mp4",
+   "lesson": "surge"
+  },
+  "homeowner-clips/toilet_flapper__tf1_phantom_run.mp4": {
+   "v": "1b89170a16",
+   "bytes": 1037041,
+   "topic": "toilet_flapper",
+   "shot": "tf1_phantom_run",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/toilet_flapper__tf1_phantom_run_poster.jpg",
+   "poster_v": "08d8958041",
+   "title": "The toilet runs with nobody using it",
+   "shows": "Looking down into the bowl at the back wall: the rim lip across the top, white glaze below it and the water at the bottom. Three very thin wet trickles run down from under the rim at uneven spots, wavering and drifting a little sideways, each landing in the water with faint rings.",
+   "roles": [
+    "problem",
+    "hook"
+   ],
+   "setting": "the hall bath toilet bowl, lid and seat up, looking at the back wall under the rim",
+   "lighting": "soft room light and a raking light grazing down the bowl's back wall",
+   "mood": "problem",
+   "camera_move": "one slow eased push in from standing height, looking down at the back of the bowl",
+   "lens": "95 mm",
+   "has_people": false,
+   "scene_file": "_cards/toilet_flapper/homeowner_clips/work/toilet_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/tf_shots.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-29",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the phantom run: three thin trickles running down the back of the bowl the whole time"
+    ]
+   ],
+   "made_by": "Claude (toilet flapper homeowner clips session)",
+   "notes": "Jake 2026-11-29: the water comes out in a couple of places, so three thin trickles rather than one stream. The bowl model's two rim jet openings are filled with plain glaze in the set copy only (they read as black slots). Each trickle is a thin film on the bowl's own surface with soft edges and running glints.",
+   "roles_rank": {
+    "problem": 1,
+    "hook": 2
+   },
+   "camera": "one slow eased push in from standing height, looking down at the back of the bowl",
+   "file": "toilet_flapper__tf1_phantom_run.mp4",
+   "lesson": "toilet_flapper"
+  },
+  "homeowner-clips/toilet_flapper__tf2_worn_flapper_leak.mp4": {
+   "v": "c8850acf99",
+   "bytes": 3383398,
+   "topic": "toilet_flapper",
+   "shot": "tf2_worn_flapper_leak",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/toilet_flapper__tf2_worn_flapper_leak_poster.jpg",
+   "poster_v": "a9539b4c53",
+   "title": "A worn flapper leaks the tank down",
+   "shows": "A cutaway of the toilet tank from the side: the worn flapper sits on the flush valve seat with its front edge curled up a few millimetres and a chalky crust on the seat. A thin seep with fine specks slips under the lifted edge into the valve. The water line drops 2 in, then the fill valve kicks on with nobody touching the handle and the water comes back up.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "the hall bath toilet tank, cut away on its side so the water and the flapper show",
+   "lighting": "soft key and fill light on the cut tank",
+   "mood": "neutral",
+   "camera_move": "one slow eased push in at about 45 degrees on the cut tank",
+   "lens": "33 mm",
+   "has_people": false,
+   "scene_file": "_cards/toilet_flapper/homeowner_clips/work/toilet_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/tf_shots.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-30",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     4.0,
+     "the cutaway: the worn flapper on its seat, the seep under the curled edge, the water at the line"
+    ],
+    [
+     4.0,
+     10.0,
+     "the leak and refill: the water line sinks 2 in while the seep keeps running; the fill valve kicks on at 7.1 s, rings spread round it and the water comes back to the line by 9.5 s"
+    ]
+   ],
+   "made_by": "Claude (toilet flapper homeowner clips session)",
+   "notes": "One piece flapper on the house flapper's own arm and ears, front edge lifted 2.5 mm (Jake 2026-11-29: nearly closed). Scale is a thin crust at the seat rim, no lumps. Flush valve shown neutral grey. Check look approved by Jake 2026-11-29.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow eased push in at about 45 degrees on the cut tank",
+   "file": "toilet_flapper__tf2_worn_flapper_leak.mp4",
+   "lesson": "toilet_flapper"
+  },
+  "homeowner-clips/toilet_flapper__tf3_new_flapper.mp4": {
+   "v": "6cbd3203ff",
+   "bytes": 2282414,
+   "topic": "toilet_flapper",
+   "shot": "tf3_new_flapper",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/toilet_flapper__tf3_new_flapper_poster.jpg",
+   "poster_v": "c8d1f62ac8",
+   "title": "A new flapper seals tight",
+   "shows": "The same tank cutaway with a new one piece flapper seated flat on a clean flush valve seat: the water sits still at its line, nothing moves.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "the hall bath toilet tank, cut away on its side so the water and the flapper show",
+   "lighting": "soft key and fill light on the cut tank",
+   "mood": "solved",
+   "camera_move": "one slow eased push in at about 45 degrees on the cut tank",
+   "lens": "33 mm",
+   "has_people": false,
+   "scene_file": "_cards/toilet_flapper/homeowner_clips/work/toilet_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/tf_shots.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-30",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the new flapper seated flat, the water line still"
+    ]
+   ],
+   "made_by": "Claude (toilet flapper homeowner clips session)",
+   "notes": "New one piece flapper with its lip and ears on the house flapper's arm; clean seat, no crust; fill valve base neutral grey, a red ring still shows under the white flush valve (Jake kept it). Check look approved by Jake 2026-11-29.",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "one slow eased push in at about 45 degrees on the cut tank",
+   "file": "toilet_flapper__tf3_new_flapper.mp4",
+   "lesson": "toilet_flapper"
+  },
   "homeowner-clips/uv_lamp__uv1_hall_intake.mp4": {
    "v": "4050d8d616",
    "bytes": 4607120,
@@ -5259,6 +8122,194 @@
    "camera": "one slow drift",
    "file": "uv_lamp__uv4_clean_coil.mp4",
    "lesson": "uv_lamp"
+  },
+  "homeowner-clips/water_leak__wl1_bill_counter.mp4": {
+   "v": "8810a5f84d",
+   "bytes": 11447235,
+   "topic": "water_leak",
+   "shot": "wl1_bill_counter",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/water_leak__wl1_bill_counter_poster.jpg",
+   "poster_v": "e15c184641",
+   "title": "The meter's leak dial spinning",
+   "shows": "The water meter box at the street with its lid off on the grass; down close, every tap in the house is shut but the meter's small red leak wheel keeps spinning.",
+   "roles": [
+    "problem",
+    "check"
+   ],
+   "setting": "front yard at the street: the meter box in the lawn, lid set aside, the meter's register cover flipped up",
+   "lighting": "daylight, mid morning sun, soft sky",
+   "mood": "problem",
+   "camera_move": "one slow eased move from standing over the box down and in to the meter's dial",
+   "lens": "32 mm to 52 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_leak/homeowner_clips/work/waterleak_set.blend (copy of training_house_assembled.blend + scripts/build_set.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26T12:40:00",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     3,
+     "the meter box with its lid off"
+    ],
+    [
+     3,
+     8,
+     "the leak dial spinning with every tap shut"
+    ]
+   ],
+   "made_by": "Claude (water leak homeowner clips session), training house set",
+   "notes": "No digits on the dial: the odometer window is blank and the leak shows only as the red leak wheel turning (1.2 turns a second); the sweep hand barely creeps, as it would on a small leak. Same late summer lawn as WL-2.",
+   "roles_rank": {
+    "problem": 1,
+    "check": 2
+   },
+   "camera": "one slow eased move from standing over the box down and in to the meter's dial",
+   "file": "water_leak__wl1_bill_counter.mp4",
+   "lesson": "water_leak"
+  },
+  "homeowner-clips/water_leak__wl2_wet_lawn.mp4": {
+   "v": "28bad6f747",
+   "bytes": 20202447,
+   "topic": "water_leak",
+   "shot": "wl2_wet_lawn",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/water_leak__wl2_wet_lawn_poster.jpg",
+   "poster_v": "418d4c8ec0",
+   "title": "A green, soggy strip across a dry lawn",
+   "shows": "A dry, straw coloured late summer lawn with one long strip of lush green, soggy grass and standing water running toward the house over the water line.",
+   "roles": [
+    "problem",
+    "doubt"
+   ],
+   "setting": "front yard, standing on the lawn looking toward the house along the water line",
+   "lighting": "late morning sun from the south east, clear sky",
+   "mood": "problem",
+   "camera_move": "one slow eased step forward at eye level",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_leak/homeowner_clips/work/waterleak_set.blend (copy of training_house_assembled.blend + scripts/build_set.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26T14:59:00",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     8,
+     "the wet green strip over the line across the dry lawn"
+    ]
+   ],
+   "made_by": "Claude (water leak homeowner clips session), training house set",
+   "notes": "The strip follows the house line from the smart shut-off box toward the house, fattest over the leak (WL-3). Standing water is three thin sheets in the grass; no fluid sim.",
+   "roles_rank": {
+    "problem": 1,
+    "doubt": 2
+   },
+   "camera": "one slow eased step forward at eye level",
+   "file": "water_leak__wl2_wet_lawn.mp4",
+   "lesson": "water_leak"
+  },
+  "homeowner-clips/water_leak__wl3_underground_leak.mp4": {
+   "v": "5a258b45bd",
+   "bytes": 13913268,
+   "topic": "water_leak",
+   "shot": "wl3_underground_leak",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/water_leak__wl3_underground_leak_poster.jpg",
+   "poster_v": "e8f773714d",
+   "title": "Under the lawn: the line leaking into the soil",
+   "shows": "Down into a cutaway under the wet strip: the house water line, bedded in the soil, has a split in its side; water wells out, runs down the pipe and pools, and the soil around it goes dark as it soaks.",
+   "roles": [
+    "mechanism",
+    "problem"
+   ],
+   "setting": "front yard cutaway under the lawn at the wet strip: trench face, the 1 in PVC house line on its bedding",
+   "lighting": "daylight, sun into the cut face, soft fill",
+   "mood": "problem",
+   "camera_move": "one slow eased move from standing over the strip down into the cutaway, then a slow drift in",
+   "lens": "28 mm to 46 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_leak/homeowner_clips/work/waterleak_set.blend (copy of training_house_assembled.blend + scripts/build_set.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-26T14:59:00",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     3,
+     "down into the cutaway"
+    ],
+    [
+     3,
+     10,
+     "the leak: water out of the split into the soil, the wet spreading"
+    ]
+   ],
+   "made_by": "Claude (water leak homeowner clips session), training house set",
+   "notes": "Clean water, no fluid sim: droplets on ballistic paths, a film on the pipe, a pool that spreads, the soil darkens outward. The leak is on the house side of the smart shut-off, so closing it stops the flow (WL-4).",
+   "roles_rank": {
+    "mechanism": 1,
+    "problem": 2
+   },
+   "camera": "one slow eased move from standing over the strip down into the cutaway, then a slow drift in",
+   "file": "water_leak__wl3_underground_leak.mp4",
+   "lesson": "water_leak"
+  },
+  "homeowner-clips/water_leak__wl4_smart_shutoff.mp4": {
+   "v": "3069a924a6",
+   "bytes": 12634611,
+   "topic": "water_leak",
+   "shot": "wl4_smart_shutoff",
+   "seconds": 12.07,
+   "poster": "homeowner-clips/water_leak__wl4_smart_shutoff_poster.jpg",
+   "poster_v": "b361d33eff",
+   "title": "The smart shut-off closes; the meter stops",
+   "shows": "The smart shut-off in its yard box, cut open: water still running through it, its meter turbine turning, its light blinking green; it sees the flow that never stops, its light goes red, and close up its ball valve turns a quarter turn shut while the turbine slows and stops; then down the line at the street meter the red leak triangle stands still.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "front yard cutaway from the meter box to the smart shut-off's yard box, the shut-off cut in half down its axis (its ball and turbine shown whole)",
+   "lighting": "daylight, sun into the cut, soft fill",
+   "mood": "solved",
+   "camera_move": "slow eased push from the whole shut-off in to its ball valve, held close while it turns, then one glide down the line to the meter",
+   "lens": "50 mm, 26 mm through the glide",
+   "has_people": false,
+   "scene_file": "_cards/water_leak/homeowner_clips/work/waterleak_set.blend (copy of training_house_assembled.blend + scripts/build_set.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-27T01:16:00",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     3,
+     "the shut-off open, water running, turbine turning, light blinking green"
+    ],
+    [
+     3,
+     6.5,
+     "it closes by itself: light red, close in on the ball turning a quarter turn shut, the turbine stops"
+    ],
+    [
+     6.5,
+     12,
+     "back at the street meter: the leak triangle stopped"
+    ]
+   ],
+   "made_by": "Claude (water leak homeowner clips session), training house set",
+   "notes": "Round 2 after Jake's notes (2026-11-26): the turbine and ball are no longer sliced by the cutaway, the turbine is a six blade axial rotor turning slowly enough to read, the ball is shown close up through its 2.5 s quarter turn, the 12 mm gap between the yard box's ball valve and check valve is closed with a PVC nipple, and the meter's register is made like a real one (odometer wheels, red triangle leak indicator, tapered sweep hand; no digits). The batch asked 0-3, 3-5, 5-8; every phase must hold 2.5 s. The house's smart shut-off is the FlowSmart in its own yard box between the meter and the house (round 104), not on the main inside; it is used as installed. Its face print and LCD digits are off (no text).",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "slow eased push from the whole shut-off in to its ball valve, held close while it turns, then one glide down the line to the meter",
+   "file": "water_leak__wl4_smart_shutoff.mp4",
+   "lesson": "water_leak"
   }
  },
  "challenge_art": {
