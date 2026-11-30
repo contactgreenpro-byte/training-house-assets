@@ -397,52 +397,16 @@
      "bytes": 12700
     },
     {
-     "file": "pipes_supply__water_heater__c330da76.glb",
-     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=cpvc&shutoff_extra=attic|none",
-     "nodes": 1,
-     "bytes": 12672
-    },
-    {
-     "file": "pipes_supply__water_heater__88879707.glb",
-     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=cpvc&shutoff_extra=wall",
-     "nodes": 1,
-     "bytes": 12672
-    },
-    {
      "file": "pipes_supply__water_heater-closet_electric_tank+closet_gas_tank_and_plumbing-galvanized.glb",
      "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=galvanized",
      "nodes": 1,
      "bytes": 21828
     },
     {
-     "file": "pipes_supply__water_heater__977172ac.glb",
-     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=galvanized&shutoff_extra=attic|none",
-     "nodes": 1,
-     "bytes": 21892
-    },
-    {
-     "file": "pipes_supply__water_heater__56834b71.glb",
-     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=galvanized&shutoff_extra=wall",
-     "nodes": 1,
-     "bytes": 21896
-    },
-    {
      "file": "pipes_supply__water_heater-closet_electric_tank+closet_gas_tank_and_plumbing-pex.glb",
      "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=pex",
      "nodes": 1,
      "bytes": 18560
-    },
-    {
-     "file": "pipes_supply__water_heater__e0b83c06.glb",
-     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=pex&shutoff_extra=attic|none",
-     "nodes": 1,
-     "bytes": 18484
-    },
-    {
-     "file": "pipes_supply__water_heater__312511b8.glb",
-     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=pex&shutoff_extra=wall",
-     "nodes": 1,
-     "bytes": 18484
     },
     {
      "file": "pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-cpvc.glb",
@@ -1125,20 +1089,20 @@
     {
      "file": "pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-cpvc__r4y.glb",
      "tag": "water_heater=closet_gas_tank|closet_electric_tank&plumbing=cpvc",
-     "nodes": 16,
-     "bytes": 164496
+     "nodes": 6,
+     "bytes": 54592
     },
     {
      "file": "pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-galvanized__r4y.glb",
      "tag": "water_heater=closet_gas_tank|closet_electric_tank&plumbing=galvanized",
-     "nodes": 16,
-     "bytes": 230216
+     "nodes": 6,
+     "bytes": 81832
     },
     {
      "file": "pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-pex__r4y.glb",
      "tag": "water_heater=closet_gas_tank|closet_electric_tank&plumbing=pex",
-     "nodes": 15,
-     "bytes": 180724
+     "nodes": 5,
+     "bytes": 58188
     },
     {
      "file": "pipes_supply__water_heater__04f5183e__r4y.glb",
@@ -1379,6 +1343,156 @@
      "tag": "water_heater=garage_hybrid|garage_gas_tank&plumbing=pex",
      "nodes": 3,
      "bytes": 37784
+    },
+    {
+     "file": "pipes_supply__water_heater__0dd2e554.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=galvanized&scale_inhibitor=no",
+     "nodes": 1,
+     "bytes": 15708
+    },
+    {
+     "file": "pipes_supply__water_heater__0e81f740.glb",
+     "tag": "water_heater=closet_gas_tank|closet_electric_tank&scale_inhibitor=no&plumbing=pex",
+     "nodes": 9,
+     "bytes": 104992
+    },
+    {
+     "file": "pipes_supply__water_heater__11ec7dd7.glb",
+     "tag": "water_heater=closet_gas_tank|closet_electric_tank&scale_inhibitor=no&plumbing=cpvc",
+     "nodes": 9,
+     "bytes": 90020
+    },
+    {
+     "file": "pipes_supply__water_heater__12b9a341.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=yes&plumbing=galvanized&shutoff_extra=wall",
+     "nodes": 1,
+     "bytes": 21920
+    },
+    {
+     "file": "pipes_supply__water_heater__19076c96.glb",
+     "tag": "water_heater=closet_gas_tank|closet_electric_tank&scale_inhibitor=yes&plumbing=pex",
+     "nodes": 9,
+     "bytes": 107852
+    },
+    {
+     "file": "pipes_supply__water_heater__2b30fa24.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=no&plumbing=pex&shutoff_extra=attic|none",
+     "nodes": 1,
+     "bytes": 18504
+    },
+    {
+     "file": "pipes_supply__water_heater__2e45eb91.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=yes&plumbing=pex&shutoff_extra=attic|none",
+     "nodes": 1,
+     "bytes": 18508
+    },
+    {
+     "file": "pipes_supply__water_heater__344d28a8.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=no&plumbing=galvanized&shutoff_extra=attic|none",
+     "nodes": 1,
+     "bytes": 21912
+    },
+    {
+     "file": "pipes_supply__water_heater__35b7114d.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=cpvc&scale_inhibitor=no",
+     "nodes": 1,
+     "bytes": 28836
+    },
+    {
+     "file": "pipes_supply__water_heater__5e940834.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=yes&plumbing=pex&shutoff_extra=wall",
+     "nodes": 1,
+     "bytes": 18512
+    },
+    {
+     "file": "pipes_supply__water_heater__7306e0fa.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=no&plumbing=cpvc&shutoff_extra=attic|none",
+     "nodes": 1,
+     "bytes": 12688
+    },
+    {
+     "file": "pipes_supply__water_heater__81a2aea5.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=yes&plumbing=galvanized&shutoff_extra=attic|none",
+     "nodes": 1,
+     "bytes": 21920
+    },
+    {
+     "file": "pipes_supply__water_heater__8c8f2204.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=pex&scale_inhibitor=yes",
+     "nodes": 1,
+     "bytes": 25804
+    },
+    {
+     "file": "pipes_supply__water_heater__a2a2e8d6.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=galvanized&scale_inhibitor=yes",
+     "nodes": 1,
+     "bytes": 15720
+    },
+    {
+     "file": "pipes_supply__water_heater__a3a53f6c.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=no&plumbing=pex&shutoff_extra=wall",
+     "nodes": 1,
+     "bytes": 18504
+    },
+    {
+     "file": "pipes_supply__water_heater__a5a2b3de.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=yes&plumbing=cpvc&shutoff_extra=wall",
+     "nodes": 1,
+     "bytes": 12700
+    },
+    {
+     "file": "pipes_supply__water_heater__b39d0871.glb",
+     "tag": "water_heater=closet_gas_tank|closet_electric_tank&scale_inhibitor=yes&plumbing=cpvc",
+     "nodes": 9,
+     "bytes": 90176
+    },
+    {
+     "file": "pipes_supply__water_heater__b7d6fc5a.glb",
+     "tag": "water_heater=closet_gas_tank|closet_electric_tank&scale_inhibitor=no&plumbing=galvanized",
+     "nodes": 9,
+     "bytes": 140228
+    },
+    {
+     "file": "pipes_supply__water_heater__be8411d8.glb",
+     "tag": "water_heater=closet_gas_tank|closet_electric_tank&scale_inhibitor=yes&plumbing=galvanized",
+     "nodes": 9,
+     "bytes": 140340
+    },
+    {
+     "file": "pipes_supply__water_heater__c18eb0b4.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=no&plumbing=cpvc&shutoff_extra=wall",
+     "nodes": 1,
+     "bytes": 12692
+    },
+    {
+     "file": "pipes_supply__water_heater__c8794f50.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=pex&scale_inhibitor=no",
+     "nodes": 1,
+     "bytes": 25736
+    },
+    {
+     "file": "pipes_supply__water_heater__ccb79a87__r4zb.glb",
+     "tag": "water_heater=attic_gas_tank|attic_electric_tank&plumbing=cpvc&mixing_valve=yes",
+     "nodes": 1,
+     "bytes": 10880
+    },
+    {
+     "file": "pipes_supply__water_heater__d95415a2.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=no&plumbing=galvanized&shutoff_extra=wall",
+     "nodes": 1,
+     "bytes": 21916
+    },
+    {
+     "file": "pipes_supply__water_heater__e4dbada0.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=yes&plumbing=cpvc&shutoff_extra=attic|none",
+     "nodes": 1,
+     "bytes": 12696
+    },
+    {
+     "file": "pipes_supply__water_heater__fe3a0de4.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=cpvc&scale_inhibitor=yes",
+     "nodes": 1,
+     "bytes": 28956
     }
    ]
   },
@@ -1978,12 +2092,6 @@
      "bytes": 42392
     },
     {
-     "file": "pipes_hvac__dehumidifier__a947c6e5.glb",
-     "tag": "dehumidifier=yes&hvac=electric_attic|electric_attic_ra15|heatpump_attic|heatpump_attic_rd18|heatpump_attic_rp14|heatpump_attic_rp15&condensate_tie=outside",
-     "nodes": 2,
-     "bytes": 50196
-    },
-    {
      "file": "pipes_hvac__hvac__0f610403.glb",
      "tag": "hvac=electric_attic|electric_attic_ra15|heatpump_attic|heatpump_attic_rd18|heatpump_attic_rp14|heatpump_attic_rp15&condensate_tie=drain&dehumidifier=no",
      "nodes": 1,
@@ -2028,8 +2136,8 @@
     {
      "file": "pipes_hvac__dehumidifier__0972e0cf__r4t.glb",
      "tag": "dehumidifier=yes&hvac=electric_attic|electric_attic_ra15|heatpump_attic|heatpump_attic_rd18|heatpump_attic_rp14|heatpump_attic_rp15&condensate_tie=drain",
-     "nodes": 3,
-     "bytes": 73528
+     "nodes": 1,
+     "bytes": 14152
     },
     {
      "file": "pipes_hvac__hvac-split_furnace_92+split_furnace_cond96+split_furnace_98__r4t.glb",
@@ -2066,6 +2174,18 @@
      "tag": "hvac=split_furnace_cond96",
      "nodes": 1,
      "bytes": 28184
+    },
+    {
+     "file": "pipes_hvac__dehumidifier__0972e0cf__r4zb.glb",
+     "tag": "dehumidifier=yes&hvac=electric_attic|electric_attic_ra15|heatpump_attic|heatpump_attic_rd18|heatpump_attic_rp14|heatpump_attic_rp15&condensate_tie=drain",
+     "nodes": 2,
+     "bytes": 71076
+    },
+    {
+     "file": "pipes_hvac__dehumidifier__a947c6e5__r4zb.glb",
+     "tag": "dehumidifier=yes&hvac=electric_attic|electric_attic_ra15|heatpump_attic|heatpump_attic_rd18|heatpump_attic_rp14|heatpump_attic_rp15&condensate_tie=outside",
+     "nodes": 3,
+     "bytes": 84016
     }
    ]
   },
@@ -2222,40 +2342,22 @@
      "bytes": 202580
     },
     {
-     "file": "slab_pipes_supply__water_heater-closet_electric_tank+closet_gas_tank_and_plumbing-attic_repipe+pex.glb",
-     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=attic_repipe|pex",
-     "nodes": 1,
-     "bytes": 17932
-    },
-    {
-     "file": "slab_pipes_supply__water_heater-closet_electric_tank+closet_gas_tank_and_plumbing-copper.glb",
-     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=copper",
-     "nodes": 1,
-     "bytes": 11184
-    },
-    {
-     "file": "slab_pipes_supply__water_heater-closet_electric_tank+closet_gas_tank_and_plumbing-pex_branch.glb",
-     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=pex_branch",
-     "nodes": 1,
-     "bytes": 17940
-    },
-    {
      "file": "slab_pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-copper.glb",
      "tag": "water_heater=closet_gas_tank|closet_electric_tank&plumbing=copper",
-     "nodes": 8,
-     "bytes": 77428
+     "nodes": 5,
+     "bytes": 48152
     },
     {
      "file": "slab_pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-pex_branch.glb",
      "tag": "water_heater=closet_gas_tank|closet_electric_tank&plumbing=pex_branch",
-     "nodes": 4,
-     "bytes": 55828
+     "nodes": 2,
+     "bytes": 28488
     },
     {
      "file": "slab_pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-pex+attic_repipe.glb",
      "tag": "water_heater=closet_gas_tank|closet_electric_tank&plumbing=pex|attic_repipe",
-     "nodes": 6,
-     "bytes": 83280
+     "nodes": 5,
+     "bytes": 69332
     },
     {
      "file": "slab_pipes_supply__water_heater-garage_electric_tankless_and_plumbing-attic_repipe+pex.glb",
@@ -2666,52 +2768,40 @@
      "bytes": 68128
     },
     {
-     "file": "slab_pipes_supply__water_heater-closet_electric_tank+closet_gas_tank_and_plumbing-attic_repipe+pex__r4y.glb",
-     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=attic_repipe|pex",
-     "nodes": 1,
-     "bytes": 25868
-    },
-    {
      "file": "slab_pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-copper__r4y.glb",
      "tag": "water_heater=closet_gas_tank|closet_electric_tank&plumbing=copper",
-     "nodes": 9,
-     "bytes": 89892
+     "nodes": 4,
+     "bytes": 39484
     },
     {
      "file": "slab_pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-pex+attic_repipe__r4y.glb",
      "tag": "water_heater=closet_gas_tank|closet_electric_tank&plumbing=pex|attic_repipe",
-     "nodes": 8,
-     "bytes": 95524
+     "nodes": 4,
+     "bytes": 47436
     },
     {
      "file": "slab_pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-pex_branch__r4y.glb",
      "tag": "water_heater=closet_gas_tank|closet_electric_tank&plumbing=pex_branch",
-     "nodes": 8,
-     "bytes": 88040
-    },
-    {
-     "file": "slab_pipes_supply__water_heater-garage_gas_tank_and_plumbing-attic_repipe+pex.glb",
-     "tag": "water_heater=garage_gas_tank&plumbing=attic_repipe|pex",
-     "nodes": 1,
-     "bytes": 17940
+     "nodes": 4,
+     "bytes": 44304
     },
     {
      "file": "slab_pipes_supply__water_heater-garage_gas_tank_and_plumbing-copper.glb",
      "tag": "water_heater=garage_gas_tank&plumbing=copper",
-     "nodes": 18,
-     "bytes": 168868
+     "nodes": 9,
+     "bytes": 85924
     },
     {
      "file": "slab_pipes_supply__water_heater-garage_gas_tank_and_plumbing-pex+attic_repipe.glb",
      "tag": "water_heater=garage_gas_tank&plumbing=pex|attic_repipe",
-     "nodes": 12,
-     "bytes": 160516
+     "nodes": 7,
+     "bytes": 94356
     },
     {
      "file": "slab_pipes_supply__water_heater-garage_gas_tank_and_plumbing-pex_branch.glb",
      "tag": "water_heater=garage_gas_tank&plumbing=pex_branch",
-     "nodes": 10,
-     "bytes": 132588
+     "nodes": 4,
+     "bytes": 50252
     },
     {
      "file": "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-attic_repipe+pex.glb",
@@ -2772,6 +2862,150 @@
      "tag": "water_heater=garage_hybrid&plumbing=pex_branch",
      "nodes": 3,
      "bytes": 36956
+    },
+    {
+     "file": "slab_pipes_supply__water_heater-garage_gas_tank_and_plumbing-pex_branch_and_scale_inhibitor-no.glb",
+     "tag": "water_heater=garage_gas_tank&plumbing=pex_branch&scale_inhibitor=no",
+     "nodes": 6,
+     "bytes": 86360
+    },
+    {
+     "file": "slab_pipes_supply__water_heater-garage_gas_tank_and_plumbing-pex_branch_and_scale_inhibitor-yes.glb",
+     "tag": "water_heater=garage_gas_tank&plumbing=pex_branch&scale_inhibitor=yes",
+     "nodes": 7,
+     "bytes": 96232
+    },
+    {
+     "file": "slab_pipes_supply__water_heater-garage_gas_tank_and_scale_inhibitor-no_and_plumbing-copper.glb",
+     "tag": "water_heater=garage_gas_tank&scale_inhibitor=no&plumbing=copper",
+     "nodes": 9,
+     "bytes": 86820
+    },
+    {
+     "file": "slab_pipes_supply__water_heater-garage_gas_tank_and_scale_inhibitor-yes_and_plumbing-copper.glb",
+     "tag": "water_heater=garage_gas_tank&scale_inhibitor=yes&plumbing=copper",
+     "nodes": 9,
+     "bytes": 86920
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__089fd2f5.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=attic_repipe|pex&scale_inhibitor=no",
+     "nodes": 1,
+     "bytes": 25912
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__24ab186c.glb",
+     "tag": "water_heater=garage_gas_tank&scale_inhibitor=no&plumbing=attic_repipe|pex",
+     "nodes": 1,
+     "bytes": 17956
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__2ea9e7f0.glb",
+     "tag": "water_heater=garage_gas_tank&scale_inhibitor=no&plumbing=pex|attic_repipe",
+     "nodes": 5,
+     "bytes": 69536
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__43d5f93a.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=yes&plumbing=copper",
+     "nodes": 1,
+     "bytes": 11212
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__54e7f02e.glb",
+     "tag": "water_heater=closet_gas_tank|closet_electric_tank&plumbing=pex_branch&scale_inhibitor=yes",
+     "nodes": 6,
+     "bytes": 76736
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__563d1c8b.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=no&plumbing=copper",
+     "nodes": 1,
+     "bytes": 11204
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__6e5589e5.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=copper&scale_inhibitor=yes",
+     "nodes": 1,
+     "bytes": 17564
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__7114b2df.glb",
+     "tag": "water_heater=garage_gas_tank&scale_inhibitor=yes&plumbing=attic_repipe|pex",
+     "nodes": 1,
+     "bytes": 17964
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__74797e5f.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=attic_repipe|pex&scale_inhibitor=yes",
+     "nodes": 1,
+     "bytes": 25924
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__7cfb21c1.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=yes&plumbing=attic_repipe|pex",
+     "nodes": 1,
+     "bytes": 17976
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__8197625c.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=pex_branch&scale_inhibitor=yes",
+     "nodes": 1,
+     "bytes": 17964
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__93d28d64.glb",
+     "tag": "water_heater=closet_gas_tank|closet_electric_tank&scale_inhibitor=no&plumbing=pex|attic_repipe",
+     "nodes": 5,
+     "bytes": 67396
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__95d3da2e.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&scale_inhibitor=no&plumbing=attic_repipe|pex",
+     "nodes": 1,
+     "bytes": 17968
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__97280352.glb",
+     "tag": "water_heater=closet_gas_tank|closet_electric_tank&scale_inhibitor=no&plumbing=copper",
+     "nodes": 7,
+     "bytes": 68284
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__c72397e9.glb",
+     "tag": "water_heater=closet_gas_tank|closet_electric_tank&scale_inhibitor=yes&plumbing=copper",
+     "nodes": 7,
+     "bytes": 68452
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__d938b12b.glb",
+     "tag": "water_heater=closet_gas_tank|closet_electric_tank&scale_inhibitor=yes&plumbing=pex|attic_repipe",
+     "nodes": 5,
+     "bytes": 67584
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__e19ea434.glb",
+     "tag": "water_heater=garage_gas_tank&scale_inhibitor=yes&plumbing=pex|attic_repipe",
+     "nodes": 6,
+     "bytes": 79416
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__e7f74a94.glb",
+     "tag": "water_heater=closet_gas_tank|closet_electric_tank&plumbing=pex_branch&scale_inhibitor=no",
+     "nodes": 6,
+     "bytes": 76568
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__e9372116.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=copper&scale_inhibitor=no",
+     "nodes": 1,
+     "bytes": 17520
+    },
+    {
+     "file": "slab_pipes_supply__water_heater__f466871c.glb",
+     "tag": "water_heater=closet_electric_tank|closet_gas_tank&plumbing=pex_branch&scale_inhibitor=no",
+     "nodes": 1,
+     "bytes": 17960
     }
    ]
   },
@@ -3269,12 +3503,6 @@
      "bytes": 1463564
     },
     {
-     "file": "slab_pipes_hvac__dehumidifier__182fe2b3.glb",
-     "tag": "dehumidifier=yes&hvac=electric_attic|electric_attic_ra15|heatpump_attic|heatpump_attic_rd18|heatpump_attic_rp14|heatpump_attic_rp15",
-     "nodes": 2,
-     "bytes": 50148
-    },
-    {
      "file": "slab_pipes_hvac__erv__6586a84a.glb",
      "tag": "erv=yes&hvac=electric_attic|electric_attic_ra15|heatpump_attic|heatpump_attic_rd18|heatpump_attic_rp14|heatpump_attic_rp15",
      "nodes": 1,
@@ -3465,6 +3693,12 @@
      "tag": "hvac=split_furnace_cond96",
      "nodes": 1,
      "bytes": 27408
+    },
+    {
+     "file": "slab_pipes_hvac__dehumidifier__182fe2b3__r4zb.glb",
+     "tag": "dehumidifier=yes&hvac=electric_attic|electric_attic_ra15|heatpump_attic|heatpump_attic_rd18|heatpump_attic_rp14|heatpump_attic_rp15",
+     "nodes": 3,
+     "bytes": 83948
     }
    ]
   },

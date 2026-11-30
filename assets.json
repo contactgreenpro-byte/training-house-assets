@@ -1,7 +1,7 @@
 {
- "published": "2026-11-28T12:27:37",
- "house": "r100a4za",
- "note": "r100a4za: the hybrid's cold run in one pass, no loop out and back (the house's cold out of the garage wall as a stub, the tee and the expansion tank at the wall, down through the valve, once through the cartridge, into the heater)",
+ "published": "2026-11-30T12:12:59",
+ "house": "r100a4zb",
+ "note": "r100a4zb: SI in line (closet variants, SI off straight), RP14/RP15 refrigerant circuit, dehumidifier trap, gas drip leg and flex, mixing valve hot adapter",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -108,8 +108,8 @@
    "bytes": 1229536
   },
   "gas_tank_water_heater.glb": {
-   "v": "fde410cd61",
-   "bytes": 2350048
+   "v": "67057e42ab",
+   "bytes": 2355816
   },
   "gas_tankless_water_heater_condensing.glb": {
    "v": "4f380be912",
@@ -196,12 +196,12 @@
    "bytes": 2552176
   },
   "hvac_condenser_rheem_rp14ay36_house.glb": {
-   "v": "5d798f739a",
-   "bytes": 3345184
+   "v": "088d8d7c33",
+   "bytes": 3485016
   },
   "hvac_condenser_rheem_rp15ay36_house.glb": {
-   "v": "a12363c614",
-   "bytes": 3430960
+   "v": "8489069823",
+   "bytes": 3571016
   },
   "hvac_condenser_side_discharge_rd16ay36_house.glb": {
    "v": "8c96fd5dac",
@@ -260,7 +260,7 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "6f36a6e5c7",
+   "v": "ccabf417e4",
    "bytes": 43630
   },
   "induct_purifier.glb": {
@@ -564,8 +564,8 @@
    "bytes": 36388
   },
   "pipes_groups.json": {
-   "v": "c024c11201",
-   "bytes": 125481
+   "v": "46ef79ceea",
+   "bytes": 134214
   },
   "pipes_hvac__common.glb": {
    "v": "f2bb3860a1",
@@ -1344,8 +1344,8 @@
    "bytes": 13164
   },
   "placements.json": {
-   "v": "ae09371aed",
-   "bytes": 223629
+   "v": "b6c18960e5",
+   "bytes": 225247
   },
   "playset.glb": {
    "v": "ef2b756173",
@@ -2136,16 +2136,16 @@
    "bytes": 17940
   },
   "slab_pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-copper.glb": {
-   "v": "732b5994b6",
-   "bytes": 77428
+   "v": "51e99ec51f",
+   "bytes": 48152
   },
   "slab_pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-pex+attic_repipe.glb": {
-   "v": "387c242523",
-   "bytes": 83280
+   "v": "277cf5b534",
+   "bytes": 69332
   },
   "slab_pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-pex_branch.glb": {
-   "v": "e4ba0703e4",
-   "bytes": 55828
+   "v": "a11a8e1c3d",
+   "bytes": 28488
   },
   "slab_pipes_supply__water_heater-garage_electric_tankless_and_plumbing-attic_repipe+pex.glb": {
    "v": "95314d41c2",
@@ -2688,8 +2688,8 @@
    "bytes": 35200
   },
   "pipes_hvac__dehumidifier__0972e0cf__r4t.glb": {
-   "v": "710f0ec243",
-   "bytes": 73528
+   "v": "adc4602b92",
+   "bytes": 14152
   },
   "pipes_hvac__hvac-split_furnace_92+split_furnace_cond96+split_furnace_98__r4t.glb": {
    "v": "1deb504475",
@@ -2992,16 +2992,16 @@
    "bytes": 15408
   },
   "pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-cpvc__r4y.glb": {
-   "v": "a50b7179fd",
-   "bytes": 164496
+   "v": "ed25242e87",
+   "bytes": 54592
   },
   "pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-galvanized__r4y.glb": {
-   "v": "0dfd08064d",
-   "bytes": 230216
+   "v": "d1536ec337",
+   "bytes": 81832
   },
   "pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-pex__r4y.glb": {
-   "v": "32aa207b3e",
-   "bytes": 180724
+   "v": "a97e37c5a8",
+   "bytes": 58188
   },
   "pipes_supply__water_heater__04f5183e__r4y.glb": {
    "v": "ae92554920",
@@ -3216,32 +3216,32 @@
    "bytes": 25868
   },
   "slab_pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-copper__r4y.glb": {
-   "v": "b6c3d1660e",
-   "bytes": 89892
+   "v": "6f1a37702f",
+   "bytes": 39484
   },
   "slab_pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-pex+attic_repipe__r4y.glb": {
-   "v": "f90e8ddf7d",
-   "bytes": 95524
+   "v": "5801393a0a",
+   "bytes": 47436
   },
   "slab_pipes_supply__water_heater-closet_gas_tank+closet_electric_tank_and_plumbing-pex_branch__r4y.glb": {
-   "v": "d030f1ad90",
-   "bytes": 88040
+   "v": "41cf2297b3",
+   "bytes": 44304
   },
   "slab_pipes_supply__water_heater-garage_gas_tank_and_plumbing-attic_repipe+pex.glb": {
    "v": "f08c55e308",
    "bytes": 17940
   },
   "slab_pipes_supply__water_heater-garage_gas_tank_and_plumbing-copper.glb": {
-   "v": "c6f2f6f80a",
-   "bytes": 168868
+   "v": "342a6dd4f2",
+   "bytes": 85924
   },
   "slab_pipes_supply__water_heater-garage_gas_tank_and_plumbing-pex+attic_repipe.glb": {
-   "v": "252805c713",
-   "bytes": 160516
+   "v": "e2be6206ef",
+   "bytes": 94356
   },
   "slab_pipes_supply__water_heater-garage_gas_tank_and_plumbing-pex_branch.glb": {
-   "v": "1787de35e7",
-   "bytes": 132588
+   "v": "6d92111791",
+   "bytes": 50252
   },
   "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-attic_repipe+pex.glb": {
    "v": "bbe2989888",
@@ -3306,6 +3306,222 @@
   "slab_pipes_supply__water_heater-garage_hybrid_and_plumbing-pex_branch__r4za.glb": {
    "v": "befba7b909",
    "bytes": 36956
+  },
+  "electric_tank_water_heater_closet.glb": {
+   "v": "0ba981aec5",
+   "bytes": 3038068
+  },
+  "gas_tank_water_heater_closet.glb": {
+   "v": "80bcad355e",
+   "bytes": 3442472
+  },
+  "pipes_hvac__dehumidifier__0972e0cf__r4zb.glb": {
+   "v": "183f161602",
+   "bytes": 71076
+  },
+  "pipes_hvac__dehumidifier__a947c6e5__r4zb.glb": {
+   "v": "1c5a5ad27c",
+   "bytes": 84016
+  },
+  "pipes_supply__water_heater__0dd2e554.glb": {
+   "v": "a099b64acf",
+   "bytes": 15708
+  },
+  "pipes_supply__water_heater__0e81f740.glb": {
+   "v": "fa61c70962",
+   "bytes": 104992
+  },
+  "pipes_supply__water_heater__11ec7dd7.glb": {
+   "v": "8cf99165ac",
+   "bytes": 90020
+  },
+  "pipes_supply__water_heater__12b9a341.glb": {
+   "v": "8b3f8cecb5",
+   "bytes": 21920
+  },
+  "pipes_supply__water_heater__19076c96.glb": {
+   "v": "58ee5e9fd2",
+   "bytes": 107852
+  },
+  "pipes_supply__water_heater__2b30fa24.glb": {
+   "v": "5870a3e466",
+   "bytes": 18504
+  },
+  "pipes_supply__water_heater__2e45eb91.glb": {
+   "v": "f0b7ef8f7d",
+   "bytes": 18508
+  },
+  "pipes_supply__water_heater__344d28a8.glb": {
+   "v": "4edcbfa6b7",
+   "bytes": 21912
+  },
+  "pipes_supply__water_heater__35b7114d.glb": {
+   "v": "3ae7967d2b",
+   "bytes": 28836
+  },
+  "pipes_supply__water_heater__5e940834.glb": {
+   "v": "90671400b8",
+   "bytes": 18512
+  },
+  "pipes_supply__water_heater__7306e0fa.glb": {
+   "v": "f31aa9f4f8",
+   "bytes": 12688
+  },
+  "pipes_supply__water_heater__81a2aea5.glb": {
+   "v": "3da46f9742",
+   "bytes": 21920
+  },
+  "pipes_supply__water_heater__8c8f2204.glb": {
+   "v": "5109255234",
+   "bytes": 25804
+  },
+  "pipes_supply__water_heater__a2a2e8d6.glb": {
+   "v": "4301cc7e65",
+   "bytes": 15720
+  },
+  "pipes_supply__water_heater__a3a53f6c.glb": {
+   "v": "7af17b15fd",
+   "bytes": 18504
+  },
+  "pipes_supply__water_heater__a5a2b3de.glb": {
+   "v": "5990e4485c",
+   "bytes": 12700
+  },
+  "pipes_supply__water_heater__b39d0871.glb": {
+   "v": "56f6b94c6b",
+   "bytes": 90176
+  },
+  "pipes_supply__water_heater__b7d6fc5a.glb": {
+   "v": "a11447b267",
+   "bytes": 140228
+  },
+  "pipes_supply__water_heater__be8411d8.glb": {
+   "v": "eacf2c062a",
+   "bytes": 140340
+  },
+  "pipes_supply__water_heater__c18eb0b4.glb": {
+   "v": "1bda64a7c9",
+   "bytes": 12692
+  },
+  "pipes_supply__water_heater__c8794f50.glb": {
+   "v": "c749d7481e",
+   "bytes": 25736
+  },
+  "pipes_supply__water_heater__ccb79a87__r4zb.glb": {
+   "v": "5ba36cbeee",
+   "bytes": 10880
+  },
+  "pipes_supply__water_heater__d95415a2.glb": {
+   "v": "4e62af06fd",
+   "bytes": 21916
+  },
+  "pipes_supply__water_heater__e4dbada0.glb": {
+   "v": "ee433bcdda",
+   "bytes": 12696
+  },
+  "pipes_supply__water_heater__fe3a0de4.glb": {
+   "v": "909fff871e",
+   "bytes": 28956
+  },
+  "slab_pipes_hvac__dehumidifier__182fe2b3__r4zb.glb": {
+   "v": "d1339a725c",
+   "bytes": 83948
+  },
+  "slab_pipes_supply__water_heater-garage_gas_tank_and_plumbing-pex_branch_and_scale_inhibitor-no.glb": {
+   "v": "f60d36c5cf",
+   "bytes": 86360
+  },
+  "slab_pipes_supply__water_heater-garage_gas_tank_and_plumbing-pex_branch_and_scale_inhibitor-yes.glb": {
+   "v": "0825f74621",
+   "bytes": 96232
+  },
+  "slab_pipes_supply__water_heater-garage_gas_tank_and_scale_inhibitor-no_and_plumbing-copper.glb": {
+   "v": "f962272281",
+   "bytes": 86820
+  },
+  "slab_pipes_supply__water_heater-garage_gas_tank_and_scale_inhibitor-yes_and_plumbing-copper.glb": {
+   "v": "146a3a79ae",
+   "bytes": 86920
+  },
+  "slab_pipes_supply__water_heater__089fd2f5.glb": {
+   "v": "ef2ddc1a72",
+   "bytes": 25912
+  },
+  "slab_pipes_supply__water_heater__24ab186c.glb": {
+   "v": "b88bfa6add",
+   "bytes": 17956
+  },
+  "slab_pipes_supply__water_heater__2ea9e7f0.glb": {
+   "v": "3bd9015760",
+   "bytes": 69536
+  },
+  "slab_pipes_supply__water_heater__43d5f93a.glb": {
+   "v": "3669523c59",
+   "bytes": 11212
+  },
+  "slab_pipes_supply__water_heater__54e7f02e.glb": {
+   "v": "05cca71978",
+   "bytes": 76736
+  },
+  "slab_pipes_supply__water_heater__563d1c8b.glb": {
+   "v": "624e5e5dd3",
+   "bytes": 11204
+  },
+  "slab_pipes_supply__water_heater__6e5589e5.glb": {
+   "v": "13b02800f4",
+   "bytes": 17564
+  },
+  "slab_pipes_supply__water_heater__7114b2df.glb": {
+   "v": "e0b4636684",
+   "bytes": 17964
+  },
+  "slab_pipes_supply__water_heater__74797e5f.glb": {
+   "v": "b9cd26ee39",
+   "bytes": 25924
+  },
+  "slab_pipes_supply__water_heater__7cfb21c1.glb": {
+   "v": "315c3ac6e0",
+   "bytes": 17976
+  },
+  "slab_pipes_supply__water_heater__8197625c.glb": {
+   "v": "83f891652c",
+   "bytes": 17964
+  },
+  "slab_pipes_supply__water_heater__93d28d64.glb": {
+   "v": "2325a002b6",
+   "bytes": 67396
+  },
+  "slab_pipes_supply__water_heater__95d3da2e.glb": {
+   "v": "16922ea170",
+   "bytes": 17968
+  },
+  "slab_pipes_supply__water_heater__97280352.glb": {
+   "v": "408905278c",
+   "bytes": 68284
+  },
+  "slab_pipes_supply__water_heater__c72397e9.glb": {
+   "v": "f8efa9a14e",
+   "bytes": 68452
+  },
+  "slab_pipes_supply__water_heater__d938b12b.glb": {
+   "v": "dc51b8ed71",
+   "bytes": 67584
+  },
+  "slab_pipes_supply__water_heater__e19ea434.glb": {
+   "v": "f8748349fb",
+   "bytes": 79416
+  },
+  "slab_pipes_supply__water_heater__e7f74a94.glb": {
+   "v": "600eae7f47",
+   "bytes": 76568
+  },
+  "slab_pipes_supply__water_heater__e9372116.glb": {
+   "v": "bc25741898",
+   "bytes": 17520
+  },
+  "slab_pipes_supply__water_heater__f466871c.glb": {
+   "v": "653928ef92",
+   "bytes": 17960
   }
  },
  "menu_art": {
