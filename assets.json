@@ -5260,5 +5260,79 @@
    "file": "uv_lamp__uv4_clean_coil.mp4",
    "lesson": "uv_lamp"
   }
+ },
+ "challenge_art": {
+  "challenge-art/6b048a0913fd1229f6e69566.jpg": {
+   "v": "d678c9f60d",
+   "bytes": 166864
+  },
+  "challenge-art/6b048a0919e54ff5c5eb03ef.jpg": {
+   "v": "a0ab53bc74",
+   "bytes": 220023
+  },
+  "challenge-art/6b048a092592c1165d4a5b82.jpg": {
+   "v": "d2a7908475",
+   "bytes": 106924
+  },
+  "challenge-art/6b048a0946e3f89f1bf95060.jpg": {
+   "v": "d3ff3c8dd4",
+   "bytes": 77868
+  },
+  "challenge-art/6b048a0950e19cdea83940cd.jpg": {
+   "v": "e2dd740273",
+   "bytes": 62606
+  },
+  "challenge-art/6b048a09971b183e151b9eca.jpg": {
+   "v": "868ed85950",
+   "bytes": 140112
+  },
+  "challenge-art/6b048a09a1572777a4822469.jpg": {
+   "v": "9144b8eb6c",
+   "bytes": 106500
+  },
+  "challenge-art/6b0d0e8f020fd27ca6ddbc3d.jpg": {
+   "v": "cbfe9594a0",
+   "bytes": 157597
+  },
+  "challenge-art/6b0d0e91abadeba5d6297fcf.jpg": {
+   "v": "7b372a2cfe",
+   "bytes": 66246
+  },
+  "challenge-art/6b0d0e949083efa7ff4b0754.jpg": {
+   "v": "3a422d0e31",
+   "bytes": 87084
+  },
+  "challenge-art/6b0d0e953ccb62cc1b967f28.jpg": {
+   "v": "582ae31742",
+   "bytes": 61534
+  },
+  "challenge-art/6b0d0e9832304e6896e23e2b.jpg": {
+   "v": "5c32b4e2ea",
+   "bytes": 47225
+  },
+  "challenge-art/6b0d0e99265ea93783c5c2f6.jpg": {
+   "v": "748be325de",
+   "bytes": 75117
+  },
+  "challenge-art/6b0d0e9b7ca2175f024664b1.jpg": {
+   "v": "977d8f53df",
+   "bytes": 86788
+  },
+  "challenge-art/6b0d0e9c769bb5a13543d34c.jpg": {
+   "v": "324053e9a4",
+   "bytes": 65060
+  },
+  "challenge-art/6b0d0ea0c370ef5880786506.jpg": {
+   "v": "475882600e",
+   "bytes": 49295
+  },
+  "challenge-art/6b0d0ea2d09dfebfee43d423.jpg": {
+   "v": "23e1d6c404",
+   "bytes": 56258
+  },
+  "challenge-art/6b0d0ea4738d12304749705b.jpg": {
+   "v": "4c61254911",
+   "bytes": 121929
+  }
  }
 }
