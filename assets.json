@@ -9492,5 +9492,87 @@
    "v": "4c61254911",
    "bytes": 121929
   }
+ },
+ "sim_art": {
+  "sim-art/smiths/smith-01-street.jpg": {
+   "v": "353a09554f",
+   "bytes": 216771
+  },
+  "sim-art/smiths/smith-02-walkway.jpg": {
+   "v": "d021d2d690",
+   "bytes": 166174
+  },
+  "sim-art/smiths/smith-03-door-4ft.jpg": {
+   "v": "1a3d15d31a",
+   "bytes": 73109
+  },
+  "sim-art/smiths/smith-04-doorway-PLATE.jpg": {
+   "v": "44250190a4",
+   "bytes": 116259
+  },
+  "sim-art/smiths/smith-05-entry-PLATE.jpg": {
+   "v": "c53e1d7175",
+   "bytes": 104034
+  },
+  "sim-art/smiths/smith-06-kitchen-PLATE.jpg": {
+   "v": "2fac6f702c",
+   "bytes": 113592
+  },
+  "sim-art/smiths/smith-07-to-garage.jpg": {
+   "v": "4b98834e5b",
+   "bytes": 85022
+  },
+  "sim-art/smiths/smith-08-garage-PLATE.jpg": {
+   "v": "43545980d1",
+   "bytes": 103211
+  },
+  "sim-art/smiths/smith-09-tank-front.jpg": {
+   "v": "80fadfe5af",
+   "bytes": 98690
+  },
+  "sim-art/smiths/smith-10-tank-top.jpg": {
+   "v": "66b3f56083",
+   "bytes": 144007
+  },
+  "sim-art/smiths/smith-11-cold-line.jpg": {
+   "v": "4108d604db",
+   "bytes": 72876
+  },
+  "sim-art/smiths/smith-12-upper-panel.jpg": {
+   "v": "fc4f49b1fc",
+   "bytes": 95929
+  },
+  "sim-art/smiths/smith-13-lower-panel-KNEEL.jpg": {
+   "v": "faa77e415c",
+   "bytes": 100244
+  },
+  "sim-art/smiths/smith-14-sediment-KNEEL.jpg": {
+   "v": "2bb542dfb2",
+   "bytes": 97177
+  },
+  "sim-art/smiths/smith-15-sediment-cutaway.jpg": {
+   "v": "6520a3c7ae",
+   "bytes": 105676
+  },
+  "sim-art/smiths/smith-16-tp-valve.jpg": {
+   "v": "bb16eefcfe",
+   "bytes": 113240
+  },
+  "sim-art/smiths/smith-17-data-plate.jpg": {
+   "v": "039a6b2dcf",
+   "bytes": 136101
+  },
+  "sim-art/smiths/smith-18-kitchen-faucet.jpg": {
+   "v": "92a5c00998",
+   "bytes": 81573
+  },
+  "sim-art/smiths/smith-19-shower-head.jpg": {
+   "v": "f4972ecb17",
+   "bytes": 78491
+  },
+  "sim-art/smiths/smith-20-table-PLATE.jpg": {
+   "v": "ffe17d691b",
+   "bytes": 90876
+  }
  }
 }
