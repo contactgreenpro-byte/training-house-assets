@@ -5254,6 +5254,213 @@
    "file": "anode_rods__ar3_new_rod.mp4",
    "lesson": "anode_rods"
   },
+  "homeowner-clips/basic_thermostat__bt1_empty_midday.mp4": {
+   "v": "e486dbcdd3",
+   "bytes": 3863019,
+   "topic": "basic_thermostat",
+   "shot": "bt1_empty_midday",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/basic_thermostat__bt1_empty_midday_poster.jpg",
+   "poster_v": "569f3c5c4a",
+   "title": "Nobody home at midday, the thermostat holding its setting",
+   "shows": "The house's hall at midday with every light off and nobody home: daylight from the far window and the open bedroom door, the plain thermostat on the wall holding the same setting.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "the hall outside the bedrooms at midday, the plain thermostat on the hall wall, the master bedroom door open",
+   "lighting": "midday daylight only: sun and sky through the windows and the open bedroom door, ceiling lights off",
+   "mood": "problem",
+   "camera_move": "one slow eased push in down the hall",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/basic_thermostat/homeowner_clips/scripts/bt_shots.py (on a copy of training_house_assembled.blend, work/house_copy.blend; the house's own hall thermostat at sock_stat_hall, LCD blank; BT-3 the house's thermostat_smart_ecobee.glb at the same socket)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01T04:24:22Z",
+   "location": "hallway",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     8,
+     "the empty house, the plain stat holding one setting"
+    ]
+   ],
+   "made_by": "Claude (basic thermostat homeowner clips session), training house",
+   "notes": "The house's own hall stat (the assembled house's default, a square LCD stat) with every LCD number, word and key label off: a plain unlit screen, no brand, no digits.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased push in down the hall",
+   "file": "basic_thermostat__bt1_empty_midday.mp4",
+   "lesson": "basic_thermostat"
+  },
+  "homeowner-clips/basic_thermostat__bt2_daylight_moves.mp4": {
+   "v": "a6e63f1042",
+   "bytes": 4223951,
+   "topic": "basic_thermostat",
+   "shot": "bt2_daylight_moves",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/basic_thermostat__bt2_daylight_moves_poster.jpg",
+   "poster_v": "4a73e4d77c",
+   "title": "The day goes by, the thermostat stays the same",
+   "shows": "The same hall: a patch of sun from the bedroom window slides across the floor and wall as the day moves on, while the plain thermostat beside the door stays exactly as it was.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "the hall wall with the plain thermostat and the open master bedroom door",
+   "lighting": "daylight only, the sun moving: its patch through the bedroom window and door slides across the room",
+   "mood": "neutral",
+   "camera_move": "one slow eased drift",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/basic_thermostat/homeowner_clips/scripts/bt_shots.py (on a copy of training_house_assembled.blend, work/house_copy.blend; the house's own hall thermostat at sock_stat_hall, LCD blank; BT-3 the house's thermostat_smart_ecobee.glb at the same socket)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01T04:24:22Z",
+   "location": "hallway",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     4,
+     "the stat and the sunlit door"
+    ],
+    [
+     4,
+     10,
+     "the sun patch moving, the stat unchanged"
+    ]
+   ],
+   "made_by": "Claude (basic thermostat homeowner clips session), training house",
+   "notes": "The sun's direction is keyed (low and east to higher and south over the clip); the stat's screen is blank throughout.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow eased drift",
+   "file": "basic_thermostat__bt2_daylight_moves.mp4",
+   "lesson": "basic_thermostat"
+  },
+  "homeowner-clips/basic_thermostat__bt3_smart_stat.mp4": {
+   "v": "e5ae28c21d",
+   "bytes": 3885183,
+   "topic": "basic_thermostat",
+   "shot": "bt3_smart_stat",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/basic_thermostat__bt3_smart_stat_poster.jpg",
+   "poster_v": "8a45be68ca",
+   "title": "A smart thermostat in the same spot",
+   "shows": "The same hall at midday: the smart thermostat now on the wall where the plain one was, its light bar glowing a steady green.",
+   "roles": [
+    "result"
+   ],
+   "setting": "the hall outside the bedrooms at midday, the smart thermostat on the hall wall, the master bedroom door open",
+   "lighting": "midday daylight, as BT-1",
+   "mood": "solved",
+   "camera_move": "one slow eased push in down the hall",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/basic_thermostat/homeowner_clips/scripts/bt_shots.py (on a copy of training_house_assembled.blend, work/house_copy.blend; the house's own hall thermostat at sock_stat_hall, LCD blank; BT-3 the house's thermostat_smart_ecobee.glb at the same socket)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01T04:24:22Z",
+   "location": "hallway",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     8,
+     "the smart stat, colour only"
+    ]
+   ],
+   "made_by": "Claude (basic thermostat homeowner clips session), training house",
+   "notes": "The house's ecobee class smart stat (the one Jake approved in AQ), its screen colour only: a thin green light bar and a faint wash, no digits or text. Same camera and light as BT-1.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased push in down the hall",
+   "file": "basic_thermostat__bt3_smart_stat.mp4",
+   "lesson": "basic_thermostat"
+  },
+  "homeowner-clips/cleanout_cap__CC-1.mp4": {
+   "v": "d561b3ab88",
+   "bytes": 13971999,
+   "topic": "cleanout_cap",
+   "shot": "CC-1",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/cleanout_cap__CC-1_poster.jpg",
+   "poster_v": "261e75e54b",
+   "title": "A cracked cleanout cap",
+   "shows": "The sewer cleanout by the back stoop: its white cap has a crack across the top, a little grit and grass clippings at the rim, and the dirt round the pipe is darker and damp.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "back yard, the house sewer cleanout beside the back stoop",
+   "lighting": "overcast, cool, after rain",
+   "mood": "problem",
+   "camera_move": "slow eased push in from standing eye level down onto the cap",
+   "lens": "85 mm",
+   "has_people": false,
+   "scene_file": "_cards/cleanout_cap/homeowner_clips/work/house_copy.blend (+ work/pipes_copy.blend, scripts/cc_shots.py)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the cracked cap, damp ring on the soil"
+    ]
+   ],
+   "made_by": "Claude (cleanout cap session), render_queue GPU lane, Cycles 128 spp",
+   "notes": "The house's own cleanout (the one the backflow clips built: combination wye, 1/8 bend, straight up, screw plug about 10 cm over the grass). One hairline crack, not shattered.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "slow eased push in from standing eye level down onto the cap",
+   "file": "cleanout_cap__CC-1.mp4",
+   "lesson": "cleanout_cap"
+  },
+  "homeowner-clips/cleanout_cap__CC-3.mp4": {
+   "v": "ddba90a5ee",
+   "bytes": 16025280,
+   "topic": "cleanout_cap",
+   "shot": "CC-3",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/cleanout_cap__CC-3_poster.jpg",
+   "poster_v": "573b16d548",
+   "title": "A new cleanout cap, tight and level",
+   "shows": "The same cleanout with a new white cap threaded on tight and level, the soil round the pipe dry.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "back yard, the house sewer cleanout beside the back stoop",
+   "lighting": "warm afternoon sun",
+   "mood": "solved",
+   "camera_move": "slow eased push in from standing eye level down onto the cap (the same move as CC-1)",
+   "lens": "85 mm",
+   "has_people": false,
+   "scene_file": "_cards/cleanout_cap/homeowner_clips/work/house_copy.blend (+ work/pipes_copy.blend, scripts/cc_shots.py)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "new cap, dry soil"
+    ]
+   ],
+   "made_by": "Claude (cleanout cap session), render_queue GPU lane, Cycles 128 spp",
+   "notes": "Same framing and move as CC-1 (before and after).",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "slow eased push in from standing eye level down onto the cap (the same move as CC-1)",
+   "file": "cleanout_cap__CC-3.mp4",
+   "lesson": "cleanout_cap"
+  },
   "homeowner-clips/co_alarm__co1_night_hall.mp4": {
    "v": "e491ea0c15",
    "bytes": 4254420,
@@ -5387,6 +5594,131 @@
    "camera": "one slow eased push in on the alarm",
    "file": "co_alarm__co3_alarm_blinks.mp4",
    "lesson": "co_alarm"
+  },
+  "homeowner-clips/condensate_drain__cd1_pan_water.mp4": {
+   "v": "da2222b2f2",
+   "bytes": 2235601,
+   "topic": "condensate_drain",
+   "shot": "cd1_pan_water",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/condensate_drain__cd1_pan_water_poster.jpg",
+   "poster_v": "357edd582f",
+   "title": "A little water standing in the overflow pan",
+   "shows": "In the attic, the metal overflow pan under the air handler: a shallow puddle of water standing in it along the unit's side, the drain line crossing above.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "attic, at the air handler's overflow pan",
+   "lighting": "a warm work light, a little daylight from the gable",
+   "mood": "problem",
+   "camera_move": "one slow eased push in, looking down the pan beside the unit",
+   "lens": "24 mm",
+   "has_people": false,
+   "scene_file": "_cards/condensate_drain/homeowner_clips/scripts/cd_shots.py (on a copy of training_house.blend, house models placed as walk.js does)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01T10:53:12Z",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "water standing in the overflow pan"
+    ]
+   ],
+   "made_by": "Claude (condensate drain homeowner clips session), training house set",
+   "notes": "The attic air handler (Rheem RH2TY laid over, electric_attic) on its galvanised overflow pan (aux_pan). A puddle up to 4 mm deep at the pan's low south end, the floor darker where it is wet and a faint dried tide line at its edge; well away from the float switch, which has not tripped. No flood.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased push in, looking down the pan beside the unit",
+   "file": "condensate_drain__cd1_pan_water.mp4",
+   "lesson": "condensate_drain"
+  },
+  "homeowner-clips/condensate_drain__cd2_line_clogs.mp4": {
+   "v": "8dfb4e4c3f",
+   "bytes": 4951036,
+   "topic": "condensate_drain",
+   "shot": "cd2_line_clogs",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/condensate_drain__cd2_line_clogs_poster.jpg",
+   "poster_v": "56b66ef727",
+   "title": "Slime narrows the drain trap and water backs up",
+   "shows": "The drain line at the air handler cut open: dark slime lines the pipe and settles in the bottom of the trap, leaving a narrow way through; the view eases back to the open unit, where water rises in its drain pan.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "attic, at the air handler's drain line",
+   "lighting": "a warm work light and a small lamp at the line",
+   "mood": "neutral",
+   "camera_move": "one slow eased move: close on the cut open trap, then easing back and up to bring in the unit's drain pan",
+   "lens": "35 mm easing to 24 mm",
+   "has_people": false,
+   "scene_file": "_cards/condensate_drain/homeowner_clips/scripts/cd_shots.py (on a copy of training_house.blend, house models placed as walk.js does)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01T04:22:11Z",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     4,
+     "the drain line and its trap, cut open"
+    ],
+    [
+     4,
+     10,
+     "the clog: water backing up in the unit's drain pan"
+    ]
+   ],
+   "made_by": "Claude (condensate drain homeowner clips session), training house set",
+   "notes": "The house's own 3/4 PVC line (pipe_hvac_condensate_hp: out of the primary port, the trap, on toward the capped cleanout tee) cut open on its north half (shader cutaway). The slime and the standing water are half sections inside it. The coil door is off (a service view) so the unit's own primary drain pan shows; its water rises from the port's level by about 1.2 cm. Clean water, no sim.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow eased move: close on the cut open trap, then easing back and up to bring in the unit's drain pan",
+   "file": "condensate_drain__cd2_line_clogs.mp4",
+   "lesson": "condensate_drain"
+  },
+  "homeowner-clips/condensate_drain__cd3_line_clear.mp4": {
+   "v": "f514989273",
+   "bytes": 2867299,
+   "topic": "condensate_drain",
+   "shot": "cd3_line_clear",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/condensate_drain__cd3_line_clear_poster.jpg",
+   "poster_v": "315a34a7bc",
+   "title": "A clear drain line, the pans dry",
+   "shows": "The same drain line cut open, now clean: clear water stands in the trap and a thin trickle runs in from the unit, while its drain pan and the overflow pan stay dry.",
+   "roles": [
+    "result"
+   ],
+   "setting": "attic, at the air handler's drain line",
+   "lighting": "a warm work light and a small lamp at the line",
+   "mood": "solved",
+   "camera_move": "one slow eased move, the same as CD-2",
+   "lens": "35 mm easing to 24 mm",
+   "has_people": false,
+   "scene_file": "_cards/condensate_drain/homeowner_clips/scripts/cd_shots.py (on a copy of training_house.blend, house models placed as walk.js does)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01T04:22:11Z",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "the line clear, the trap flowing, the pans dry"
+    ]
+   ],
+   "made_by": "Claude (condensate drain homeowner clips session), training house set",
+   "notes": "Same cutaway and camera as CD-2. The trap's water is the house's own trap water body (trap_water_hvac_condensate_hp) shown as a half section.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased move, the same as CD-2",
+   "file": "condensate_drain__cd3_line_clear.mp4",
+   "lesson": "condensate_drain"
   },
   "homeowner-clips/dehumidifier__dh1_damp_window.mp4": {
    "v": "6686043298",
@@ -6815,6 +7147,131 @@
    "file": "low_refrigerant__lr3_lines_sweating.mp4",
    "lesson": "low_refrigerant"
   },
+  "homeowner-clips/mixing_valve__mv1_hot_shower_steam.mp4": {
+   "v": "5efb3b99be",
+   "bytes": 2760078,
+   "topic": "mixing_valve",
+   "shot": "mv1_hot_shower_steam",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/mixing_valve__mv1_hot_shower_steam_poster.jpg",
+   "poster_v": "bd5ea43a79",
+   "title": "Shower running too hot",
+   "shows": "The shower running with a light haze of steam rising at the head: the water is coming out hotter than it should.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "the master bath: the tub and shower with the bypass door slid open at the far end",
+   "lighting": "the bath's ceiling light and vanity light",
+   "mood": "problem",
+   "camera_move": "one slow lean in from the open end of the tub",
+   "lens": "26 mm",
+   "has_people": false,
+   "scene_file": "_cards/mixing_valve/homeowner_clips/scripts/mv_shots.py (work/mv_set.blend: a copy of training_house.blend with the published r100a4za models placed as walk.js places them, water_heater=attic_gas_tank, plumbing=cpvc, mixing_valve=yes)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "the spray, a faint steam haze drifting up off the head"
+    ]
+   ],
+   "made_by": "Blender local session, training house, mixing valve set",
+   "notes": "The house's own shower model and its clips (door_open, shower_on). Steam is a thin volume round the head and the top of the spray, animated noise in a soft mask, no sim; kept light (Jake: no exaggeration).",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow lean in from the open end of the tub",
+   "file": "mixing_valve__mv1_hot_shower_steam.mp4",
+   "lesson": "mixing_valve"
+  },
+  "homeowner-clips/mixing_valve__mv2_crusted_valve_cutaway.mp4": {
+   "v": "35f2a24589",
+   "bytes": 4608581,
+   "topic": "mixing_valve",
+   "shot": "mv2_crusted_valve_cutaway",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/mixing_valve__mv2_crusted_valve_cutaway_poster.jpg",
+   "poster_v": "25de2e25cd",
+   "title": "Inside a scaled up mixing valve",
+   "shows": "The mixing valve on top of the water heater, then cut open: mineral scale crusts the wax element, the shuttle and the spring, so the valve can no longer blend the hot and cold.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "the attic: the gas tank water heater on its platform with the push to connect mixing valve plumbed on top",
+   "lighting": "a warm bare bulb over the walkway, a little gable vent daylight",
+   "mood": "neutral",
+   "camera_move": "one slow push in from the section's open side",
+   "lens": "50 mm",
+   "has_people": false,
+   "scene_file": "_cards/mixing_valve/homeowner_clips/scripts/mv_shots.py (work/mv_set.blend: a copy of training_house.blend with the published r100a4za models placed as walk.js places them, water_heater=attic_gas_tank, plumbing=cpvc, mixing_valve=yes)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     4,
+     "the valve whole on top of the heater"
+    ],
+    [
+     4,
+     10,
+     "the valve cut open, the element and shuttle crusted with scale"
+    ]
+   ],
+   "made_by": "Blender local session, training house, mixing valve set",
+   "notes": "The house's own section_set for the valve (tmv_body_section with its also_hide list); the whole body fades out over half a second at 4 s. The scale is a thin patchy chalky film (0.6 mm) on the element, shuttle and return spring. The hot nipple carries the house's own female adapter (the live house misses it with the valve on: check views sent).",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow push in from the section's open side",
+   "file": "mixing_valve__mv2_crusted_valve_cutaway.mp4",
+   "lesson": "mixing_valve"
+  },
+  "homeowner-clips/mixing_valve__mv3_comfortable_shower.mp4": {
+   "v": "dd1edd2ee6",
+   "bytes": 2457020,
+   "topic": "mixing_valve",
+   "shot": "mv3_comfortable_shower",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/mixing_valve__mv3_comfortable_shower_poster.jpg",
+   "poster_v": "80eaee1f04",
+   "title": "Shower at a comfortable temperature",
+   "shows": "The same shower running at a comfortable temperature with a working mixing valve: a clear spray, no steam.",
+   "roles": [
+    "result"
+   ],
+   "setting": "the master bath: the tub and shower with the bypass door slid open at the far end",
+   "lighting": "the bath's ceiling light and vanity light",
+   "mood": "solved",
+   "camera_move": "one slow lean in from the open end of the tub",
+   "lens": "26 mm",
+   "has_people": false,
+   "scene_file": "_cards/mixing_valve/homeowner_clips/scripts/mv_shots.py (work/mv_set.blend: a copy of training_house.blend with the published r100a4za models placed as walk.js places them, water_heater=attic_gas_tank, plumbing=cpvc, mixing_valve=yes)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "the spray running clear, no steam"
+    ]
+   ],
+   "made_by": "Blender local session, training house, mixing valve set",
+   "notes": "Same shot as MV-1 without the steam. The brief's new valve is the MV-0 still; a valve and the shower cannot share one shot without a cut.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow lean in from the open end of the tub",
+   "file": "mixing_valve__mv3_comfortable_shower.mp4",
+   "lesson": "mixing_valve"
+  },
   "homeowner-clips/outdoor_coil__oc1_clippings_walkup.mp4": {
    "v": "242a96087d",
    "bytes": 14562031,
@@ -7192,6 +7649,135 @@
    "camera": "one slow drift down and in",
    "file": "sediment_trap__st3_grit_in_drip_leg.mp4",
    "lesson": "sediment_trap"
+  },
+  "homeowner-clips/septic_lids__SL-1.mp4": {
+   "v": "337a27fd95",
+   "bytes": 13980302,
+   "topic": "septic_lids",
+   "shot": "SL-1",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/septic_lids__SL-1_poster.jpg",
+   "poster_v": "0711235ddf",
+   "title": "A plain lawn over the septic tank",
+   "shows": "The back yard lawn where the septic tank is: nothing on the grass shows where the tank or its lids are.",
+   "roles": [
+    "problem",
+    "hook"
+   ],
+   "setting": "back yard lawn over the septic tank",
+   "lighting": "overcast, cool",
+   "mood": "problem",
+   "camera_move": "slow walk in toward the spot, eye level, looking down at the lawn",
+   "lens": "24 mm",
+   "has_people": false,
+   "scene_file": "_cards/septic_lids/homeowner_clips/work/lids_set.blend",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-11-30T13:49:38-06:00",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "plain lawn, nothing showing"
+    ]
+   ],
+   "made_by": "Claude (septic lids session), render_queue GPU lane, Cycles 128 spp",
+   "notes": "Same lawn and the same walk in as SL-3 (before and after). The house's tank, no risers: its two concrete lids lie on the tank top under 6 in of cover (the tank pack's own depth).",
+   "roles_rank": {
+    "problem": 1,
+    "hook": 2
+   },
+   "camera": "slow walk in toward the spot, eye level, looking down at the lawn",
+   "file": "septic_lids__SL-1.mp4",
+   "lesson": "septic_lids"
+  },
+  "homeowner-clips/septic_lids__SL-2.mp4": {
+   "v": "51bc534b29",
+   "bytes": 23457731,
+   "topic": "septic_lids",
+   "shot": "SL-2",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/septic_lids__SL-2_poster.jpg",
+   "poster_v": "1f1f63c49b",
+   "title": "The lids under the lawn, cut open",
+   "shows": "The lawn, then the ground cut open in front: the turf, the soil cover and the tank's concrete lid with its lift loop lying on the tank top, the tank below.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "back yard over the septic tank, then the ground cut away in front of the tank",
+   "lighting": "plain daylight, a soft fill into the cut",
+   "mood": "neutral",
+   "camera_move": "one slow eased move from eye level down and in to the inlet lid; the ground opens at 4 s",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/septic_lids/homeowner_clips/work/lids_set.blend",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-11-30T13:49:38-06:00",
+   "location": "tank",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     4.0,
+     "the lawn, nothing showing"
+    ],
+    [
+     4.0,
+     10.0,
+     "the cut: turf, cover soil, the concrete lid on the tank top"
+    ]
+   ],
+   "made_by": "Claude (septic lids session), render_queue GPU lane, Cycles 128 spp",
+   "notes": "The cover is the house tank's real depth: 6 in over the tank top, about 3.5 in over the lid (the brief said a foot; kept true to the house). Tank at a normal level.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow eased move from eye level down and in to the inlet lid; the ground opens at 4 s",
+   "file": "septic_lids__SL-2.mp4",
+   "lesson": "septic_lids"
+  },
+  "homeowner-clips/septic_lids__SL-3.mp4": {
+   "v": "e882c46fc2",
+   "bytes": 16418228,
+   "topic": "septic_lids",
+   "shot": "SL-3",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/septic_lids__SL-3_poster.jpg",
+   "poster_v": "b029c31d08",
+   "title": "Risers to grade, green lids in the lawn",
+   "shows": "The same lawn with the two round green riser lids at the grass over the tank's openings.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "back yard lawn over the septic tank",
+   "lighting": "warm sun",
+   "mood": "solved",
+   "camera_move": "slow walk in toward the lids, eye level, looking down at the lawn",
+   "lens": "24 mm",
+   "has_people": false,
+   "scene_file": "_cards/septic_lids/homeowner_clips/work/lids_set.blend",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-11-30T13:49:38-06:00",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "two green lids at the grass"
+    ]
+   ],
+   "made_by": "Claude (septic lids session), render_queue GPU lane, Cycles 128 spp",
+   "notes": "Tuf-Tite 24 in round risers and screw-down lids (Jake 2026-11-26, the septic pumping set). Same walk in as SL-1.",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "slow walk in toward the lids, eye level, looking down at the lawn",
+   "file": "septic_lids__SL-3.mp4",
+   "lesson": "septic_lids"
   },
   "homeowner-clips/septic_pump__SP-1.mp4": {
    "v": "9a83ed733f",
@@ -8158,6 +8744,135 @@
    "file": "toilet_flapper__tf3_new_flapper.mp4",
    "lesson": "toilet_flapper"
   },
+  "homeowner-clips/toilet_shutoff__ts1_old_stop_crust.mp4": {
+   "v": "eac3ac7f65",
+   "bytes": 4875679,
+   "topic": "toilet_shutoff",
+   "shot": "ts1_old_stop_crust",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/toilet_shutoff__ts1_old_stop_crust_poster.jpg",
+   "poster_v": "bca61efcf8",
+   "title": "An old shutoff valve crusted with lime",
+   "shows": "Low and close behind the toilet: an old multi turn angle stop on its copper stub at the wall, its chrome gone dull, a thin chalky white crust round the stem where it leaves the body and on the back of the round handle, the old supply line rising from its outlet nut.",
+   "roles": [
+    "problem",
+    "hook"
+   ],
+   "setting": "the hall bath, behind the toilet at the wall, where the water supply comes out",
+   "lighting": "warm room light from above and a soft low light from the side",
+   "mood": "problem",
+   "camera_move": "one slow eased push in from kneeling height toward the valve",
+   "lens": "60 mm",
+   "has_people": false,
+   "scene_file": "_cards/toilet_flapper/homeowner_clips/work/toilet_set.blend (copy of training_house_assembled.blend, opened read only; shots in _cards/toilet_shutoff/homeowner_clips/scripts/ts_shots.py)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the old stop with crust on its stem and handle"
+    ]
+   ],
+   "made_by": "Claude (toilet shutoff homeowner clips session)",
+   "notes": "The house's own angle_stop_multiturn and supply_line_old. The crust is a thin flat mineral film in the material only (the house's stop_crust sleeve and floor stain read chunky and stay hidden).",
+   "roles_rank": {
+    "problem": 1,
+    "hook": 2
+   },
+   "camera": "one slow eased push in from kneeling height toward the valve",
+   "file": "toilet_shutoff__ts1_old_stop_crust.mp4",
+   "lesson": "toilet_shutoff"
+  },
+  "homeowner-clips/toilet_shutoff__ts2_stop_cutaway_scale.mp4": {
+   "v": "6935d786a1",
+   "bytes": 6851459,
+   "topic": "toilet_shutoff",
+   "shot": "ts2_stop_cutaway_scale",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/toilet_shutoff__ts2_stop_cutaway_scale_poster.jpg",
+   "poster_v": "4ac267f09b",
+   "title": "Inside a stuck shutoff valve",
+   "shows": "The same old stop seen from the side, then a section slides through it along the stem: the copper stub from the wall, the brass body, the stem running in to a rubber washer on a seat, with a thin white scale on the stem and a ring of it where the washer meets the seat.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "the hall bath, the toilet's shutoff valve at the wall, cut away along its stem",
+   "lighting": "warm room light from above and a soft low light from the side",
+   "mood": "neutral",
+   "camera_move": "one slow eased push in from the side of the valve",
+   "lens": "75 mm",
+   "has_people": false,
+   "scene_file": "_cards/toilet_flapper/homeowner_clips/work/toilet_set.blend (copy of training_house_assembled.blend, opened read only; shots in _cards/toilet_shutoff/homeowner_clips/scripts/ts_shots.py)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     4.0,
+     "the old stop from the side, the crust on its stem"
+    ],
+    [
+     4.0,
+     10.0,
+     "the section opens along the stem (4.0 to 5.6 s) and holds: the stem, washer and seat with the scale that locks them"
+    ]
+   ],
+   "made_by": "Claude (toilet shutoff homeowner clips session)",
+   "notes": "The house model's stop is bored but has no stem inside it, no washer and no seat: those are modelled in the set copy only, as halves behind the section plane, and flagged to the coordinator. The section is a boolean on the house's own stop, stub, inlet nut, ferrule and outlet nut.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow eased push in from the side of the valve",
+   "file": "toilet_shutoff__ts2_stop_cutaway_scale.mp4",
+   "lesson": "toilet_shutoff"
+  },
+  "homeowner-clips/toilet_shutoff__ts3_new_quarter_turn.mp4": {
+   "v": "c86e9bd4d3",
+   "bytes": 4385724,
+   "topic": "toilet_shutoff",
+   "shot": "ts3_new_quarter_turn",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/toilet_shutoff__ts3_new_quarter_turn_poster.jpg",
+   "poster_v": "b85366852e",
+   "title": "A new quarter turn shutoff and braided line",
+   "shows": "Low and close behind the toilet: a new chrome quarter turn angle stop with its oval handle on the copper stub at the wall, and a braided stainless supply line rising from its outlet nut.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "the hall bath, behind the toilet at the wall, where the water supply comes out",
+   "lighting": "warm room light from above and a soft low light from the side",
+   "mood": "solved",
+   "camera_move": "one slow eased push in from kneeling height toward the valve",
+   "lens": "60 mm",
+   "has_people": false,
+   "scene_file": "_cards/toilet_flapper/homeowner_clips/work/toilet_set.blend (copy of training_house_assembled.blend, opened read only; shots in _cards/toilet_shutoff/homeowner_clips/scripts/ts_shots.py)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the new quarter turn stop and braided line"
+    ]
+   ],
+   "made_by": "Claude (toilet shutoff homeowner clips session)",
+   "notes": "The house's own angle_stop (quarter turn) and supply_line, as installed.",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "one slow eased push in from kneeling height toward the valve",
+   "file": "toilet_shutoff__ts3_new_quarter_turn.mp4",
+   "lesson": "toilet_shutoff"
+  },
   "homeowner-clips/uv_lamp__uv1_hall_intake.mp4": {
    "v": "4050d8d616",
    "bytes": 4607120,
@@ -8526,6 +9241,137 @@
    "camera": "slow eased push from the whole shut-off in to its ball valve, held close while it turns, then one glide down the line to the meter",
    "file": "water_leak__wl4_smart_shutoff.mp4",
    "lesson": "water_leak"
+  },
+  "homeowner-clips/wh_connections__wc1_weeping_connector.mp4": {
+   "v": "db6f64e34a",
+   "bytes": 2325595,
+   "topic": "wh_connections",
+   "shot": "wc1_weeping_connector",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/wh_connections__wc1_weeping_connector_poster.jpg",
+   "poster_v": "0e323995d9",
+   "title": "A weeping connection on top of the water heater",
+   "shows": "Close on the hot outlet on top of a gas water heater: a white and green mineral crust round the nipple under the brass fitting, old dried water marks on the top, and a single slow drip forming and running off.",
+   "roles": [
+    "problem",
+    "check"
+   ],
+   "setting": "the coat closet off the foyer: the top of a 50 gal atmospheric gas water heater, copper risers on dielectric nipples, the cold shutoff above, the B vent between them",
+   "lighting": "the closet's warm ceiling bulb, soft foyer light through the open door",
+   "mood": "problem",
+   "camera_move": "one slow push in and down to the hot outlet",
+   "lens": "50 mm",
+   "has_people": false,
+   "scene_file": "_cards/wh_connections/homeowner_clips/scripts/wc_shots.py (work/wc_set.blend: a copy of the heater age clips' set, itself a copy of training_house.blend with the coat closet gas water heater layout)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-30",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "the hot outlet: crust round the nipple, a slow drip"
+    ]
+   ],
+   "made_by": "Claude (water heater connections homeowner clips session), training house closet set",
+   "notes": "The house's own hot nipple, adapter and riser, aged in the materials plus a thin crust collar and one bead of water every 3 s; nothing sprays or runs. The cold side is out of frame.",
+   "roles_rank": {
+    "problem": 1,
+    "check": 2
+   },
+   "camera": "one slow push in and down to the hot outlet",
+   "file": "wh_connections__wc1_weeping_connector.mp4",
+   "lesson": "wh_connections"
+  },
+  "homeowner-clips/wh_connections__wc2_corroded_nipple.mp4": {
+   "v": "9c6ae4f81f",
+   "bytes": 4135928,
+   "topic": "wh_connections",
+   "shot": "wc2_corroded_nipple",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/wh_connections__wc2_corroded_nipple_poster.jpg",
+   "poster_v": "a44f2b9980",
+   "title": "Inside a corroded heater nipple",
+   "shows": "The weeping hot connection from outside, then its front half cut away: inside the steel nipple, rust and scale have built up on the wall and narrowed the waterway.",
+   "roles": [
+    "mechanism",
+    "problem"
+   ],
+   "setting": "the coat closet off the foyer: the top of a 50 gal atmospheric gas water heater, copper risers on dielectric nipples, the cold shutoff above, the B vent between them",
+   "lighting": "the closet's warm ceiling bulb, soft foyer light through the open door",
+   "mood": "neutral",
+   "camera_move": "one slow move down and in to the cut",
+   "lens": "50 mm",
+   "has_people": false,
+   "scene_file": "_cards/wh_connections/homeowner_clips/scripts/wc_shots.py (work/wc_set.blend: a copy of the heater age clips' set, itself a copy of training_house.blend with the coat closet gas water heater layout)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-30",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     4,
+     "the hot connection, outside"
+    ],
+    [
+     4,
+     10,
+     "the cut: corrosion narrowing the nipple's bore"
+    ]
+   ],
+   "made_by": "Claude (water heater connections homeowner clips session), training house closet set",
+   "notes": "A cutaway of the hot nipple, its brass adapter, the copper riser's end and the top cover and foam round them, opening from 2.6 to 4 s; the tank's head is not cut and the water is left out so the bore can be seen.",
+   "roles_rank": {
+    "mechanism": 1,
+    "problem": 2
+   },
+   "camera": "one slow move down and in to the cut",
+   "file": "wh_connections__wc2_corroded_nipple.mp4",
+   "lesson": "wh_connections"
+  },
+  "homeowner-clips/wh_connections__wc3_new_connectors.mp4": {
+   "v": "4f51e2fb8f",
+   "bytes": 2294679,
+   "topic": "wh_connections",
+   "shot": "wc3_new_connectors",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/wh_connections__wc3_new_connectors_poster.jpg",
+   "poster_v": "c00a54157b",
+   "title": "New water heater connections",
+   "shows": "The top of the same heater with new connections: bright copper and brass, clean nipples, a clean dry top, the cold shutoff in the line above.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "the coat closet off the foyer: the top of a 50 gal atmospheric gas water heater, copper risers on dielectric nipples, the cold shutoff above, the B vent between them",
+   "lighting": "the closet's warm ceiling bulb, soft foyer light through the open door",
+   "mood": "solved",
+   "camera_move": "one slow push in from the doorway",
+   "lens": "24 mm",
+   "has_people": false,
+   "scene_file": "_cards/wh_connections/homeowner_clips/scripts/wc_shots.py (work/wc_set.blend: a copy of the heater age clips' set, itself a copy of training_house.blend with the coat closet gas water heater layout)",
+   "approved_by": "Jake",
+   "approved_at": "2026-11-30",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "new connections, clean and dry, the shutoff in line"
+    ]
+   ],
+   "made_by": "Claude (water heater connections homeowner clips session), training house closet set",
+   "notes": "The house's own connections as a tech installs them: brass female adapters on the dielectric nipples, copper risers to the CPVC, the cold shutoff above the cold adapter.",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "one slow push in from the doorway",
+   "file": "wh_connections__wc3_new_connectors.mp4",
+   "lesson": "wh_connections"
   }
  },
  "challenge_art": {
