@@ -5419,6 +5419,51 @@
    "file": "cleanout_cap__CC-1.mp4",
    "lesson": "cleanout_cap"
   },
+  "homeowner-clips/cleanout_cap__CC-2.mp4": {
+   "v": "514f5db655",
+   "bytes": 11484148,
+   "topic": "cleanout_cap",
+   "shot": "CC-2",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/cleanout_cap__CC-2_poster.jpg",
+   "poster_v": "29a1e78924",
+   "title": "Inside a cracked cleanout cap",
+   "shows": "The cracked cap, then the riser top cut open: rain water seeps through the crack and the loose thread and drips down inside the pipe; the same gaps let sewer gas out.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "back yard, the house sewer cleanout, cut open through its centre",
+   "lighting": "overcast, cool, a soft fill into the cut",
+   "mood": "neutral",
+   "camera_move": "one slow eased move in and a little down; the cap and riser top dissolve into section from 3.5 to 4.5 s",
+   "lens": "85 mm",
+   "has_people": false,
+   "scene_file": "_cards/cleanout_cap/homeowner_clips/work/house_copy.blend (+ work/pipes_copy.blend, scripts/cc_shots.py)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     4.0,
+     "the cracked cap"
+    ],
+    [
+     4.0,
+     10.0,
+     "the section: four drops through the crack, a thin dirty run down the wall from the thread, a faint wisp out"
+    ]
+   ],
+   "made_by": "Claude (cleanout cap session), render_queue GPU lane, Cycles 128 spp",
+   "notes": "Water amounts kept small (four drops about 5 mm across in six seconds and one thin run down the wall), tinted by the dirt in the crack so they read on white PVC. Sewer gas itself is invisible; the wisp is kept faint on purpose.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow eased move in and a little down; the cap and riser top dissolve into section from 3.5 to 4.5 s",
+   "file": "cleanout_cap__CC-2.mp4",
+   "lesson": "cleanout_cap"
+  },
   "homeowner-clips/cleanout_cap__CC-3.mp4": {
    "v": "ddba90a5ee",
    "bytes": 16025280,
