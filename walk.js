@@ -15,6 +15,14 @@
   let PIPE_GROUPS = null, J_groups = null; const pipeParts = new Set();
   // round 109: smoke_test.json for the house that is up (SMOKE), and its fetch in flight (J_smoke); see the smoke test section
   let SMOKE = null, J_smoke = null;
+  // r100a4zc (Jake 2026-12-01, check mode): a check link from Comms puts the tech in front of one unit with a scenario's faults on it.
+  // The shell reads the scenario (scenarios/<id>.json) and hands walk.js what it needs before it runs, as window.__WALK_CHECK: the
+  // unit's placement (it stands in for the placements named in replaces) and house pipe nodes to hide (house_hide, regular expressions
+  // on node names: the gas tank layout's gas drop and flue when an electric tank stands on its stand). No __WALK_CHECK: none of the
+  // check lines below does anything.
+  const CHECK = window.__WALK_CHECK || null;
+  const CHECK_HIDE = ((CHECK && CHECK.house_hide) || []).map(s_ => new RegExp(s_));
+  function checkHides(o) { return CHECK_HIDE.length > 0 && CHECK_HIDE.some(r_ => r_.test(nodeName(o))); }
   const MODEL_DIRS = ['../models/', './little/', './'];
   const status = document.getElementById('status'), loadEl = document.getElementById('load'), labelEl = document.getElementById('label');
   const view = document.getElementById('view');
@@ -276,7 +284,7 @@
   // Flow columns carry their run's layout too, but they are off until something runs: the layout pass leaves them to
   // showFlows(), which lights only the ones that are running AND in this layout.
   function applyPipeConfig() {
-    for (const root of [pipes, house]) root.traverse(o => { if (o.userData && o.userData.config !== undefined && !/^flow_/.test(nodeName(o))) o.visible = inConfig(o.userData.config) && (groundOn || !o.isMesh || !isGround(o)); });
+    for (const root of [pipes, house]) root.traverse(o => { if (o.userData && o.userData.config !== undefined && !/^flow_/.test(nodeName(o))) o.visible = inConfig(o.userData.config) && (groundOn || !o.isMesh || !isGround(o)) && !checkHides(o); });
     if (typeof showFlows === 'function' && flows.length) showFlows();
   }
   // May this mesh be seen at all in this yard? Not if its placement hides it, not if it belongs to another layout, and a
@@ -285,6 +293,7 @@
   // 2026-09-13: "sometimes when you click around, things that have been made to go away show up").
   function showable(o) {     // round 32: this was allowed(o), shadowed by allowed(o, kind) below, so the ground never came back after elevation
     if (o.userData && o.userData.placeHidden) return false;
+    if (checkHides(o)) return false;     // r100a4zc: check mode
     if (o.userData && o.userData.config !== undefined && !inConfig(o.userData.config)) return false;
     return !/_section$/.test(nodeName(o));
   }
@@ -789,6 +798,8 @@
     // round 98 (speed lever 4): seven round trips become one; each await keeps its own fallback below
     const J_pl = jsonLater('./placements.json'), J_ex = jsonLater('./explode.json'), J_gr = jsonLater('./grab.json'), J_in = jsonLater('./interactions.json'), J_if = jsonLater('./info.json'), J_ch = jsonLater('./checklists.json'), J_pa = jsonLater('./parts.json');
     placements = await J_pl;
+    // r100a4zc: check mode's unit stands in for the placements it replaces (same socket, its own model), tagged check: true
+    if (CHECK && CHECK.placement) { const rep_ = CHECK.replaces || []; placements.placements = placements.placements.filter(p_ => !rep_.some(r_ => p_.model === r_.model && p_.socket === r_.socket)).concat([Object.assign({}, CHECK.placement, { check: true })]); }
     try { EXPLODE = await J_ex; } catch (e) { EXPLODE = {}; }
     try { GRAB = await J_gr; } catch (e) { GRAB = {}; }     // round 52: what the pliers can take hold of, and what has to be dead first
     try { INTER = await J_in; } catch (e) { console.warn('no interactions.json: only pipes cut'); INTER = { models: {} }; }
@@ -870,7 +881,7 @@
     return n;
   }
   // ---------------------------------------------------------------- controls
-  const keys = {}; let yaw = 0, pitch = 0, locked = false, fly = false; const EYE = 1.6; let eye = EYE;     // eye drops when you crouch (C) or when a roof or ceiling is in the way (attic eaves)
+  const keys = {}; let yaw = 0, pitch = 0, locked = false, fly = false; let EYE = 1.6; let eye = EYE;     // eye drops when you crouch (C) or when a roof or ceiling is in the way (attic eaves)
   const pos = new T.Vector3(0, EYE, -1.0);
   const KEYMAP = { ArrowUp: 'KeyW', ArrowDown: 'KeyS', ArrowLeft: 'KeyA', ArrowRight: 'KeyD' };
   document.addEventListener('keydown', e => { keys[KEYMAP[e.code] || e.code] = true; if (KEYMAP[e.code]) e.preventDefault();
@@ -2886,7 +2897,7 @@
     { const gs_ = inst && GRAB_STATE.get(inst); if (gs_ && gs_.off && gs_.off[nm]) return null; }     // a lead in your pliers is not on anything
     for (const B of BENCH) { if (!B.model.test(model)) continue;
       if (B.terms) { for (const [re, t] of B.terms) if (re.test(nm)) return { B, term: t, key: model + '|' + B.name, inst }; }
-      else if (B.part.test(nm) && (!B.hit || hitIn(o, at, B.hit))) return { B, term: null, key: model + '|' + B.name, inst }; }
+      else if (B.part.test(nm) && (!B.hit || hitIn(o, at, B.hit))) return { B, term: null, key: model + '|' + B.name, inst, nm }; }
     return null;
   }
   function benchRead(x, y) {
@@ -2896,6 +2907,10 @@
       const k = [x.term, y.term].sort().join('-'); what = B.name + ', ' + x.term + ' to ' + y.term;
       spec = fn === 'cap' ? (B.uf && B.uf[k]) : (fn === 'ua' ? null : (B.ohms && B.ohms[k]));
     } else spec = fn === 'cap' ? B.uf : (fn === 'ua' ? B.ua : B.ohms);
+    // r100a4zc: a check placement's meter list ({part: [reading, note]}) is what that part reads on ohms in this scenario (the
+    // Smiths' burned out lower element reads OL). Faults hang off BENCH, as round 75 said they should, not off a second table.
+    const ckPl_ = x.inst && x.inst.userData.pl && x.inst.userData.pl.check ? x.inst.userData.pl : null;
+    if (ckPl_ && !B.terms && ckPl_.meter && ckPl_.meter[x.nm] && (fn === 'ohms' || fn === 'cont')) spec = ckPl_.meter[x.nm];
     if (fn === 'cap' && spec && B.free) {
       const k2 = B.terms ? [x.term, y.term].sort().join('-') : '*', sets = B.free[k2] || B.free['*'] || [], gs = x.inst && GRAB_STATE.get(x.inst), off = (gs && gs.off) || {};
       if (sets.length && !sets.some(set => set.every(n_ => off[n_]))) return { text: 'OL', note: what + ': it is still wired in, so the motor winding is across it and the meter cannot charge it. Kill the power, short it, pull one of its leads with the pliers, then read it' };
@@ -2907,7 +2922,7 @@
       return { text: 'OL', note: what + ' has no reading on this range' };
     }
     const v = spec[0]; const txt = typeof v === 'number' ? (v >= 100 ? String(Math.round(v)) : (v < 10 && (fn === 'ohms' || fn === 'cont') ? v.toFixed(2) : v.toFixed(1))) : String(v);
-    return { text: txt, note: what + ': ' + spec[1] + (B.typ || typeof v !== 'number' ? '' : '. That is a good one') };
+    return { text: txt, note: what + ': ' + spec[1] + (B.typ || typeof v !== 'number' || ckPl_ ? '' : '. That is a good one') };     // r100a4zc: a check never says good or bad
   }
   function readOhms(a, b) {
     { const dz_ = duplexOhms(a, b); if (dz_) return dz_; }
@@ -4194,6 +4209,9 @@
     if (smoke) { const sm = smokeLeakTap(hits); if (sm !== undefined) { labelEl.textContent = sm; labelEl.style.display = 'block'; return; } }
     if (held && (tool === 'apart' || held.view)) { const m = putBack(); if (!hits.length) { labelEl.textContent = m; labelEl.style.display = m ? 'block' : 'none'; return; } }     // round 30: with a part in your hands, the next click puts it back first; round 39: a viewed part too
     if (!hits.length) { labelEl.style.display = 'none'; return; }
+    // r100a4zc: in check mode a tap on the unit being checked is the shell's (window.__checkTap: a part card, a panel off). It answers
+    // with the line to show ('' for none), or undefined for anything that is not its own, which goes on as before
+    if (CHECK && window.__checkTap && tool === 'look' && !(held && held.view)) { const ct_ = window.__checkTap(hits); if (ct_ !== undefined) { labelEl.textContent = ct_ || ''; labelEl.style.display = ct_ ? 'block' : 'none'; return; } }
     const o = hits[0].object; let dr = o; while (dr && !dr.userData.isDoor) dr = dr.parent;
     const say = t => { labelEl.textContent = t || ''; labelEl.style.display = t ? 'block' : 'none'; };
     if (!(elev && elev.orbit)) {
@@ -5795,7 +5813,7 @@
       const d = new T.Vector3(tx - cx, tz - cz, -(ty - cy)).normalize(); yaw = Math.atan2(-d.x, -d.z); pitch = Math.asin(Math.max(-1, Math.min(1, d.y))); },
     setFov, pumpSwitch, spraySwitch, runClips, lidOff, nodeName, reveal, elevCorridor, inElevation: () => !!elev, orbit: () => elev && elev.orbit, setTool, tool: () => tool, removePart, workPart, unitOf,
     // round 60 verification: the working view's own pieces, and where you are standing and looking
-    whatCanIDo, setEye, eyeWanted, eyeRange: [0.30, EYE], setTurn: v => { turnRate = Math.max(-4, Math.min(4, +v || 0)); }, setLookScale: v => { lookScale = Math.max(0.25, Math.min(4, +v || 1)); },
+    whatCanIDo, setEye, eyeWanted, eyeRange: [0.30, EYE], setStandEye: h => { EYE = Math.max(1.2, Math.min(1.9, +h || 1.6)); return EYE; }, meterOn: meterClick, meterDown, check: () => CHECK, setTurn: v => { turnRate = Math.max(-4, Math.min(4, +v || 0)); }, setLookScale: v => { lookScale = Math.max(0.25, Math.min(4, +v || 1)); },
     // round 109: the smoke test and the smells, for the House layout screen and for tests. state() is the tool as it stands; a fog
     // place reads [kind, metres from the cleanout, how strongly it is fogging 0 to 1, where (Blender axes)]
     smoke: { take: takeSmoke, down: smokeDown, next: smokeNext, go: smokeGo, act: smokeAct, hint: smokeHint, data: () => SMOKE,

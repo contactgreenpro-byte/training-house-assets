@@ -1,0 +1,797 @@
+{
+ "_about": "A simulated service visit for the training house check mode (r100a4zc). Opened by ?mode=check&scenario=<id>[&room=<room>] or a start object {mode:'check', scenario:'<id>', room}. Everything one visit needs is here; the page has no code for any one visit. rooms: the layout (set) and the unit's placement for each room the visit can be run in; room is the default. faults: what is shown, repainted or relabelled on the unit. moves: what the tech can do with their hands, each of a kind the page knows: aside (off, and set on the floor beside the unit), fold (a flap folded down over its bottom edge), drain (a hose into a bucket and the water that comes out), meter (the multimeter on ohms across a part; the reading is the placement's meter list). parts: what the tech is asked to judge. correct and pick are the answer key: the house never shows them.",
+ "id": "smith-hot-water",
+ "title": "The Smiths: hot water that comes and goes",
+ "brief": "Slab house on city water. The 50 gallon electric water heater in the garage runs out of hot water fast. Power is off at the panel.",
+ "unit": {
+  "pack": "electric_tank_water_heater",
+  "model": "electric_tank_water_heater_closet.glb",
+  "name": "Electric water heater, 50 gallon"
+ },
+ "room": "garage",
+ "rooms": {
+  "garage": {
+   "socket": "sock_wh_garage",
+   "set": {
+    "foundation": "slab",
+    "plumbing": "copper",
+    "water": "city_filter",
+    "sewer": "city_gravity",
+    "hvac": "heatpump_attic",
+    "scale_inhibitor": "no",
+    "expansion_tank": "no",
+    "mixing_valve": "no",
+    "recirc_pump": "no",
+    "recirc_return": "no",
+    "leak_sensor": "no",
+    "softener": "no",
+    "fault": "none",
+    "water_heater": "garage_gas_tank"
+   },
+   "placement": {
+    "socket": "sock_wh_garage",
+    "file": "floor1",
+    "pack": "electric_tank_water_heater",
+    "model": "electric_tank_water_heater_closet.glb",
+    "yaw": 180,
+    "offset": [
+     0,
+     -0.36,
+     0
+    ],
+    "config": "water_heater=garage_gas_tank&foundation=slab",
+    "hide": [
+     "exp_tank_air_valve",
+     "exp_tank_label",
+     "exp_tank_piping",
+     "exp_tank_shell_front",
+     "exp_tank_shell_rear",
+     "exp_tank_strap",
+     "thermal_expansion_tank",
+     "scale_inhibitor",
+     "anode_rod_link",
+     "scale_inhibitor_rig",
+     "scale_inhibitor_loop",
+     "exp_tank_diaphragm",
+     "exp_tank_water_chamber",
+     "exp_tank_air_chamber"
+    ],
+    "states": [
+     "anode_rod_pitted",
+     "anode_rod_bare",
+     "exp_tank_waterlogged",
+     "element_buried",
+     "cartridge_spent",
+     "element_scaled"
+    ],
+    "section_set": {
+     "pairs": {
+      "outer_jacket": "outer_jacket_section",
+      "insulation": "insulation_section",
+      "inner_tank": "inner_tank_section",
+      "water_volume": "water_volume_section",
+      "exp_tank_shell_front": "exp_tank_shell_front_section",
+      "top_cover": "top_cover_section",
+      "bottom_base": "bottom_base_section",
+      "jbox_plate": "jbox_plate_section",
+      "jbox_connector": "jbox_connector_section"
+     },
+     "also_hide": [
+      "data_plate",
+      "upper_access_panel",
+      "lower_access_panel",
+      "upper_insulation_pad",
+      "lower_insulation_pad"
+     ]
+    },
+    "meter": {
+     "upper_heating_element": [
+      12.8,
+      "across its two screws, power off"
+     ],
+     "lower_heating_element": [
+      "OL",
+      "across its two screws, power off"
+     ]
+    },
+    "note": "r100a4zc check mode only (scenario smith-hot-water; Jake 2026-12-01: on the garage floor in its pan, no stand, no bollard, as the approved renders): the closet electric tank at the garage gas tank's plan spot (0.36 m off the north wall) on the slab. Its cold and hot lines are the gas closet model's (same builder) and stop 0.457 m short of the layout's house copper, built for the gas tank on its stand: the room's runs close that with straight copper and a coupling at each joint. The gas drop, the flue, the stand, the bollard and the stand height pan drain are hidden by house_hide; the pan drain is redrawn at floor height."
+   },
+   "replaces": [
+    {
+     "model": "gas_tank_water_heater_closet.glb",
+     "socket": "sock_wh_garage"
+    }
+   ],
+   "house_hide": [
+    "^pipe_gas_drop_wh_garage_tank",
+    "^fit_elbow_pipe_gas_drop_wh_garage_tank",
+    "^firestop_pipe_gas_drop_wh_garage_tank",
+    "^vent_gas_wh_flue_garage",
+    "^stand_wh_garage_gas",
+    "^bollard_wh_garage_gas",
+    "^pipe_dwv_pan_drain_wh_garage_tank"
+   ],
+   "house_plugs": [
+    {
+     "at": "fit_tee_pipe_gas_drop_wh_garage_tank",
+     "toward": "pipe_gas_drop_wh_garage_tank",
+     "why": "the attic gas main keeps its tee for the garage drop; with the drop hidden its outlet is plugged"
+    }
+   ],
+   "whip": {
+    "from": "jbox_connector",
+    "out": [
+     1,
+     0,
+     0
+    ],
+    "note": "its 30 A circuit: an armored whip out of the junction box connector up to a box on the garage ceiling"
+   },
+   "start_angle": 0,
+   "escutcheons": [
+    {
+     "at": [
+      -0.5097,
+      2.579,
+      -0.408
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "r": 0.03,
+     "why": "the house hot line goes into the north wall here (its elbow turns down inside the wall)"
+    },
+    {
+     "at": [
+      0.5053,
+      2.6795,
+      -0.408
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "r": 0.03,
+     "why": "the house cold line goes into the north wall here"
+    }
+   ],
+   "runs": [
+    {
+     "name": "cold_extension",
+     "why": "3/4 in copper from the tank's cold line up to the house copper (the layout's adapter), cold on the right seen from the front",
+     "pts": [
+      [
+       0.1,
+       2.03,
+       0.0
+      ],
+      [
+       0.1,
+       2.525,
+       0.0
+      ]
+     ],
+     "r": 0.015,
+     "color": "#9a5f3e",
+     "joints": [
+      {
+       "at": [
+        0.1,
+        2.05,
+        0.0
+       ],
+       "kind": "coupling"
+      }
+     ]
+    },
+    {
+     "name": "hot_extension",
+     "why": "3/4 in copper from the tank's hot line up to the house copper",
+     "pts": [
+      [
+       -0.1,
+       2.021,
+       0.0
+      ],
+      [
+       -0.1,
+       2.525,
+       0.0
+      ]
+     ],
+     "r": 0.015,
+     "color": "#9a5f3e",
+     "joints": [
+      {
+       "at": [
+        -0.1,
+        2.041,
+        0.0
+       ],
+       "kind": "coupling"
+      }
+     ]
+    },
+    {
+     "name": "pan_drain",
+     "why": "the pan's drain at floor height: out of the pan's outlet, along the north wall's foot and out through it, ending over grade outside",
+     "pts": [
+      [
+       0.355,
+       0.025,
+       0.0
+      ],
+      [
+       0.42,
+       0.025,
+       0.0
+      ],
+      [
+       0.42,
+       0.025,
+       -0.63
+      ]
+     ],
+     "r": 0.017,
+     "color": "#e9e9e6",
+     "roughness": 0.6,
+     "metalness": 0.0,
+     "joints": [
+      {
+       "at": [
+        0.37,
+        0.025,
+        0.0
+       ],
+       "kind": "adapter",
+       "length": 0.03
+      }
+     ]
+    }
+   ]
+  },
+  "closet": {
+   "socket": "sock_wh_closet_coat",
+   "set": {
+    "foundation": "slab",
+    "plumbing": "copper",
+    "water": "city_filter",
+    "sewer": "city_gravity",
+    "hvac": "heatpump_attic",
+    "scale_inhibitor": "no",
+    "expansion_tank": "no",
+    "mixing_valve": "no",
+    "recirc_pump": "no",
+    "recirc_return": "no",
+    "leak_sensor": "no",
+    "softener": "no",
+    "fault": "none",
+    "water_heater": "closet_electric_tank"
+   },
+   "placement": {
+    "socket": "sock_wh_closet_coat",
+    "file": "floor1",
+    "pack": "electric_tank_water_heater",
+    "model": "electric_tank_water_heater_closet.glb",
+    "yaw": 180,
+    "hide": [
+     "exp_tank_air_valve",
+     "exp_tank_label",
+     "exp_tank_piping",
+     "exp_tank_shell_front",
+     "exp_tank_shell_rear",
+     "exp_tank_strap",
+     "thermal_expansion_tank",
+     "scale_inhibitor",
+     "anode_rod_link",
+     "scale_inhibitor_rig",
+     "scale_inhibitor_loop",
+     "exp_tank_diaphragm",
+     "exp_tank_water_chamber",
+     "exp_tank_air_chamber"
+    ],
+    "config": "water_heater=closet_electric_tank",
+    "alternate": true,
+    "note": "r100a4zc check mode, the fallback room: the layout's own closet electric tank, with the scenario's meter readings",
+    "addon": {
+     "expansion_tank": {
+      "show": [
+       "thermal_expansion_tank",
+       "exp_tank_shell_front",
+       "exp_tank_shell_rear",
+       "exp_tank_piping",
+       "exp_tank_strap",
+       "exp_tank_air_valve",
+       "exp_tank_label"
+      ],
+      "hide": []
+     },
+     "scale_inhibitor": {
+      "show": [
+       "scale_inhibitor_rig",
+       "scale_inhibitor",
+       "scale_inhibitor_loop"
+      ],
+      "hide": [
+       "cold_supply_line"
+      ]
+     }
+    },
+    "states": [
+     "anode_rod_pitted",
+     "anode_rod_bare",
+     "exp_tank_waterlogged",
+     "element_buried",
+     "cartridge_spent",
+     "element_scaled"
+    ],
+    "section_set": {
+     "pairs": {
+      "outer_jacket": "outer_jacket_section",
+      "insulation": "insulation_section",
+      "inner_tank": "inner_tank_section",
+      "water_volume": "water_volume_section",
+      "exp_tank_shell_front": "exp_tank_shell_front_section",
+      "top_cover": "top_cover_section",
+      "bottom_base": "bottom_base_section",
+      "jbox_plate": "jbox_plate_section",
+      "jbox_connector": "jbox_connector_section"
+     },
+     "also_hide": [
+      "data_plate",
+      "upper_access_panel",
+      "lower_access_panel",
+      "upper_insulation_pad",
+      "lower_insulation_pad"
+     ]
+    },
+    "meter": {
+     "upper_heating_element": [
+      12.8,
+      "across its two screws, power off"
+     ],
+     "lower_heating_element": [
+      "OL",
+      "across its two screws, power off"
+     ]
+    }
+   },
+   "replaces": [
+    {
+     "model": "electric_tank_water_heater_closet.glb",
+     "socket": "sock_wh_closet_coat"
+    }
+   ],
+   "brief": "Slab house on city water. The 50 gallon electric water heater in the hall closet runs out of hot water fast. Power is off at the panel."
+  }
+ },
+ "faults": {
+  "show": [
+   "sediment",
+   "element_scaled"
+  ],
+  "tint": [
+   {
+    "nodes": [
+     "cold_water_inlet",
+     "hot_water_outlet"
+    ],
+    "color": "#6f8a6a",
+    "roughness": 0.95,
+    "metalness": 0.15,
+    "why": "corrosion on the cold and hot fittings"
+   }
+  ],
+  "crust": [
+   {
+    "nodes": [
+     "cold_water_inlet",
+     "hot_water_outlet"
+    ],
+    "why": "white and green crust where the fittings come out of the top"
+   }
+  ],
+  "label": [
+   {
+    "node": "data_plate",
+    "why": "an invented plate with no maker on it, worded as the renders have it",
+    "lines": [
+     "ELECTRIC WATER HEATER",
+     "MODEL NO.   E50-245-2D",
+     "SERIAL NO.  1309C014526",
+     "MFD.  SEPTEMBER 2013",
+     "CAPACITY   50 U.S. GAL  (189 L)",
+     "240 VOLTS   1 PHASE   60 HZ",
+     "UPPER ELEMENT   4500 WATTS",
+     "LOWER ELEMENT   4500 WATTS",
+     "NON-SIMULTANEOUS OPERATION",
+     "MAX. WORKING PRESSURE   150 PSI",
+     "TEST PRESSURE   300 PSI",
+     "FOR USE ONLY WITH COPPER CONDUCTORS. SEE WIRING DIAGRAM ON JUNCTION BOX."
+    ]
+   }
+  ]
+ },
+ "moves": [
+  {
+   "id": "upper_panel",
+   "kind": "aside",
+   "nodes": [
+    "upper_access_panel"
+   ],
+   "label": "Upper panel off",
+   "undo": "Upper panel on",
+   "tap": true
+  },
+  {
+   "id": "lower_panel",
+   "kind": "aside",
+   "nodes": [
+    "lower_access_panel"
+   ],
+   "label": "Lower panel off",
+   "undo": "Lower panel on",
+   "tap": true
+  },
+  {
+   "id": "upper_pad",
+   "kind": "fold",
+   "nodes": [
+    "upper_insulation_pad"
+   ],
+   "needs": [
+    "upper_panel"
+   ],
+   "label": "Fold the upper pad down",
+   "undo": "Upper pad back",
+   "tap": true
+  },
+  {
+   "id": "lower_pad",
+   "kind": "fold",
+   "nodes": [
+    "lower_insulation_pad"
+   ],
+   "needs": [
+    "lower_panel"
+   ],
+   "label": "Fold the lower pad down",
+   "undo": "Lower pad back",
+   "tap": true
+  },
+  {
+   "id": "jbox",
+   "kind": "aside",
+   "nodes": [
+    "jbox_plate"
+   ],
+   "label": "Junction box cover off",
+   "undo": "Junction box cover on",
+   "tap": true
+  },
+  {
+   "id": "drain",
+   "kind": "drain",
+   "nodes": [
+    "drain_valve"
+   ],
+   "label": "Drain some into a bucket",
+   "undo": "Shut the drain",
+   "water": {
+    "color": "#b8ad93",
+    "opacity": 0.92,
+    "flecks": "#f1ebdb",
+    "dark": "#80715a"
+   }
+  },
+  {
+   "id": "meter_upper",
+   "kind": "meter",
+   "part": "upper_heating_element",
+   "needs": [
+    "upper_panel",
+    "upper_pad"
+   ],
+   "label": "Meter the upper element",
+   "undo": "Put the meter down"
+  },
+  {
+   "id": "meter_lower",
+   "kind": "meter",
+   "part": "lower_heating_element",
+   "needs": [
+    "lower_panel",
+    "lower_pad"
+   ],
+   "label": "Meter the lower element",
+   "undo": "Put the meter down"
+  }
+ ],
+ "parts": [
+  {
+   "id": "data_plate",
+   "name": "Data plate",
+   "nodes": [
+    "data_plate"
+   ],
+   "look": "Read it: size, volts, element watts and the year it was made.",
+   "correct": "ok",
+   "choices": [
+    {
+     "id": "unreadable",
+     "label": "Plate is missing or cannot be read"
+    },
+    {
+     "id": "wrong_elements",
+     "label": "Elements do not match the plate"
+    }
+   ]
+  },
+  {
+   "id": "fittings",
+   "name": "Cold and hot fittings on top",
+   "nodes": [
+    "cold_water_inlet",
+    "hot_water_outlet"
+   ],
+   "zones": [
+    {
+     "node": "cold_supply_line",
+     "below": 1.56
+    },
+    {
+     "node": "hot_supply_line",
+     "below": 1.56
+    }
+   ],
+   "look": "Look where the cold and hot lines meet the tank.",
+   "correct": "fault",
+   "pick": "corrosion",
+   "choices": [
+    {
+     "id": "corrosion",
+     "label": "Corrosion on the fittings"
+    },
+    {
+     "id": "swapped",
+     "label": "Hot and cold piped backwards"
+    },
+    {
+     "id": "wrong_size",
+     "label": "Fittings are the wrong size"
+    }
+   ]
+  },
+  {
+   "id": "cold_line",
+   "name": "Cold line in",
+   "nodes": [
+    "cold_supply_line"
+   ],
+   "house_nodes": [
+    "^pipe_supply_cold_wh_garage_tank",
+    "^fit_.*pipe_supply_cold_wh_garage_tank"
+   ],
+   "look": "Follow the cold line from the ceiling down to the tank. What should be on it?",
+   "correct": "fault",
+   "pick": "no_expansion_tank",
+   "choices": [
+    {
+     "id": "no_expansion_tank",
+     "label": "No thermal expansion tank"
+    },
+    {
+     "id": "plastic",
+     "label": "Plastic pipe right at the heater"
+    },
+    {
+     "id": "unsupported",
+     "label": "Line is not supported"
+    }
+   ]
+  },
+  {
+   "id": "tp_valve",
+   "name": "Relief valve and its pipe",
+   "nodes": [
+    "tp_relief_valve",
+    "tp_discharge_connection"
+   ],
+   "look": "Check the T and P valve and follow its pipe to where it ends.",
+   "correct": "ok",
+   "choices": [
+    {
+     "id": "no_pipe",
+     "label": "Discharge pipe missing"
+    },
+    {
+     "id": "capped",
+     "label": "Pipe is capped or runs uphill"
+    },
+    {
+     "id": "wrong_valve",
+     "label": "Wrong valve for this heater"
+    }
+   ]
+  },
+  {
+   "id": "upper_element",
+   "name": "Upper element",
+   "nodes": [
+    "upper_heating_element",
+    "upper_element_gasket"
+   ],
+   "look": "Panel off, pad down, then meter it across its two screws.",
+   "correct": "ok",
+   "moves": [
+    "upper_panel",
+    "upper_pad",
+    "meter_upper"
+   ],
+   "choices": [
+    {
+     "id": "open",
+     "label": "Burned out: reads open"
+    },
+    {
+     "id": "grounded",
+     "label": "Shorted to the tank"
+    },
+    {
+     "id": "leaking",
+     "label": "Leaking at the gasket"
+    }
+   ]
+  },
+  {
+   "id": "upper_thermostat",
+   "name": "Upper thermostat",
+   "nodes": [
+    "upper_thermostat",
+    "upper_stat_t1",
+    "upper_stat_t2",
+    "upper_stat_t4",
+    "upper_stat_cover",
+    "high_limit_control",
+    "upper_stat_bracket"
+   ],
+   "look": "Look over the thermostat and its wires. Anything burned or loose?",
+   "correct": "ok",
+   "moves": [
+    "upper_panel",
+    "upper_pad"
+   ],
+   "choices": [
+    {
+     "id": "burned",
+     "label": "Burned or melted terminals"
+    },
+    {
+     "id": "loose",
+     "label": "Loose wire"
+    },
+    {
+     "id": "tripped",
+     "label": "High limit tripped"
+    }
+   ]
+  },
+  {
+   "id": "lower_element",
+   "name": "Lower element",
+   "nodes": [
+    "lower_heating_element",
+    "lower_element_gasket"
+   ],
+   "look": "Panel off, pad down, then meter it across its two screws.",
+   "correct": "fault",
+   "pick": "open",
+   "moves": [
+    "lower_panel",
+    "lower_pad",
+    "meter_lower"
+   ],
+   "choices": [
+    {
+     "id": "open",
+     "label": "Burned out: reads open"
+    },
+    {
+     "id": "grounded",
+     "label": "Shorted to the tank"
+    },
+    {
+     "id": "leaking",
+     "label": "Leaking at the gasket"
+    }
+   ]
+  },
+  {
+   "id": "lower_thermostat",
+   "name": "Lower thermostat",
+   "nodes": [
+    "lower_thermostat",
+    "lower_stat_t1",
+    "lower_stat_t2",
+    "lower_stat_cover",
+    "lower_stat_bracket"
+   ],
+   "look": "Look over the thermostat and its wires. Anything burned or loose?",
+   "correct": "ok",
+   "moves": [
+    "lower_panel",
+    "lower_pad"
+   ],
+   "choices": [
+    {
+     "id": "burned",
+     "label": "Burned or melted terminals"
+    },
+    {
+     "id": "loose",
+     "label": "Loose wire"
+    },
+    {
+     "id": "stuck",
+     "label": "Stuck closed"
+    }
+   ]
+  },
+  {
+   "id": "drain",
+   "name": "Drain valve",
+   "nodes": [
+    "drain_valve"
+   ],
+   "look": "Drain a little into a bucket and look at what comes out.",
+   "correct": "fault",
+   "pick": "sediment",
+   "moves": [
+    "drain"
+   ],
+   "choices": [
+    {
+     "id": "sediment",
+     "label": "Heavy sediment in the tank"
+    },
+    {
+     "id": "rusty",
+     "label": "Rusty water: tank rusting through"
+    },
+    {
+     "id": "valve_leak",
+     "label": "Valve leaks at the stem"
+    }
+   ]
+  },
+  {
+   "id": "drain_pan",
+   "name": "Drain pan",
+   "nodes": [
+    "drain_pan"
+   ],
+   "house_nodes": [
+    "^pipe_dwv_pan_drain_wh_garage_tank"
+   ],
+   "look": "Look in the pan: any water or rust, and where its drain goes.",
+   "correct": "ok",
+   "choices": [
+    {
+     "id": "water",
+     "label": "Water standing in the pan"
+    },
+    {
+     "id": "no_drain",
+     "label": "Pan has no drain"
+    },
+    {
+     "id": "cracked",
+     "label": "Pan is cracked"
+    }
+   ]
+  }
+ ]
+}

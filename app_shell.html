@@ -179,6 +179,61 @@
   body.showmode #setup .build { margin-top: 48px; }
   body.showmode #toolbox, body.showmode #toolboxmenu, body.showmode #fly,
   body.showmode [data-tab="keys"], body.showmode [data-tab="layout"], body.showmode [data-tab="addons"] { display: none !important; }
+  /* r100a4zc check mode (Jake 2026-12-01): a service visit's check, in front of the unit. Show mode's hiding, plus the menu, the walk
+     page's own part panel and the eye slider (the Kneel button does that job here). Held upright on a phone it stays upright: the
+     check is built for a thumb. The stick and the meter's buttons step up over the bar. */
+  body.checkmode #hud, body.checkmode #info, body.checkmode #eyebar, body.checkmode #rotate { display: none !important; }
+  body.checkmode #stick { bottom: 150px; }
+  body.checkmode #meterkeys, body.checkmode #smokekeys { bottom: 150px !important; }
+  body.checkmode #label { bottom: 150px !important; }
+  #ckbar { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 45; display: flex; flex-direction: column; gap: 8px;
+           width: min(560px, calc(100vw - 24px)); }
+  #ckbar .ckr { display: flex; gap: 8px; }
+  #ckbar button, #ckcard button, #cksheet button { font: 600 15px/1.15 var(--font); color: var(--text); background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+           border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); cursor: pointer; touch-action: manipulation; }
+  #ckbar button { flex: 1 1 0; min-width: 0; height: 56px; padding: 0 6px; }
+  #ckbar button:active, #ckcard button:active, #cksheet button:active { background: var(--glass-strong); border-color: var(--line-hi); }
+  #ckbar button.on { background: var(--hp-amber); color: var(--hp-ink); border-color: transparent; }
+  #ckbar #ckdone { flex: 0 0 34%; background: var(--hp-amber); color: var(--hp-ink); border-color: transparent; }
+  #cktop { position: fixed; left: 12px; top: 12px; z-index: 45; max-width: calc(100vw - 140px); padding: 9px 14px; border-radius: 12px; background: var(--glass);
+           -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); color: var(--text); font: 13px/1.3 var(--font); }
+  #cktop b { display: block; font-weight: 700; font-size: 14px; } #cktop span { color: var(--text-2); }
+  #ckline { position: fixed; left: 50%; transform: translateX(-50%); bottom: 150px; z-index: 44; display: none; max-width: min(520px, calc(100vw - 24px)); padding: 9px 14px;
+            border-radius: 12px; background: var(--glass-strong); border: 1px solid var(--line); color: var(--text); font: 14px/1.35 var(--font); text-align: center; }
+  body.metering #ckline { display: none !important; }
+  #ckcard, #cksheet { position: fixed; z-index: 46; display: none; right: 12px; top: 12px; width: min(360px, calc(100vw - 24px)); max-height: calc(100vh - 170px); overflow: auto;
+            padding: 14px; border-radius: 16px; background: var(--glass-strong); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line-hi);
+            box-shadow: var(--shadow); color: var(--text); font: 14px/1.4 var(--font); box-sizing: border-box; }
+  #cksheet { z-index: 47; }
+  .ckhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .ckhead b { font-size: 17px; }
+  #ckcard .ckx, #cksheet .ckx { height: 40px; padding: 0 14px; font-size: 13px; box-shadow: none; }
+  .cklook { margin: 8px 0 12px; color: var(--text-2); }
+  .cksaved { margin: 0 0 10px; color: var(--hp-amber); font-weight: 600; }
+  .ckq { margin: 4px 0 8px; font-weight: 700; }
+  .ckrow { display: flex; gap: 8px; } .ckcol { display: flex; flex-direction: column; gap: 8px; }
+  .ckmoves, .ckgrid { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .ckgrid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 12px; }
+  #ckcard .ckbig, #cksheet .ckbig { flex: 1 1 0; min-height: 56px; padding: 8px 10px; }
+  #ckcard .ckok, #cksheet .ckok { background: var(--hp-amber); color: var(--hp-ink); border-color: transparent; }
+  #ckcard .ckpick { text-align: left; padding: 10px 14px; }
+  #ckcard .cklink { background: none; border: 0; box-shadow: none; color: var(--text-2); height: 40px; }
+  #ckcard .ckmove, #cksheet .ckmove { min-height: 48px; padding: 6px 12px; font-size: 14px; }
+  #ckcard .ckmove.on, #cksheet .ckmove.on { border-color: var(--hp-amber); color: var(--hp-amber); }
+  /* held upright: the card and the lists come up from the bottom, over the bar's top edge, so the unit stays in sight above them */
+  @media (max-width: 600px) and (orientation: portrait) {
+    #ckcard, #cksheet { top: auto; bottom: 146px; left: 12px; right: 12px; width: auto; max-height: calc(100vh - 290px); }
+    #cktop { max-width: calc(100vw - 24px); }
+  }
+  /* a phone on its side has no height to spare: one row of buttons, and the card down the right */
+  @media (max-height: 480px) {
+    #ckbar { flex-direction: row; width: min(760px, calc(100vw - 110px)); left: auto; right: 12px; transform: none; }
+    #ckbar .ckr:first-child { flex: 5 1 0; } #ckbar .ckr:last-child { flex: 2 1 0; }
+    #ckbar button { height: 48px; font-size: 13.5px; }
+    body.checkmode #stick { bottom: 12px; }
+    body.checkmode #meterkeys, body.checkmode #label, #ckline { bottom: 72px !important; }
+    #ckcard, #cksheet { max-height: calc(100vh - 84px); top: 8px; }
+  }
   /* Round 60: the eye height slider. Top is standing, bottom is crawling. 2026-10-05: in a glass capsule with Stand and Crawl
      inside it; on a computer it sits alone in the middle of the left edge, on a phone held sideways under the menu button
      (10 to 56) and over the walk slider (top at 100vh - 132) */
@@ -386,7 +441,7 @@
   // Which build is this phone running? Jake saw the stick on the right a day after the left hand version was published: a
   // tab left open keeps the old page, and nothing on screen said so. SHELL is bumped by hand with every change to this file;
   // the house version is read off the uploaded index.html's own walk.js tag.
-  var SHELL = '109a';
+  var SHELL = '109b';     // r100a4zc: check mode
   function showVersion(html) {
     var m = /<script src="walk\.js\?(r\w+)"/.exec(html || '');     // the tag itself: the page's comments mention walk.js?rNN too
     $('ver').textContent = 'app ' + SHELL + ' · house ' + (m ? m[1] : 'unknown') + ' · ' + (window.__HOUSE_SOURCE || 'files from the Assets page');
@@ -461,12 +516,28 @@
     }
     // build in the last layout this person entered, or the app's default house
     var last = remembered();
-    window.__WALK_START = Object.assign({}, APP_DEFAULTS, (last && last.set) || {}, (SHOW && SHOW.set) || {});
-    text(map['index.html'])
-      .then(function (html) { mountPage(html); return text(map['walk.js']); })
-      .then(function (code) { var x = expose(code); canSet = x.ok; return runScript(x.code); })
-      .then(function () { buildChoices(); watch(); })
-      .catch(function (e) { say('Could not start the house: ' + e.message, true); });
+    var boot = function () {
+      // r100a4zc: a check visit builds its own room's layout, and nothing the person picked before
+      window.__WALK_START = CHECK ? Object.assign({}, APP_DEFAULTS, CHECK.R.set || {}) : Object.assign({}, APP_DEFAULTS, (last && last.set) || {}, (SHOW && SHOW.set) || {});
+      text(map['index.html'])
+        .then(function (html) { mountPage(html); return text(map['walk.js']); })
+        .then(function (code) { var x = expose(code); canSet = x.ok; return runScript(x.code); })
+        .then(function () { buildChoices(); watch(); })
+        .catch(function (e) { say('Could not start the house: ' + e.message, true); });
+    };
+    // r100a4zc: check mode (see checkRequest below). No check asked for: exactly the start up there always was
+    var req = SHOW ? null : checkRequest(show);
+    if (!req) return boot();
+    document.body.classList.add('showmode', 'checkmode');
+    say('Getting the visit ready...');
+    loadScenario(map, req).then(function (sc) {
+      var room = req.room && sc.rooms && sc.rooms[req.room] ? req.room : sc.room;
+      if (!sc.rooms || !sc.rooms[room]) throw new Error('it has no room called ' + room);
+      if (req.unit && sc.unit && req.unit !== sc.unit.pack) console.warn('check: the link asks for ' + req.unit + ', the visit is on ' + sc.unit.pack);
+      CHECK = { req: req, sc: sc, room: room, R: sc.rooms[room] };
+      window.__WALK_CHECK = { placement: CHECK.R.placement || null, replaces: CHECK.R.replaces || [], house_hide: CHECK.R.house_hide || [] };
+      boot();
+    }).catch(function (e) { say('Could not open this visit: ' + e.message, true); checkPost({ type: 'hp-check-error', scenario: (req.scenario && req.scenario.id) || req.scenario || null, message: e.message }); });
   }
 
   window.addEventListener('message', function (e) {
@@ -787,7 +858,7 @@
       $('build').classList.add('ready');
       $('enter').disabled = false;
       hpReady();
-      if (SHOW) enterHouse();     // no Enter tap in show mode: the link opened the door
+      if (SHOW || CHECK) enterHouse();     // no Enter tap in show mode (or check mode, r100a4zc): the link opened the door
     })();
   }
   // r99b: the menu's status line is for while the house is still arriving ("ready: 56 sockets, 12 models placed" is not for a
@@ -834,18 +905,18 @@
     var W = window.walk;
     var change = {};
     if (canSet && W.CONFIG) Object.keys(picked).forEach(function (k) { if (W.CONFIG[k] !== picked[k]) change[k] = picked[k]; });
-    if (!SHOW) remember({ preset: currentPreset, set: picked });
-    if (!inHouse && !SHOW) lockLandscape();
+    if (!SHOW && !CHECK) remember({ preset: currentPreset, set: picked });
+    if (!inHouse && !SHOW && !CHECK) lockLandscape();     // r100a4zc: a check is done held upright too
     var go = function () {
       HB.mini(false);
-      if (!SHOW) setupEl.style.display = 'none';     // show mode keeps its loading line up until it has landed
+      if (!SHOW && !CHECK) setupEl.style.display = 'none';     // show mode keeps its loading line up until it has landed
       if (inHouse) return;
       inHouse = true;
       document.body.classList.add('inhouse');
       addGloves();
       addTouch();
       addEyeSlider();
-      if (SHOW) showLanding(); else hookLayoutTab();
+      if (CHECK) checkLanding(); else if (SHOW) showLanding(); else hookLayoutTab();
     };
     if (!Object.keys(change).length) return go();
     $('enternote').textContent = change.foundation ? 'Building the ' + (change.foundation === 'slab' ? 'slab' : 'crawl space') + ' house...' : 'Setting up your layout...';
@@ -988,6 +1059,643 @@
       if (c.checked !== keep) { c.checked = keep; if (c.onchange) c.onchange(); }
     });
   }
+
+  // ------------------------------------------------------------------ check mode (r100a4zc)
+  // Jake 2026-12-01, stage S7 of a simulated service visit: "say run the checklist and it has them in front of it, and they can kneel and
+  // they can stand and they can click a part and they can move things around a little bit to make that a little more realistic."
+  // Opened by ?mode=check&scenario=<id>[&room=<room>][&unit=<pack>] on this page's own address or its parent's (Comms' /house-walk), or by
+  // a start object { mode: 'check', scenario: '<id>' or the scenario itself, room, unit } on the house-assets message. Everything about the
+  // visit is in scenarios/<id>.json: the layout and the unit's placement per room, the faults, the moves and the parts to judge with their
+  // answers. The page knows four kinds of move (aside, fold, drain, meter) and nothing about any one visit. It never says whether a part
+  // is good or bad: the tech decides, and each decision goes to the parent as hp-check-finding; Done sends hp-check-done.
+  var CHECK = null, CK = null;
+  function checkParams() {
+    var q;
+    try { q = new URLSearchParams(location.search); if (q.get('mode') === 'check') return q; } catch (e) {}
+    try { if (window.parent !== window) { q = new URLSearchParams(window.parent.location.search); if (q.get('mode') === 'check') return q; } } catch (e) {}
+    return null;
+  }
+  function checkRequest(show) {
+    if (show && show.mode === 'check') return { scenario: show.scenario, room: show.room || null, unit: show.unit || null };
+    if (show && show.mode) return null;     // a show link is a show link
+    var q = checkParams(); if (!q) return null;
+    return { scenario: q.get('scenario'), room: q.get('room'), unit: q.get('unit') };
+  }
+  // scenarios/ sits beside placements.json on the site (and in the local test, beside the JSON in house/)
+  function scenarioUrl(map, id) {
+    if (map['scenarios/' + id + '.json']) return map['scenarios/' + id + '.json'];
+    var b = map['placements.json'] || map['walk.js'] || '';
+    return b.replace(/[?#].*$/, '').replace(/[^\/]*$/, '') + 'scenarios/' + encodeURIComponent(id) + '.json?t=' + Date.now();
+  }
+  function loadScenario(map, req) {
+    if (req.scenario && typeof req.scenario === 'object') return Promise.resolve(req.scenario);
+    if (!req.scenario || !/^[\w.-]+$/.test(req.scenario)) return Promise.reject(new Error('the link names no visit'));
+    return (window.__realFetch || fetch)(scenarioUrl(map, req.scenario), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('there is no visit called ' + req.scenario);
+      return r.json();
+    });
+  }
+  function checkPost(msg) {
+    try { (window.parent !== window ? window.parent : window).postMessage(msg, location.origin && location.origin !== 'null' ? location.origin : '*'); } catch (e) { console.warn(e); }
+  }
+  var STAND = 1.676, KNEEL = 0.762, START = 1.22;     // 5 ft 6 in, 2 ft 6 in, and 4 ft from the unit
+
+  // ---- landing: the person is stood on the socket so the unit loads, then in front of it
+  function checkLanding() {
+    var W = window.walk, R = CHECK.R, sc = CHECK.sc;
+    var model = (R.placement && R.placement.model) || sc.unit.model;
+    var done = function () { setupEl.style.display = 'none'; };
+    try {
+      var sk = R.socket && W.sockets && W.sockets[R.socket];
+      if (sk) { var sp = sk.getWorldPosition(new THREE.Vector3()); W.pos.x = sp.x; W.pos.z = sp.z; }
+      say('Finding the ' + (sc.unit.name || 'unit').toLowerCase() + '...');
+      var tries = 0;
+      (function find() {
+        var u = null;
+        W.equip.children.forEach(function (c) { if (c.userData.model === model && (!R.socket || c.userData.socket === R.socket)) u = c; });
+        if (!u || W.workBox(u).isEmpty()) { if (++tries < 480) return setTimeout(find, 250); say('Could not find the unit for this visit.', true); return; }
+        try { checkSetup(u); } catch (e) { console.warn(e); }
+        done();
+      })();
+    } catch (e) { console.warn(e); done(); }
+  }
+
+  // ---- the unit's own frame: model space, front +z, up +y (the house's units are all built facing +z)
+  function nodeIn(u, name) { var f = null; u.traverse(function (o) { if (!f && window.walk.nodeName(o) === name) f = o; }); return f; }
+  function meshesOf(o) { var a = []; o.traverse(function (m) { if (m.isMesh) a.push(m); }); return a; }
+  function chainVisible(o) { for (var p = o; p; p = p.parent) if (!p.visible) return false; return true; }
+  // the box of a node's visible meshes in the unit's frame, or in the world when no frame is given
+  function boxIn(o, inv) {
+    var b = new THREE.Box3(), tb = new THREE.Box3(), M = new THREE.Matrix4();
+    o.updateMatrixWorld(true);
+    meshesOf(o).forEach(function (m) {
+      if (!chainVisible(m)) return;
+      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+      M.copy(m.matrixWorld); if (inv) M.premultiply(inv);
+      tb.copy(m.geometry.boundingBox).applyMatrix4(M); b.union(tb);
+    });
+    return b;
+  }
+  function checkSetup(u) {
+    var W = window.walk, sc = CHECK.sc;
+    u.updateMatrixWorld(true);
+    var M = u.matrixWorld.clone(), inv = M.clone().invert();
+    var jacket = nodeIn(u, 'outer_jacket') || u, lb = boxIn(jacket, inv);
+    var cl = lb.getCenter(new THREE.Vector3());
+    var c = new THREE.Vector3(cl.x, lb.min.y, cl.z).applyMatrix4(M);
+    var F = new THREE.Vector3(0, 0, 1).transformDirection(M); F.y = 0; F.normalize();
+    var r = Math.max(lb.max.x - lb.min.x, lb.max.z - lb.min.z) / 2;
+    var floor = W.floorBelow(c.x + F.x * (r + 0.6), c.z + F.z * (r + 0.6), c.y + 2.5);
+    CK = { u: u, M: M, inv: inv, c: c, F: F, r: r, floor: floor === null ? c.y : floor, top: c.y + 2.5, ang: (CHECK.R.start_angle || 0) * Math.PI / 180, dist: START,
+           kneel: false, did: {}, homes: {}, findings: {}, order: [], page: [], card: null };
+    // the faults, before anyone sees it
+    var fl = sc.faults || {};
+    (fl.show || []).forEach(function (n) { var o = nodeIn(u, n); if (!o) return console.warn('check: no part ' + n); o.traverse(function (x) { x.visible = true; x.userData.placeHidden = false; if (x.scale.x < 0.01 && x.scale.y < 0.01 && x.scale.z < 0.01) x.scale.setScalar(1); }); });
+    (fl.hide || []).forEach(function (n) { var o = nodeIn(u, n); if (o) { o.visible = false; o.userData.placeHidden = true; } });
+    (fl.tint || []).forEach(function (t) { (t.nodes || []).forEach(function (n) { var o = nodeIn(u, n); if (o) tintNode(o, t); }); });
+    (fl.label || []).forEach(function (l) { var o = nodeIn(u, l.node); if (o) labelNode(o, l.lines || []); });
+    (fl.crust || []).forEach(function (t) { (t.nodes || []).forEach(function (n) { var o = nodeIn(u, n); if (o) crustNode(o, t); }); });
+    if (CHECK.R.whip) addWhip(CHECK.R.whip);
+    (CHECK.R.house_plugs || []).forEach(addPlug);
+    (CHECK.R.runs || []).forEach(addRun);
+    (CHECK.R.escutcheons || []).forEach(addEscutcheon);
+    W.setStandEye(STAND); W.setEye(STAND);
+    window.__checkTap = checkTap;
+    buildCheckUI();
+    orbitTo(CK.ang, CK.dist, true);
+    setTimeout(function () { openDoorTo(u); }, 600);
+    say('');
+    checkLine(CHECK.R.brief || sc.brief || '', 12000);
+  }
+
+  // ---- faults on the unit
+  function speckle(base, dots, n) {
+    var cv = document.createElement('canvas'); cv.width = cv.height = 128; var g = cv.getContext('2d');
+    g.fillStyle = base; g.fillRect(0, 0, 128, 128);
+    for (var i = 0; i < n; i++) { g.fillStyle = dots[i % dots.length]; g.globalAlpha = 0.35 + 0.5 * Math.random(); g.beginPath(); g.arc(Math.random() * 128, Math.random() * 128, 1 + Math.random() * 4.5, 0, 7); g.fill(); }
+    var t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; return t;
+  }
+  function tintNode(o, t) {
+    meshesOf(o).forEach(function (m) {
+      var mats = [].concat(m.material).map(function (mt) {
+        var k = mt.clone(); k.color = new THREE.Color(t.color || '#6f8a6a');
+        if (t.roughness !== undefined) k.roughness = t.roughness; if (t.metalness !== undefined) k.metalness = t.metalness;
+        // a crust, not a paint job: green and white specks where the part has texture coordinates to hold them
+        if (m.geometry.attributes.uv) { k.map = speckle('#ffffff', ['#e8efe2', '#9bb59a', '#4f6e57', '#c9d3bf'], 260); k.map.repeat.set(3, 3); }
+        k.needsUpdate = true; return k;
+      });
+      m.material = Array.isArray(m.material) ? mats : mats[0];
+    });
+  }
+  // a group of page drawn pieces that rides in the unit's own frame (model space: x across, y up, z out the front)
+  function unitGroup(name) {
+    var G = new THREE.Group(); G.name = name; G.matrixAutoUpdate = false; G.matrix.copy(CK.M); G.matrixWorld.copy(CK.M);
+    window.walk.scene.add(G); CK.page.push(G); return G;
+  }
+  function noPick(G) { G.traverse(function (m) { if (m.isMesh) m.raycast = function () {}; }); }
+  // the data plate says what the scenario says (the model's plate is raised letters dated 2024, the Smiths' heater was made in 2013): a
+  // printed plate laid 2 mm over it, bent round the jacket the way the real one is. The model's plate stays under it, so a tap still
+  // lands on the data plate.
+  function labelNode(o, lines) {
+    var lb = boxIn(o, CK.inv); if (lb.isEmpty()) return;
+    var jb = boxIn(nodeIn(CK.u, 'outer_jacket') || CK.u, CK.inv), ax = (jb.min.x + jb.max.x) / 2, az = (jb.min.z + jb.max.z) / 2;
+    // the plate's own vertices, round the jacket's axis: how far out it stands and the angles of its two edges
+    var t0 = Infinity, t1 = -Infinity, rad = 0, v = new THREE.Vector3(), M_ = new THREE.Matrix4();
+    meshesOf(o).forEach(function (m) {
+      var pa = m.geometry.attributes.position; M_.copy(m.matrixWorld).premultiply(CK.inv);
+      for (var i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i).applyMatrix4(M_); var t = Math.atan2(v.x - ax, v.z - az); t0 = Math.min(t0, t); t1 = Math.max(t1, t); rad = Math.max(rad, Math.hypot(v.x - ax, v.z - az)); }
+    });
+    var hgt = lb.max.y - lb.min.y;
+    // black print on dull aluminium, every line fitted to the plate's width (a long line wraps), the first one a little bigger
+    var wpx = 512, hpx = Math.round(wpx * hgt / (rad * (t1 - t0)));
+    var cv = document.createElement('canvas'); cv.width = wpx; cv.height = hpx; var g = cv.getContext('2d');
+    var grd = g.createLinearGradient(0, 0, wpx, hpx); grd.addColorStop(0, '#b4b7b9'); grd.addColorStop(0.5, '#a9acae'); grd.addColorStop(1, '#b0b3b5');
+    g.fillStyle = grd; g.fillRect(0, 0, wpx, hpx);
+    for (var k = 0; k < 160; k++) { g.globalAlpha = 0.06; g.fillStyle = k % 2 ? '#ffffff' : '#7d8083'; g.fillRect(0, Math.random() * hpx, wpx, 1); }
+    g.globalAlpha = 1; g.strokeStyle = '#2a2a2a'; g.lineWidth = 4; g.strokeRect(10, 10, wpx - 20, hpx - 20);
+    var pad = 22, maxW = wpx - 2 * pad, fam = 'Arial, Helvetica, sans-serif', rows = [];
+    lines.forEach(function (ln, i) {
+      var wt = i === 0 ? '800 ' : '700 ';
+      // wrap a line too long to read at a decent size
+      g.font = wt + '20px ' + fam;
+      if (g.measureText(ln).width > maxW * 1.5) {
+        var words = ln.split(' '), cur = '';
+        words.forEach(function (w_) { var t_ = cur ? cur + ' ' + w_ : w_; if (g.measureText(t_).width > maxW * 0.98 && cur) { rows.push([cur, wt]); cur = w_; } else cur = t_; });
+        if (cur) rows.push([cur, wt]);
+      } else rows.push([ln, wt]);
+    });
+    var lh = (hpx - 2 * pad) / rows.length, fs = Math.floor(lh * 0.78);
+    g.fillStyle = '#111111'; g.textBaseline = 'middle'; g.textAlign = 'center';
+    rows.forEach(function (r_, i) {
+      var f = Math.min(fs * (i === 0 ? 1.1 : 1), 40); g.font = r_[1] + f + 'px ' + fam;
+      var w_ = g.measureText(r_[0]).width; if (w_ > maxW) { f = f * maxW / w_; g.font = r_[1] + f + 'px ' + fam; }
+      g.fillText(r_[0], wpx / 2, pad + lh * (i + 0.5));
+    });
+    // the model's own plate (raised letters, a maker's name and a 2024 date) is not drawn at all; it stays, unseen, so a tap lands on it
+    meshesOf(o).forEach(function (m) { m.material = [].concat(m.material).map(function (mt) { var k_ = mt.clone(); k_.colorWrite = false; k_.depthWrite = false; return k_; }); if (m.material.length === 1) m.material = m.material[0]; });
+    var tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
+    var G = unitGroup('check_label_' + window.walk.nodeName(o));
+    var m = new THREE.Mesh(new THREE.CylinderGeometry(rad + 0.002, rad + 0.002, hgt, 24, 1, true, t0, t1 - t0), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6, metalness: 0.35 }));
+    m.position.set(ax, (lb.min.y + lb.max.y) / 2, az); G.add(m); noPick(G);
+  }
+  // corrosion where a fitting comes out of the top: a lumpy crust of white and blue green round its base (page drawn)
+  function crustNode(o, spec) {
+    var lb = boxIn(o, CK.inv); if (lb.isEmpty()) return;
+    var cx = (lb.min.x + lb.max.x) / 2, cz = (lb.min.z + lb.max.z) / 2, r0 = Math.max(lb.max.x - lb.min.x, lb.max.z - lb.min.z) / 2;
+    var y0 = spec.at !== undefined ? spec.at : lb.max.y - 0.025, G = unitGroup('check_crust_' + window.walk.nodeName(o));
+    var cols = spec.colors || ['#e9ecdf', '#cfd8c4', '#7fa58f', '#5d8a78', '#b9c7a6'];
+    var mats = cols.map(function (c) { return new THREE.MeshStandardMaterial({ color: new THREE.Color(c), roughness: 1, metalness: 0 }); });
+    var n = spec.count || 34, seed = 7;
+    var rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    for (var i = 0; i < n; i++) {
+      var a = (i / n) * 6.283 + rnd() * 0.4, rr = r0 * (0.85 + rnd() * 0.35), s = 0.003 + rnd() * 0.005;
+      var b = new THREE.Mesh(new THREE.SphereGeometry(s, 8, 6), mats[i % mats.length]);
+      b.scale.set(1.4, 0.4 + rnd() * 0.4, 1.2); b.position.set(cx + Math.sin(a) * rr, y0 + rnd() * (spec.rise || 0.022), cz + Math.cos(a) * rr); b.rotation.y = a; G.add(b);
+    }
+    var ring = new THREE.Mesh(new THREE.RingGeometry(r0 * 0.9, r0 * 1.9, 28), new THREE.MeshStandardMaterial({ map: speckle('#cfd6c6', ['#eef0e6', '#7fa58f', '#a9b99a'], 400), roughness: 1, transparent: true, opacity: 0.85 }));
+    ring.rotation.x = -Math.PI / 2; ring.position.set(cx, y0 + 0.0015, cz); G.add(ring);
+    noPick(G);
+  }
+  // the heater's 30 A circuit: an armored whip out of its junction box connector, up to a round box on the garage ceiling (page drawn:
+  // the garage gas tank layout this stands in has no circuit for a heater). spec.from is the connector, spec.out its open end's
+  // direction in the unit's frame.
+  function addWhip(spec) {
+    var W = window.walk, u = CK.u, jb = nodeIn(u, spec.from || 'jbox_connector'); if (!jb) return;
+    var lb = boxIn(jb, CK.inv), out = new THREE.Vector3().fromArray(spec.out || [1, 0, 0]).normalize();
+    var mid = lb.getCenter(new THREE.Vector3()), ext = lb.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+    var p0 = mid.clone().add(out.clone().multiply(ext)).setY(mid.y + ext.y * 0.25);     // the connector's open end
+    var topW = p0.clone().applyMatrix4(CK.M);
+    var ray = new THREE.Raycaster(topW.clone().add(new THREE.Vector3(0, 0.08, 0)), new THREE.Vector3(0, 1, 0), 0, 2.5);
+    var hit = ray.intersectObject(W.house, true).filter(function (h) { return chainVisible(h.object); })[0];
+    if (!hit) return console.warn('check: no ceiling over the junction box');
+    var ceilL = new THREE.Vector3(0, hit.point.y, 0).applyMatrix4(CK.inv).y;     // the unit stands level, so a height in its frame is a height
+    var o1 = out.clone().multiplyScalar(0.045), o2 = out.clone().multiplyScalar(0.07);
+    var pts = [p0.clone(), p0.clone().add(o1), p0.clone().add(o2).add(new THREE.Vector3(0, 0.05, 0)), p0.clone().add(o2).add(new THREE.Vector3(0, 0.16, 0)),
+               p0.clone().add(o2).setY(ceilL - 0.3), p0.clone().add(o2).setY(ceilL - 0.046)];
+    var G = unitGroup('check_whip');
+    var steel = new THREE.MeshStandardMaterial({ color: 0x9da3a8, metalness: 0.7, roughness: 0.45 });
+    var curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal'); G.userData.curve = curve; G.userData.r = 0.0085;     // (kept for the clearance test)
+    G.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 60, 0.0085, 10, false), steel));
+    var box = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.045, 24), new THREE.MeshStandardMaterial({ color: 0xc9ccc8, metalness: 0.4, roughness: 0.5 }));
+    box.position.copy(pts[5]).setY(ceilL - 0.0225); G.add(box);
+    var conn = new THREE.Mesh(new THREE.CylinderGeometry(0.0135, 0.0135, 0.02, 14), steel); conn.position.copy(pts[5]).setY(ceilL - 0.054); G.add(conn);
+    noPick(G);
+  }
+
+  // a house fitting whose run is hidden for this visit gets a plug in the outlet that run left (the attic gas main's tee for the hidden
+  // drop: a capped outlet, never an open one). spec.at is the fitting, spec.toward the hidden run; the plug goes where the run met it.
+  function addPlug(spec) {
+    var W = window.walk, at = null, run = null;
+    W.pipes.traverse(function (o) { var n = W.nodeName(o); if (o.isMesh && !at && n === spec.at && chainVisible(o)) at = o; if (o.isMesh && !run && n === spec.toward) run = o; });
+    if (!at || !run) return console.warn('check: no ' + (!at ? spec.at : spec.toward) + ' to plug');
+    var c = new THREE.Box3().setFromObject(at).getCenter(new THREE.Vector3()), pa = run.geometry.attributes.position, v = new THREE.Vector3(), near = [];
+    run.updateMatrixWorld(true);
+    for (var i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i).applyMatrix4(run.matrixWorld); var d = v.distanceTo(c); if (d < 0.12) near.push([d, v.clone()]); }
+    if (!near.length) return console.warn('check: ' + spec.toward + ' does not reach ' + spec.at);
+    near.sort(function (p, q) { return p[0] - q[0]; }); near = near.slice(0, 24);
+    var end = new THREE.Vector3(); near.forEach(function (n) { end.add(n[1]); }); end.multiplyScalar(1 / near.length);
+    var dir = end.clone().sub(c).normalize(), rr = 0; near.forEach(function (n) { rr = Math.max(rr, n[1].distanceTo(end)); });
+    var iron = new THREE.MeshStandardMaterial({ color: 0x2b2d30, metalness: 0.6, roughness: 0.55 });
+    var G = new THREE.Group(); G.name = 'check_plug';
+    var body = new THREE.Mesh(new THREE.CylinderGeometry(Math.max(0.008, rr * 0.95), Math.max(0.008, rr * 0.95), 0.016, 16), iron);
+    var head = new THREE.Mesh(new THREE.BoxGeometry(0.013, 0.012, 0.013), iron);
+    body.position.set(0, 0.008, 0); head.position.set(0, 0.021, 0); G.add(body); G.add(head);
+    G.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); G.position.copy(end).sub(dir.clone().multiplyScalar(0.012));
+    noPick(G); W.scene.add(G); CK.page.push(G);
+  }
+
+  // a straight run the page draws in the unit's frame, where the room's layout was built for a unit standing somewhere else (the
+  // Smiths' tank on the floor, the layout's lines built for a tank on a stand): pts [[x, y, z], ...], r, color; a fitting at every
+  // bend (an elbow), and joints [{at: [x, y, z], kind: 'coupling' | 'adapter'}] where it meets the unit's own pipe or the house's
+  function addRun(spec) {
+    var G = unitGroup('check_run_' + (spec.name || 'run')), pts = (spec.pts || []).map(function (q) { return new THREE.Vector3().fromArray(q); });
+    if (pts.length < 2) return;
+    var r = spec.r || 0.011, mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(spec.color || '#9a5f3e'), roughness: spec.roughness !== undefined ? spec.roughness : 0.55, metalness: spec.metalness !== undefined ? spec.metalness : 0.6 });
+    var fitMat = spec.fitting_color ? new THREE.MeshStandardMaterial({ color: new THREE.Color(spec.fitting_color), roughness: mat.roughness, metalness: mat.metalness }) : mat;
+    var UPY = new THREE.Vector3(0, 1, 0), segs = [];
+    var tube = function (a_, b_, rad, m_) { var d = b_.clone().sub(a_), L = d.length(); var c = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, L, 20), m_); c.position.copy(a_).add(b_).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(UPY, d.normalize()); G.add(c); return c; };
+    for (var i = 0; i < pts.length - 1; i++) { tube(pts[i], pts[i + 1], r, mat); segs.push([pts[i].toArray(), pts[i + 1].toArray()]); }
+    for (var j = 1; j < pts.length - 1; j++) { var e = new THREE.Mesh(new THREE.SphereGeometry(r * 1.3, 16, 12), fitMat); e.position.copy(pts[j]); G.add(e); }
+    (spec.joints || []).forEach(function (jt) {
+      var at = new THREE.Vector3().fromArray(jt.at), best = 0, bd = Infinity;
+      for (var k = 0; k < pts.length - 1; k++) { var ln = new THREE.Line3(pts[k], pts[k + 1]), q = ln.closestPointToPoint(at, true, new THREE.Vector3()); if (q.distanceTo(at) < bd) { bd = q.distanceTo(at); best = k; } }
+      var dir = pts[best + 1].clone().sub(pts[best]).normalize(), half = (jt.length || 0.04) / 2;
+      tube(at.clone().sub(dir.clone().multiplyScalar(half)), at.clone().add(dir.clone().multiplyScalar(half)), r * (jt.kind === 'adapter' ? 1.45 : 1.22), fitMat);
+    });
+    G.userData.segments = segs; G.userData.r = r; noPick(G);
+  }
+
+  // a plain round escutcheon where a pipe goes into a wall or a ceiling (unit frame: at, the face's outward normal, r)
+  function addEscutcheon(spec) {
+    var G = unitGroup('check_escutcheon'), n = new THREE.Vector3().fromArray(spec.normal || [0, 0, 1]).normalize();
+    var ring = new THREE.Mesh(new THREE.CylinderGeometry(spec.r || 0.032, (spec.r || 0.032) * 1.04, 0.006, 32), new THREE.MeshStandardMaterial({ color: new THREE.Color(spec.color || '#d9dadb'), metalness: 0.7, roughness: 0.35 }));
+    ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n); ring.position.fromArray(spec.at).add(n.clone().multiplyScalar(0.003)); G.add(ring); noPick(G);
+  }
+
+  // ---- where you stand: an angle round the unit from its front, and a distance from its jacket
+  var UPV = new THREE.Vector3(0, 1, 0);
+  function eyeH() { return CK.kneel ? KNEEL : STAND; }
+  function spotFor(ang, dist) {
+    var W = window.walk, d = CK.F.clone().applyAxisAngle(UPV, ang);
+    var x = CK.c.x + d.x * (CK.r + dist), z = CK.c.z + d.z * (CK.r + dist);
+    var g = W.floorBelow(x, z, CK.top);
+    if (g === null || Math.abs(g - CK.floor) > 0.25) return null;
+    // a clear line from just in front of the unit to where you would stand: no stepping through a wall, a shelf or the stand
+    var from = new THREE.Vector3(CK.c.x + d.x * (CK.r + 0.12), CK.floor + 1.0, CK.c.z + d.z * (CK.r + 0.12));
+    if (!W.clearLine(from, new THREE.Vector3(x, CK.floor + 1.0, z))) return null;
+    if (!W.clearLine(new THREE.Vector3(from.x, CK.floor + 0.4, from.z), new THREE.Vector3(x, CK.floor + 0.4, z))) return null;
+    return { x: x, z: z, g: g };
+  }
+  function aimAt(eye, t) {
+    var dx = t.x - eye.x, dz = t.z - eye.z;
+    return { yaw: Math.atan2(-dx, -dz), pitch: Math.max(-1.2, Math.min(1.2, Math.atan2(t.y - eye.y, Math.hypot(dx, dz)))) };
+  }
+  function lookTarget() { return new THREE.Vector3(CK.c.x, CK.floor + (CK.kneel ? 0.62 : 1.2), CK.c.z); }
+  var tween = null;
+  function tweenTo(x, z, yaw, pitch, now) {
+    var W = window.walk, wh = W.where(), y0 = wh.yaw, p0 = wh.pitch, x0 = W.pos.x, z0 = W.pos.z;
+    var dy = (yaw - y0) % (2 * Math.PI); if (dy > Math.PI) dy -= 2 * Math.PI; if (dy < -Math.PI) dy += 2 * Math.PI;
+    if (now) { W.pos.x = x; W.pos.z = z; W.setView(yaw, pitch); return; }
+    var t0 = performance.now(), id = {}; tween = id;
+    (function f() {
+      if (tween !== id) return;
+      var k = Math.min(1, (performance.now() - t0) / 380), e = k * k * (3 - 2 * k);
+      W.pos.x = x0 + (x - x0) * e; W.pos.z = z0 + (z - z0) * e; W.setView(y0 + dy * e, p0 + (pitch - p0) * e);
+      if (k < 1) requestAnimationFrame(f);
+    })();
+  }
+  function orbitTo(ang, dist, now) {
+    var s = spotFor(ang, dist); if (!s) return false;
+    CK.ang = ang; CK.dist = dist;
+    var eye = new THREE.Vector3(s.x, s.g + eyeH(), s.z), a = aimAt(eye, lookTarget());
+    if (window.walk.pos.y < s.g + 0.2 || now) window.walk.pos.y = s.g + eyeH();
+    tweenTo(s.x, s.z, a.yaw, a.pitch, now);
+    closeCard(true); window.walk.setFov(70);
+    return true;
+  }
+  function orbitStep(dAng, dDist) {
+    var a = Math.max(-1.35, Math.min(1.35, CK.ang + dAng)), d = Math.max(0.45, Math.min(2.4, CK.dist + dDist));
+    if (a === CK.ang && d === CK.dist) return checkLine(dAng ? 'That is as far round as it goes.' : (dDist < 0 ? 'That is as close as you can get.' : 'That is as far back as it goes.'));
+    if (!orbitTo(a, d)) return checkLine('No room to stand there.');
+    checkLine('');
+  }
+  function kneelToggle() {
+    CK.kneel = !CK.kneel; window.walk.setEye(eyeH());
+    var W = window.walk, s = spotFor(CK.ang, CK.dist) || { x: W.pos.x, z: W.pos.z, g: CK.floor };
+    if (CK.card) { W.pos.y = s.g + eyeH(); frameAt(CK.card.at, CK.card.size); }
+    else { var a = aimAt(new THREE.Vector3(s.x, s.g + eyeH(), s.z), lookTarget()); tweenTo(W.pos.x, W.pos.z, a.yaw, a.pitch); }
+    $('ckkneel').textContent = CK.kneel ? 'Stand' : 'Kneel';
+    $('ckkneel').classList.toggle('on', CK.kneel);
+  }
+
+  // ---- a tap: a part to judge, or a move done with the hands; anything else on the unit says its name
+  function hitPart(o, point) {
+    var at = point ? point.clone().applyMatrix4(CK.inv) : null;
+    var W = window.walk, sc = CHECK.sc;
+    for (var p = o; p && p !== CK.u; p = p.parent) {
+      var nm = W.nodeName(p);
+      // a part can own the foot of another node (the fittings own the bottom of the supply lines): zones [{node, below}], in the
+      // unit's frame. They are asked first, since the node itself belongs to another part
+      if (at) for (var j = 0; j < sc.parts.length; j++) if ((sc.parts[j].zones || []).some(function (z) { return z.node === nm && at.y < z.below; })) return { part: sc.parts[j] };
+      for (var i = 0; i < sc.parts.length; i++) if ((sc.parts[i].nodes || []).indexOf(nm) >= 0) return { part: sc.parts[i] };
+      var mv = (sc.moves || []).filter(function (m) { return m.tap && (m.nodes || []).indexOf(nm) >= 0; })[0];
+      if (mv) return { move: mv };
+    }
+    return null;
+  }
+  function checkTap(hits) {
+    var W = window.walk, sc = CHECK.sc; if (!CK) return undefined;
+    hits = hits.filter(function (h) { return chainVisible(h.object); });
+    if (!hits.length || hits[0].distance > 6) return undefined;
+    var o = hits[0].object, u = W.unitOf(o);
+    if (u === CK.u) {
+      var hp = hitPart(o, hits[0].point);
+      if (hp && hp.move) { doMove(hp.move); return ''; }
+      if (hp && hp.part) { openCard(hp.part, o); return ''; }
+      var nm = W.partName(o) || W.nodeName(o) || '';
+      return nm.replace(/_/g, ' ').replace(/^\w/, function (x) { return x.toUpperCase(); });
+    }
+    var hn = W.nodeName(o);
+    for (var i = 0; i < sc.parts.length; i++) if ((sc.parts[i].house_nodes || []).some(function (re) { return new RegExp(re).test(hn); })) { openCard(sc.parts[i], o); return ''; }
+    return undefined;
+  }
+
+  // ---- the part card: its name, one line of what to look at, and the tech's call. Never whether it is good or bad.
+  function openCard(part, hitObj) {
+    var W = window.walk, u = CK.u, objs = [];
+    (part.nodes || []).forEach(function (n) { var o = nodeIn(u, n); if (o && chainVisible(o)) objs.push(o); });
+    if (!objs.length && hitObj) objs.push(hitObj);
+    var b = new THREE.Box3(); objs.forEach(function (o) { b.union(boxIn(o)); }); if (b.isEmpty() && hitObj) b = boxIn(hitObj);
+    var at = b.getCenter(new THREE.Vector3()), size = b.getSize(new THREE.Vector3()).length();
+    CK.card = { part: part, at: at, size: size, step: 'judge' };
+    drawCard();
+    frameAt(at, size);
+  }
+  // turn to a point and close in on it (a narrower view, not a step), so it sits in the middle of what the card leaves free: above
+  // the card on a phone held upright, left of it on a wider screen
+  function frameAt(at, size) {
+    var W = window.walk, eye = W.camera.getWorldPosition(new THREE.Vector3()), a = aimAt(eye, at), dist = eye.distanceTo(at);
+    var r = $('ckcard').getBoundingClientRect(), vw = innerWidth, vh = innerHeight, fx = 0.5, fy = 0.5, vis = 1;
+    if (r.width && r.left < vw * 0.2 && r.top > vh * 0.2) { vis = Math.max(0.3, r.top / vh); fy = vis / 2 + 0.03; }
+    else if (r.width && r.left > vw * 0.35) { fx = Math.max(0.3, r.left / vw) / 2; }
+    var fov = Math.max(18, Math.min(70, 2 * Math.atan((size * 1.3 + 0.12) / 2 / Math.max(0.3, dist)) * 180 / Math.PI / vis));
+    W.setFov(fov);
+    var tv = Math.tan(fov * Math.PI / 360), th = tv * vw / vh;
+    tweenTo(W.pos.x, W.pos.z, a.yaw + Math.atan((2 * fx - 1) * th), a.pitch - Math.atan((1 - 2 * fy) * tv));
+  }
+  function closeCard(keepView) {
+    if (!CK || !CK.card) return;
+    CK.card = null; $('ckcard').style.display = 'none';
+    var W = window.walk; W.setFov(70);
+    if (!keepView) { var eye = W.camera.getWorldPosition(new THREE.Vector3()), a = aimAt(eye, lookTarget()); tweenTo(W.pos.x, W.pos.z, a.yaw, a.pitch); }
+  }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+  function drawCard() {
+    var box = $('ckcard'), c = CK.card, p = c.part, f = CK.findings[p.id];
+    box.innerHTML = '';
+    var head = el('div', 'ckhead'); head.appendChild(el('b', '', p.name));
+    var x = el('button', 'ckx', 'Close'); x.onclick = function () { closeCard(); }; head.appendChild(x); box.appendChild(head);
+    box.appendChild(el('p', 'cklook', p.look || ''));
+    var mvs = (p.moves || []).map(moveById).filter(Boolean);
+    if (mvs.length) { var mr = el('div', 'ckmoves'); mvs.forEach(function (m) { mr.appendChild(moveButton(m)); }); box.appendChild(mr); }
+    if (c.step === 'judge') {
+      if (f) box.appendChild(el('p', 'cksaved', 'Your call: ' + (f.verdict === 'ok' ? 'Looks good' : 'Something\'s wrong: ' + choiceLabel(p, f.pick))));
+      var row = el('div', 'ckrow');
+      var ok = el('button', 'ckbig ckok', 'Looks good'); ok.onclick = function () { decide(p, 'ok', null); };
+      var bad = el('button', 'ckbig ckbad', 'Something\'s wrong'); bad.onclick = function () { c.step = 'pick'; drawCard(); };
+      row.appendChild(ok); row.appendChild(bad); box.appendChild(row);
+    } else {
+      box.appendChild(el('p', 'ckq', 'What is wrong?'));
+      var col = el('div', 'ckcol');
+      (p.choices || []).forEach(function (ch) { var b = el('button', 'ckbig ckpick', ch.label); b.onclick = function () { decide(p, 'fault', ch.id); }; col.appendChild(b); });
+      var back = el('button', 'cklink', 'Back'); back.onclick = function () { c.step = 'judge'; drawCard(); }; col.appendChild(back);
+      box.appendChild(col);
+    }
+    box.style.display = 'block';
+  }
+  function choiceLabel(p, id) { var c = (p.choices || []).filter(function (x) { return x.id === id; })[0]; return c ? c.label : id; }
+  function decide(p, verdict, pick) {
+    var f = { type: 'hp-check-finding', scenario: CHECK.sc.id, part: p.id, verdict: verdict, pick: pick };
+    CK.findings[p.id] = f; checkPost(f);
+    if (CK.card) { CK.card.step = 'judge'; drawCard(); }
+    drawProgress();
+    checkLine('Saved: ' + p.name + ', ' + (verdict === 'ok' ? 'looks good' : choiceLabel(p, pick).toLowerCase()) + '.');
+  }
+
+  // ---- moves
+  function moveById(id) { return (CHECK.sc.moves || []).filter(function (m) { return m.id === id; })[0] || null; }
+  // a meter put down with the meter's own button is down here too
+  function isOn(m) { return m.kind === 'meter' ? !!(CK.did[m.id] && window.walk.meter()) : !!CK.did[m.id]; }
+  function moveButton(m) {
+    var b = el('button', 'ckmove' + (isOn(m) ? ' on' : ''), isOn(m) ? (m.undo || m.label) : m.label);
+    b.onclick = function () { doMove(m); }; return b;
+  }
+  function redrawMoves() { if (CK.card) drawCard(); if ($('cksheet').style.display === 'block') drawSheet(); }
+  function doMove(m) {
+    var on = !isOn(m);
+    if (on) {
+      var need = (m.needs || []).map(moveById).filter(function (n) { return n && !CK.did[n.id]; });
+      if (need.length) { checkLine('First: ' + need.map(function (n) { return n.label.toLowerCase(); }).join(', then ') + '.'); return; }
+    } else {
+      // putting a thing back puts back first whatever was done because of it (the pad before its panel, the meter off the element)
+      (CHECK.sc.moves || []).forEach(function (o) { if (o !== m && isOn(o) && (o.needs || []).indexOf(m.id) >= 0) doMove(o); });
+    }
+    var msg = '';
+    try { msg = MOVES[m.kind] ? MOVES[m.kind](m, on) : 'This move is not one the page knows (' + m.kind + ').'; } catch (e) { console.warn(e); msg = 'That did not work.'; }
+    if (msg === false) return;
+    CK.did[m.id] = on;
+    checkPost({ type: 'hp-check-move', scenario: CHECK.sc.id, move: m.id, on: on });
+    checkLine(msg || ''); redrawMoves();
+  }
+  // a node's world matrix changed by M (about the world), written back as its own local transform
+  function moveNode(o, Mw) {
+    var W2 = new THREE.Matrix4().multiplyMatrices(Mw, o.matrixWorld);
+    var L = new THREE.Matrix4().copy(o.parent.matrixWorld).invert().multiply(W2);
+    L.decompose(o.position, o.quaternion, o.scale); o.updateMatrixWorld(true);
+  }
+  function saveHome(o) { if (!CK.homes[o.uuid]) CK.homes[o.uuid] = { o: o, p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() }; }
+  function goHome(o) { var h = CK.homes[o.uuid]; if (!h) return; o.position.copy(h.p); o.quaternion.copy(h.q); o.scale.copy(h.s); o.updateMatrixWorld(true); delete CK.homes[o.uuid]; }
+  var ASIDE_SLOTS = [[0.30, 0.10], [0.30, 0.42], [0.62, 0.16], [0.62, 0.46]];
+  var MOVES = {
+    // off, and laid on the floor beside the unit, face up (walk.js's own aside floats a part 35 cm off to one side in mid air)
+    aside: function (m, on) {
+      var u = CK.u, objs = (m.nodes || []).map(function (n) { return nodeIn(u, n); }).filter(Boolean); if (!objs.length) return 'Nothing called ' + m.nodes[0] + ' on this unit.';
+      if (!on) { objs.forEach(goHome); CK.order = CK.order.filter(function (x) { return x !== m.id; }); return m.undo ? m.undo + '.' : 'Back on.'; }
+      var slot = ASIDE_SLOTS[CK.order.length % ASIDE_SLOTS.length]; CK.order.push(m.id);
+      var side = new THREE.Vector3().crossVectors(UPV, CK.F).normalize();     // the unit's left, seen from in front
+      objs.forEach(function (o, i) {
+        saveHome(o);
+        var b0 = boxIn(o), c0 = b0.getCenter(new THREE.Vector3());
+        var q = new THREE.Quaternion().setFromUnitVectors(CK.F, UPV);     // its outside face up
+        var R = new THREE.Matrix4().makeTranslation(c0.x, c0.y, c0.z).multiply(new THREE.Matrix4().makeRotationFromQuaternion(q)).multiply(new THREE.Matrix4().makeTranslation(-c0.x, -c0.y, -c0.z));
+        moveNode(o, R);
+        var b1 = boxIn(o), c1 = b1.getCenter(new THREE.Vector3());
+        var want = CK.c.clone().add(side.clone().multiplyScalar(CK.r + slot[0])).add(CK.F.clone().multiplyScalar(slot[1] + i * 0.05));
+        moveNode(o, new THREE.Matrix4().makeTranslation(want.x - c1.x, CK.floor + 0.004 - b1.min.y, want.z - c1.z));
+      });
+      return m.label + ': set on the floor beside it.';
+    },
+    // a flap folded down over its bottom edge, so it hangs against the jacket under the opening
+    fold: function (m, on) {
+      var u = CK.u, o = nodeIn(u, m.nodes[0]); if (!o) return 'Nothing called ' + m.nodes[0] + ' on this unit.';
+      if (!on) { goHome(o); return m.undo ? m.undo + '.' : 'Back in place.'; }
+      saveHome(o);
+      var lb = boxIn(o, CK.inv), hinge = new THREE.Vector3((lb.min.x + lb.max.x) / 2, lb.min.y, lb.max.z).applyMatrix4(CK.M);
+      var axis = new THREE.Vector3(1, 0, 0).transformDirection(CK.M).normalize(), ang = (m.angle || 172) * Math.PI / 180;
+      var R = new THREE.Matrix4().makeTranslation(hinge.x, hinge.y, hinge.z).multiply(new THREE.Matrix4().makeRotationAxis(axis, ang)).multiply(new THREE.Matrix4().makeTranslation(-hinge.x, -hinge.y, -hinge.z));
+      moveNode(o, R);
+      return m.label + '.';
+    },
+    drain: function (m, on) { return drainMove(m, on); },
+    // the multimeter on ohms, both leads across the part (its two screws); the reading is the placement's meter list (walk.js BENCH)
+    meter: function (m, on) {
+      var W = window.walk;
+      if (!on) { if (W.meter()) W.meterDown(); var lb_ = document.getElementById('label'); if (lb_) lb_.style.display = 'none'; return 'Meter put down.'; }
+      var o = nodeIn(CK.u, m.part), ms = o ? meshesOf(o).filter(chainVisible) : [];
+      if (!ms.length) { checkLine('You cannot get to the ' + m.part.replace(/_/g, ' ') + ' from here.'); return false; }
+      (CHECK.sc.moves || []).forEach(function (x) { if (x !== m && x.kind === 'meter' && CK.did[x.id]) { CK.did[x.id] = false; } });
+      var lb = boxIn(o, CK.inv), y = (lb.min.y + lb.max.y) / 2, dx = (lb.max.x - lb.min.x) * 0.22, z = lb.max.z;
+      var p1 = new THREE.Vector3((lb.min.x + lb.max.x) / 2 - dx, y, z).applyMatrix4(CK.M), p2 = new THREE.Vector3((lb.min.x + lb.max.x) / 2 + dx, y, z).applyMatrix4(CK.M);
+      if (!W.meter()) W.takeMeter('volts');
+      var tries = 0;
+      (function put() {
+        if (!W.camera.getObjectByName('lead_red_probe') && !W.scene.getObjectByName('lead_red_probe') && ++tries < 60) return setTimeout(put, 100);
+        setTimeout(function () {
+          W.meterSetFn('ohms'); W.meterOn(ms[0], { point: p1, object: ms[0] }); W.meterOn(ms[0], { point: p2, object: ms[0] });
+          // up to the eye, so the reading on its display can be read (it is read on the meter only: Jake's round 48 ruling)
+          if (!/^meter up/.test(W.meterPull())) W.meterPull();
+        }, 120);
+      })();
+      // the card steps out of the way of the meter; tap the part again for it
+      if (CK.card) { CK.card = null; $('ckcard').style.display = 'none'; }
+      // and the normal view: the meter held up is fitted to the field of view it is held up in
+      W.setFov(70); var eyeM = W.camera.getWorldPosition(new THREE.Vector3()), aM = aimAt(eyeM, p1.clone().lerp(p2, 0.5)); tweenTo(W.pos.x, W.pos.z, aM.yaw, aM.pitch);
+      return 'Meter on ohms, a lead on each screw of the ' + m.part.replace(/_/g, ' ').replace('heating ', '') + '. Read the meter.';
+    }
+  };
+  // ---- the drain: a hose off the valve into a bucket on the floor, and what the tank gives up
+  function drainMove(m, on) {
+    var W = window.walk, u = CK.u;
+    if (!on) { if (CK.drain) CK.drain.running = false; return (m.undo || 'Drain shut') + '. What came out stays in the bucket.'; }
+    if (!CK.drain) buildBucket(m);
+    CK.drain.running = true; CK.drain.t0 = performance.now() - CK.drain.level * 6000;
+    // look at the bucket, not the valve
+    var bw = new THREE.Vector3(CK.drain.bc.x, CK.drain.floorL + 0.2, CK.drain.bc.z).applyMatrix4(CK.M);
+    if (CK.card) { CK.card.at = bw; CK.card.size = 0.5; } frameAt(bw, 0.5);
+    return 'Drain open into the bucket. Watch what comes out.';
+  }
+  function waterTex(w) {
+    var cv = document.createElement('canvas'); cv.width = cv.height = 256; var g = cv.getContext('2d');
+    g.fillStyle = w.color || '#b8ad93'; g.fillRect(0, 0, 256, 256);
+    for (var i = 0; i < 900; i++) { g.globalAlpha = 0.25 + Math.random() * 0.6; g.fillStyle = Math.random() < 0.6 ? (w.flecks || '#f1ebdb') : (w.dark || '#80715a'); var s = 0.8 + Math.random() * (Math.random() < 0.1 ? 4.5 : 2.2); g.fillRect(Math.random() * 256, Math.random() * 256, s, s * (0.6 + Math.random())); }
+    var t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; return t;
+  }
+  function buildBucket(m) {
+    var W = window.walk, u = CK.u, w = m.water || {}, dv = nodeIn(u, m.nodes[0]);
+    var vb = boxIn(dv, CK.inv);     // the valve in the unit's frame
+    var spout = new THREE.Vector3((vb.min.x + vb.max.x) / 2, (vb.min.y + vb.max.y) / 2, vb.max.z);
+    var floorL = new THREE.Vector3(0, CK.floor, 0).applyMatrix4(CK.inv).y;     // the floor in the unit's frame (the unit is level)
+    // the bucket: a 5 gallon pail, on the floor in front of the stand and off to the left of the bollard
+    var bc = new THREE.Vector3(spout.x - (m.bucket_side !== undefined ? m.bucket_side : 0.30), floorL, spout.z + (m.bucket_out !== undefined ? m.bucket_out : 0.42));
+    var G = new THREE.Group(); G.name = 'check_bucket'; G.matrixAutoUpdate = false; G.matrix.copy(CK.M); G.matrixWorld.copy(CK.M);
+    var H = 0.37, Rt = 0.150, Rb = 0.138;
+    var pail = new THREE.Mesh(new THREE.CylinderGeometry(Rt, Rb, H, 36, 1, true), new THREE.MeshStandardMaterial({ color: 0xdedbd2, roughness: 0.7, side: THREE.DoubleSide }));
+    pail.position.set(bc.x, floorL + H / 2, bc.z); G.add(pail);
+    var bottom = new THREE.Mesh(new THREE.CircleGeometry(Rb, 36), pail.material); bottom.rotation.x = -Math.PI / 2; bottom.position.set(bc.x, floorL + 0.004, bc.z); G.add(bottom);
+    var rim = new THREE.Mesh(new THREE.TorusGeometry(Rt + 0.004, 0.007, 8, 40), pail.material); rim.rotation.x = Math.PI / 2; rim.position.set(bc.x, floorL + H, bc.z); G.add(rim);
+    [0.05, 0.075].forEach(function (d) { var band = new THREE.Mesh(new THREE.TorusGeometry(Rt - d * (Rt - Rb) / H + 0.002, 0.004, 6, 40), pail.material); band.rotation.x = Math.PI / 2; band.position.set(bc.x, floorL + H - d, bc.z); G.add(band); });
+    // the wire bail, laid down to one side
+    var bail = new THREE.Mesh(new THREE.TorusGeometry(Rt + 0.006, 0.0025, 6, 40, Math.PI), new THREE.MeshStandardMaterial({ color: 0x8a8d90, metalness: 0.8, roughness: 0.4 }));
+    bail.position.set(bc.x, floorL + H - 0.03, bc.z); bail.rotation.set(-Math.PI / 2 + 0.35, 0, Math.PI / 2); G.add(bail);
+    // the hose: off the valve's outlet, out, down and over the rim into the pail
+    var into = new THREE.Vector3(bc.x + 0.02, floorL + H - 0.07, bc.z - 0.02);
+    var pts = [spout.clone(), spout.clone().add(new THREE.Vector3(0, -0.02, 0.06)), new THREE.Vector3(spout.x - 0.08, floorL + H + 0.08, (spout.z + bc.z) / 2 + 0.05),
+               new THREE.Vector3(bc.x + 0.03, floorL + H + 0.05, bc.z - 0.03), into];
+    var hcurve = new THREE.CatmullRomCurve3(pts); G.userData.curve = hcurve; G.userData.r = 0.0095;     // (kept for the clearance test)
+    var hose = new THREE.Mesh(new THREE.TubeGeometry(hcurve, 48, 0.0095, 10, false), new THREE.MeshStandardMaterial({ color: 0x2f6f3a, roughness: 0.55 }));
+    G.add(hose);
+    var fit = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.028, 14), new THREE.MeshStandardMaterial({ color: 0xb08d3a, metalness: 0.8, roughness: 0.35 }));
+    fit.rotation.x = Math.PI / 2; fit.position.copy(spout).add(new THREE.Vector3(0, 0, 0.012)); G.add(fit);
+    // what comes out: cloudy, with white flakes and grit through it (the tank's sediment)
+    var tex = waterTex(w), mat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: tex, roughness: 0.25, metalness: 0, transparent: true, opacity: w.opacity || 0.9 });
+    var body = new THREE.Mesh(new THREE.CylinderGeometry(Rb + 0.004, Rb, 1, 36), mat); body.scale.y = 0.001; G.add(body);
+    var stream = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.009, 1, 10, 1, true), mat.clone()); stream.material.opacity = 0.75; G.add(stream);
+    var flakes = new THREE.Group(); var fm = new THREE.MeshStandardMaterial({ color: new THREE.Color(w.flecks || '#f1ebdb'), roughness: 0.9 }), dm = new THREE.MeshStandardMaterial({ color: new THREE.Color(w.dark || '#80715a'), roughness: 0.9 });
+    for (var i = 0; i < 70; i++) { var f = new THREE.Mesh(new THREE.BoxGeometry(0.006 + Math.random() * 0.006, 0.0015, 0.005 + Math.random() * 0.006), i % 3 ? fm : dm); var a = Math.random() * 6.283, rr = Math.random() * (Rb - 0.015); f.position.set(bc.x + Math.cos(a) * rr, 0, bc.z + Math.sin(a) * rr); f.rotation.y = a; f.userData.k = Math.random(); flakes.add(f); }
+    G.add(flakes);
+    G.traverse(function (x) { if (x.isMesh) x.raycast = function () {}; });
+    W.scene.add(G); CK.page.push(G);
+    CK.drain = { G: G, body: body, stream: stream, flakes: flakes, tex: tex, bc: bc, floorL: floorL, into: into, level: 0, running: false, t0: 0, max: 0.26 };
+    (function tick() {
+      var D = CK && CK.drain; if (!D) return;
+      if (D.running) D.level = Math.min(1, (performance.now() - D.t0) / 6000);
+      var h = Math.max(0.001, D.level * D.max), top = D.floorL + 0.005 + h;
+      D.body.scale.y = h; D.body.position.set(D.bc.x, D.floorL + 0.005 + h / 2, D.bc.z); D.body.visible = D.level > 0.002;
+      D.stream.visible = D.running; var sl = Math.max(0.01, D.into.y - top); D.stream.scale.y = sl; D.stream.position.set(D.into.x, top + sl / 2, D.into.z);
+      D.tex.offset.y = (D.tex.offset.y + (D.running ? 0.004 : 0.0005)) % 1;
+      D.flakes.children.forEach(function (f) { f.visible = D.level > 0.05; f.position.y = D.floorL + 0.006 + h * (D.running ? (0.15 + 0.8 * ((f.userData.k + performance.now() / 4000) % 1)) : f.userData.k * 0.25); });
+      requestAnimationFrame(tick);
+    })();
+  }
+
+  // ---- the controls: a bar of big thumb buttons, the part card, the hands on list, Done
+  var lineT = null;
+  function checkLine(t, ms) { var e = $('ckline'); if (!e) return; e.textContent = t || ''; e.style.display = t ? 'block' : 'none'; clearTimeout(lineT); if (t) lineT = setTimeout(function () { e.style.display = 'none'; }, ms || 7000); }
+  function drawProgress() {
+    var n = CHECK.sc.parts.length, k = Object.keys(CK.findings).length;
+    $('ckprog').textContent = k + ' of ' + n + ' checked';
+  }
+  function drawSheet() {
+    var s = $('cksheet'); s.innerHTML = '';
+    var head = el('div', 'ckhead'); head.appendChild(el('b', '', 'Hands on'));
+    var x = el('button', 'ckx', 'Close'); x.onclick = function () { s.style.display = 'none'; }; head.appendChild(x); s.appendChild(head);
+    var col = el('div', 'ckgrid'); (CHECK.sc.moves || []).forEach(function (m) { col.appendChild(moveButton(m)); }); s.appendChild(col);
+    s.style.display = 'block';
+  }
+  function doneSheet() {
+    var s = $('cksheet'); s.innerHTML = '';
+    var n = CHECK.sc.parts.length, k = Object.keys(CK.findings).length;
+    var head = el('div', 'ckhead'); head.appendChild(el('b', '', 'Send your findings?'));
+    var x = el('button', 'ckx', 'Close'); x.onclick = function () { s.style.display = 'none'; }; head.appendChild(x); s.appendChild(head);
+    s.appendChild(el('p', 'cklook', k + ' of ' + n + ' parts checked.' + (k < n ? ' Anything you have not checked is sent as not checked.' : '')));
+    var row = el('div', 'ckrow');
+    var send = el('button', 'ckbig ckok', 'Send'); send.onclick = function () {
+      var list = CHECK.sc.parts.map(function (p) { return CK.findings[p.id]; }).filter(Boolean);
+      checkPost({ type: 'hp-check-done', scenario: CHECK.sc.id, findings: list });
+      s.innerHTML = ''; var h2 = el('div', 'ckhead'); h2.appendChild(el('b', '', 'Sent')); var x2 = el('button', 'ckx', 'Close'); x2.onclick = function () { s.style.display = 'none'; }; h2.appendChild(x2); s.appendChild(h2);
+      s.appendChild(el('p', 'cklook', 'Your findings went back to the visit.'));
+    };
+    var keep = el('button', 'ckbig', 'Keep checking'); keep.onclick = function () { s.style.display = 'none'; };
+    row.appendChild(send); row.appendChild(keep); s.appendChild(row);
+    s.style.display = 'block';
+  }
+  function buildCheckUI() {
+    var top = el('div', ''); top.id = 'cktop';
+    top.appendChild(el('b', '', CHECK.sc.title || 'Check')); var pr = el('span', ''); pr.id = 'ckprog'; top.appendChild(pr);
+    document.body.appendChild(top);
+    var line = el('div', ''); line.id = 'ckline'; document.body.appendChild(line);
+    var card = el('div', ''); card.id = 'ckcard'; document.body.appendChild(card);
+    var sheet = el('div', ''); sheet.id = 'cksheet'; document.body.appendChild(sheet);
+    var bar = el('div', ''); bar.id = 'ckbar';
+    var r1 = el('div', 'ckr'), r2 = el('div', 'ckr');
+    var add = function (row, id, label, fn) { var b = el('button', '', label); if (id) b.id = id; b.onclick = function (e) { e.stopPropagation(); fn(); }; row.appendChild(b); return b; };
+    add(r1, 'ckleft', 'Left', function () { orbitStep(-0.35, 0); });
+    add(r1, 'ckcloser', 'Closer', function () { orbitStep(0, -0.3); });
+    add(r1, 'ckkneel', 'Kneel', kneelToggle);
+    add(r1, 'ckback', 'Back', function () { orbitStep(0, 0.3); });
+    add(r1, 'ckright', 'Right', function () { orbitStep(0.35, 0); });
+    add(r2, 'ckhands', 'Hands on', function () { var s = $('cksheet'); if (s.style.display === 'block') s.style.display = 'none'; else drawSheet(); });
+    add(r2, 'ckdone', 'Done', doneSheet);
+    bar.appendChild(r1); bar.appendChild(r2); document.body.appendChild(bar);
+    ['ckbar', 'ckcard', 'cksheet', 'cktop'].forEach(function (id) { ['mousedown', 'mouseup', 'click', 'touchstart', 'touchend', 'pointerdown', 'wheel'].forEach(function (ev) { $(id).addEventListener(ev, function (e) { e.stopPropagation(); }); }); });
+    drawProgress();
+  }
+  // for tests: the state of the visit as it stands
+  window.__check = { state: function () { return CK && { ang: CK.ang, dist: CK.dist, kneel: CK.kneel, did: Object.assign({}, CK.did), findings: Object.assign({}, CK.findings), card: CK.card && CK.card.part.id, drain: CK.drain ? { level: CK.drain.level, running: CK.drain.running } : null, eye: window.walk.where() }; },
+    orbit: function (a, d) { return orbitStep(a || 0, d || 0); }, kneel: function () { kneelToggle(); }, tapPart: function (id) { var p = CHECK.sc.parts.filter(function (x) { return x.id === id; })[0]; if (p) openCard(p); return !!p; },
+    decide: function (id, v, pick) { var p = CHECK.sc.parts.filter(function (x) { return x.id === id; })[0]; if (p) decide(p, v, pick || null); return !!p; },
+    move: function (id) { var m = moveById(id); if (m) doMove(m); return !!m; }, close: function () { closeCard(); }, frame: function () { return CK && { c: CK.c.toArray(), F: CK.F.toArray(), r: CK.r, floor: CK.floor }; },
+    unit: function () { return CK && CK.u; }, scenario: function () { return CHECK && CHECK.sc; }, room: function () { return CHECK && CHECK.room; } };
 
   // Sideways. Called straight from the Enter tap, because a browser only allows full screen and an orientation lock from a
   // person's own gesture. Android Chrome does both. An iPhone does neither from a web page, and nothing here throws: the

@@ -1,0 +1,16 @@
+{
+ "_about": "Check mode visits (r100a4zc). Each one is scenarios/<id>.json. Open one with ?mode=check&scenario=<id>[&room=<room>], or a start object {mode:'check', scenario:'<id>', room}.",
+ "scenarios": [
+  {
+   "id": "smith-hot-water",
+   "title": "The Smiths: hot water that comes and goes",
+   "unit": "electric_tank_water_heater",
+   "rooms": [
+    "garage",
+    "closet"
+   ],
+   "room": "garage",
+   "file": "scenarios/smith-hot-water.json"
+  }
+ ]
+}

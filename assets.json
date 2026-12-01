@@ -1,15 +1,15 @@
 {
- "published": "2026-11-30T12:12:59",
- "house": "r100a4zb",
- "note": "r100a4zb: SI in line (closet variants, SI off straight), RP14/RP15 refrigerant circuit, dehumidifier trap, gas drip leg and flex, mixing valve hot adapter",
+ "published": "2026-12-01T06:05:21",
+ "house": "r100a4zc",
+ "note": "r100a4zc: check mode for the HomeWise Simulator (the Smiths' garage electric tank, scenarios/smith-hot-water.json), Jake approved 2026-12-01",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
    "bytes": 349616
   },
   "app_shell.html": {
-   "v": "d35b6befdb",
-   "bytes": 92724
+   "v": "4d30dec2f2",
+   "bytes": 149243
   },
   "asset-shim.js": {
    "v": "d5ae3a2ead",
@@ -260,8 +260,8 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "ccabf417e4",
-   "bytes": 43630
+   "v": "284285343f",
+   "bytes": 43241
   },
   "induct_purifier.glb": {
    "v": "1a2cebb5af",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "d160d5c4d8",
-   "bytes": 556031
+   "v": "57cd9969c4",
+   "bytes": 558495
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3522,6 +3522,14 @@
   "slab_pipes_supply__water_heater__f466871c.glb": {
    "v": "653928ef92",
    "bytes": 17960
+  },
+  "scenarios/index.json": {
+   "v": "f32b691b92",
+   "bytes": 457
+  },
+  "scenarios/smith-hot-water.json": {
+   "v": "1bc3044a01",
+   "bytes": 18212
   }
  },
  "menu_art": {
