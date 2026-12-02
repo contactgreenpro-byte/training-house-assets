@@ -8668,6 +8668,145 @@
    "file": "surge__su4_board_scorched.mp4",
    "lesson": "surge"
   },
+  "homeowner-clips/toilet_fill_valve__rt1_running_overflow.mp4": {
+   "v": "b8393dbd54",
+   "bytes": 2627421,
+   "topic": "toilet_fill_valve",
+   "shot": "rt1_running_overflow",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/toilet_fill_valve__rt1_running_overflow_poster.jpg",
+   "poster_v": "d9bb15d51c",
+   "title": "A worn fill valve keeps the toilet running",
+   "shows": "Standing at the open tank, seat lid down: the old fill valve never shuts. The view closes slowly on the overflow tube as the water climbs the last few millimetres up its outside and goes over the rim; a thin sheet spills in on the far side and the surface is drawn into the tube in small rings. The refill tube pours in too.",
+   "roles": [
+    "problem",
+    "hook"
+   ],
+   "setting": "the hall bath toilet, tank lid off, seat lid down, from standing in front",
+   "lighting": "the bathroom's warm ceiling and vanity light, a soft light into the open tank, a soft sheen on the water",
+   "mood": "problem",
+   "camera_move": "one slow eased push and zoom from the fill valve and overflow in to the overflow's rim",
+   "lens": "70 to 135 mm",
+   "has_people": false,
+   "scene_file": "_cards/toilet_fill_valve/homeowner_clips/work/toilet_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/rt_shots.py)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-02",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     2.7,
+     "the valve keeps running: the water climbs the last few millimetres up the overflow tube to its rim"
+    ],
+    [
+     2.7,
+     8.0,
+     "the water goes over the rim: a thin sheet spills inside on the far side, small rings draw into the tube"
+    ]
+   ],
+   "made_by": "Claude (running toilet homeowner clips session, batch 8)",
+   "notes": "Water stands 2.5 mm over the rim while it spills (a thin sheet on the far side, not a flood). The float cup rides up to its stop under the cap and the valve still runs. The bowl is not shown (the brief's 'the bowl water ripples a little'): with the seat lid up it hides the spill from every standing spot, and from over the open bowl the spill is a few pixels. A soft light strip low on the back wall gives the water a sheen so the level and the rings read. The model's overflow tube is a solid rod with a closed top; it is opened to a real tube in this set only (reported as a house fault).",
+   "roles_rank": {
+    "problem": 1,
+    "hook": 2
+   },
+   "camera": "one slow eased push and zoom from the fill valve and overflow in to the overflow's rim",
+   "file": "toilet_fill_valve__rt1_running_overflow.mp4",
+   "lesson": "toilet_fill_valve"
+  },
+  "homeowner-clips/toilet_fill_valve__rt2_fill_valve_seal_grit.mp4": {
+   "v": "00fd0faeca",
+   "bytes": 4784005,
+   "topic": "toilet_fill_valve",
+   "shot": "rt2_fill_valve_seal_grit",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/toilet_fill_valve__rt2_fill_valve_seal_grit_poster.jpg",
+   "poster_v": "5940d8ec9b",
+   "title": "Inside a running fill valve: grit under a worn seal",
+   "shows": "From over the open tank the view settles on the running fill valve, then dissolves to the same valve cut in half where it stands in the tank water: the black cap with the worn seal tipped off its seat by a grain of sand, the riser full of water with fine grit carried up and out through the gap, the float cup up at its stop, the column down to the inlet shank through the tank floor with its washer and locknut. The view pulls back slowly to the whole valve.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "the hall bath toilet's fill valve, tank lid off; the tank's left end cut away on the plane through the valve's axis",
+   "lighting": "the bathroom's warm ceiling and vanity light, a soft light into the open tank, a soft key from the cut side",
+   "mood": "neutral",
+   "camera_move": "over the tank a slow push toward the valve; a one second dissolve at 4 s into the section; a slow pull back from the valve's head to the whole valve, easing to a stop at 8.5 s",
+   "lens": "45 to 52 mm, then 40 mm",
+   "has_people": false,
+   "scene_file": "_cards/toilet_fill_valve/homeowner_clips/work/toilet_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/rt_shots.py)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-02",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     4.0,
+     "the open tank: the old fill valve running, the water up at the overflow's rim"
+    ],
+    [
+     4.0,
+     10.0,
+     "the valve cut in half: the worn seal held off its seat by a grain of grit, grit carried through the gap, the whole valve from cap to inlet shank"
+    ]
+   ],
+   "made_by": "Claude (running toilet homeowner clips session, batch 8)",
+   "notes": "Redone 2026-12-02 (the first ending, close on the cut head, did not read as a fill valve). The section is the house 400A rebuilt to the builder's own sizes and cut on its axis; the tank's china and water end on the same plane, everything on the far side (flush valve, overflow, refill tube, trip lever) stays. The grain is 1.2 mm (coarse sand) and tips the seal about 1.4 mm at its edge. The camera stands off the toilet's left, where the tub is; the shower curtain is made invisible to the camera for the section only. Cut faces dark grey on the black plastic, light grey on the column.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "over the tank a slow push toward the valve; a one second dissolve at 4 s into the section; a slow pull back from the valve's head to the whole valve, easing to a stop at 8.5 s",
+   "file": "toilet_fill_valve__rt2_fill_valve_seal_grit.mp4",
+   "lesson": "toilet_fill_valve"
+  },
+  "homeowner-clips/toilet_fill_valve__rt3_new_fill_valve.mp4": {
+   "v": "e29e7b48f6",
+   "bytes": 1969039,
+   "topic": "toilet_fill_valve",
+   "shot": "rt3_new_fill_valve",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/toilet_fill_valve__rt3_new_fill_valve_poster.jpg",
+   "poster_v": "8b3d278e1b",
+   "title": "A new fill valve shuts off at the right level",
+   "shows": "The open tank with a new fill valve: the water fills the last half inch, the float cup rising with it and the refill tube pouring into the overflow, then the valve shuts with the water 1 in below the top of the overflow tube. The refill stops and the water goes still.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "the hall bath toilet, tank lid off, seat lid down, from standing in front",
+   "lighting": "the bathroom's warm ceiling and vanity light, a soft light into the open tank",
+   "mood": "solved",
+   "camera_move": "one slow eased push in of about 5 cm, standing in front of the tank",
+   "lens": "72 mm",
+   "has_people": false,
+   "scene_file": "_cards/toilet_fill_valve/homeowner_clips/work/toilet_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/rt_shots.py)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-02",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     5.0,
+     "the new valve fills the last half inch: the float cup rises, the refill tube pours into the overflow"
+    ],
+    [
+     5.0,
+     8.0,
+     "the valve shuts 1 in below the overflow top: the refill stops and the water goes still"
+    ]
+   ],
+   "made_by": "Claude (running toilet homeowner clips session, batch 8)",
+   "notes": "Shut off level 1 in below the overflow top, as the batch 8 brief asks (the house model sets 1/2 in). The fill is the last 15 mm at about 3 mm a second, slowing as the valve closes.",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "one slow eased push in of about 5 cm, standing in front of the tank",
+   "file": "toilet_fill_valve__rt3_new_fill_valve.mp4",
+   "lesson": "toilet_fill_valve"
+  },
   "homeowner-clips/toilet_flapper__tf1_phantom_run.mp4": {
    "v": "1b89170a16",
    "bytes": 1037041,
@@ -9425,6 +9564,147 @@
    "camera": "one slow push in from the doorway",
    "file": "wh_connections__wc3_new_connectors.mp4",
    "lesson": "wh_connections"
+  },
+  "homeowner-clips/wh_flush__wf1_cloudy_sample_sand.mp4": {
+   "v": "62777b7a96",
+   "bytes": 2820013,
+   "topic": "wh_flush",
+   "shot": "wf1_cloudy_sample_sand",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/wh_flush__wf1_cloudy_sample_sand_poster.jpg",
+   "poster_v": "67b1235320",
+   "title": "Draining a little water off the bottom of the tank",
+   "shows": "Close on the water heater's drain valve: a little water runs out into a clear pail on the floor. It comes out cloudy, and a pinch of pale grit settles on the pail's floor.",
+   "roles": [
+    "check",
+    "problem"
+   ],
+   "setting": "the coat closet off the foyer: 50 gal atmospheric gas water heater in its drain pan, brass drain valve at the bottom, gas drop with drip leg and flex, relief valve piped down into the pan",
+   "lighting": "the closet's warm ceiling bulb, soft foyer light through the open door",
+   "mood": "problem",
+   "camera_move": "one slow push in toward the valve and the pail",
+   "lens": "40 mm",
+   "has_people": false,
+   "scene_file": "_cards/wh_flush/homeowner_clips/scripts/wf_shots.py (work/wf_set.blend: a copy of the heater age clips' set, itself a copy of training_house.blend with the coat closet gas water heater layout)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     3,
+     "cloudy water runs from the drain valve into the clear pail"
+    ],
+    [
+     3,
+     8,
+     "a pinch of grit settles on the pail floor"
+    ]
+   ],
+   "made_by": "Claude (water heater flush homeowner clips session), training house closet set",
+   "notes": "The house heater's own drain valve (brass boiler drain, hose thread pointing down and out about 45 degrees); the stream leaves it on that axis. The pail stands on the floor just outside the drain pan (a bucket does not fit under the valve inside the pan). About 0.2 L/s, so the pail gains about 5 cm in 8 s. The water is a light haze, not milk; the grit is about 120 cream, grey and tan grains of 1 to 2.5 mm (scale), a small pile.",
+   "roles_rank": {
+    "check": 1,
+    "problem": 2
+   },
+   "camera": "one slow push in toward the valve and the pail",
+   "file": "wh_flush__wf1_cloudy_sample_sand.mp4",
+   "lesson": "wh_flush"
+  },
+  "homeowner-clips/wh_flush__wf2_sediment_layer.mp4": {
+   "v": "4810e6b4c3",
+   "bytes": 4509537,
+   "topic": "wh_flush",
+   "shot": "wf2_sediment_layer",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/wh_flush__wf2_sediment_layer_poster.jpg",
+   "poster_v": "fb7bfdb1f2",
+   "title": "Inside the tank: sediment on the bottom",
+   "shows": "The bottom of the gas water heater; its lower front corner opens away to show a sand coloured layer of sediment, about an inch and a half deep, on the tank's bottom right over the burner.",
+   "roles": [
+    "mechanism",
+    "problem"
+   ],
+   "setting": "the coat closet off the foyer: 50 gal atmospheric gas water heater in its drain pan, brass drain valve at the bottom, gas drop with drip leg and flex, relief valve piped down into the pan",
+   "lighting": "the closet's warm ceiling bulb, soft foyer light through the open door",
+   "mood": "neutral",
+   "camera_move": "one slow move down and in to the bottom of the tank",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/wh_flush/homeowner_clips/scripts/wf_shots.py (work/wf_set.blend: a copy of the heater age clips' set, itself a copy of training_house.blend with the coat closet gas water heater layout)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     4,
+     "the heater's bottom, outside"
+    ],
+    [
+     4,
+     10,
+     "the sediment layer on the tank bottom over the burner"
+    ]
+   ],
+   "made_by": "Claude (water heater flush homeowner clips session), training house closet set",
+   "notes": "The heater age WA-2 cutaway Jake approved (shells only, the tank's lower front left quarter, opening 3.0 to 4.0 s). The sediment is the model's own layer at its own depth (37 mm), not piled up; the lining is plain grey, no rust; the water is left out so the bottom can be seen.",
+   "roles_rank": {
+    "mechanism": 1,
+    "problem": 2
+   },
+   "camera": "one slow move down and in to the bottom of the tank",
+   "file": "wh_flush__wf2_sediment_layer.mp4",
+   "lesson": "wh_flush"
+  },
+  "homeowner-clips/wh_flush__wf3_hose_flush_clean.mp4": {
+   "v": "75e67dd901",
+   "bytes": 3916589,
+   "topic": "wh_flush",
+   "shot": "wf3_hose_flush_clean",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/wh_flush__wf3_hose_flush_clean_poster.jpg",
+   "poster_v": "4fb6f47a2d",
+   "title": "Flushing the tank with a garden hose",
+   "shows": "A garden hose threaded onto the heater's drain valve runs down outside the pan and along the floor toward the door; the view moves over to the cut open bottom of the tank, flushed clean.",
+   "roles": [
+    "fix",
+    "result"
+   ],
+   "setting": "the coat closet off the foyer: 50 gal atmospheric gas water heater in its drain pan, brass drain valve at the bottom, gas drop with drip leg and flex, relief valve piped down into the pan",
+   "lighting": "the closet's warm ceiling bulb, soft foyer light through the open door",
+   "mood": "solved",
+   "camera_move": "one slow move from the hose on the drain valve across to the cut open tank bottom",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/wh_flush/homeowner_clips/scripts/wf_shots.py (work/wf_set.blend: a copy of the heater age clips' set, itself a copy of training_house.blend with the coat closet gas water heater layout)",
+   "approved_by": "Jake (Remote Control)",
+   "approved_at": "2026-12-01",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     3.5,
+     "the hose on the drain valve, out along the floor"
+    ],
+    [
+     3.5,
+     8,
+     "the tank bottom, flushed clean"
+    ]
+   ],
+   "made_by": "Claude (water heater flush homeowner clips session), training house closet set",
+   "notes": "The hose's brass coupling is threaded onto the valve's hose thread; the hose leaves straight on the outlet's axis, bends down outside the pan's lip and lies on the floor, turning toward the doorway (its far end at a drain is out of frame). Every segment of the run was ray checked against the house (no hits). Same cutaway as WF-2, open the whole clip, the sediment gone.",
+   "roles_rank": {
+    "fix": 1,
+    "result": 2
+   },
+   "camera": "one slow move from the hose on the drain valve across to the cut open tank bottom",
+   "file": "wh_flush__wf3_hose_flush_clean.mp4",
+   "lesson": "wh_flush"
   }
  },
  "challenge_art": {
