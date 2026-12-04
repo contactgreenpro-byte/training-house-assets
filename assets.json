@@ -5898,6 +5898,138 @@
    "file": "dehumidifier__dh3_dry_window.mp4",
    "lesson": "dehumidifier"
   },
+  "homeowner-clips/drain_treatment__dt1_waste_too_big.mp4": {
+   "v": "a7d0db25f5",
+   "bytes": 2060968,
+   "topic": "drain_treatment",
+   "shot": "dt1_waste_too_big",
+   "seconds": 7.17,
+   "poster": "homeowner-clips/drain_treatment__dt1_waste_too_big_poster.jpg",
+   "poster_v": "a8f7ede705",
+   "title": "Waste in the tank, too big for bacteria to eat",
+   "shows": "Inside the septic tank: grease, oils, tissue, hair and clumps of waste drifting down from the inlet, all too big for bacteria to eat on their own.",
+   "roles": [
+    "problem",
+    "establish"
+   ],
+   "setting": "the septic treatment explainer's tank cutaway (Happy Pipes 2-in-1 Septic and Drain Treatment)",
+   "lighting": "the explainer's soft even studio light",
+   "mood": "problem",
+   "camera_move": "slow drift past the inlet pipe",
+   "lens": "from the explainer",
+   "has_people": false,
+   "scene_file": "cut from septic_treatment_packet/explainer/out/septic_treatment_explainer_v2.mp4 (Jake approved v2 2026-10-03)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "tank",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0,
+     7.2,
+     "large waste clumps sinking from the inlet"
+    ]
+   ],
+   "made_by": "Claude (coordinating session), cut from the finished septic treatment explainer, not remade",
+   "notes": "Frames 1910 to 2125 of the explainer (segment 06, stage 1 waste), after its caption card fades. Cropped 608x1080 with a slow pan and scaled to 1080x1920. Upscaled about 1.8x from the 1080p film, so a little softer than the Blender clips.",
+   "roles_rank": {
+    "problem": 1,
+    "establish": 2
+   },
+   "camera": "slow drift past the inlet pipe",
+   "file": "drain_treatment__dt1_waste_too_big.mp4",
+   "lesson": "drain_treatment"
+  },
+  "homeowner-clips/drain_treatment__dt2_enzymes_and_bacteria.mp4": {
+   "v": "51922855e7",
+   "bytes": 3204158,
+   "topic": "drain_treatment",
+   "shot": "dt2_enzymes_and_bacteria",
+   "seconds": 7.5,
+   "poster": "homeowner-clips/drain_treatment__dt2_enzymes_and_bacteria_poster.jpg",
+   "poster_v": "d43b14c7da",
+   "title": "Enzymes break waste down, bacteria eat it",
+   "shows": "Enzymes (blue) break the big waste into small particles; then, after a soft dissolve, bacteria (green) feed on the particles and multiply.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "the septic treatment explainer's tank cutaway (Happy Pipes 2-in-1 Septic and Drain Treatment)",
+   "lighting": "the explainer's soft even studio light",
+   "mood": "neutral",
+   "camera_move": "held view, then a slow drift across the bacteria",
+   "lens": "from the explainer",
+   "has_people": false,
+   "scene_file": "cut from septic_treatment_packet/explainer/out/septic_treatment_explainer_v2.mp4 (Jake approved v2 2026-10-03)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "tank",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0,
+     3.5,
+     "enzymes breaking waste into particles"
+    ],
+    [
+     4.5,
+     7.5,
+     "bacteria eating the particles"
+    ]
+   ],
+   "made_by": "Claude (coordinating session), cut from the finished septic treatment explainer, not remade",
+   "notes": "Frames 2320 to 2455 (segment 07, enzymes) and 2680 to 2800 (segment 08, bacteria) of the explainer, both after the caption cards fade, joined by a 1 s dissolve. Cropped 608x1080 and scaled to 1080x1920. Upscaled about 1.8x from the 1080p film, so a little softer than the Blender clips.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "held view, then a slow drift across the bacteria",
+   "file": "drain_treatment__dt2_enzymes_and_bacteria.mp4",
+   "lesson": "drain_treatment"
+  },
+  "homeowner-clips/drain_treatment__dt3_clear_water_to_field.mp4": {
+   "v": "9603b42c3b",
+   "bytes": 3258131,
+   "topic": "drain_treatment",
+   "shot": "dt3_clear_water_to_field",
+   "seconds": 6.37,
+   "poster": "homeowner-clips/drain_treatment__dt3_clear_water_to_field_poster.jpg",
+   "poster_v": "f8ae95851b",
+   "title": "Cleaner water flowing on to the drain field",
+   "shows": "The tank working: bacteria busy, the waste broken down into water and carbon dioxide, clearer water leaving by the outlet tee toward the drain field.",
+   "roles": [
+    "result"
+   ],
+   "setting": "the septic treatment explainer's tank cutaway (Happy Pipes 2-in-1 Septic and Drain Treatment)",
+   "lighting": "the explainer's soft even studio light",
+   "mood": "solved",
+   "camera_move": "slow pull back from the outlet to the tank",
+   "lens": "from the explainer",
+   "has_people": false,
+   "scene_file": "cut from septic_treatment_packet/explainer/out/septic_treatment_explainer_v2.mp4 (Jake approved v2 2026-10-03)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "tank",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0,
+     3.3,
+     "bacteria at work by the outlet tee"
+    ],
+    [
+     3.3,
+     6.4,
+     "the tank working, clearer water at the outlet"
+    ]
+   ],
+   "made_by": "Claude (coordinating session), cut from the finished septic treatment explainer, not remade",
+   "notes": "Frames 3668 to 3782 and 3848 to 3955 of the explainer (segment 11, helps protect the drain field), after the caption card fades, joined by a 1 s dissolve. Cropped 608x1080 and scaled to 1080x1920. Upscaled about 1.8x from the 1080p film, so a little softer than the Blender clips.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "slow pull back from the outlet to the tank",
+   "file": "drain_treatment__dt3_clear_water_to_field.mp4",
+   "lesson": "drain_treatment"
+  },
   "homeowner-clips/expansion_tank__et1_closet_no_tank.mp4": {
    "v": "23cbb53428",
    "bytes": 3928903,
