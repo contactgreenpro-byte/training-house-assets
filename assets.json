@@ -7381,6 +7381,53 @@
    "file": "hydro_scrub__hs1_grease_lined.mp4",
    "lesson": "hydro_scrub"
   },
+  "homeowner-clips/hydro_scrub__hs2_jetter_scrub.mp4": {
+   "v": "4da1273f14",
+   "bytes": 8685540,
+   "topic": "hydro_scrub",
+   "shot": "hs2_jetter_scrub",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/hydro_scrub__hs2_jetter_scrub_poster.jpg",
+   "poster_v": "0336e3aa13",
+   "title": "Hydro jetting scrubs the line clean",
+   "shows": "The cleanout cap is off and a jetter hose runs down the cleanout, round the bend into the sewer line; the nozzle travels toward the street and its rear jets strip the grease off the pipe walls behind it.",
+   "roles": [
+    "mechanism",
+    "fix"
+   ],
+   "setting": "back yard, a pit dug beside the house sewer line at the cleanout by the back stoop, the line cut open through its centre",
+   "lighting": "neutral daylight, a soft fill into the cut",
+   "mood": "neutral",
+   "camera_move": "one slow eased move that follows the nozzle from the cleanout down along the pipe",
+   "lens": "28 to 30 mm",
+   "has_people": false,
+   "scene_file": "_cards/hydro_scrub/homeowner_clips/work/house_copy.blend (+ work/pipes_copy.blend, scripts/hs_shots.py)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     3.0,
+     "the hose and nozzle come down the cleanout and round the bend"
+    ],
+    [
+     3.0,
+     8.0,
+     "the nozzle runs down the line, the rear jets scrub the walls clean behind it"
+    ]
+   ],
+   "made_by": "Claude (hydro scrub session), render_queue GPU lane, Cycles 128 spp",
+   "notes": "The hose enters through the house's real cleanout (riser, 1/8 bend, the combination wye's 45), no hands or truck in frame. Six rear jets at 20 degrees; each jet stops where it strikes the wall (ray cast on the house pipes). Upstream of the wye stays as it was (the nozzle runs downstream).",
+   "roles_rank": {
+    "mechanism": 1,
+    "fix": 2
+   },
+   "camera": "one slow eased move that follows the nozzle from the cleanout down along the pipe",
+   "file": "hydro_scrub__hs2_jetter_scrub.mp4",
+   "lesson": "hydro_scrub"
+  },
   "homeowner-clips/hydro_scrub__hs3_clean_full_bore.mp4": {
    "v": "a8690b0f36",
    "bytes": 8700961,
