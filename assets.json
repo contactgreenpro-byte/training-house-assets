@@ -6477,6 +6477,53 @@
    "file": "fresh_air__erv3_roof_caps.mp4",
    "lesson": "fresh_air"
   },
+  "homeowner-clips/gas_line__gl2_flex_connected_burner_lit.mp4": {
+   "v": "ee9363e665",
+   "bytes": 3715807,
+   "topic": "gas_line",
+   "shot": "gl2_flex_connected_burner_lit",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/gas_line__gl2_flex_connected_burner_lit_poster.jpg",
+   "poster_v": "b5cb6ed058",
+   "title": "The flex connector goes on and the burner lights",
+   "shows": "Close on the water heater's gas line: a yellow flex connector comes down into line between the shutoff's tee and the heater's gas valve and both flare nuts turn on. The view drops to the open burner door, where a ring of small blue flames lights around the burner.",
+   "roles": [
+    "result",
+    "fix"
+   ],
+   "setting": "the attic: the gas water heater on its platform, its gas shutoff, drip leg tee, yellow flex connector and gas valve on its front, the burner access doors off",
+   "lighting": "a warm work light in the attic, dim daylight from the vents",
+   "mood": "solved",
+   "camera_move": "one slow move from the gas connection down to the burner opening",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/gas_line/homeowner_clips/scripts/gl_shots.py (work/gl_set.blend: a copy of training_house_assembled.blend, the default layout: natural gas meter, attic gas tank water heater)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     3,
+     "the flex connector goes on, both nuts threaded"
+    ],
+    [
+     3,
+     8,
+     "the burner lights: a ring of small blue flames"
+    ]
+   ],
+   "made_by": "Claude (gas line homeowner clips session), training house assembled set",
+   "notes": "The heater's own gas train: shutoff, union, drip tee with a 3 in capped drip leg (Jake approved for the house), the flex straight off each flare nut with one gentle S between. The flex lowers 8.5 cm into line (0.4 to 1.8 s), then each nut turns a turn and a half (1.9 to 2.9 s); no hands. The burner's outer and inner doors are off (the cutaway). The flame is a ring of 30 port flames about 2 cm tall, blue, lighting round from the pilot side at 4.7 s; a small flicker, no yellow.",
+   "roles_rank": {
+    "result": 1,
+    "fix": 2
+   },
+   "camera": "one slow move from the gas connection down to the burner opening",
+   "file": "gas_line__gl2_flex_connected_burner_lit.mp4",
+   "lesson": "gas_line"
+  },
   "homeowner-clips/heater_age__wa1_rust_and_stain.mp4": {
    "v": "0272ae6116",
    "bytes": 4301931,
@@ -7080,6 +7127,300 @@
    "file": "heat__HT-7.mp4",
    "lesson": "heat"
   },
+  "homeowner-clips/hvac_replacement__hr1_old_unit.mp4": {
+   "v": "bb66cd8491",
+   "bytes": 10577981,
+   "topic": "hvac_replacement",
+   "shot": "hr1_old_unit",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/hvac_replacement__hr1_old_unit_poster.jpg",
+   "poster_v": "d6ddab4a36",
+   "title": "An old, tired outdoor unit",
+   "shows": "The house's outdoor unit worn out: chalky faded paint, rust along the base pan and seams, fins flattened in patches, the loose top buzzing a little while it runs.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "the side yard: the outdoor unit on its pad beside the garage wall, its line set and disconnect on the wall",
+   "lighting": "summer afternoon, high warm sun over the side yard",
+   "mood": "problem",
+   "camera_move": "slow eased walk up from the yard, standing, closing in on the top and the worn panels",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/surge/homeowner_clips/work/surge_set.blend (a copy of the house: the RP14AY36 outdoor unit at the side pad, the line set as Jake ruled 2026-11-28) + this folder's scripts/hr_common.py and shot_hrN.py",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the old unit running, faded and rusty, its top rattling a little"
+    ]
+   ],
+   "made_by": "Claude (hvac replacement homeowner clips session, batch 9), training house",
+   "notes": "The same cabinet as the new unit (the house's RP14AY36) weathered by shader only: faded paint, rust where water sits, bent fin patches, sun-faded line set foam. The top assembly buzzes about 2 mm; the cabinet, coil, valves and lines stay put.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "slow eased walk up from the yard, standing, closing in on the top and the worn panels",
+   "file": "hvac_replacement__hr1_old_unit.mp4",
+   "lesson": "hvac_replacement"
+  },
+  "homeowner-clips/hvac_replacement__hr2_new_unit_in.mp4": {
+   "v": "64e0eed10c",
+   "bytes": 9741924,
+   "topic": "hvac_replacement",
+   "shot": "hr2_new_unit_in",
+   "seconds": 9.07,
+   "poster": "homeowner-clips/hvac_replacement__hr2_new_unit_in_poster.jpg",
+   "poster_v": "9b80e4bd3f",
+   "title": "The new outdoor unit going in",
+   "shows": "On the same pad, the old condenser dissolves into the new one: clean cabinet, straight fins, new line set into the wall and the whip from the disconnect connected.",
+   "roles": [
+    "mechanism",
+    "fix"
+   ],
+   "setting": "the side yard: the outdoor unit on its pad beside the garage wall, its line set and disconnect on the wall",
+   "lighting": "summer afternoon, high warm sun over the side yard",
+   "mood": "solved",
+   "camera_move": "slow eased arc round the service corner, standing, from the yard toward the house wall",
+   "lens": "24 mm",
+   "has_people": false,
+   "scene_file": "_cards/surge/homeowner_clips/work/surge_set.blend (a copy of the house: the RP14AY36 outdoor unit at the side pad, the line set as Jake ruled 2026-11-28) + this folder's scripts/hr_common.py and shot_hrN.py",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     3.0,
+     "the old unit on its pad"
+    ],
+    [
+     3.0,
+     6.0,
+     "the old unit dissolving into the new one"
+    ],
+    [
+     6.0,
+     9.0,
+     "the new unit in place, lines and disconnect connected"
+    ]
+   ],
+   "made_by": "Claude (hvac replacement homeowner clips session, batch 9), training house",
+   "notes": "No hands or people: the old unit dissolves to the new one in place (Jake's batch 9 rule). Line set per Jake's 2026-11-28 ruling: no cover, not strapped together, up off the ground straight into the wall; the whip strapped down the siding from the disconnect.",
+   "roles_rank": {
+    "mechanism": 1,
+    "fix": 2
+   },
+   "camera": "slow eased arc round the service corner, standing, from the yard toward the house wall",
+   "file": "hvac_replacement__hr2_new_unit_in.mp4",
+   "lesson": "hvac_replacement"
+  },
+  "homeowner-clips/hvac_replacement__hr3_new_air_handler.mp4": {
+   "v": "3fa6166c68",
+   "bytes": 3014753,
+   "topic": "hvac_replacement",
+   "shot": "hr3_new_air_handler",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/hvac_replacement__hr3_new_air_handler_poster.jpg",
+   "poster_v": "5c95a45988",
+   "title": "The new indoor unit in the attic",
+   "shows": "The new air handler laid on its attic platform: the insulated suction and bare liquid line connected, the condensate line out of its port through the trap and cleanout, the overflow pan under it.",
+   "roles": [
+    "mechanism",
+    "fix"
+   ],
+   "setting": "the attic over the hall closet: the air handler laid over on its platform, the service platform beside it",
+   "lighting": "a work light clamped to a rafter over the service platform, a little daylight from the soffit vents",
+   "mood": "solved",
+   "camera_move": "slow eased drift along the service platform, crouched, toward the line set and drain connections",
+   "lens": "24 mm",
+   "has_people": false,
+   "scene_file": "_cards/air_filter/homeowner_clips/work/house_copy.blend (a copy of the house, hvac=electric_attic, the RH2TY at sock_ahu_attic, the coil piping Jake approved) + this folder's scripts/hr_attic.py",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the new air handler in place, lines and drain connected"
+    ]
+   ],
+   "made_by": "Claude (hvac replacement homeowner clips session, batch 9), training house",
+   "notes": "The house's own RH2TY air handler, clean, doors on, print painted out. Nothing added but light.",
+   "roles_rank": {
+    "mechanism": 1,
+    "fix": 2
+   },
+   "camera": "slow eased drift along the service platform, crouched, toward the line set and drain connections",
+   "file": "hvac_replacement__hr3_new_air_handler.mp4",
+   "lesson": "hvac_replacement"
+  },
+  "homeowner-clips/hvac_replacement__hr4_even_comfort.mp4": {
+   "v": "179a2a97da",
+   "bytes": 4192664,
+   "topic": "hvac_replacement",
+   "shot": "hr4_even_comfort",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/hvac_replacement__hr4_even_comfort_poster.jpg",
+   "poster_v": "8c755b2d5f",
+   "title": "Even comfort, room to room",
+   "shows": "The living room on a mild afternoon: soft even daylight, sheer curtains hanging still at the front windows, the two ceiling supply registers quiet, nothing stirring.",
+   "roles": [
+    "result"
+   ],
+   "setting": "the living room, its front windows and two ceiling supply registers",
+   "lighting": "soft even afternoon daylight through the front windows, lamps off",
+   "mood": "solved",
+   "camera_move": "slow eased drift across the living room toward the window wall, standing",
+   "lens": "22 mm",
+   "has_people": false,
+   "scene_file": "_cards/surge/homeowner_clips/work/surge_set.blend (a copy of the house: the RP14AY36 outdoor unit at the side pad, the line set as Jake ruled 2026-11-28) + this folder's scripts/hr_common.py and shot_hr4.py",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "room",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "a calm, evenly lit room, curtains still"
+    ]
+   ],
+   "made_by": "Claude (hvac replacement homeowner clips session, batch 9), training house",
+   "notes": "The house's own living room and registers (register_hvac_living_1 and _2). The sheer curtains, rods and brackets are dressing on the copy only (the house has none at these windows).",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "slow eased drift across the living room toward the window wall, standing",
+   "file": "hvac_replacement__hr4_even_comfort.mp4",
+   "lesson": "hvac_replacement"
+  },
+  "homeowner-clips/hvac_replacement__hr5_quiet_new_unit.mp4": {
+   "v": "9c3ecd0539",
+   "bytes": 10748907,
+   "topic": "hvac_replacement",
+   "shot": "hr5_quiet_new_unit",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/hvac_replacement__hr5_quiet_new_unit_poster.jpg",
+   "poster_v": "573fc9194c",
+   "title": "The quiet new outdoor unit running",
+   "shows": "The new outdoor unit running on its pad: the fan turning behind the guard, the cabinet still, no shake.",
+   "roles": [
+    "result"
+   ],
+   "setting": "the side yard: the outdoor unit on its pad beside the garage wall, its line set and disconnect on the wall",
+   "lighting": "summer afternoon, high warm sun over the side yard",
+   "mood": "solved",
+   "camera_move": "slow eased push in from the yard, standing, looking down a little at the fan guard",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/surge/homeowner_clips/work/surge_set.blend (a copy of the house: the RP14AY36 outdoor unit at the side pad, the line set as Jake ruled 2026-11-28) + this folder's scripts/hr_common.py and shot_hrN.py",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the new unit running quietly, fan turning"
+    ]
+   ],
+   "made_by": "Claude (hvac replacement homeowner clips session, batch 9), training house",
+   "notes": "The house's RP14AY36 clean; the fan turns at running speed with motion blur; nothing else moves.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "slow eased push in from the yard, standing, looking down a little at the fan guard",
+   "file": "hvac_replacement__hr5_quiet_new_unit.mp4",
+   "lesson": "hvac_replacement"
+  },
+  "homeowner-clips/hydro_scrub__hs1_grease_lined.mp4": {
+   "v": "e902f445ac",
+   "bytes": 8486902,
+   "topic": "hydro_scrub",
+   "shot": "hs1_grease_lined",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/hydro_scrub__hs1_grease_lined_poster.jpg",
+   "poster_v": "5752e6067e",
+   "title": "A sewer line narrowed by grease",
+   "shows": "The house sewer line cut open: its walls are lined with a waxy layer of grease and buildup, thickest at the water line, and the opening left for the water is smaller; a slow grey trickle runs along the bottom.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "back yard, a pit dug beside the house sewer line at the cleanout by the back stoop, the line cut open through its centre",
+   "lighting": "cool, dim, a soft fill into the cut",
+   "mood": "problem",
+   "camera_move": "one slow eased move down into the pit and in along the pipe toward the street",
+   "lens": "28 to 30 mm",
+   "has_people": false,
+   "scene_file": "_cards/hydro_scrub/homeowner_clips/work/house_copy.blend (+ work/pipes_copy.blend, scripts/hs_shots.py)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the cut open main lined with grease, the bore narrowed, a slow trickle"
+    ]
+   ],
+   "made_by": "Claude (hydro scrub session), render_queue GPU lane, Cycles 128 spp",
+   "notes": "The house's own sewer main downstream of its yard cleanout. Grease kept to real amounts: about 3 mm on the bottom, 7 mm at the top, up to 12 mm at the water line (the bore loses about a third of its area).",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased move down into the pit and in along the pipe toward the street",
+   "file": "hydro_scrub__hs1_grease_lined.mp4",
+   "lesson": "hydro_scrub"
+  },
+  "homeowner-clips/hydro_scrub__hs3_clean_full_bore.mp4": {
+   "v": "a8690b0f36",
+   "bytes": 8700961,
+   "topic": "hydro_scrub",
+   "shot": "hs3_clean_full_bore",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/hydro_scrub__hs3_clean_full_bore_poster.jpg",
+   "poster_v": "a57ba1678d",
+   "title": "A clean sewer line, full size again",
+   "shows": "The same stretch of sewer line after hydro jetting: clean walls, the full pipe opening, a little clear water running along the bottom; the cleanout cap back on.",
+   "roles": [
+    "result"
+   ],
+   "setting": "back yard, a pit dug beside the house sewer line at the cleanout by the back stoop, the line cut open through its centre",
+   "lighting": "warm afternoon, a soft fill into the cut",
+   "mood": "solved",
+   "camera_move": "one slow eased move down into the pit and in along the pipe (the same move as HS-1)",
+   "lens": "28 to 30 mm",
+   "has_people": false,
+   "scene_file": "_cards/hydro_scrub/homeowner_clips/work/house_copy.blend (+ work/pipes_copy.blend, scripts/hs_shots.py)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the clean main at full bore, clear water running"
+    ]
+   ],
+   "made_by": "Claude (hydro scrub session), render_queue GPU lane, Cycles 128 spp",
+   "notes": "Same framing and move as HS-1, so the two read as before and after.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased move down into the pit and in along the pipe (the same move as HS-1)",
+   "file": "hydro_scrub__hs3_clean_full_bore.mp4",
+   "lesson": "hydro_scrub"
+  },
   "homeowner-clips/indoor_coil__ic1_dirty_coil.mp4": {
    "v": "ecf3d55227",
    "bytes": 5014433,
@@ -7576,6 +7917,143 @@
    "camera": "slow eased push in on the unit's yard corner at louver height",
    "file": "outdoor_coil__oc3_coil_clean.mp4",
    "lesson": "outdoor_coil"
+  },
+  "homeowner-clips/pressure_reducing_valve__prv1_high_pressure.mp4": {
+   "v": "3ad2c062d3",
+   "bytes": 4423841,
+   "topic": "pressure_reducing_valve",
+   "shot": "prv1_high_pressure",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/pressure_reducing_valve__prv1_high_pressure_poster.jpg",
+   "poster_v": "38c4f9e47f",
+   "title": "Pressure too high: a hard faucet and a jumping supply line",
+   "shows": "The kitchen sink with the cabinet doors open: the faucet hits the bowl in a hard, white column with spray flying off the bowl; the camera comes down to the open cabinet, the lever snaps shut and the faucet's supply lines under the sink jump with the bang (water hammer).",
+   "roles": [
+    "problem"
+   ],
+   "setting": "kitchen sink on the west wall under the window, sink base doors open, the house's own pulldown faucet, angle stops and supply lines",
+   "lighting": "afternoon daylight through the kitchen window, the ceiling light on, soft room fill",
+   "mood": "problem",
+   "camera_move": "one slow eased move from standing over the sink down to crouching at the open cabinet",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/pressure_reducing_valve/homeowner_clips/work/prv_set.blend (copy of training_house_assembled.blend + scripts/build_set.py)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "kitchen",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     4.5,
+     "the faucet spraying hard into the bowl"
+    ],
+    [
+     4.5,
+     8,
+     "the lever shut: the supply lines under the sink jump"
+    ]
+   ],
+   "made_by": "Claude (pressure reducing valve homeowner clips session), training house set",
+   "notes": "Real amounts: one hard aerated column and short spray off the bowl floor, no flood. The kick is about a centimetre at the middle of each line, ends held at the angle stop and the faucet shank, a bang and a smaller second knock, gone in under a second. The gauge reading high is not in this clip (it is on the front hose bib outside; see PRV-2).",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased move from standing over the sink down to crouching at the open cabinet",
+   "file": "pressure_reducing_valve__prv1_high_pressure.mp4",
+   "lesson": "pressure_reducing_valve"
+  },
+  "homeowner-clips/pressure_reducing_valve__prv2_valve_cutaway.mp4": {
+   "v": "82dbbf234c",
+   "bytes": 6168983,
+   "topic": "pressure_reducing_valve",
+   "shot": "prv2_valve_cutaway",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/pressure_reducing_valve__prv2_valve_cutaway_poster.jpg",
+   "poster_v": "cf08af21a8",
+   "title": "Inside the pressure reducing valve: it throttles the street pressure",
+   "shows": "The pressure reducing valve where the water line enters the house, in its yard valve box, cut open down its axis: water under the seat, the disc on its stem, the diaphragm and the spring in the bell. The diaphragm lifts against the spring and pulls the disc in toward the seat, throttling it. One glide along the front of the house to the hose bib, where a test gauge's needle falls from high into the green normal band and holds steady.",
+   "roles": [
+    "mechanism",
+    "fix"
+   ],
+   "setting": "front yard by the house: the house valve box (ball valve shutoff, then the PRV) cut away with the soil beside it, then the front hose bib on the stem wall with a pressure test gauge screwed on",
+   "lighting": "daylight, mid morning sun from the south east into the cut, clear sky",
+   "mood": "solved",
+   "camera_move": "slow eased drift on the cut valve, then one glide along the front bed to the hose bib and a slow push in on the gauge",
+   "lens": "55 mm, opening to 26 mm through the glide",
+   "has_people": false,
+   "scene_file": "_cards/pressure_reducing_valve/homeowner_clips/work/prv_set.blend (copy of training_house_assembled.blend + scripts/build_set.py)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     3,
+     "the valve cut open: the diaphragm lifts, the disc closes in toward the seat"
+    ],
+    [
+     3,
+     7,
+     "the glide along the front of the house to the hose bib"
+    ],
+    [
+     7,
+     10,
+     "the gauge needle falls from high into the normal band and holds"
+    ]
+   ],
+   "made_by": "Claude (pressure reducing valve homeowner clips session), training house set",
+   "notes": "Cutaway convention: the casting's cut face is bright bronze, water is shown blue inside the passages and under the diaphragm, the spring bell (air) is dark. The PRV is the house's own (house_prv_valve); its insides are built to fit its measured body. Disc travel is 3.5 mm, as on a real 1 in valve. The gauge is a tool, no digits: ticks and a green 40-80 band; it reads about 120 high and settles at about 62. The batch asked 8 s; the glide between the valve and the hose bib needs its own 4 s, so this one is 10 s. The front bed's shrubs between the valve box and the hose bib are left out of this clip so the glide is clear.",
+   "roles_rank": {
+    "mechanism": 1,
+    "fix": 2
+   },
+   "camera": "slow eased drift on the cut valve, then one glide along the front bed to the hose bib and a slow push in on the gauge",
+   "file": "pressure_reducing_valve__prv2_valve_cutaway.mp4",
+   "lesson": "pressure_reducing_valve"
+  },
+  "homeowner-clips/pressure_reducing_valve__prv3_calm_faucet.mp4": {
+   "v": "eb6c3126ad",
+   "bytes": 2782954,
+   "topic": "pressure_reducing_valve",
+   "shot": "prv3_calm_faucet",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/pressure_reducing_valve__prv3_calm_faucet_poster.jpg",
+   "poster_v": "0296fd9cf3",
+   "title": "After the valve: a calm, steady faucet",
+   "shows": "The same kitchen sink: the faucet running a calm, clear, steady stream into the bowl, no spray.",
+   "roles": [
+    "result"
+   ],
+   "setting": "kitchen sink on the west wall under the window, the house's own pulldown faucet over the disposal bowl",
+   "lighting": "afternoon daylight through the kitchen window, the ceiling light on, soft room fill",
+   "mood": "solved",
+   "camera_move": "one slow eased push in, standing at the sink",
+   "lens": "32 mm",
+   "has_people": false,
+   "scene_file": "_cards/pressure_reducing_valve/homeowner_clips/work/prv_set.blend (copy of training_house_assembled.blend + scripts/build_set.py)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "kitchen",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "a calm, steady stream into the bowl"
+    ]
+   ],
+   "made_by": "Claude (pressure reducing valve homeowner clips session), training house set",
+   "notes": "Same room, light and faucet as PRV-1, so the pair reads as before and after. The steady gauge is the last 3 s of PRV-2.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased push in, standing at the sink",
+   "file": "pressure_reducing_valve__prv3_calm_faucet.mp4",
+   "lesson": "pressure_reducing_valve"
   },
   "homeowner-clips/scale_inhibitor__si1_crusted_shower.mp4": {
    "v": "3ad29e9242",
@@ -8605,6 +9083,242 @@
    "camera": "hold on the unit, then one slow eased pan to the lit window",
    "file": "soft_start__ss3_smooth_start.mp4",
    "lesson": "soft_start"
+  },
+  "homeowner-clips/start_system__ss1_parts_in_place.mp4": {
+   "v": "576154857b",
+   "bytes": 3911143,
+   "topic": "start_system",
+   "shot": "ss1_parts_in_place",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/start_system__ss1_parts_in_place_poster.jpg",
+   "poster_v": "e727d76b89",
+   "title": "The start parts: start assist, capacitor and contactor",
+   "shows": "The start system in position, each part in its own spot: the start assist (soft start) on the siding beside the AC, its two start relays behind the clear lid; one slow move down to the outdoor unit's open control box: the run capacitor on top, the contactor below it.",
+   "roles": [
+    "establish",
+    "mechanism"
+   ],
+   "setting": "side yard by the garage: the outdoor AC unit with its control box panel off, the start assist on the wall under the disconnect, its cable down the siding into the unit",
+   "lighting": "clear afternoon daylight, a soft fill into the open control box",
+   "mood": "neutral",
+   "camera_move": "hold on the start assist, then one slow eased move down onto the open control box",
+   "lens": "35 mm",
+   "has_people": false,
+   "scene_file": "_cards/start_system/homeowner_clips/work/startsys_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/st_shots.py)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     3.5,
+     "the start assist on the wall: its relays behind the clear lid"
+    ],
+    [
+     3.5,
+     8.0,
+     "the control box: the capacitor above, the contactor below"
+    ]
+   ],
+   "made_by": "Claude (start system homeowner clips session, batch 9)",
+   "notes": "The house's RA14 condenser has no separate start relay or hard start kit in its control box. Its start device is the start assist on the wall (the house's own EasyStart, soft_start=yes placement), whose board carries the start relays and whose leads land on the capacitor and the contactor. The relay on the indoor unit's board is in SS-1B (the furnace is in the hall closet; no single move joins it to the yard).",
+   "roles_rank": {
+    "establish": 1,
+    "mechanism": 2
+   },
+   "camera": "hold on the start assist, then one slow eased move down onto the open control box",
+   "file": "start_system__ss1_parts_in_place.mp4",
+   "lesson": "start_system"
+  },
+  "homeowner-clips/start_system__ss1b_indoor_board_relay.mp4": {
+   "v": "d321ffb7a1",
+   "bytes": 4028637,
+   "topic": "start_system",
+   "shot": "ss1b_indoor_board_relay",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/start_system__ss1b_indoor_board_relay_poster.jpg",
+   "poster_v": "9985ac56c1",
+   "title": "The indoor unit's control board and its relays",
+   "shows": "The furnace in the hall closet, door open and its blower door off: a slow push in to its control board, the relays on it in plain view, the low voltage wires landing on its terminals.",
+   "roles": [
+    "establish",
+    "mechanism"
+   ],
+   "setting": "the hall closet: the gas furnace with its coil above, the blower door off, its control board on the blower deck",
+   "lighting": "warm hall ceiling light falling in through the open closet door",
+   "mood": "neutral",
+   "camera_move": "one slow eased push in from the closet door to the board",
+   "lens": "45 to 55 mm",
+   "has_people": false,
+   "scene_file": "_cards/start_system/homeowner_clips/work/startsys_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/st_shots.py)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "closet",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     3.0,
+     "the furnace's blower compartment, the board on its plate"
+    ],
+    [
+     3.0,
+     8.0,
+     "the board close: its relays, the wires on its terminals"
+    ]
+   ],
+   "made_by": "Claude (start system homeowner clips session, batch 9)",
+   "notes": "The house's indoor unit for hvac=split_furnace is the Rheem R801T furnace in the hall closet (the attic air handler is another configuration). Its board is the 50A55 type integrated furnace control from the round 25 library; its blower relay brings the indoor fan on with the cooling call. The board's digit display is dark and all print is clear (no text).",
+   "roles_rank": {
+    "establish": 1,
+    "mechanism": 2
+   },
+   "camera": "one slow eased push in from the closet door to the board",
+   "file": "start_system__ss1b_indoor_board_relay.mp4",
+   "lesson": "start_system"
+  },
+  "homeowner-clips/start_system__ss2_weak_capacitor.mp4": {
+   "v": "dc2c630a94",
+   "bytes": 5567293,
+   "topic": "start_system",
+   "shot": "ss2_weak_capacitor",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/start_system__ss2_weak_capacitor_poster.jpg",
+   "poster_v": "ab0cfc524d",
+   "title": "A weak capacitor: the AC struggles to start",
+   "shows": "The outdoor unit trying to start on a weak run capacitor: the cabinet buzzes in small shakes, the fan creeps slowly and stalls back; a push in to the capacitor in the open control box, its top a little domed.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "side yard: the outdoor AC unit with its control box panel off, the fan on top",
+   "lighting": "clear afternoon daylight, a soft fill into the open control box",
+   "mood": "problem",
+   "camera_move": "hold on the unit, then one slow eased push in onto the capacitor",
+   "lens": "30 to 52 mm",
+   "has_people": false,
+   "scene_file": "_cards/start_system/homeowner_clips/work/startsys_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/st_shots.py)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     3.3,
+     "the unit tries to start: a small buzz and shake, the fan barely turning"
+    ],
+    [
+     3.3,
+     8.0,
+     "close on the capacitor: its top a little domed; the unit buzzes again"
+    ]
+   ],
+   "made_by": "Claude (start system homeowner clips session, batch 9)",
+   "notes": "Kept small and true: the dome is about 8 mm at the centre of a 92 mm can (the crimped rim stays put, the terminals and the lead ends ride up with it). The house's own capacitor_bulged state was not used: it lifts its terminals off the leads (see the report). The shake is a fraction of a degree and a millimetre or two, a buzz, not a jolt.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "hold on the unit, then one slow eased push in onto the capacitor",
+   "file": "start_system__ss2_weak_capacitor.mp4",
+   "lesson": "start_system"
+  },
+  "homeowner-clips/start_system__ss3_contactor_kick.mp4": {
+   "v": "510d3ba33d",
+   "bytes": 3678428,
+   "topic": "start_system",
+   "shot": "ss3_contactor_kick",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/start_system__ss3_contactor_kick_poster.jpg",
+   "poster_v": "ccf1963129",
+   "title": "The contactor pulls in and the capacitor starts the motors",
+   "shows": "Close on the open control box: the contactor pulls in, a soft warm glow runs from it through the capacitor to the compressor's leads and up the fan motor's leads; the camera rises as the fan spins up.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "the outdoor AC unit's open control box: contactor, run capacitor, the compressor's terminal cover, the fan above",
+   "lighting": "clear afternoon daylight, a soft fill into the open control box",
+   "mood": "neutral",
+   "camera_move": "hold close on the control box, then one slow eased rise to the top of the unit",
+   "lens": "40 to 30 mm",
+   "has_people": false,
+   "scene_file": "_cards/start_system/homeowner_clips/work/startsys_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/st_shots.py)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     2.5,
+     "the control box at rest"
+    ],
+    [
+     2.5,
+     5.0,
+     "the contactor pulls in; the glow runs through the capacitor to the compressor and the fan"
+    ],
+    [
+     5.0,
+     8.0,
+     "rise to the fan coming up to speed"
+    ]
+   ],
+   "made_by": "Claude (start system homeowner clips session, batch 9)",
+   "notes": "The contactor's carrier drops 2.5 mm as its coil pulls in. The glow is the only effect: a soft warm emission on each part along the path, in order, then gone. No text.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "hold close on the control box, then one slow eased rise to the top of the unit",
+   "file": "start_system__ss3_contactor_kick.mp4",
+   "lesson": "start_system"
+  },
+  "homeowner-clips/start_system__ss4_easy_start.mp4": {
+   "v": "afa3a0d22b",
+   "bytes": 9595036,
+   "topic": "start_system",
+   "shot": "ss4_easy_start",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/start_system__ss4_easy_start_poster.jpg",
+   "poster_v": "04c180a92e",
+   "title": "A clean, easy start and a steady run",
+   "shows": "The outdoor unit starting clean: the fan comes up smooth to full speed with no shake, the unit running steady, the control box with its sound capacitor in the corner.",
+   "roles": [
+    "result",
+    "fix"
+   ],
+   "setting": "side yard: the outdoor AC unit with its control box panel off, the fan on top",
+   "lighting": "clear afternoon daylight, a soft fill into the open control box",
+   "mood": "solved",
+   "camera_move": "one slow eased push in over the unit",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/start_system/homeowner_clips/work/startsys_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/st_shots.py)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     3.0,
+     "the start: the fan comes up smooth"
+    ],
+    [
+     3.0,
+     8.0,
+     "the steady run, fan at speed"
+    ]
+   ],
+   "made_by": "Claude (start system homeowner clips session, batch 9)",
+   "notes": "Same unit and corner as SS-2 so the two read as before and after.",
+   "roles_rank": {
+    "result": 1,
+    "fix": 2
+   },
+   "camera": "one slow eased push in over the unit",
+   "file": "start_system__ss4_easy_start.mp4",
+   "lesson": "start_system"
   },
   "homeowner-clips/surge__SU-1.mp4": {
    "v": "0479458270",
