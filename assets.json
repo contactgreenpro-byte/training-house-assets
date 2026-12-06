@@ -5898,6 +5898,143 @@
    "file": "dehumidifier__dh3_dry_window.mp4",
    "lesson": "dehumidifier"
   },
+  "homeowner-clips/drain_snake__ds1_slow_drain_backing_up.mp4": {
+   "v": "1185490e69",
+   "bytes": 2132455,
+   "topic": "drain_snake",
+   "shot": "ds1_slow_drain_backing_up",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/drain_snake__ds1_slow_drain_backing_up_poster.jpg",
+   "poster_v": "effb503de8",
+   "title": "A slow bathroom sink backing up",
+   "shows": "Standing at the hall bath vanity: the tap runs into the basin, the pop up stopper is up (open), and grey water stands in the bowl, rising slowly because it goes in faster than the drain can take it. Small rings spread from where the stream lands.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "the hall bath vanity (cultured marble top, pop up drain), from standing in front",
+   "lighting": "the bathroom's warm ceiling light and a vanity bar over the mirror; a soft sheen of the lit wall on the water",
+   "mood": "problem",
+   "camera_move": "one slow eased push and zoom in toward the basin",
+   "lens": "40 to 47 mm",
+   "has_people": false,
+   "scene_file": "_cards/drain_snake/homeowner_clips/work/ds_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/ds_shots.py)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the tap runs, the stopper is open, and grey water stands in the basin, the level creeping up about 6 mm"
+    ]
+   ],
+   "made_by": "Claude (drain snake homeowner clips session, batch 9)",
+   "notes": "The stopper is the house's own pop up at its open position (the house popup_lift clip, 6 mm up). Water stands 6 cm deep and climbs 6 mm in 8 s (in faster than out: a partly blocked drain, not a stopped one). Soapy grey, not dirty brown.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased push and zoom in toward the basin",
+   "file": "drain_snake__ds1_slow_drain_backing_up.mp4",
+   "lesson": "drain_snake"
+  },
+  "homeowner-clips/drain_snake__ds2_cable_clears_clog.mp4": {
+   "v": "f9564c1d86",
+   "bytes": 4615747,
+   "topic": "drain_snake",
+   "shot": "ds2_cable_clears_clog",
+   "seconds": 9.07,
+   "poster": "homeowner-clips/drain_snake__ds2_cable_clears_clog_poster.jpg",
+   "poster_v": "e091fc32aa",
+   "title": "Inside the drain: the snake breaks up the clog",
+   "shows": "The vanity's drain cut in half from the side: grey water standing from the basin down the pop up body and tailpiece into the trap, and a mat of hair and soap scum packed in the bottom of the trap's U. A drain snake's cable comes down through the drain opening on its own, turning, past the pop up's pivot rod, and its coiled head works into the clog. The clog breaks into pieces that wash round the U, up the outlet and along the trap arm into the wall; one piece stays caught on the head, and water runs out the arm.",
+   "roles": [
+    "mechanism",
+    "fix"
+   ],
+   "setting": "the hall bath vanity's own drain (Keeney 1688 class pop up, 1-1/4 in tailpiece, Keeney 300 J bend, trap arm into the trap adapter), cut on the plane through the drain, the J and the arm",
+   "lighting": "the bathroom's warm light, a soft key into the cut from the open side, a low fill",
+   "mood": "neutral",
+   "camera_move": "one slow eased push toward the trap, from beside the vanity",
+   "lens": "60 mm",
+   "has_people": false,
+   "scene_file": "_cards/drain_snake/homeowner_clips/work/ds_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/ds_shots.py)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     3.0,
+     "the cable feeds down the drain, turning, to the clog in the trap"
+    ],
+    [
+     3.0,
+     6.0,
+     "the head works through the clog and it breaks up"
+    ],
+    [
+     6.0,
+     9.0,
+     "the pieces wash up the outlet and along the trap arm; the water runs out"
+    ]
+   ],
+   "made_by": "Claude (drain snake homeowner clips session, batch 9)",
+   "notes": "Cutaway: the vanity top, cabinet, pop up body, tailpiece, J, slip nuts and washers, trap arm, trap adapter and tee are cut on one plane through the drain's axis (y of the drain); the half toward the camera is taken away, and the camera's near clip passes the hall wall and the nook door. The stopper is out (lifted out with the pivot rod pulled, the rod pushed back in, as a tech does to snake a bath sink: off screen). The cable is a 1/4 in drum auger cable with an open coil head, in the half behind the cut so it is seen whole; the machine stands out of frame. Pipe insides are brass (tubular chrome is plated outside only). The clog is a real amount for a slow bath sink: a fist of hair and scum in the U, not a full plug.",
+   "roles_rank": {
+    "mechanism": 1,
+    "fix": 2
+   },
+   "camera": "one slow eased push toward the trap, from beside the vanity",
+   "file": "drain_snake__ds2_cable_clears_clog.mp4",
+   "lesson": "drain_snake"
+  },
+  "homeowner-clips/drain_snake__ds3_draining_clear.mp4": {
+   "v": "8804a97f14",
+   "bytes": 2197883,
+   "topic": "drain_snake",
+   "shot": "ds3_draining_clear",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/drain_snake__ds3_draining_clear_poster.jpg",
+   "poster_v": "6f717cf155",
+   "title": "The sink drains clear",
+   "shows": "The same basin after the drain is cleared: the grey water drains away quickly with a small swirl round the open stopper, a few soap bubbles riding the swirl in, until the basin is empty.",
+   "roles": [
+    "result"
+   ],
+   "setting": "the hall bath vanity, from standing a little closer in front",
+   "lighting": "the bathroom's warm ceiling light and a vanity bar over the mirror; a soft sheen of the lit wall on the water",
+   "mood": "solved",
+   "camera_move": "one slow eased push and zoom in toward the drain",
+   "lens": "52 to 60 mm",
+   "has_people": false,
+   "scene_file": "_cards/drain_snake/homeowner_clips/work/ds_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/ds_shots.py)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     5.0,
+     "the water drains fast with a small swirl round the open stopper"
+    ],
+    [
+     5.0,
+     8.0,
+     "the last of it runs down and the basin is empty"
+    ]
+   ],
+   "made_by": "Claude (drain snake homeowner clips session, batch 9)",
+   "notes": "About half a litre goes in about 6 s (roughly 1.3 gpm: what an open 1-1/4 in bath drain does). The swirl is a few millimetres deep at the drain, not a whirlpool.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased push and zoom in toward the drain",
+   "file": "drain_snake__ds3_draining_clear.mp4",
+   "lesson": "drain_snake"
+  },
   "homeowner-clips/drain_treatment__dt1_waste_too_big.mp4": {
    "v": "a7d0db25f5",
    "bytes": 2060968,
@@ -7339,6 +7476,46 @@
    },
    "camera": "slow eased push in from the yard, standing, looking down a little at the fan guard",
    "file": "hvac_replacement__hr5_quiet_new_unit.mp4",
+   "lesson": "hvac_replacement"
+  },
+  "homeowner-clips/hvac_replacement__hr6_stat_steady.mp4": {
+   "v": "22521f3019",
+   "bytes": 2291719,
+   "topic": "hvac_replacement",
+   "shot": "hr6_stat_steady",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/hvac_replacement__hr6_stat_steady_poster.jpg",
+   "poster_v": "429f82efdd",
+   "title": "The thermostat holding steady",
+   "shows": "The plain thermostat on the warm hall wall, the hall lights on, the open bedroom door and the wood floor beside it, blank screen, the house quiet.",
+   "roles": [
+    "result"
+   ],
+   "setting": "the hall outside the bedrooms, the thermostat on its wall, the master bedroom door open",
+   "lighting": "the hall's own ceiling lights on, with midday daylight through the windows and the open bedroom door",
+   "mood": "solved",
+   "camera_move": "one slow eased push in down the hall toward the thermostat, standing",
+   "lens": "26 mm",
+   "has_people": false,
+   "scene_file": "_cards/basic_thermostat/homeowner_clips/work/house_copy.blend (a copy of the house; its own hall stat at sock_stat_hall, LCD blank) + this folder's scripts/hr_stat.py",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "hallway",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the thermostat on the wall, steady"
+    ]
+   ],
+   "made_by": "Claude (hvac replacement homeowner clips session, batch 9), training house",
+   "notes": "The house's own hall stat with every LCD number, word and key label off (as Jake approved for BT-0..3): no brand, no digits. Frozen flush on its plate. Re-rendered 2026-12-06 brighter (the first cut read as a dark grey wall): the hall's ceiling fixtures lit, a medium high contrast look, wider so the hall reads as a home.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased push in down the hall toward the thermostat, standing",
+   "file": "hvac_replacement__hr6_stat_steady.mp4",
    "lesson": "hvac_replacement"
   },
   "homeowner-clips/hydro_scrub__hs1_grease_lined.mp4": {
