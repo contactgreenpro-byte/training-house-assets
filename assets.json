@@ -6614,6 +6614,53 @@
    "file": "fresh_air__erv3_roof_caps.mp4",
    "lesson": "fresh_air"
   },
+  "homeowner-clips/gas_line__gl1_meter_to_heater_run.mp4": {
+   "v": "8ca9e2c7a4",
+   "bytes": 11454228,
+   "topic": "gas_line",
+   "shot": "gl1_meter_to_heater_run",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/gas_line__gl1_meter_to_heater_run_poster.jpg",
+   "poster_v": "b8a1e6dc26",
+   "title": "The gas line from the meter to the water heater",
+   "shows": "Standing at the gas meter on the side of the garage, the siding is cut away over the stud bay so the black iron riser shows climbing the wall. The view rises over the eave into the open attic and follows the main along the front of the house and up the hallway to the branch that drops onto the water heater's gas shutoff.",
+   "roles": [
+    "mechanism",
+    "establish"
+   ],
+   "setting": "the side yard by the garage's east wall and, with the roof lifted off, the attic: the gas meter, its riser up the garage wall's stud bay, the black iron main across the attic on its blocks, the branch to the gas water heater on its attic platform",
+   "lighting": "soft afternoon daylight, the attic open to the sky",
+   "mood": "neutral",
+   "camera_move": "one slow crane: from eye level at the meter, up the garage wall and over the attic to the water heater",
+   "lens": "26 mm",
+   "has_people": false,
+   "scene_file": "_cards/gas_line/homeowner_clips/scripts/gl_shots.py (work/gl_set.blend: a copy of training_house_assembled.blend, the default layout: natural gas meter, attic gas tank water heater)",
+   "approved_by": "",
+   "approved_at": "",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     3,
+     "the gas meter and the riser going up inside the garage wall"
+    ],
+    [
+     3,
+     8,
+     "up over the attic along the main to the water heater"
+    ]
+   ],
+   "made_by": "Claude (gas line homeowner clips session), training house assembled set",
+   "notes": "The house's real gas service, nothing added to the line: meter set, 1 in riser into the wall and up the stud bay, 3/4 in main west along the front of the attic and north up the hall, the 1/2 in branch to the attic water heater's shutoff, drip leg and flex. Cutaways: the roof off (vents cut where they went through it) and a slot in the garage siding over the riser. The attic pipes rest on 2x blocks with straps here; the house model has them hanging in the air (reported as a house fix). The background oaks use a traced leaf cutout (assets/oak_leaf_cut.png); the house's oak leaf image has no mask and renders square cards (reported as a house fix).",
+   "roles_rank": {
+    "mechanism": 1,
+    "establish": 2
+   },
+   "camera": "one slow crane: from eye level at the meter, up the garage wall and over the attic to the water heater",
+   "file": "gas_line__gl1_meter_to_heater_run.mp4",
+   "lesson": "gas_line"
+  },
   "homeowner-clips/gas_line__gl2_flex_connected_burner_lit.mp4": {
    "v": "ee9363e665",
    "bytes": 3715807,
