@@ -1952,7 +1952,12 @@
     "chlorinator_pull": "Lift the tablet tube",
     "float_test": "Lift the float",
     "pump_pull": "Pull the pump on its pipe",
-    "sleeves_back": "Slide the heat shrink back"
+    "sleeves_back": "Slide the heat shrink back",
+    "diffuser_fouled": "Diffuser fouled",
+    "pump_chamber_sludge": "Sludge in the pump room",
+    "impeller_packed": "Impellers packed",
+    "pump_run_no_flow": "Pump runs, nothing pumped",
+    "splice_wirenut": "Wire nut splice (old work)"
    },
    "hotspots": {
     "riser_pump": [
@@ -2042,6 +2047,24 @@
     ],
     "chlor_feed_tube": [
      "Lift the tablet tube by its handle. Tablets dissolving evenly, not caked, and wastewater tablets only."
+    ],
+    "diffuser": [
+     "The diffuser bar. Air from the pump comes down the drop and out the orifices on the floor, and the bubbles roll the whole room. Even bubbling over the whole floor means it is clean."
+    ],
+    "diffuser_fouled": [
+     "Big bubbles in one spot and a dead floor everywhere else: the diffuser is fouling. Pull it up through the aeration riser and clean the orifices."
+    ],
+    "pump_section": [
+     "Inside the spray pump. Water comes in at the screen in the middle, and each stage's impeller throws it up into the next."
+    ],
+    "impeller_packed": [
+     "Sludge between the vanes. The motor still turns and draws power, but the pump moves little or no water."
+    ],
+    "pump_chamber_sludge": [
+     "Sludge on the pump room floor. It should not be here: it means the plant needs pumping, or solids are getting past the clarifier. The pump draws it in and packs its stages."
+    ],
+    "splice_wirenut": [
+     "A wire nut in a tank. Wire nuts are not made to be under water, so this splice is a likely failure. Replace it with a heat shrink butt splice."
     ]
    },
    "labels": {
@@ -2132,7 +2155,23 @@
     "splice_ground_sleeve": "Clear adhesive lined heat shrink over the ground through splice: click it to slide it back",
     "entry_sealant": "Bead of duct seal round the cable where it comes through the riser wall",
     "cord_ends": "The cut ends of the pump cord and the float cord: the jacket stripped back, the conductors leaving side by side",
-    "blower_receptacle": "Weatherproof in-use receptacle on a post. No control panel on this plant: the air pump and the spray pump are both plug in"
+    "blower_receptacle": "Weatherproof in-use receptacle on a post. No control panel on this plant: the air pump and the spray pump are both plug in",
+    "diffuser": "Diffuser bar on the aeration room floor: four orifices pointing down",
+    "diffuser_section": "Diffuser bar, cut open",
+    "diffuser_fouled": "Diffuser fouled: crust over three orifices, big bubbles off the one still open",
+    "diffuser_fouled_near": "Crust on the diffuser",
+    "pump_section": "Spray pump cut open: motor, intake, four stages, check valve",
+    "impeller": "Impellers, one per stage",
+    "impeller_packed": "Impellers packed with sludge",
+    "pump_chamber_sludge": "Sludge on the pump room floor, up round the pump",
+    "pump_chamber_sludge_near": "Sludge on the pump room floor",
+    "splice_wirenut": "Old work: a taped wire nut on the white wire",
+    "burp_1": "Big bubbles off the one orifice still open",
+    "burp_2": "Big bubbles off the one orifice still open",
+    "burp_3": "Big bubbles off the one orifice still open",
+    "burp_4": "Big bubbles off the one orifice still open",
+    "burp_5": "Big bubbles off the one orifice still open",
+    "burp_6": "Big bubbles off the one orifice still open"
    }
   },
   "septic_tank": {
@@ -2852,7 +2891,62 @@
    "name": "Air Pump and Control Panel"
   },
   "atu_blower_outlet": {
-   "name": "Air Pump on a Receptacle"
+   "name": "Air Pump on a Receptacle",
+   "labels": {
+    "blower_hose": "Hose from the air pump outlet to the tee",
+    "blower_hose_bend": "Hose from the tee down to the air line",
+    "air_line_tee": "Brass tee in the air hose: tube port to the pressure switch, test port on top",
+    "air_test_plug": "Test port plug",
+    "pressure_sensor": "Air pressure switch on the pump's alarm box",
+    "pressure_sensor_tube": "Pressure switch tube, from the tee to the switch",
+    "sensor_tube_off": "Pressure switch tube off its barb",
+    "air_gauge": "Air pressure gauge on the test port",
+    "air_gauge_needle": "Gauge needle",
+    "alarm_lit": "Alarm light on",
+    "filter_packed": "Air filter packed with dust",
+    "air_line_kinked": "Air hose kinked shut",
+    "air_line_broken": "Air hose split at the bend",
+    "blower_cover_cutaway": "Air pump cover, cut open",
+    "diaphragm_worn": "Worn diaphragm: hard, gray, torn at the edge",
+    "air_puff_1": "Air escaping from the split",
+    "air_puff_2": "Air escaping from the split",
+    "air_puff_3": "Air escaping from the split",
+    "air_puff_4": "Air escaping from the split"
+   },
+   "clips": {
+    "filter_packed": "Air filter packed",
+    "air_line_kinked": "Air hose kinked",
+    "air_line_broken": "Air hose split",
+    "sensor_tube_off": "the pressure switch tube",
+    "diaphragm_worn": "Worn diaphragm",
+    "port_plug_off": "the test port plug, gauge on"
+   },
+   "hotspots": {
+    "pressure_sensor": [
+     "The air pressure switch. It feels the air pressure in the hose through the clear tube. Pressure gone, the alarm on the pump lights up."
+    ],
+    "air_line_tee": [
+     "The tee in the air hose. The tube to the pressure switch comes off the side, and the plug on top comes out so a gauge can read the air pressure."
+    ],
+    "sensor_tube_off": [
+     "The tube is off its barb. The switch reads no pressure, so the alarm is on even though the pump is fine. Push it back on."
+    ],
+    "filter_packed": [
+     "A packed filter starves the pump. It runs hot and puts out less air. Clean or replace the foam."
+    ],
+    "air_line_kinked": [
+     "Kinked shut. The pump builds pressure and the plant gets no air."
+    ],
+    "air_line_broken": [
+     "Split hose. The air goes out here instead of down to the plant. You can hear it and feel it."
+    ],
+    "blower_hose_bend": [
+     "The air pump's hose turns down here into the air line that runs underground to the plant."
+    ],
+    "diaphragm_worn": [
+     "A worn diaphragm. The pump still runs but puts out less air. Replace both diaphragms as a set."
+    ]
+   }
   },
   "spray_head_r22": {
    "name": "Spray Head",

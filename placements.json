@@ -2147,7 +2147,7 @@
     "inlet_stub"
    ],
    "config": "sewer=septic_spray",
-   "note": "Default: the Lee Precast 520 GPD plant straight west of the kitchen so the sewer runs straight out of the wall (Jake). Its own blower, panel and spray field are hidden: the blower and panel sit at the house (sock_atu_blower_panel) and the heads come from spray_head_v001 at sock_spray_1..3. 2026-09-12: the pool tablet swap, the fouled intake, the tangled float and the chafed cord are fault states and were showing in the default plant, because Blender's hide does not travel in a GLB. 2026-09-13: inlet_stub is the tank's own feed pipe for viewing it alone; in the house the sewer runs through the wall boot into the inlet tee.",
+   "note": "Default: the Lee Precast 520 GPD plant straight west of the kitchen so the sewer runs straight out of the wall (Jake). Its own blower, panel and spray field are hidden: the blower and panel sit at the house (sock_atu_blower_panel) and the heads come from spray_head_v001 at sock_spray_1..3. 2026-09-12: the pool tablet swap, the fouled intake, the tangled float and the chafed cord are fault states and were showing in the default plant, because Blender's hide does not travel in a GLB. 2026-09-13: inlet_stub is the tank's own feed pipe for viewing it alone; in the house the sewer runs through the wall boot into the inlet tee. Round 113 (2026-12-09, FieldWise Treatment Plant Parts): the diffuser is its own part (diffuser, diffuser_section) with a fouled state; the spray pump has a cutaway (pump_section, the impellers inside, impeller_packed); sludge in the pump room; a taped wire nut on the white wire as old work.",
    "section_set": {
     "pairs": {
      "tank": "tank_section",
@@ -2171,14 +2171,23 @@
      "transfer": "transfer_section",
      "chlor_tee_drop": "chlor_tee_drop_section",
      "chlor_feed_tube": "chlor_feed_tube_section",
-     "bubbles": "bubbles_section"
+     "bubbles": "bubbles_section",
+     "pump": "pump_section",
+     "diffuser": "diffuser_section"
     },
     "also_hide": [
      "cleanout",
-     "cleanout_cap"
+     "cleanout_cap",
+     "pump_chamber_sludge_near",
+     "diffuser_fouled_near"
     ],
     "note": "Hands pass row 6 (CUTAWAY_RULES entries 2 and 19): one click on the tank (or any pair) opens the whole plant on its centre line: the -y half kept, so the pump chamber's parts stand on the kept side; risers, lids, screws, the inlet tee, the transfer and the chlorinator halved on the same plane; the bubbles and the scum cut with it; the cleanout (wholly on the removed side) goes with the cut."
-   }
+   },
+   "states": [
+    "pump_chamber_sludge",
+    "impeller_packed",
+    "splice_wirenut"
+   ]
   },
   {
    "socket": "sock_atu_back",
@@ -3237,7 +3246,16 @@
     0
    ],
    "config": "sewer=septic_spray|septic_spray_two_tank|septic_overland_lee|septic_overland_aquaklear|septic_spray_trash|septic_spray_fiberglass_train|septic_overland_fiberglass_train",
-   "note": "The overland air pump (round 17, Jake: no panel with overland discharge, the alarm works off the air pump itself, it plugs into an outlet on the outside of the wall, and it needs a concrete base): the Hiblow with its own alarm on a poured pad, an in-use GFCI receptacle on the siding with the cord plugged in. All three overland plants take their air from its stub. Round 36 (Jake): the Lee and the AquaKlear plants get the blower on its outlet, no panel."
+   "note": "The overland air pump (round 17, Jake: no panel with overland discharge, the alarm works off the air pump itself, it plugs into an outlet on the outside of the wall, and it needs a concrete base): the Hiblow with its own alarm on a poured pad, an in-use GFCI receptacle on the siding with the cord plugged in. All three overland plants take their air from its stub. Round 36 (Jake): the Lee and the AquaKlear plants get the blower on its outlet, no panel. Round 113 (2026-12-09, FieldWise Treatment Plant Parts): a brass tee in the hose at the pump with a test port (gauge) and a clear tube to an air pressure switch on the back of the pump's own alarm box; faults: filter packed, hose kinked, hose split, tube off (alarm lit), worn diaphragm; the cover's cutaway.",
+   "states": [
+    "air_gauge",
+    "alarm_lit",
+    "filter_packed",
+    "air_line_kinked",
+    "sensor_tube_off",
+    "diaphragm_worn",
+    "blower_cover_cutaway"
+   ]
   },
   {
    "socket": "sock_panel_garage",

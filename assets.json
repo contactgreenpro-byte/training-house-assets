@@ -1,7 +1,7 @@
 {
- "published": "2026-12-09T13:29:31",
- "house": "r100a4zf",
- "note": "r100a4zf: round 112 Sewer Cleanouts and Camera Inspection (FieldWise topic 17): saddle tee cleanout add on on the yard sewer line (bored line, lawn hole, cap clip), factory yard cleanout as add on, camera, locating, cable, jetter and stoppage states",
+ "published": "2026-12-09T15:27:31",
+ "house": "r100a4zg",
+ "note": "r100a4zg: round 113 Treatment Plant Parts (FieldWise): pressure switch and tube off a brass tee at the air pump outlet, gauge on the test port, packed filter, kinked and broken air line, worn diaphragm cutaway; Lee diffuser part with fouled state, spray pump cutaway with impellers, packed impeller, pump chamber sludge, run with no flow, taped wire nut",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -20,8 +20,8 @@
    "bytes": 28852
   },
   "atu_blower_outlet.glb": {
-   "v": "5b9e1c8fc1",
-   "bytes": 187892
+   "v": "44878ed83a",
+   "bytes": 409148
   },
   "atu_blower_panel.glb": {
    "v": "11110b0527",
@@ -260,7 +260,7 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "848631d0cc",
+   "v": "0e2160c32e",
    "bytes": 43241
   },
   "induct_purifier.glb": {
@@ -268,8 +268,8 @@
    "bytes": 335628
   },
   "info.json": {
-   "v": "7dcb4940b8",
-   "bytes": 255424
+   "v": "ee650e6968",
+   "bytes": 260472
   },
   "inter-latin.woff2": {
    "v": "f11d729bb0",
@@ -320,8 +320,8 @@
    "bytes": 598472
   },
   "parts.json": {
-   "v": "9ef9cf4cdf",
-   "bytes": 137716
+   "v": "a578985f7c",
+   "bytes": 144302
   },
   "pipes.json": {
    "v": "32158dbd5c",
@@ -1344,8 +1344,8 @@
    "bytes": 13164
   },
   "placements.json": {
-   "v": "74e65a6465",
-   "bytes": 233006
+   "v": "3a7d61ae04",
+   "bytes": 234017
   },
   "playset.glb": {
    "v": "ef2b756173",
@@ -1420,8 +1420,8 @@
    "bytes": 301168
   },
   "septic_lee.glb": {
-   "v": "fd2c736141",
-   "bytes": 1469016
+   "v": "0cd8edced0",
+   "bytes": 1641292
   },
   "septic_lee_overland.glb": {
    "v": "d0827142d1",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "2532a53a25",
-   "bytes": 560181
+   "v": "35bf6b1bae",
+   "bytes": 560446
   },
   "washer.glb": {
    "v": "7e04f19827",
