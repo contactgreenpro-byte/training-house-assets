@@ -766,7 +766,11 @@
   "hvac_condenser": {
    "name": "Outdoor Unit: Condenser or Heat Pump",
    "clips": {
-    "run": "Call for cooling: fan and compressor"
+    "run": "Call for cooling: fan and compressor",
+    "contactor_close": "Contactor pulls in: the coil closes the contacts",
+    "contactor_arc": "Contacts close with a small arc",
+    "cap_c_off": "C wire lifted off the capacitor",
+    "compressor_hum": "Compressor hums but does not start"
    },
    "hotspots": {
     "data_plate": [
@@ -811,6 +815,12 @@
     ],
     "soft_start": [
      "Soft start fitted but not doing its job: check the wiring and the fault light."
+    ],
+    "capacitor_leaking": [
+     "Oil run down the side of the can: the capacitor has vented. A finding on sight; replace it with the same rating."
+    ],
+    "contactor_pitted": [
+     "Burnt, pitted contact faces: the closed contacts drop voltage under load, run hot and can weld shut. Read across L1 to T1 with the unit running: a good contactor reads close to zero."
     ]
    },
    "labels": {}

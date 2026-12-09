@@ -1,7 +1,7 @@
 {
- "published": "2026-12-01T06:05:21",
- "house": "r100a4zc",
- "note": "r100a4zc: check mode for the HomeWise Simulator (the Smiths' garage electric tank, scenarios/smith-hot-water.json), Jake approved 2026-12-01",
+ "published": "2026-12-09T07:32:59",
+ "house": "r100a4zd",
+ "note": "r100a4zd: round 110 capacitors and contactors (FieldWise topic 15): capacitor label, section, leak; contactor section, carrier, clips",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -188,8 +188,8 @@
    "bytes": 5079704
   },
   "hvac_condenser_rheem_ra14ay36_house.glb": {
-   "v": "429ccf7653",
-   "bytes": 2465096
+   "v": "b28f3c537a",
+   "bytes": 2599584
   },
   "hvac_condenser_rheem_ra15ay36_house.glb": {
    "v": "3589030984",
@@ -260,7 +260,7 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "284285343f",
+   "v": "6e7868099e",
    "bytes": 43241
   },
   "induct_purifier.glb": {
@@ -268,16 +268,16 @@
    "bytes": 335628
   },
   "info.json": {
-   "v": "8f44de5717",
-   "bytes": 250102
+   "v": "737dbf31e1",
+   "bytes": 250732
   },
   "inter-latin.woff2": {
    "v": "f11d729bb0",
    "bytes": 48256
   },
   "interactions.json": {
-   "v": "8bf938a3ed",
-   "bytes": 133487
+   "v": "6ad5c93cc3",
+   "bytes": 133693
   },
   "kitchen_sink.glb": {
    "v": "3312d45bd8",
@@ -320,8 +320,8 @@
    "bytes": 598472
   },
   "parts.json": {
-   "v": "2b3d2f87b7",
-   "bytes": 130047
+   "v": "39faa6ee67",
+   "bytes": 131973
   },
   "pipes.json": {
    "v": "32158dbd5c",
@@ -1344,8 +1344,8 @@
    "bytes": 13164
   },
   "placements.json": {
-   "v": "b6c18960e5",
-   "bytes": 225247
+   "v": "1e3193190b",
+   "bytes": 225608
   },
   "playset.glb": {
    "v": "ef2b756173",

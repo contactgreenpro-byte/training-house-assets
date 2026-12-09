@@ -1124,7 +1124,21 @@
   "upper_element_lead_orange": "Element lead. One of the two wires on the upper element's screws: 240 V when the breaker is on.",
   "upper_element_lead_red": "Element lead. One of the two wires on the upper element's screws: 240 V when the breaker is on.",
   "lower_element_lead_white": "Element lead. One of the two wires on the lower element's screws: 240 V when the breaker is on.",
-  "lower_element_lead_red": "Element lead. One of the two wires on the lower element's screws: 240 V when the breaker is on."
+  "lower_element_lead_red": "Element lead. One of the two wires on the lower element's screws: 240 V when the breaker is on.",
+  "capacitor_label": "Capacitor label. The rating to match: 45/5 µF ±6%, 440 VAC. HERM 45 µF feeds the compressor, FAN 5 µF the fan motor, and C is common to both.",
+  "capacitor_leaking": "Leaking capacitor. Oil has run out of the can: it has failed. Replace it with one of the same µF and voltage rating.",
+  "capacitor_section": "Capacitor cut open. Two capacitors in one can: the big HERM winding for the compressor and the small FAN winding for the fan motor, both tied to the C terminal.",
+  "cap_section_herm": "HERM section. Layers of metal coated film wound tight: the 45 µF side, wired to the compressor.",
+  "cap_section_fan": "FAN section. The smaller winding: the 5 µF side, wired to the fan motor.",
+  "cap_section_c": "Common strap. One strap ties both windings to the C terminal.",
+  "contactor_carrier": "Contact carrier. When the coil pulls in, it carries the moving contacts down onto the fixed ones.",
+  "contactor_section": "Contactor cut open. The 24 volt coil, the armature it pulls in, the contacts it closes and the spring that pushes them open again. This one is single pole: L2 runs straight through to T2 on a bar.",
+  "con_sec_coil": "Coil. 24 volts from the thermostat makes it a magnet that pulls the armature in.",
+  "con_sec_armature": "Armature. The coil pulls it in and it carries the moving contacts closed.",
+  "con_sec_spring": "Return spring. When the coil lets go, it pushes the contacts back open.",
+  "con_sec_fixed_pitted": "Pitted contacts. Every close draws a small arc, and over the years it burns craters in the faces. Burnt faces drop voltage, run hot and can weld shut.",
+  "con_sec_bridge_pitted": "Pitted contacts. Every close draws a small arc, and over the years it burns craters in the faces. Burnt faces drop voltage, run hot and can weld shut.",
+  "contactor_arc_flash": "The arc. A small spark jumps the gap each time the contacts close or open."
  },
  "_prefix": {
   "breaker_": "Branch breaker. Feeds one circuit. It trips on an overload or a short. An arc fault or GFCI breaker also has a test button.",

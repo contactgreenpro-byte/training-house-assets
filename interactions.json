@@ -1137,6 +1137,15 @@
    },
    "cap_lead_fan": {
     "look": "cut"
+   },
+   "contactor_carrier": {
+    "look": "clip:contactor_close"
+   },
+   "con_sec_armature": {
+    "look": "clip:contactor_close"
+   },
+   "con_sec_spring": {
+    "look": "clip:contactor_close"
    }
   },
   "hvac_condenser_heatpump.glb": {

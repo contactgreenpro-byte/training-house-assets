@@ -1315,13 +1315,20 @@
      "coil_dirty": "coil_dirty_section",
      "fan_grille": "fan_grille_section",
      "top_cap": "top_cap_section",
-     "orifice_ring": "orifice_ring_section"
+     "orifice_ring": "orifice_ring_section",
+     "capacitor": "capacitor_section",
+     "contactor": "contactor_section"
     },
     "also_hide": [
      "corner_louver_front_right",
-     "rheem_badge"
+     "rheem_badge",
+     "capacitor_label",
+     "contactor_carrier",
+     "cap_tab_herm",
+     "cap_tab_fan",
+     "cap_tab_c"
     ],
-    "note": "Hands pass 2026-10-05 (CUTAWAY_RULES entry 13, rule 8): a quarter wedge out of the front right corner (toward the yard): louvers, posts, coil, guard, top and orifice cut on two planes through the axis; compressor and fan whole."
+    "note": "Hands pass 2026-10-05 (CUTAWAY_RULES entry 13, rule 8): a quarter wedge out of the front right corner (toward the yard): louvers, posts, coil, guard, top and orifice cut on two planes through the axis; compressor and fan whole. Round 110 (2026-12-09): the capacitor and the contactor open with it, each swapped for its own section (two windings, HERM and FAN; coil, armature, contacts, spring)."
    }
   },
   {
