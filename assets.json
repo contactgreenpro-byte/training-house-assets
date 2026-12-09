@@ -1,7 +1,7 @@
 {
- "published": "2026-12-09T09:40:46",
- "house": "r100a4ze",
- "note": "r100a4ze: round 111 Refrigerant and Leak Repair (FieldWise topic 16): RA14 outdoor line set to the rulings, bored ports and valve cores, readable data plate, leak findings, locking caps add on",
+ "published": "2026-12-09T13:29:31",
+ "house": "r100a4zf",
+ "note": "r100a4zf: round 112 Sewer Cleanouts and Camera Inspection (FieldWise topic 17): saddle tee cleanout add on on the yard sewer line (bored line, lawn hole, cap clip), factory yard cleanout as add on, camera, locating, cable, jetter and stoppage states",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -156,8 +156,8 @@
    "bytes": 8755904
   },
   "house_site.glb": {
-   "v": "5f225103a0",
-   "bytes": 8567144
+   "v": "f70673701a",
+   "bytes": 8602260
   },
   "house_slab.glb": {
    "v": "e170461dbb",
@@ -260,7 +260,7 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "493fe43a24",
+   "v": "848631d0cc",
    "bytes": 43241
   },
   "induct_purifier.glb": {
@@ -268,8 +268,8 @@
    "bytes": 335628
   },
   "info.json": {
-   "v": "7b7ec583c5",
-   "bytes": 251746
+   "v": "7dcb4940b8",
+   "bytes": 255424
   },
   "inter-latin.woff2": {
    "v": "f11d729bb0",
@@ -320,8 +320,8 @@
    "bytes": 598472
   },
   "parts.json": {
-   "v": "88174aadfe",
-   "bytes": 134749
+   "v": "9ef9cf4cdf",
+   "bytes": 137716
   },
   "pipes.json": {
    "v": "32158dbd5c",
@@ -348,8 +348,8 @@
    "bytes": 157508
   },
   "pipes_dwv__sewer-city_gravity_and_fault-belly.glb": {
-   "v": "76a56d4bbd",
-   "bytes": 303988
+   "v": "0f267c1821",
+   "bytes": 312408
   },
   "pipes_dwv__sewer-city_gravity_and_fault-none.glb": {
    "v": "53a8c002ad",
@@ -364,8 +364,8 @@
    "bytes": 211196
   },
   "pipes_dwv__sewer-septic_gravity.glb": {
-   "v": "ff1533f4c2",
-   "bytes": 165200
+   "v": "ec66864b6b",
+   "bytes": 171316
   },
   "pipes_dwv__sewer-septic_gravity_and_sludgehammer-yes.glb": {
    "v": "6c3e5c0794",
@@ -1344,8 +1344,8 @@
    "bytes": 13164
   },
   "placements.json": {
-   "v": "0d438e3f8d",
-   "bytes": 226642
+   "v": "74e65a6465",
+   "bytes": 233006
   },
   "playset.glb": {
    "v": "ef2b756173",
@@ -1480,8 +1480,8 @@
    "bytes": 382648
   },
   "slab_house_site.glb": {
-   "v": "5318570a62",
-   "bytes": 8513952
+   "v": "ee4043defa",
+   "bytes": 8548924
   },
   "slab_house_slab.glb": {
    "v": "d3d59f21ee",
@@ -1508,8 +1508,8 @@
    "bytes": 156036
   },
   "slab_pipes_dwv__sewer-city_gravity_and_fault-belly.glb": {
-   "v": "87123ff64f",
-   "bytes": 276076
+   "v": "08912e4e89",
+   "bytes": 283308
   },
   "slab_pipes_dwv__sewer-city_gravity_and_fault-none.glb": {
    "v": "379863c386",
@@ -1524,8 +1524,8 @@
    "bytes": 188860
   },
   "slab_pipes_dwv__sewer-septic_gravity.glb": {
-   "v": "99f35adcd1",
-   "bytes": 145472
+   "v": "8dbe0ad690",
+   "bytes": 150064
   },
   "slab_pipes_dwv__sewer-septic_gravity_and_sludgehammer-yes.glb": {
    "v": "9674082656",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "24df931cc5",
-   "bytes": 558816
+   "v": "2532a53a25",
+   "bytes": 560181
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -2556,8 +2556,8 @@
    "bytes": 108028
   },
   "pipes_dwv__sewer__80200d54.glb": {
-   "v": "983bb1aec5",
-   "bytes": 145096
+   "v": "50a3325561",
+   "bytes": 152524
   },
   "pipes_hvac__dehumidifier__0972e0cf.glb": {
    "v": "f8cd409e1a",
@@ -2644,8 +2644,8 @@
    "bytes": 109096
   },
   "slab_pipes_dwv__sewer__80200d54.glb": {
-   "v": "3192e3cb32",
-   "bytes": 100424
+   "v": "ea29a4ee01",
+   "bytes": 106464
   },
   "slab_pipes_dwv__sewer__8edd5e9a.glb": {
    "v": "328bd05cd2",
@@ -3530,6 +3530,22 @@
   "scenarios/smith-hot-water.json": {
    "v": "1bc3044a01",
    "bytes": 18212
+  },
+  "sewer_line_city.glb": {
+   "v": "0fa5a05299",
+   "bytes": 552908
+  },
+  "sewer_line_city_slab.glb": {
+   "v": "e7a93af9e4",
+   "bytes": 554888
+  },
+  "sewer_line_gravity.glb": {
+   "v": "5c271dd6a5",
+   "bytes": 478076
+  },
+  "sewer_line_gravity_slab.glb": {
+   "v": "8c48bf16f1",
+   "bytes": 472244
   }
  },
  "menu_art": {

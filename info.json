@@ -4114,6 +4114,86 @@
      "Stuck open. It never seals, so sewer gas comes out right here under the sink. Unscrew it and put a new one on."
     ]
    }
+  },
+  "sewer_line": {
+   "name": "Yard sewer line",
+   "text": "The house's sewer line in the yard, from where it leaves under the foundation out to the tank or the street. A cleanout on it lets a cable, camera or jetter into the line.",
+   "labels": {
+    "line_uncut": "Sewer line wall, no hole cut yet",
+    "saddle_tee": "Saddle tee: 4 in outlet on a gasketed saddle",
+    "saddle_tee_gasket": "Saddle tee gasket",
+    "saddle_tee_straps": "Stainless straps holding the saddle on",
+    "cleanout_riser": "Cleanout riser, 4 in",
+    "cleanout_adapter": "Cleanout adapter (threaded)",
+    "cleanout_cap": "Cleanout cap",
+    "house_drain_exit": "House drain leaving under the foundation",
+    "house_drain_exit_soil": "Soil, cut away to show the line",
+    "house_drain_exit_trench": "Trench backfill round the line",
+    "line_holding_water": "Line holding water behind a stoppage",
+    "line_water_fill": "Standing sewage behind the stoppage",
+    "line_stoppage": "Stoppage",
+    "line_cleared": "Line flowing again after clearing",
+    "paint_line": "Located line, marked in paint",
+    "paint_stroke": "Paint line over the sewer",
+    "sewer_camera": "Push camera",
+    "camera_reel": "Camera reel",
+    "camera_push_cable": "Push cable",
+    "camera_head": "Camera head",
+    "camera_lens": "Camera lens",
+    "camera_lights": "Camera head lights",
+    "camera_spring": "Camera spring",
+    "camera_monitor": "Camera monitor",
+    "camera_monitor_post": "Monitor post",
+    "camera_screen": "Camera screen",
+    "sonde": "Sonde in the camera head",
+    "sonde_band": "Sonde",
+    "locate_receiver": "Locator (receiver)",
+    "locate_receiver_display": "Locator display",
+    "sonde_on_snake": "Sonde on a drain snake",
+    "snake_cable": "Drain snake cable",
+    "snake_head": "Drain snake head",
+    "snake_sonde": "Sonde, zip tied behind the head",
+    "snake_sonde_band": "Sonde",
+    "snake_zip_ties": "Zip ties",
+    "drain_cable": "Drain cable machine cable in the line",
+    "drain_cable_line": "Drain cable",
+    "drain_cable_head": "Cutting head",
+    "drain_cable_returned": "Drain cable pulled back out",
+    "drain_cable_returned_line": "Drain cable",
+    "drain_cable_returned_head": "Cutting head",
+    "drain_cable_roots": "Roots and grease on the cutter",
+    "jetter_hose": "Jetter hose in the line",
+    "jetter_hose_line": "Jetter hose",
+    "jetter_nozzle": "Jetter nozzle",
+    "jetter_spray": "Jetter spray, aimed back along the walls",
+    "camera_jammed": "Camera jammed in a stoppage",
+    "camera_jammed_head": "Camera head, jammed",
+    "camera_jammed_head_lens": "Cracked lens",
+    "camera_jammed_lens_lines": "Cracks in the lens",
+    "camera_jammed_spring": "Torn spring",
+    "camera_jammed_cable": "Push cable, parted from the head",
+    "paint_dot_1": "Paint mark over the line",
+    "paint_dot_2": "Paint mark over the line",
+    "paint_dot_3": "Paint mark over the line",
+    "paint_dot_4": "Paint mark over the line"
+   },
+   "clips": {
+    "cleanout_cap_off": "Take the cleanout cap off"
+   },
+   "hotspots": {
+    "cleanout_cap": [
+     "Turn the cap counterclockwise to take it off."
+    ],
+    "line_stoppage": [
+     "The stoppage. The line behind it holds water. It is cleared, with the cable or the jetter, before the camera goes in."
+    ],
+    "camera_screen": [
+     "What the camera head sees, live. Read it as you push: water level, joints, roots, cracks."
+    ],
+    "sonde": [
+     "The sonde: a small transmitter in the camera head. The locator picks up its signal from above, so you can mark where the head is and how deep."
+    ]
+   }
   }
  },
  "smells": {

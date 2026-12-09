@@ -189,7 +189,7 @@
   // The equipment layout. Ten alternates ship with the house and none of them could be reached here: this was one
   // hardcoded object with no UI, so the walk page has only ever shown the default. The picker below changes it.
   const CONFIG = { water_heater: 'attic_gas_tank', hvac: 'split_furnace', sewer: 'septic_spray', water: 'city_filter', softener: 'yes', filter: 'no', plumbing: 'cpvc', gas: 'natural', fault: 'none',
-    soft_start: 'no', surge_condenser: 'no', locking_caps: 'no', surge_panel: 'no', reverse_osmosis: 'no', thermostat: 'programmable', expansion_tank: 'no',
+    soft_start: 'no', surge_condenser: 'no', locking_caps: 'no', cleanout: 'yes', saddle_tee: 'no', surge_panel: 'no', reverse_osmosis: 'no', thermostat: 'programmable', expansion_tank: 'no',
     sump: 'no', shutoff_extra: 'none',
     foundation: 'crawl',     // 2026-09-25: which house (training_house/SLAB_HOUSE_PLAN.md), crawl space or slab on grade; the slab house is its own set of files
     // round 89 integration (Jake 2026-09-23 build list): the new add on models, all off, and the commercial lot across the street
@@ -863,6 +863,8 @@
     g.scene.traverse(o => { if (o.isMesh) { o.userData.label = labels[base(o.name)] || (o.parent && labels[base(o.parent.name)]) || base(o.name); o.userData.layer = lf; } });
     // carry the layout tag down from the glTF extras onto every mesh of the run, so filtering is one pass
     g.scene.traverse(o => { let p = o, c; while (p && c === undefined) { c = p.userData && p.userData.config; p = p.parent; } if (c !== undefined) o.userData.config = c; });
+    // round 112: the factory yard cleanout on the gravity and city gravity lines goes with the cleanout add on (a saddle tee instead, or none)
+    g.scene.traverse(o => { const c = o.userData.config; if (typeof c === 'string' && /^cleanout_dwv_yard_(gravity|city_)/.test(base(o.name)) && c.indexOf('cleanout=') < 0) o.userData.config = c.split(';').map(a => a + '&cleanout=yes').join(';'); });
   }
   // the files each layer is for this CONFIG: its common part and every part whose tag is in the layout, from pipes_groups.json; a layer the
   // manifest does not list (or no manifest at all) is the one whole file it always was. Read once per start up, after setFiles() asked for it.
@@ -4561,11 +4563,11 @@
   })();
   // Round 45 (Jake: "I need to be able to toggle real quick and make sure all that looks actually good"): the add ons tab. Each one
   // is a config key the placement list reads, so turning it on puts the unit in and turning it off takes it out, with no reload.
-  const ADDON_NAME = { reverse_osmosis: 'reverse osmosis system', soft_start: 'soft start', surge_condenser: 'surge protector', locking_caps: 'locking refrigerant caps', surge_panel: 'whole house surge protector', softener: 'water softener', filter: 'spray pump filter', expansion_tank: 'thermal expansion tank',
+  const ADDON_NAME = { reverse_osmosis: 'reverse osmosis system', soft_start: 'soft start', surge_condenser: 'surge protector', locking_caps: 'locking refrigerant caps', cleanout: 'yard cleanout', saddle_tee: 'saddle tee cleanout', surge_panel: 'whole house surge protector', softener: 'water softener', filter: 'spray pump filter', expansion_tank: 'thermal expansion tank',
     bidet: 'bidet seat', co_detector: 'CO detector', uv_light: 'UV coil light', dehumidifier: 'whole home dehumidifier', fresh_air: 'fresh air duct', hammer_arrestors: 'water hammer arrestors', scale_inhibitor: 'scale inhibitor',
     mixing_valve: 'thermostatic mixing valve', surge_wh: 'water heater surge protector', iaq_monitor: 'air quality monitor', media_cabinet: 'media air cleaner', purifier: 'in duct air purifier', erv: 'ERV', sludgehammer: 'SludgeHammer', freeze_cover: 'hose bib freeze cover', vacuum_breaker: 'hose bib vacuum breaker',
     flowsmart: 'YoLink FlowSmart', irrigation: 'irrigation tee', leak_sensor: 'leak sensor', recirc_pump: 'recirculation pump and crossover valve', recirc_return: 'dedicated return line and its pump' };     // round 106     // round 104
-  const UNIT_ADDONS = [[/condenser/, ['soft_start', 'surge_condenser', 'locking_caps']], [/electric_panel/, ['surge_panel']], [/kitchen_sink/, ['reverse_osmosis']], [/spray_pump_filter|septic_lee|aquaklear/, ['filter']], [/water_softener/, ['softener']],
+  const UNIT_ADDONS = [[/condenser/, ['soft_start', 'surge_condenser', 'locking_caps']], [/^sewer_line/, ['cleanout', 'saddle_tee']], [/electric_panel/, ['surge_panel']], [/kitchen_sink/, ['reverse_osmosis']], [/spray_pump_filter|septic_lee|aquaklear/, ['filter']], [/water_softener/, ['softener']],
     // round 89: the new add ons, offered on the unit they go on (addonFits keeps the offer to layouts where it would actually be placed)
     [/gas_tank_water_heater|electric_tank_water_heater|thermostatic_mixing_valve/, ['mixing_valve']], [/^thermostatic_mixing_valve/, ['recirc_pump', 'recirc_return']], [/electric_tank_water_heater|wh_surge_protector/, ['surge_wh']],
     [/^thermostat_|air_quality_monitor/, ['iaq_monitor']], [/hvac_furnace_std80|media_air_cleaner|induct_purifier/, ['media_cabinet', 'purifier']],
@@ -4576,7 +4578,7 @@
   // this layout places)? The unit panel only offers what fits: the surge device is an attic electric tank add on, not a closet one.
   // round 89: two add ons that do the same job on the same unit: the ERV and the heat pump air handler's own fresh air duct both bring in
   // outside air (the ERV agent: show one), so switching one on switches the other off
-  const ADDON_EXCLUSIVE = { erv: 'fresh_air', fresh_air: 'erv', recirc_pump: 'recirc_return', recirc_return: 'recirc_pump' };     // round 106: the crossover or a dedicated return, never both
+  const ADDON_EXCLUSIVE = { erv: 'fresh_air', fresh_air: 'erv', recirc_pump: 'recirc_return', recirc_return: 'recirc_pump', cleanout: 'saddle_tee', saddle_tee: 'cleanout' };     // round 112: the yard line has the factory cleanout or a saddle tee     // round 106: the crossover or a dedicated return, never both
   function addonExclusive(k) { const o = ADDON_EXCLUSIVE[k]; if (o && CONFIG[k] === 'yes' && CONFIG[o] === 'yes') CONFIG[o] = 'no'; }
   function addonFits(k) {
     const was = CONFIG[k]; CONFIG[k] = 'yes';
@@ -4586,7 +4588,10 @@
   // round 105 (Jake 2026-11-01: the mixing valve goes on tank water heaters only, never a tankless): an add on in this set is offered in the
   // list only where switching it on would place something in this layout, and a layout that cannot have it switches it off (the list is
   // drawn again after every layout change, window.__drawAddons)
-  const ADDON_WHERE_PLACED = new Set(['mixing_valve', 'recirc_pump', 'recirc_return']);     // round 106: the return too     // round 105b: the pump only with the valve in
+  const ADDON_WHERE_PLACED = new Set(['mixing_valve', 'recirc_pump', 'recirc_return', 'saddle_tee']);     // round 112: the saddle tee too
+  // round 112: offered in the list only where it fits even when it is in (the factory yard cleanout is in by default, so a layout
+  // without a gravity line must not reset it: it is simply not offered there)
+  const ADDON_ONLY_WHERE = new Set(['cleanout']);     // round 106: the return too     // round 105b: the pump only with the valve in
   function addonGuard() { if (CONFIG.recirc_pump === 'yes' && CONFIG.recirc_return === 'yes') CONFIG.recirc_pump = 'no';     // round 106: a link that names both gets the return
     for (const k of ADDON_WHERE_PLACED) if (CONFIG[k] === 'yes' && !addonFits(k)) CONFIG[k] = 'no'; }
   const ADDONS = [
@@ -4594,6 +4599,8 @@
     ['soft_start', 'Soft start on the condenser'],
     ['surge_condenser', 'Surge protector at the condenser'],
     ['locking_caps', 'Locking caps on the condenser\'s refrigerant ports'],     // round 111
+    ['cleanout', 'Yard cleanout on the sewer line (as built)'],     // round 112
+    ['saddle_tee', 'Saddle tee cleanout added on the sewer line'],     // round 112
     ['surge_panel', 'Whole house surge at the panel'],
     ['softener', 'Water softener in the garage'],
     ['filter', 'Filter on the spray pump'],
@@ -4634,6 +4641,7 @@
       host.innerHTML = '';
       for (const [k, lab] of ADDONS) {
         if (ADDON_WHERE_PLACED.has(k) && CONFIG[k] !== 'yes' && !addonFits(k)) continue;     // round 105
+        if (ADDON_ONLY_WHERE.has(k) && !addonFits(k)) continue;     // round 112
         const row = document.createElement('div'); row.className = 'addon';
         const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = lab; row.appendChild(nm);
         const b = document.createElement('button'); const on = CONFIG[k] === 'yes';
@@ -4742,7 +4750,8 @@
   function smokeList(v, keyName) { if (!v) return []; return Array.isArray(v) ? v : Object.keys(v).map(k => Object.assign({ [keyName]: k }, v[k])); }
   // the pipe layer's entry for a smell: the one whose tag this layout would pass with that smell staged, else the first of that name
   function smokeFault(key) { const all = smokeList(SMOKE && SMOKE.faults, 'key').filter(f => f.key === key); return all.find(f => inConfig(f.config, { fault: key })) || all[0] || null; }
-  function smokeCleanout() { return smokeList(SMOKE && SMOKE.cleanouts, 'sewer').find(c => c.config !== undefined && c.config !== null ? inConfig(c.config) : c.sewer === CONFIG.sewer) || null; }
+  function smokeCleanout() { if (CONFIG.cleanout === 'no' && /^(septic|city)_gravity$/.test(CONFIG.sewer)) return null;     // round 112: the factory cleanout is out
+    return smokeList(SMOKE && SMOKE.cleanouts, 'sewer').find(c => c.config !== undefined && c.config !== null ? inConfig(c.config) : c.sewer === CONFIG.sewer) || null; }
   // the hvac layouts that have the condensate line to the drain: read off the pipe layer's own tags when the map is in
   function tieHvac() {
     const got = new Set();

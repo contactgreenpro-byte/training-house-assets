@@ -2985,8 +2985,210 @@
    "file": "site",
    "pack": null,
    "model": null,
-   "note": "Yard cleanout model still to build (pipe layer).",
+   "note": "Yard cleanout model still to build (pipe layer). Round 112: the sewer line units below stand on this socket in the gravity layouts.",
    "hide": []
+  },
+  {
+   "socket": "sock_cleanout_back",
+   "file": "site",
+   "pack": "sewer_line",
+   "model": "sewer_line_gravity.glb",
+   "yaw": 0,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "config": "sewer=septic_gravity&foundation=crawl",
+   "hide": [
+    "saddle_tee",
+    "saddle_tee_straps",
+    "cleanout_riser",
+    "cleanout_cap"
+   ],
+   "states": [
+    "house_drain_exit",
+    "line_holding_water",
+    "line_cleared",
+    "paint_line",
+    "sewer_camera",
+    "locate_receiver",
+    "sonde_on_snake",
+    "drain_cable",
+    "drain_cable_returned",
+    "jetter_hose",
+    "camera_jammed"
+   ],
+   "addon": {
+    "saddle_tee": {
+     "show": [
+      "saddle_tee",
+      "saddle_tee_straps",
+      "cleanout_riser",
+      "cleanout_cap"
+     ],
+     "hide": [
+      "line_uncut"
+     ]
+    },
+    "cleanout": {
+     "show": [],
+     "hide": []
+    }
+   },
+   "note": "Round 112 (2026-12-09, FieldWise Sewer Cleanouts and Camera Inspection): the yard sewer line's own parts, built in the house frame off the live pipe layer and lawn and placed with yaw 0, offset 0. The saddle tee cleanout is the add on saddle_tee: a strapped 4 in saddle on the line 0.94 m out from the stem wall, a riser to grade, an adapter and a screw cap (clip cleanout_cap_off). The pipe layer's line is bored 3-1/2 in under it; line_uncut is that wall, shown until the saddle is in. The factory yard cleanout is the add on cleanout (on by default). The rest are held back states for the camera, locating and clearing lessons."
+  },
+  {
+   "socket": "sock_cleanout_back",
+   "file": "site",
+   "pack": "sewer_line",
+   "model": "sewer_line_city.glb",
+   "yaw": 0,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "config": "sewer=city_gravity&foundation=crawl",
+   "hide": [
+    "saddle_tee",
+    "saddle_tee_straps",
+    "cleanout_riser",
+    "cleanout_cap"
+   ],
+   "states": [
+    "house_drain_exit",
+    "line_holding_water",
+    "line_cleared",
+    "paint_line",
+    "sewer_camera",
+    "locate_receiver",
+    "sonde_on_snake",
+    "drain_cable",
+    "drain_cable_returned",
+    "jetter_hose",
+    "camera_jammed"
+   ],
+   "addon": {
+    "saddle_tee": {
+     "show": [
+      "saddle_tee",
+      "saddle_tee_straps",
+      "cleanout_riser",
+      "cleanout_cap"
+     ],
+     "hide": [
+      "line_uncut"
+     ]
+    },
+    "cleanout": {
+     "show": [],
+     "hide": []
+    }
+   },
+   "note": "Round 112 (2026-12-09, FieldWise Sewer Cleanouts and Camera Inspection): the yard sewer line's own parts, built in the house frame off the live pipe layer and lawn and placed with yaw 0, offset 0. The saddle tee cleanout is the add on saddle_tee: a strapped 4 in saddle on the line 0.94 m out from the stem wall, a riser to grade, an adapter and a screw cap (clip cleanout_cap_off). The pipe layer's line is bored 3-1/2 in under it; line_uncut is that wall, shown until the saddle is in. The factory yard cleanout is the add on cleanout (on by default). The rest are held back states for the camera, locating and clearing lessons."
+  },
+  {
+   "socket": "sock_cleanout_back",
+   "file": "site",
+   "pack": "sewer_line",
+   "model": "sewer_line_gravity_slab.glb",
+   "yaw": 0,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "config": "sewer=septic_gravity&foundation=slab",
+   "hide": [
+    "saddle_tee",
+    "saddle_tee_straps",
+    "cleanout_riser",
+    "cleanout_cap"
+   ],
+   "states": [
+    "house_drain_exit",
+    "line_holding_water",
+    "line_cleared",
+    "paint_line",
+    "sewer_camera",
+    "locate_receiver",
+    "sonde_on_snake",
+    "drain_cable",
+    "drain_cable_returned",
+    "jetter_hose",
+    "camera_jammed"
+   ],
+   "addon": {
+    "saddle_tee": {
+     "show": [
+      "saddle_tee",
+      "saddle_tee_straps",
+      "cleanout_riser",
+      "cleanout_cap"
+     ],
+     "hide": [
+      "line_uncut"
+     ]
+    },
+    "cleanout": {
+     "show": [],
+     "hide": []
+    }
+   },
+   "note": "Round 112 (2026-12-09, FieldWise Sewer Cleanouts and Camera Inspection): the yard sewer line's own parts, built in the house frame off the live pipe layer and lawn and placed with yaw 0, offset 0. The saddle tee cleanout is the add on saddle_tee: a strapped 4 in saddle on the line 0.94 m out from the stem wall, a riser to grade, an adapter and a screw cap (clip cleanout_cap_off). The pipe layer's line is bored 3-1/2 in under it; line_uncut is that wall, shown until the saddle is in. The factory yard cleanout is the add on cleanout (on by default). The rest are held back states for the camera, locating and clearing lessons.",
+   "slab_of": "sewer_line_gravity.glb"
+  },
+  {
+   "socket": "sock_cleanout_back",
+   "file": "site",
+   "pack": "sewer_line",
+   "model": "sewer_line_city_slab.glb",
+   "yaw": 0,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "config": "sewer=city_gravity&foundation=slab",
+   "hide": [
+    "saddle_tee",
+    "saddle_tee_straps",
+    "cleanout_riser",
+    "cleanout_cap"
+   ],
+   "states": [
+    "house_drain_exit",
+    "line_holding_water",
+    "line_cleared",
+    "paint_line",
+    "sewer_camera",
+    "locate_receiver",
+    "sonde_on_snake",
+    "drain_cable",
+    "drain_cable_returned",
+    "jetter_hose",
+    "camera_jammed"
+   ],
+   "addon": {
+    "saddle_tee": {
+     "show": [
+      "saddle_tee",
+      "saddle_tee_straps",
+      "cleanout_riser",
+      "cleanout_cap"
+     ],
+     "hide": [
+      "line_uncut"
+     ]
+    },
+    "cleanout": {
+     "show": [],
+     "hide": []
+    }
+   },
+   "note": "Round 112 (2026-12-09, FieldWise Sewer Cleanouts and Camera Inspection): the yard sewer line's own parts, built in the house frame off the live pipe layer and lawn and placed with yaw 0, offset 0. The saddle tee cleanout is the add on saddle_tee: a strapped 4 in saddle on the line 0.94 m out from the stem wall, a riser to grade, an adapter and a screw cap (clip cleanout_cap_off). The pipe layer's line is bored 3-1/2 in under it; line_uncut is that wall, shown until the saddle is in. The factory yard cleanout is the add on cleanout (on by default). The rest are held back states for the camera, locating and clearing lessons.",
+   "slab_of": "sewer_line_city.glb"
   },
   {
    "socket": "sock_shutoff_front",
