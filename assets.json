@@ -1,7 +1,7 @@
 {
- "published": "2026-12-09T07:32:59",
- "house": "r100a4zd",
- "note": "r100a4zd: round 110 capacitors and contactors (FieldWise topic 15): capacitor label, section, leak; contactor section, carrier, clips",
+ "published": "2026-12-09T09:40:46",
+ "house": "r100a4ze",
+ "note": "r100a4ze: round 111 Refrigerant and Leak Repair (FieldWise topic 16): RA14 outdoor line set to the rulings, bored ports and valve cores, readable data plate, leak findings, locking caps add on",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -188,8 +188,8 @@
    "bytes": 5079704
   },
   "hvac_condenser_rheem_ra14ay36_house.glb": {
-   "v": "b28f3c537a",
-   "bytes": 2599584
+   "v": "4a06ae7cc2",
+   "bytes": 2937308
   },
   "hvac_condenser_rheem_ra15ay36_house.glb": {
    "v": "3589030984",
@@ -260,7 +260,7 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "6e7868099e",
+   "v": "493fe43a24",
    "bytes": 43241
   },
   "induct_purifier.glb": {
@@ -268,8 +268,8 @@
    "bytes": 335628
   },
   "info.json": {
-   "v": "737dbf31e1",
-   "bytes": 250732
+   "v": "7b7ec583c5",
+   "bytes": 251746
   },
   "inter-latin.woff2": {
    "v": "f11d729bb0",
@@ -320,8 +320,8 @@
    "bytes": 598472
   },
   "parts.json": {
-   "v": "39faa6ee67",
-   "bytes": 131973
+   "v": "88174aadfe",
+   "bytes": 134749
   },
   "pipes.json": {
    "v": "32158dbd5c",
@@ -596,8 +596,8 @@
    "bytes": 27832
   },
   "pipes_hvac__hvac-electric_attic.glb": {
-   "v": "4dcd307957",
-   "bytes": 98112
+   "v": "10c22fde4c",
+   "bytes": 92472
   },
   "pipes_hvac__hvac-electric_attic_ra15.glb": {
    "v": "c65f70464d",
@@ -624,8 +624,8 @@
    "bytes": 49504
   },
   "pipes_hvac__hvac-split_furnace.glb": {
-   "v": "1227f8c93a",
-   "bytes": 235328
+   "v": "e4c4ea798e",
+   "bytes": 228408
   },
   "pipes_hvac__hvac-split_furnace_92+split_furnace_cond96+split_furnace_98.glb": {
    "v": "856e12422f",
@@ -1344,8 +1344,8 @@
    "bytes": 13164
   },
   "placements.json": {
-   "v": "1e3193190b",
-   "bytes": 225608
+   "v": "0d438e3f8d",
+   "bytes": 226642
   },
   "playset.glb": {
    "v": "ef2b756173",
@@ -1764,8 +1764,8 @@
    "bytes": 26624
   },
   "slab_pipes_hvac__hvac-electric_attic.glb": {
-   "v": "ba2a390aa4",
-   "bytes": 95464
+   "v": "e735f014b1",
+   "bytes": 89824
   },
   "slab_pipes_hvac__hvac-electric_attic_ra15.glb": {
    "v": "e154499731",
@@ -1792,8 +1792,8 @@
    "bytes": 48748
   },
   "slab_pipes_hvac__hvac-split_furnace.glb": {
-   "v": "01d1aac1b7",
-   "bytes": 212076
+   "v": "5e52c1caa1",
+   "bytes": 205344
   },
   "slab_pipes_hvac__hvac-split_furnace_92+split_furnace_cond96+split_furnace_98.glb": {
    "v": "9193bf11e5",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "57cd9969c4",
-   "bytes": 558495
+   "v": "24df931cc5",
+   "bytes": 558816
   },
   "washer.glb": {
    "v": "7e04f19827",

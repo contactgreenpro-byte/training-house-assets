@@ -189,7 +189,7 @@
   // The equipment layout. Ten alternates ship with the house and none of them could be reached here: this was one
   // hardcoded object with no UI, so the walk page has only ever shown the default. The picker below changes it.
   const CONFIG = { water_heater: 'attic_gas_tank', hvac: 'split_furnace', sewer: 'septic_spray', water: 'city_filter', softener: 'yes', filter: 'no', plumbing: 'cpvc', gas: 'natural', fault: 'none',
-    soft_start: 'no', surge_condenser: 'no', surge_panel: 'no', reverse_osmosis: 'no', thermostat: 'programmable', expansion_tank: 'no',
+    soft_start: 'no', surge_condenser: 'no', locking_caps: 'no', surge_panel: 'no', reverse_osmosis: 'no', thermostat: 'programmable', expansion_tank: 'no',
     sump: 'no', shutoff_extra: 'none',
     foundation: 'crawl',     // 2026-09-25: which house (training_house/SLAB_HOUSE_PLAN.md), crawl space or slab on grade; the slab house is its own set of files
     // round 89 integration (Jake 2026-09-23 build list): the new add on models, all off, and the commercial lot across the street
@@ -1244,11 +1244,11 @@
   // mode (round 20): 'look' reaches the machine switches and the control clips only; 'remove' the clips that take something off;
   // 'work' the switches and the clips that run something; undefined is the old anything goes
   // (round 109: the sure vent's air_in is a Run; its stuck_open is a fault state, not a thing that opens, so it is kept out of Remove)
-  const CLIP_REMOVE = /^(?!aquastat_off$|stuck_open$)(?:.*off$|(?!flowsmart_).*open$|.*pull|.*lift$|.*door|.*lid|.*cover|.*panel|.*deadfront)/, CLIP_WORK = /run$|_on$|fire|flush|spray|aerate|pump|sprayer|cycle|backwash|service|bib|test|high_water|turn$|auto$|hoa|^sense$|^ventilate$|^purify$|^airflow$|^mix$|^surge$|^flow$|_block$|take_up$|rumble$|^anode_years$|^sediment_build$|^flowsmart_flow$|^recirc_flow$|^return_flow$|^xover_close$|^timer_set$|^creep$|^balance$|^wait_far_tap$|^cold_tap_warm$|^aquastat_off$|^media_flow$|^blower_starved$|^dose_flow$|^air_in$/;     // round 108: the scale inhibitor's dose     // round 104: flowsmart_open opens a valve, it is not a Take off; flowsmart_flow is a Run
+  const CLIP_REMOVE = /^(?!aquastat_off$|stuck_open$)(?:.*off$|(?!flowsmart_).*open$|.*pull|.*lift$|.*door|.*lid|.*cover|.*panel|.*deadfront)/, CLIP_WORK = /run$|_on$|fire|flush|spray|aerate|pump|sprayer|cycle|backwash|service|bib|test|high_water|turn$|auto$|hoa|^sense$|^ventilate$|^purify$|^airflow$|^mix$|^surge$|^flow$|_block$|take_up$|rumble$|^anode_years$|^sediment_build$|^flowsmart_flow$|^recirc_flow$|^return_flow$|^xover_close$|^timer_set$|^creep$|^balance$|^wait_far_tap$|^cold_tap_warm$|^aquastat_off$|^media_flow$|^blower_starved$|^dose_flow$|^air_in$|^soap_bubbles$|^loop_flow$/;     // round 108: the scale inhibitor's dose     // round 104: flowsmart_open opens a valve, it is not a Take off; flowsmart_flow is a Run
   // round 89: the fault states the new models carry (a cracked lid, a loose cover, a dead light). They are findings, not a cover to
   // take off or a thing to run, so the Work and Remove tools pass them by (lid_cracked used to answer a click on the lid) and the
   // panel lists them by name.
-  const CLIP_FAULT = /cracked|unrated|_loose$|_leak$|leak$|dirty|failed|_lost$|_poor$|^no_power$|^no_air$|clogged|corroded|broken|greased|carryover|_high$|^waterlogged$|^element_buried$|^scald$|^stuck_open$|^gas_out$|^sleeve_blocking$|^fluid_empty$|^plug_leaking$/;
+  const CLIP_FAULT = /cracked|unrated|_loose$|_leak$|leak$|dirty|failed|_lost$|_poor$|^no_power$|^no_air$|clogged|corroded|broken|greased|carryover|_high$|^waterlogged$|^element_buried$|^scald$|^stuck_open$|^gas_out$|^sleeve_blocking$|^fluid_empty$|^plug_leaking$|^port_cap_missing$|^schrader_core_bent$|^lineset_bare$|^refrigerant_leak_flow$/;     // round 111: the refrigerant findings
   function playClipFor(o, mode) {
     const inst = o.userData.inst; if (!inst || !inst.userData.anim) return null;
     if (mode === 'remove' && !/^little\/electric_panel/.test(o.userData.pack || '')) return playClipOnly(o, CLIP_REMOVE);
@@ -4561,11 +4561,11 @@
   })();
   // Round 45 (Jake: "I need to be able to toggle real quick and make sure all that looks actually good"): the add ons tab. Each one
   // is a config key the placement list reads, so turning it on puts the unit in and turning it off takes it out, with no reload.
-  const ADDON_NAME = { reverse_osmosis: 'reverse osmosis system', soft_start: 'soft start', surge_condenser: 'surge protector', surge_panel: 'whole house surge protector', softener: 'water softener', filter: 'spray pump filter', expansion_tank: 'thermal expansion tank',
+  const ADDON_NAME = { reverse_osmosis: 'reverse osmosis system', soft_start: 'soft start', surge_condenser: 'surge protector', locking_caps: 'locking refrigerant caps', surge_panel: 'whole house surge protector', softener: 'water softener', filter: 'spray pump filter', expansion_tank: 'thermal expansion tank',
     bidet: 'bidet seat', co_detector: 'CO detector', uv_light: 'UV coil light', dehumidifier: 'whole home dehumidifier', fresh_air: 'fresh air duct', hammer_arrestors: 'water hammer arrestors', scale_inhibitor: 'scale inhibitor',
     mixing_valve: 'thermostatic mixing valve', surge_wh: 'water heater surge protector', iaq_monitor: 'air quality monitor', media_cabinet: 'media air cleaner', purifier: 'in duct air purifier', erv: 'ERV', sludgehammer: 'SludgeHammer', freeze_cover: 'hose bib freeze cover', vacuum_breaker: 'hose bib vacuum breaker',
     flowsmart: 'YoLink FlowSmart', irrigation: 'irrigation tee', leak_sensor: 'leak sensor', recirc_pump: 'recirculation pump and crossover valve', recirc_return: 'dedicated return line and its pump' };     // round 106     // round 104
-  const UNIT_ADDONS = [[/condenser/, ['soft_start', 'surge_condenser']], [/electric_panel/, ['surge_panel']], [/kitchen_sink/, ['reverse_osmosis']], [/spray_pump_filter|septic_lee|aquaklear/, ['filter']], [/water_softener/, ['softener']],
+  const UNIT_ADDONS = [[/condenser/, ['soft_start', 'surge_condenser', 'locking_caps']], [/electric_panel/, ['surge_panel']], [/kitchen_sink/, ['reverse_osmosis']], [/spray_pump_filter|septic_lee|aquaklear/, ['filter']], [/water_softener/, ['softener']],
     // round 89: the new add ons, offered on the unit they go on (addonFits keeps the offer to layouts where it would actually be placed)
     [/gas_tank_water_heater|electric_tank_water_heater|thermostatic_mixing_valve/, ['mixing_valve']], [/^thermostatic_mixing_valve/, ['recirc_pump', 'recirc_return']], [/electric_tank_water_heater|wh_surge_protector/, ['surge_wh']],
     [/^thermostat_|air_quality_monitor/, ['iaq_monitor']], [/hvac_furnace_std80|media_air_cleaner|induct_purifier/, ['media_cabinet', 'purifier']],
@@ -4593,6 +4593,7 @@
     ['reverse_osmosis', 'Reverse osmosis under the kitchen sink'],
     ['soft_start', 'Soft start on the condenser'],
     ['surge_condenser', 'Surge protector at the condenser'],
+    ['locking_caps', 'Locking caps on the condenser\'s refrigerant ports'],     // round 111
     ['surge_panel', 'Whole house surge at the panel'],
     ['softener', 'Water softener in the garage'],
     ['filter', 'Filter on the spray pump'],

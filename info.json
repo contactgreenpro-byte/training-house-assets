@@ -770,7 +770,15 @@
     "contactor_close": "Contactor pulls in: the coil closes the contacts",
     "contactor_arc": "Contacts close with a small arc",
     "cap_c_off": "C wire lifted off the capacitor",
-    "compressor_hum": "Compressor hums but does not start"
+    "compressor_hum": "Compressor hums but does not start",
+    "port_cap_missing": "Suction port cap missing",
+    "schrader_core_leak": "Valve core leaking at the suction port (cap off)",
+    "schrader_core_bent": "Valve core pin bent over",
+    "soap_bubbles": "Soap test on the suction port core (cap off): it foams",
+    "oil_stain_leak": "Oil at the leak: the flare and the coil",
+    "lineset_bare": "Suction line insulation weathered off",
+    "refrigerant_leak_flow": "Refrigerant leaking at the drier's flare",
+    "loop_flow": "The refrigerant loop running"
    },
    "hotspots": {
     "data_plate": [
@@ -821,6 +829,15 @@
     ],
     "contactor_pitted": [
      "Burnt, pitted contact faces: the closed contacts drop voltage under load, run hot and can weld shut. Read across L1 to T1 with the unit running: a good contactor reads close to zero."
+    ],
+    "oil_stain_leak": [
+     "Oily, dusty patch at a joint or on the coil: refrigerant oil travels with the gas, so where oil shows, gas got out. Check it with bubbles or a detector before anything else."
+    ],
+    "soap_bubbles": [
+     "Bubbles growing on the port: the core is leaking. Tighten or replace the core, then test again."
+    ],
+    "lineset_bare": [
+     "Bare suction line outdoors: it picks up heat and sweats. Replace the insulation from the unit to the wall."
     ]
    },
    "labels": {}

@@ -1299,9 +1299,10 @@
     0.002
    ],
    "config": "hvac=split_furnace|electric_attic",
-   "note": "Round 94: the exact Rheem RA14AY36 (top discharge, on the 40 x 40 in pad, its service corner to the house wall's north end where the old unit had it). The wall disconnect is the old install's, where it was; a liquidtight whip runs from it to the unit's own high voltage entry. The house pad is the pad.",
+   "note": "Round 94: the exact Rheem RA14AY36 (top discharge, on the 40 x 40 in pad, its service corner to the house wall's north end where the old unit had it). The wall disconnect is the old install's, where it was; a liquidtight whip runs from it to the unit's own high voltage entry. The house pad is the pad. Round 111 (2026-12-09, FieldWise Refrigerant and Leak Repair): the outdoor line set is the unit's own now (straight out of the valves, up, level into the wall; the pipe layer stops at the wall), with its insulation, brazed joints, a flare drier on the liquid line, valve cores in bored ports, a readable data plate (R-410A) and the leak findings; locking caps are the add on locking_caps.",
    "hide": [
-    "pad"
+    "pad",
+    "locking_cap"
    ],
    "show": [
     "heat_stream"
@@ -1317,7 +1318,8 @@
      "top_cap": "top_cap_section",
      "orifice_ring": "orifice_ring_section",
      "capacitor": "capacitor_section",
-     "contactor": "contactor_section"
+     "contactor": "contactor_section",
+     "service_valves": "service_port_section"
     },
     "also_hide": [
      "corner_louver_front_right",
@@ -1328,7 +1330,31 @@
      "cap_tab_fan",
      "cap_tab_c"
     ],
-    "note": "Hands pass 2026-10-05 (CUTAWAY_RULES entry 13, rule 8): a quarter wedge out of the front right corner (toward the yard): louvers, posts, coil, guard, top and orifice cut on two planes through the axis; compressor and fan whole. Round 110 (2026-12-09): the capacitor and the contactor open with it, each swapped for its own section (two windings, HERM and FAN; coil, armature, contacts, spring)."
+    "note": "Hands pass 2026-10-05 (CUTAWAY_RULES entry 13, rule 8): a quarter wedge out of the front right corner (toward the yard): louvers, posts, coil, guard, top and orifice cut on two planes through the axis; compressor and fan whole. Round 110 (2026-12-09): the capacitor and the contactor open with it, each swapped for its own section (two windings, HERM and FAN; coil, armature, contacts, spring). Round 111 (2026-12-09): the access ports open with it (service_valves -> service_port_section, both stems cut through their valve cores)."
+   },
+   "states": [
+    "plate_r22",
+    "plate_r410a",
+    "plate_r454b",
+    "plate_r32",
+    "schrader_core_bent",
+    "schrader_core_leak",
+    "soap_bubbles",
+    "oil_stain_leak",
+    "lineset_bare",
+    "refrigerant_leak_flow",
+    "loop_flow"
+   ],
+   "addon": {
+    "locking_caps": {
+     "show": [
+      "locking_cap"
+     ],
+     "hide": [
+      "liquid_port_cap",
+      "suction_port_cap"
+     ]
+    }
    }
   },
   {
