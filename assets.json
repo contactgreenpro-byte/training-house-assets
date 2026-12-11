@@ -10838,6 +10838,1139 @@
    "camera": "one slow move from the hose on the drain valve across to the cut open tank bottom",
    "file": "wh_flush__wf3_hose_flush_clean.mp4",
    "lesson": "wh_flush"
+  },
+  "homeowner-clips/water__WQ-F1a.mp4": {
+   "v": "8d20e39bf8",
+   "bytes": 21921421,
+   "topic": "water",
+   "shot": "WQ-F1a",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/water__WQ-F1a_poster.jpg",
+   "poster_v": "cc591866de",
+   "title": "Into a carbon granule's pores",
+   "shows": "One coconut carbon granule: push into its pores like a cave system; chlorine molecules drawn in and held on the walls.",
+   "roles": [
+    "mechanism",
+    "fix"
+   ],
+   "setting": "the whole house filter tank in clear section (its carbon bed), then one granule's pore at molecular scale, a cave in dark carbon",
+   "lighting": "soft studio key, cool rim and fill in a dark blue-teal water volume (S3a's rig)",
+   "mood": "neutral",
+   "camera_move": "one eased push from the tank section into one granule and on down a pore",
+   "lens": "32 to 50 mm (tank), 28 mm (pore)",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_mol_shots.py (built at run time; atoms, materials and water from wq_mol_common.py, the look and sizes of WQ-S3a) + scripts/wq_mol_bridge.py on scripts/wq_f4a.py's tank set (imported, not edited), bed at rest",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "tank",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0,
+     3.2,
+     "the tank in section, the push goes into the carbon bed to one granule"
+    ],
+    [
+     3.2,
+     10,
+     "down a pore like a cave: chlorine molecules drawn in and held flat on the walls"
+    ]
+   ],
+   "made_by": "Claude (water quality molecule shots session), Blender 5.2 Cycles",
+   "notes": "Scale is stylised: a millimetre granule to a nanometre pore in one push; the cross dissolve sits where a granule fills the frame. Adsorbed HOCl lie flat on the walls. Atom colours as the series: O red, H white, Cl green, C dark grey, N blue, Ca pale yellow, Cu copper, Zn blue-grey, Pb dull grey; sodium is not on the series list and is PALE VIOLET here (no other atom uses it).",
+   "roles_rank": {
+    "mechanism": 1,
+    "fix": 2
+   },
+   "camera": "one eased push from the tank section into one granule and on down a pore",
+   "file": "water__WQ-F1a.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-F1b.mp4": {
+   "v": "c7677e2b2e",
+   "bytes": 3758695,
+   "topic": "water",
+   "shot": "WQ-F1b",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/water__WQ-F1b_poster.jpg",
+   "poster_v": "ac85a7b9b4",
+   "title": "Catalytic carbon breaks chloramine apart",
+   "shows": "Inside the pore: a chloramine molecule touches a glowing active site and splits apart.",
+   "roles": [
+    "mechanism",
+    "fix"
+   ],
+   "setting": "inside a carbon pore at molecular scale: a graphitic carbon wall with a nitrogen active site",
+   "lighting": "soft studio key, cool rim and fill in a dark blue-teal water volume (S3a's rig)",
+   "mood": "neutral",
+   "camera_move": "one slow eased push in",
+   "lens": "40 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_mol_shots.py (built at run time; atoms, materials and water from wq_mol_common.py, the look and sizes of WQ-S3a)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "tank",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0,
+     4.3,
+     "chloramine (NH2Cl) drifts down onto the faintly glowing nitrogen site"
+    ],
+    [
+     4.3,
+     8,
+     "it splits: a chloride ion drifts off one way, the NH2 part the other"
+    ]
+   ],
+   "made_by": "Claude (water quality molecule shots session), Blender 5.2 Cycles",
+   "notes": "The site is three nitrogen atoms in a graphitic carbon sheet (nitrogen treated catalytic carbon), glowing faintly. NH2Cl splits into a chloride ion (lone green sphere, larger than bonded Cl) and the NH2 part; the rest of the route to nitrogen gas is not shown. Atom colours as the series: O red, H white, Cl green, C dark grey, N blue, Ca pale yellow, Cu copper, Zn blue-grey, Pb dull grey; sodium is not on the series list and is PALE VIOLET here (no other atom uses it).",
+   "roles_rank": {
+    "mechanism": 1,
+    "fix": 2
+   },
+   "camera": "one slow eased push in",
+   "file": "water__WQ-F1b.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-F2a.mp4": {
+   "v": "c9f2728547",
+   "bytes": 16788880,
+   "topic": "water",
+   "shot": "WQ-F2a",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/water__WQ-F2a_poster.jpg",
+   "poster_v": "fd811bd3f0",
+   "title": "Zinc hands chlorine an electron",
+   "shows": "Copper and zinc granules: a small spark of an electron passing from zinc to a chlorine molecule, which becomes a chloride ion and drifts on.",
+   "roles": [
+    "mechanism",
+    "fix"
+   ],
+   "setting": "the filter tank in clear section (the KDF layer on the bottom plate), then a brass granule's surface of copper and zinc atoms at molecular scale",
+   "lighting": "soft studio key, cool rim and fill in a dark blue-teal water volume (S3a's rig)",
+   "mood": "neutral",
+   "camera_move": "one eased push from the tank's bottom into one granule and down onto its surface",
+   "lens": "50 mm (tank), 40 mm (atoms)",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_mol_shots.py (built at run time; atoms, materials and water from wq_mol_common.py, the look and sizes of WQ-S3a) + scripts/wq_mol_bridge.py on scripts/wq_f4a.py's tank set (imported, not edited), bed at rest",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "tank",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0,
+     3.2,
+     "the bottom of the tank in section, the push goes into the KDF granules"
+    ],
+    [
+     3.2,
+     7.5,
+     "a chlorine (HOCl) molecule settles on a zinc atom; two small sparks pass to it"
+    ],
+    [
+     7.5,
+     10,
+     "a chloride ion drifts on, hydroxide drifts off, the zinc leaves as an ion"
+    ]
+   ],
+   "made_by": "Claude (water quality molecule shots session), Blender 5.2 Cycles",
+   "notes": "HOCl + 2 e- -> Cl- + OH-: two sparks (two electrons), the zinc then leaves the surface as Zn2+ (drawn a little smaller). Brass granule = copper and zinc atoms mixed in patches. The sparks glow faintly (kept low under AgX). Atom colours as the series: O red, H white, Cl green, C dark grey, N blue, Ca pale yellow, Cu copper, Zn blue-grey, Pb dull grey; sodium is not on the series list and is PALE VIOLET here (no other atom uses it).",
+   "roles_rank": {
+    "mechanism": 1,
+    "fix": 2
+   },
+   "camera": "one eased push from the tank's bottom into one granule and down onto its surface",
+   "file": "water__WQ-F2a.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-F3a.mp4": {
+   "v": "44af0e6871",
+   "bytes": 46334040,
+   "topic": "water",
+   "shot": "WQ-F3a",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/water__WQ-F3a_poster.jpg",
+   "poster_v": "a56e026b32",
+   "title": "Down through the bed, up the riser",
+   "shows": "Our tank in clear section (10x54, head on top, carbon bed over a thin dark KDF layer on the slotted bottom plate, center riser): water flows down through the bed and clean water rises up the riser.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "the buried whole house filter tank in the yard, cut in half on its axis, the soil cut beside it, lawn above",
+   "lighting": "daylight into the open cut, a soft key from high left",
+   "mood": "neutral",
+   "camera_move": "one slow crane down the cut tank from the head to the bottom plate",
+   "lens": "45 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_tank_clips.py on the wq_f4a.py set: water_filter.glb on its own (no house), its section parts cut on the tank's axis, a granular carbon bed and KDF-55 layer, a water volume, a soil cut and lawn (sp_common.py materials)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     4,
+     "the head and the open space, specks drifting down onto the bed"
+    ],
+    [
+     4,
+     8,
+     "down the bed to the KDF layer and the slotted plate"
+    ]
+   ],
+   "made_by": "Blender local session, water quality set, wq_tank_clips.py",
+   "notes": "No arrows: the downflow is shown by fine specks drifting down and caught on the top of the bed, the upflow by small bubbles rising in the riser's bore.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow crane down the cut tank from the head to the bottom plate",
+   "file": "water__WQ-F3a.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-F3b.mp4": {
+   "v": "6fcffca98e",
+   "bytes": 30324813,
+   "topic": "water",
+   "shot": "WQ-F3b",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/water__WQ-F3b_poster.jpg",
+   "poster_v": "8d7fae3166",
+   "title": "One, two, three tanks",
+   "shows": "Pro300, Pro500, Pro700: one, two, three tanks side by side in the buried box, slow orbit.",
+   "roles": [
+    "fix",
+    "name"
+   ],
+   "setting": "the buried whole house filter tank in the yard, cut in half on its axis, the soil cut beside it, lawn above",
+   "lighting": "daylight into the open cut, a soft key from high left",
+   "mood": "solved",
+   "camera_move": "one slow pull back and swing from one tank to the row of three",
+   "lens": "40 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_tank_clips.py on the wq_f4a.py set: water_filter.glb on its own (no house), its section parts cut on the tank's axis, a granular carbon bed and KDF-55 layer, a water volume, a soil cut and lawn (sp_common.py materials)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     3,
+     "one tank"
+    ],
+    [
+     3,
+     8,
+     "the row of three tanks beside the valve box"
+    ]
+   ],
+   "made_by": "Blender local session, water quality set, wq_tank_clips.py",
+   "notes": "Shown as the Pro700 (three 10x54 tanks in parallel) in one cut; the move reveals them one, two, three. The headers joining the tanks run buried behind the cut and are not shown.",
+   "roles_rank": {
+    "fix": 1,
+    "name": 2
+   },
+   "camera": "one slow pull back and swing from one tank to the row of three",
+   "file": "water__WQ-F3b.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-F4a.mp4": {
+   "v": "374d7105d7",
+   "bytes": 29491104,
+   "topic": "water",
+   "shot": "WQ-F4a",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/water__WQ-F4a_poster.jpg",
+   "poster_v": "f63bc0c089",
+   "title": "The backflush lifts the bed",
+   "shows": "The F3 tank in reverse: water up from the bottom plate, the bed lifting like a snow globe into the open space, dark water out the top.",
+   "roles": [
+    "mechanism",
+    "fix"
+   ],
+   "setting": "the buried whole house filter tank in the yard, cut in half on its axis, the soil cut beside it, lawn above",
+   "lighting": "daylight into the open cut, a soft key from high left",
+   "mood": "neutral",
+   "camera_move": "one slow move from crouched eye level over the lawn down into the cut",
+   "lens": "35 to 50 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_tank_clips.py on the wq_f4a.py set: water_filter.glb on its own (no house), its section parts cut on the tank's axis, a granular carbon bed and KDF-55 layer, a water volume, a soil cut and lawn (sp_common.py materials)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     3,
+     "the lawn and the cut tank, the bed at rest"
+    ],
+    [
+     3,
+     8,
+     "the bed lifts like a snow globe, dark water rises to the head"
+    ]
+   ],
+   "made_by": "Blender local session, water quality set, wq_tank_clips.py",
+   "notes": "Grains are instanced (about a million at the cut face), drawn 1.0 to 2.6 mm so they read at 1080; the bed lifts to about 1.5 times its depth with a loose cloud on top; the heavy KDF stays on the plate. The last frame is the approved poster's framing and state.",
+   "roles_rank": {
+    "mechanism": 1,
+    "fix": 2
+   },
+   "camera": "one slow move from crouched eye level over the lawn down into the cut",
+   "file": "water__WQ-F4a.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-F4b.mp4": {
+   "v": "0fe472db47",
+   "bytes": 31632945,
+   "topic": "water",
+   "shot": "WQ-F4b",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/water__WQ-F4b_poster.jpg",
+   "poster_v": "72c8b732ef",
+   "title": "The bed settles back",
+   "shows": "The bed settling back, the heavy KDF dropping to the bottom; the water out the top runs clear.",
+   "roles": [
+    "result"
+   ],
+   "setting": "the buried whole house filter tank in the yard, cut in half on its axis, the soil cut beside it, lawn above",
+   "lighting": "daylight into the open cut, a soft key from high left",
+   "mood": "solved",
+   "camera_move": "one slow pull back from the head to the whole tank",
+   "lens": "50 to 40 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_tank_clips.py on the wq_f4a.py set: water_filter.glb on its own (no house), its section parts cut on the tank's axis, a granular carbon bed and KDF-55 layer, a water volume, a soil cut and lawn (sp_common.py materials)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     4,
+     "the KDF drops first, the carbon settles"
+    ],
+    [
+     4,
+     10,
+     "the water clears, the bed at rest"
+    ]
+   ],
+   "made_by": "Blender local session, water quality set, wq_tank_clips.py",
+   "notes": "The same grains as WQ-F4a run backwards to rest; the water's murk fades out.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow pull back from the head to the whole tank",
+   "file": "water__WQ-F4b.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-F4c.mp4": {
+   "v": "f4c7b05ef2",
+   "bytes": 31173522,
+   "topic": "water",
+   "shot": "WQ-F4c",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/water__WQ-F4c_poster.jpg",
+   "poster_v": "a44dc28c36",
+   "title": "The valve box",
+   "shows": "The valve box from above at eye level, lid open: the red, blue and green handles and the garden hose on the bib.",
+   "roles": [
+    "fix",
+    "check"
+   ],
+   "setting": "the yard: the green valve box lid off on the lawn, the PVC manifold with the red, blue and green handles and the brass bib with the garden hose",
+   "lighting": "daylight, sun from the south west",
+   "mood": "neutral",
+   "camera_move": "one slow push in from standing eye level, looking down into the box",
+   "lens": "35 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_tank_clips.py on the wq_f4a.py set: water_filter.glb on its own (no house), its section parts cut on the tank's axis, a granular carbon bed and KDF-55 layer, a water volume, a soil cut and lawn (sp_common.py materials)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     8,
+     "the box open, the handles set for a backflush, the hose on the bib"
+    ]
+   ],
+   "made_by": "Blender local session, water quality set, wq_tank_clips.py",
+   "notes": "The GLB's own end poses of lid_off, v1_turn, v4_turn, v3_turn and bib_open (the backflush set: V1 and V4 shut, V3 and the bib open, as filter_set.py v2 sets them). The garden hose is drawn for the clip (the GLB hose ran through the box wall below grade): a brass coupling on the bib's threads, down, a U behind the front wall, up beside the bib, over the lip and across the lawn out of frame, so its far end (where the water comes out) is never on screen. The water streams are hidden.",
+   "roles_rank": {
+    "fix": 1,
+    "check": 2
+   },
+   "camera": "one slow push in from standing eye level, looking down into the box",
+   "file": "water__WQ-F4c.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-F6a.mp4": {
+   "v": "fa64495060",
+   "bytes": 6409512,
+   "topic": "water",
+   "shot": "WQ-F6a",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/water__WQ-F6a_poster.jpg",
+   "poster_v": "53f92e8b59",
+   "title": "Reverse osmosis: water through, ions turned back",
+   "shows": "RO membrane at molecular scale: water molecules slip through; sodium, calcium, lead and nitrate ions turned back.",
+   "roles": [
+    "mechanism",
+    "fix"
+   ],
+   "setting": "the RO unit under the kitchen sink (doors open), its membrane housing in section, then the membrane at molecular scale: a thin polymer sheet with pores, cut away at the front",
+   "lighting": "soft studio key, cool rim and fill in a dark blue-teal water volume (S3a's rig)",
+   "mood": "neutral",
+   "camera_move": "one eased push from under the sink into the membrane housing, carried on down to the sheet",
+   "lens": "30 to 40 mm (sink), 36 mm (membrane)",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_mol_shots.py (built at run time; atoms, materials and water from wq_mol_common.py, the look and sizes of WQ-S3a) + scripts/wq_mol_bridge.py on _cards/pressure_reducing_valve/homeowner_clips/work/prv_set.blend (opened, never saved: a copy of the assembled training house) + equipment-models/kitchen_sink/exports/kitchen_sink_ro.glb",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "kitchen",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0,
+     3.6,
+     "under the kitchen sink: the RO unit, the push goes into the membrane housing"
+    ],
+    [
+     3.6,
+     10,
+     "water molecules slip through the pores; sodium, calcium, lead and nitrate touch the sheet and are turned back"
+    ]
+   ],
+   "made_by": "Claude (water quality molecule shots session), Blender 5.2 Cycles",
+   "notes": "Pores drawn narrower than the ions; the real membrane works by size and charge (hydrated ions), drawn here as a sieve. Nitrate trigonal planar (N blue, three O red). Atom colours as the series: O red, H white, Cl green, C dark grey, N blue, Ca pale yellow, Cu copper, Zn blue-grey, Pb dull grey; sodium is not on the series list and is PALE VIOLET here (no other atom uses it).",
+   "roles_rank": {
+    "mechanism": 1,
+    "fix": 2
+   },
+   "camera": "one eased push from under the sink into the membrane housing, carried on down to the sheet",
+   "file": "water__WQ-F6a.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-L1a.mp4": {
+   "v": "bbc92e056d",
+   "bytes": 5631473,
+   "topic": "water",
+   "shot": "WQ-L1a",
+   "seconds": 9.07,
+   "poster": "homeowner-clips/water__WQ-L1a_poster.jpg",
+   "poster_v": "52fe10b428",
+   "title": "Clear water in the kitchen",
+   "shows": "A family kitchen: a glass of water poured and held to the light, clear ice in a glass, steam off a coffee cup.",
+   "roles": [
+    "result"
+   ],
+   "setting": "the training house kitchen in late afternoon sun through the window over the sink: the tap filling a glass, a full glass on the counter in the window light, a glass of clear ice, a plain mug of coffee steaming",
+   "lighting": "late afternoon sun through the window, soft room bounce",
+   "mood": "solved",
+   "camera_move": "one slow slide along the counter, coming round to look back at the window",
+   "lens": "38 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_l1a.py on _cards/water_quality/homeowner_clips/work/wq_w/house_copy.blend (a byte copy of training_house/training_house_assembled.blend, 2026-12-09; opened, built on at run time, never saved)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "kitchen",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     3,
+     "the tap filling a glass"
+    ],
+    [
+     3,
+     6,
+     "a full glass in the window light, clear ice"
+    ],
+    [
+     6,
+     9,
+     "steam off the coffee"
+    ]
+   ],
+   "made_by": "Blender 5.2 Cycles, local session, training house copy, water quality W/L group",
+   "notes": "No people, so nothing is held or poured by hand: the glass is filled at the tap, and 'held to the light' is a full glass standing in the light from the window. Ice is clear (no cloudy core). The mug is plain, no print. The pine stand west of the lot casts no shadow so the late sun reaches the window.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow slide along the counter, coming round to look back at the window",
+   "file": "water__WQ-L1a.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-S1a.mp4": {
+   "v": "b7b3f8012d",
+   "bytes": 6258597,
+   "topic": "water",
+   "shot": "WQ-S1a",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/water__WQ-S1a_poster.jpg",
+   "poster_v": "bf2c6285b9",
+   "title": "Chlorine meets leaf matter and makes chloroform",
+   "shows": "Molecules: a chlorine (HOCl) molecule drifting into a strand of leaf matter; a chloroform (CHCl3) molecule forming.",
+   "roles": [
+    "mechanism",
+    "problem"
+   ],
+   "setting": "a glass of tap water on the kitchen counter beside the sink, then inside the water at molecular scale: a fibrous strand of natural organic matter",
+   "lighting": "soft studio key, cool rim and fill in a dark blue-teal water volume (S3a's rig)",
+   "mood": "neutral",
+   "camera_move": "one eased push from eye level into the glass of water, carried on into the water up to the strand",
+   "lens": "32 to 40 mm (kitchen), 45 mm (molecules)",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_mol_shots.py (built at run time; atoms, materials and water from wq_mol_common.py, the look and sizes of WQ-S3a) + scripts/wq_mol_bridge.py on _cards/pressure_reducing_valve/homeowner_clips/work/prv_set.blend (opened, never saved: a copy of the assembled training house)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "kitchen",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0,
+     3.2,
+     "eye level at the counter: a glass of tap water, the push goes into it"
+    ],
+    [
+     3.2,
+     6.7,
+     "a free chlorine (HOCl) molecule drifts onto the end of a leaf matter strand"
+    ],
+    [
+     6.7,
+     10,
+     "its chlorine takes the last hydrogen's place; chloroform (CHCl3) breaks away"
+    ]
+   ],
+   "made_by": "Claude (water quality molecule shots session), Blender 5.2 Cycles",
+   "notes": "Chemistry as drawn (haloform, last step): the strand end carries C(=O)-CHCl2; HOCl's Cl takes the last H's place and that H joins the HOCl's OH as water; the water splits across the C-C bond, OH onto the carbonyl carbon (the strand keeps an acid group), H onto CCl3, which leaves as tetrahedral CHCl3. The earlier two chlorinations are not shown. Atom colours as the series: O red, H white, Cl green, C dark grey, N blue, Ca pale yellow, Cu copper, Zn blue-grey, Pb dull grey; sodium is not on the series list and is PALE VIOLET here (no other atom uses it).",
+   "roles_rank": {
+    "mechanism": 1,
+    "problem": 2
+   },
+   "camera": "one eased push from eye level into the glass of water, carried on into the water up to the strand",
+   "file": "water__WQ-S1a.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-S1b.mp4": {
+   "v": "159f468974",
+   "bytes": 1968230,
+   "topic": "water",
+   "shot": "WQ-S1b",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/water__WQ-S1b_poster.jpg",
+   "poster_v": "caf2133da5",
+   "title": "Free chlorine and chloramine, side by side",
+   "shows": "Free chlorine (HOCl) and chloramine (NH2Cl) side by side, turning slowly, so the two shapes are clear.",
+   "roles": [
+    "name",
+    "mechanism"
+   ],
+   "setting": "tap water at molecular scale: two molecules in the dark teal water",
+   "lighting": "soft studio key, cool rim and fill in a dark blue-teal water volume (S3a's rig)",
+   "mood": "neutral",
+   "camera_move": "one slow eased push in",
+   "lens": "50 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_mol_shots.py (built at run time; atoms, materials and water from wq_mol_common.py, the look and sizes of WQ-S3a)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "kitchen",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0,
+     8,
+     "HOCl (above, bent) and NH2Cl (below, pyramid) turn slowly"
+    ]
+   ],
+   "made_by": "Claude (water quality molecule shots session), Blender 5.2 Cycles",
+   "notes": "HOCl bent at O (103 deg, O-H 0.96, O-Cl 1.69 A); NH2Cl pyramidal at N (about 106 deg, N-H 1.01, N-Cl 1.75 A). Atom colours as the series: O red, H white, Cl green, C dark grey, N blue, Ca pale yellow, Cu copper, Zn blue-grey, Pb dull grey; sodium is not on the series list and is PALE VIOLET here (no other atom uses it).",
+   "roles_rank": {
+    "name": 1,
+    "mechanism": 2
+   },
+   "camera": "one slow eased push in",
+   "file": "water__WQ-S1b.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-S2a.mp4": {
+   "v": "6767a0363c",
+   "bytes": 12487223,
+   "topic": "water",
+   "shot": "WQ-S2a",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/water__WQ-S2a_poster.jpg",
+   "poster_v": "3ae17e1d92",
+   "title": "Chloroform rising off a hot shower",
+   "shows": "A hot shower at eye level, steam rising; push into the steam: chloroform molecules lifting off the droplets.",
+   "roles": [
+    "establish",
+    "problem"
+   ],
+   "setting": "the hall bath: tub and shower, white tile, the shower running hot, steam filling the tub",
+   "lighting": "the hall bath's warm ceiling light, a warm recessed lamp over the tub, dim daylight from the window, steam",
+   "mood": "problem",
+   "camera_move": "one slow eased push from the bathroom doorway into the steam beside the falling water",
+   "lens": "35 mm, f/4",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_s2a.py on _cards/scale_inhibitor/homeowner_clips/work/si_set.blend (a copy of training_house.blend with the hall bath's own shower_two.glb and bath_vanity.glb placed as walk.js does), built on at run time, never saved",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     3.5,
+     "the hot shower from the doorway, steam rising"
+    ],
+    [
+     3.5,
+     8,
+     "into the steam: chloroform molecules lift off the drops and rise"
+    ]
+   ],
+   "made_by": "Blender local session, water quality series, shower and skin group",
+   "notes": "Poster approved by Jake 2026-12-09 as a still (the clip is new). The spray is plain geometry: a short jet from each of 61 nozzles breaking into drops that fly true to gravity, rebuilt every frame (no fluid sim). Steam is a Principled Volume with rising noise. Chloroform is a ball and stick model (carbon dark grey, hydrogen white, three chlorine green, tetrahedral) drawn hugely enlarged: a real molecule is far too small to see. Clip frames at 20 samples, denoised; the poster is the clip's last frame.",
+   "roles_rank": {
+    "establish": 1,
+    "problem": 2
+   },
+   "camera": "one slow eased push from the bathroom doorway into the steam beside the falling water",
+   "file": "water__WQ-S2a.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-S2b.mp4": {
+   "v": "57e7c75c29",
+   "bytes": 8373391,
+   "topic": "water",
+   "shot": "WQ-S2b",
+   "seconds": 10.0,
+   "poster": "homeowner-clips/water__WQ-S2b_poster.jpg",
+   "poster_v": "53e3f2a754",
+   "title": "Chloroform passes into skin; calcium and lead bounce off",
+   "shows": "Skin cross section in warm water: chloroform molecules passing into the skin; calcium and lead ions bouncing off.",
+   "roles": [
+    "mechanism",
+    "problem"
+   ],
+   "setting": "opens on the hall bath's hot shower at eye level, then a skin tissue block in water: the stratum corneum as flattened cells in lipid, granular, spinous and basal cell layers, dermis below",
+   "lighting": "the hall bath's warm ceiling light, a warm recessed lamp over the tub, dim daylight from the window, steam; then a warm key over dark blue-teal water",
+   "mood": "problem",
+   "camera_move": "one slow eased push: the shower from the doorway, dissolving into the skin block, on in to the top surface",
+   "lens": "35 mm, then 40 mm (molecular scene)",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_skin.py (s2b) and WQ-S2a's frames 1..105",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     3,
+     "the hot shower at eye level"
+    ],
+    [
+     3,
+     6.5,
+     "the skin block in warm water, chloroform and ions coming down"
+    ],
+    [
+     6.5,
+     10,
+     "close: chloroform enters a lipid gap; calcium and lead bounce off the cells"
+    ]
+   ],
+   "made_by": "Blender local session, water quality series, shower and skin group",
+   "notes": "Not to scale: skin cells are shrunk and molecules enlarged so both read in one frame. Chloroform goes in through the lipid gaps between the corneocytes (the route for a fat soluble molecule); two more are on their way through the lipid on the cut face. Calcium pale yellow, lead dull grey, chloroform as in WQ-S2a. The shower to skin change is a 1 s dissolve inside the one push (no hard cut). No body or person.",
+   "roles_rank": {
+    "mechanism": 1,
+    "problem": 2
+   },
+   "camera": "one slow eased push: the shower from the doorway, dissolving into the skin block, on in to the top surface",
+   "file": "water__WQ-S2b.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-S3a.mp4": {
+   "v": "48a5a32862",
+   "bytes": 6549722,
+   "topic": "water",
+   "shot": "WQ-S3a",
+   "seconds": 8.1,
+   "poster": "homeowner-clips/water__WQ-S3a_poster.jpg",
+   "poster_v": "e7d6f0a61b",
+   "title": "Hardness ions locking into scale on a hot element",
+   "shows": "Calcium and magnesium ions in water near a heating element; heat shimmer; they lock with carbonate into a white crystal crust on the element.",
+   "roles": [
+    "mechanism",
+    "problem"
+   ],
+   "setting": "inside an electric water heater at molecular scale: a section of the element's metal sheath in dark blue-teal water",
+   "lighting": "a soft cool key and rim through the water, a faint deep red heat glow from the sheath",
+   "mood": "problem",
+   "camera_move": "one slow eased push in",
+   "lens": "40 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_s3a.py (work/wq_s3a.blend, a standalone molecular set)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "tank",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0,
+     3,
+     "the hot bare sheath, ions drifting down through the shimmer"
+    ],
+    [
+     3,
+     8,
+     "calcite crystals lock on and stack into a white crust; ions settle onto it"
+    ]
+   ],
+   "made_by": "Blender local session, water quality series, group S3",
+   "notes": "Molecular scale, not the house. Calcium pale yellow, magnesium pale green (smaller), carbonate dark grey carbon with three red oxygens, trigonal planar; glossy clear coat. The crust is calcite rhombohedra (Jake's scale_inhibitor_science crystal) grown in a lattice on a chalky film. Poster = clip frame 180, the same view as the still Jake approved on 2026-12-09. The opening on the house's water heater is not in this clip (see the report).",
+   "roles_rank": {
+    "mechanism": 1,
+    "problem": 2
+   },
+   "camera": "one slow eased push in",
+   "file": "water__WQ-S3a.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-S3b.mp4": {
+   "v": "46149e504c",
+   "bytes": 2952897,
+   "topic": "water",
+   "shot": "WQ-S3b",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/water__WQ-S3b_poster.jpg",
+   "poster_v": "34250312dd",
+   "title": "A white ring of scale building on the kitchen faucet",
+   "shows": "A chrome kitchen faucet at eye level: a white ring building around the aerator and the base (time lapse).",
+   "roles": [
+    "problem"
+   ],
+   "setting": "the kitchen: the house's pull down faucet on its stainless sink, quartz counter, white cabinets",
+   "lighting": "the kitchen's warm ceiling light over the sink, soft room light, a window glint on the chrome",
+   "mood": "problem",
+   "camera_move": "one slow eased lean in",
+   "lens": "40 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_s3bd.py on _cards/anode_rods/homeowner_clips/work/anode_set.blend (a copy of the training house with the house's own kitchen_sink.glb)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "kitchen",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "the scale film creeps in from the aerator's rim and spreads round the faucet's foot"
+    ]
+   ],
+   "made_by": "Blender local session, water quality series, group S3",
+   "notes": "The house's pull down faucet with its brushed steel parts given a chrome finish (the brief says chrome). The scale is a thin chalky white to pale tan film (SI-1's approved colours) on the head's spray face and rim, on the foot of the body and as a ring on the sink deck; it grows from the edges in. No water runs in this clip.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased lean in",
+   "file": "water__WQ-S3b.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-S3c.mp4": {
+   "v": "2905e8e98e",
+   "bytes": 4503385,
+   "topic": "water",
+   "shot": "WQ-S3c",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/water__WQ-S3c_poster.jpg",
+   "poster_v": "57c756f393",
+   "title": "Scale closing a shower head's holes one by one",
+   "shows": "A shower head close up: white scale closing the holes one by one; the spray thins.",
+   "roles": [
+    "problem",
+    "mechanism"
+   ],
+   "setting": "the hall bath: tub and shower, white tile, the shower head on its arm",
+   "lighting": "the bath's warm ceiling light, soft room light",
+   "mood": "problem",
+   "camera_move": "one slow lean in under the head",
+   "lens": "38 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_s3c.py on _cards/scale_inhibitor/homeowner_clips/work/si_set.blend (reuses si_shots.py si1)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     3,
+     "a clean head, every nozzle spraying"
+    ],
+    [
+     3,
+     8,
+     "scale caps the nozzles one by one; the spray thins and goes crooked"
+    ]
+   ],
+   "made_by": "Blender local session, water quality series, group S3",
+   "notes": "Jake's approved SI-1 (2026-11-30) run forward in time: the same head, film, lights and camera. Of 106 nozzles, 27 cap one by one (their jets go crooked, thin and stop), 28 get a crescent of scale (their jets go thin and crooked), 51 stay open; the crusted rim band grows in. Jets are tubes falling true to gravity (no fluid sim).",
+   "roles_rank": {
+    "problem": 1,
+    "mechanism": 2
+   },
+   "camera": "one slow lean in under the head",
+   "file": "water__WQ-S3c.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-S3d.mp4": {
+   "v": "1274e19010",
+   "bytes": 2247196,
+   "topic": "water",
+   "shot": "WQ-S3d",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/water__WQ-S3d_poster.jpg",
+   "poster_v": "e322ce4100",
+   "title": "The kitchen faucet clean and bright",
+   "shows": "The same faucet clean and bright (the after shot for the filter cuts).",
+   "roles": [
+    "result"
+   ],
+   "setting": "the kitchen: the house's pull down faucet on its stainless sink, quartz counter, white cabinets",
+   "lighting": "the kitchen's warm ceiling light over the sink, soft room light, a window glint on the chrome",
+   "mood": "solved",
+   "camera_move": "one slow eased lean in",
+   "lens": "40 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_s3bd.py on _cards/anode_rods/homeowner_clips/work/anode_set.blend",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "kitchen",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "the chrome faucet clean, no scale"
+    ]
+   ],
+   "made_by": "Blender local session, water quality series, group S3",
+   "notes": "The same camera move as WQ-S3b, no film, the lights a third brighter.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased lean in",
+   "file": "water__WQ-S3d.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-S4a.mp4": {
+   "v": "40ae86aedf",
+   "bytes": 8571673,
+   "topic": "water",
+   "shot": "WQ-S4a",
+   "seconds": 10.0,
+   "poster": "homeowner-clips/water__WQ-S4a_poster.jpg",
+   "poster_v": "dba17576b3",
+   "title": "Residue in the skin barrier, water escaping",
+   "shows": "Skin barrier as bricks and mortar: mineral and soap residue settling in the gaps, water escaping out of the top.",
+   "roles": [
+    "mechanism",
+    "problem"
+   ],
+   "setting": "opens on the hall bath's hot shower at eye level, then the top of the skin barrier: flattened cells (bricks) in lipid (mortar), chalky mineral grains and waxy soap residue, water molecules leaving into the air",
+   "lighting": "the hall bath's warm ceiling light, a warm recessed lamp over the tub, dim daylight from the window, steam; then a soft neutral key, dark air above",
+   "mood": "problem",
+   "camera_move": "one slow eased push: the shower from the doorway, dissolving into the barrier, on in to a gap at the top",
+   "lens": "35 mm, then 40 mm (molecular scene)",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_skin.py (s4a) and WQ-S2a's frames 1..105",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     3,
+     "the hot shower at eye level"
+    ],
+    [
+     3,
+     6.5,
+     "the barrier: bricks and mortar, residue settling"
+    ],
+    [
+     6.5,
+     10,
+     "close: residue in the gaps, water molecules rising out of the top"
+    ]
+   ],
+   "made_by": "Blender local session, water quality series, shower and skin group",
+   "notes": "Not to scale. Mineral residue is drawn as chalky off white grains, soap residue as waxy grey white blobs; water molecules are red oxygen with two white hydrogens. Above the skin is air (a thin haze), not water: the water is leaving. The shower to skin change is a 1 s dissolve inside the one push. No body or person.",
+   "roles_rank": {
+    "mechanism": 1,
+    "problem": 2
+   },
+   "camera": "one slow eased push: the shower from the doorway, dissolving into the barrier, on in to a gap at the top",
+   "file": "water__WQ-S4a.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-W1a.mp4": {
+   "v": "5502f9987d",
+   "bytes": 7687894,
+   "topic": "water",
+   "shot": "WQ-W1a",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/water__WQ-W1a_poster.jpg",
+   "poster_v": "e6dc259e4c",
+   "title": "The water main under the street, and the crack",
+   "shows": "Street at eye level, then a cutaway under the asphalt: the water main, a crack opens, pressure drops.",
+   "roles": [
+    "establish",
+    "problem"
+   ],
+   "setting": "the street in front of the training house; the ground opened on a plane through the city water main: asphalt, crushed stone base, trench backfill, sand bedding round a 6 in blue C900 PVC main, native red clay below",
+   "lighting": "afternoon sun and sky",
+   "mood": "problem",
+   "camera_move": "one slow move: from eye level in the street down into the cut",
+   "lens": "30 to 35 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_w1.py (WQ_SHOT=w1a) on _cards/water_quality/homeowner_clips/work/wq_w/house_copy.blend (a byte copy of training_house/training_house_assembled.blend, 2026-12-09; opened, built on at run time, never saved)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "street",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     5,
+     "the street, then the ground opens on the main"
+    ],
+    [
+     5,
+     8,
+     "a ring crack opens, water rushes out, the flow dies away"
+    ]
+   ],
+   "made_by": "Blender 5.2 Cycles, local session, training house copy, water quality W/L group",
+   "notes": "The house's own main (city_water_main: 6 in C900 blue, y -23.40, 36 in cover) rebuilt in place as two tube pieces so it can crack (a jagged ring break that opens about 5 mm). The cut is a cutaway convention: the earth on the camera side of a plane through the main's axis is taken away, front to back. Micro bubbles show the flow: steady, a surge toward the break, then dying away as the pressure goes. The leak is shown as the bedding sand darkening and a few grains washed off the face. No gauge or number on screen.",
+   "roles_rank": {
+    "establish": 1,
+    "problem": 2
+   },
+   "camera": "one slow move: from eye level in the street down into the cut",
+   "file": "water__WQ-W1a.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-W1b.mp4": {
+   "v": "a53541fa8e",
+   "bytes": 9965036,
+   "topic": "water",
+   "shot": "WQ-W1b",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/water__WQ-W1b_poster.jpg",
+   "poster_v": "6c6490aef7",
+   "title": "Low pressure pulls the ground in",
+   "shows": "Same cutaway: as the pressure falls, wet soil and grit are drawn in through the crack.",
+   "roles": [
+    "mechanism",
+    "problem"
+   ],
+   "setting": "the same cut water main under the street, close on the ring crack at its bottom",
+   "lighting": "afternoon sun and sky",
+   "mood": "problem",
+   "camera_move": "one slow push in to the crack",
+   "lens": "35 to 40 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_w1.py (WQ_SHOT=w1b) on _cards/water_quality/homeowner_clips/work/wq_w/house_copy.blend (a byte copy of training_house/training_house_assembled.blend, 2026-12-09; opened, built on at run time, never saved)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "street",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     3,
+     "the flow stopped, the bedding wet round the crack"
+    ],
+    [
+     3,
+     8,
+     "wet sand, grit and silt drawn in through the gap and carried along the main"
+    ]
+   ],
+   "made_by": "Blender 5.2 Cycles, local session, training house copy, water quality W/L group",
+   "notes": "Continues WQ-W1a's end state. Grains are particles rebuilt every frame (no fluid sim): tan sand, grey grit, dark organic bits and fine brown silt, moving along the face to the gap's mouth, up through it and off down the main. Cut face is a cutaway convention.",
+   "roles_rank": {
+    "mechanism": 1,
+    "problem": 2
+   },
+   "camera": "one slow push in to the crack",
+   "file": "water__WQ-W1b.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-W2a.mp4": {
+   "v": "2379903ad8",
+   "bytes": 12669675,
+   "topic": "water",
+   "shot": "WQ-W2a",
+   "seconds": 12.07,
+   "poster": "homeowner-clips/water__WQ-W2a_poster.jpg",
+   "poster_v": "4b5b6eb149",
+   "title": "The house down the street: a glass at the tap",
+   "shows": "Down the street to one house: kitchen tap running, a glass filling. Nothing on the door.",
+   "roles": [
+    "establish",
+    "doubt"
+   ],
+   "setting": "the training house from the street (front door plain, nothing hung on it), its west side yard, the kitchen window over the sink; the pull down faucet running into a glass in the sink",
+   "lighting": "late afternoon sun from the west south west, sky",
+   "mood": "neutral",
+   "camera_move": "one slow glide from the street up the side yard and in through the kitchen window to the sink",
+   "lens": "28 to 30 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_w2a.py on _cards/water_quality/homeowner_clips/work/wq_w/house_copy.blend (a byte copy of training_house/training_house_assembled.blend, 2026-12-09; opened, built on at run time, never saved)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "street",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     5,
+     "the house from the street, the front door plain"
+    ],
+    [
+     5,
+     9,
+     "up the side yard to the kitchen window"
+    ],
+    [
+     9,
+     12,
+     "in through the window: the tap running, the glass filling"
+    ]
+   ],
+   "made_by": "Blender 5.2 Cycles, local session, training house copy, water quality W/L group",
+   "notes": "The camera passes in through the kitchen window; the pane is made clear to the camera only for the few frames the lens is in it. The pull down spout is turned on its swivel over the north basin (the house leaves it over the divider). Two yard trees on the camera's path are hidden, the pine stand west of the lot casts no shadow so the late sun reaches the window, and the kitchen vent pipe that shows through the siding laps is hidden. The van in the drive (company wrap) is hidden; the house has no house number. Water is a plain mesh with a water shader rebuilt every frame.",
+   "roles_rank": {
+    "establish": 1,
+    "doubt": 2
+   },
+   "camera": "one slow glide from the street up the side yard and in through the kitchen window to the sink",
+   "file": "water__WQ-W2a.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-W3a.mp4": {
+   "v": "1caf993616",
+   "bytes": 42897887,
+   "topic": "water",
+   "shot": "WQ-W3a",
+   "seconds": 10.07,
+   "poster": "homeowner-clips/water__WQ-W3a_poster.jpg",
+   "poster_v": "203f9c7d7c",
+   "title": "A private well, cut open to the aquifer",
+   "shows": "Back yard with a well head, then a cutaway down the casing through soil, clay and sand into the aquifer; orange iron and black specks rising with the water.",
+   "roles": [
+    "establish",
+    "mechanism"
+   ],
+   "setting": "the training house yard with its well head (cap and junction box), then the ground cut on a plane through the casing: topsoil, red clay, sand, the water table, the aquifer; grouted bore, PVC casing, pitless adapter, drop pipe, submersible pump, slotted screen in a gravel pack",
+   "lighting": "midday sun and sky",
+   "mood": "neutral",
+   "camera_move": "one slow move: from eye level at the well head down the cut to the screen",
+   "lens": "30 to 35 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_w3a.py on _cards/water_quality/homeowner_clips/work/wq_w/house_copy.blend (a byte copy of training_house/training_house_assembled.blend, 2026-12-09; opened, built on at run time, never saved)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0,
+     3,
+     "the well head in the yard"
+    ],
+    [
+     3,
+     7,
+     "down the cut: soil, clay, sand, the water table"
+    ],
+    [
+     7,
+     10,
+     "the aquifer and the screen: specks drawn in and up"
+    ]
+   ],
+   "made_by": "Blender 5.2 Cycles, local session, training house copy, water quality W/L group",
+   "notes": "The house's well is in the FRONT yard (sock_well_side, moved there by Jake's 2026-10-30 ruling), so the clip shows it there, not in a back yard. Its cap, seal and junction box are the house model's; below grade it is rebuilt deeper than the model, depth compressed (about 9 m shown where a real well runs 30 m and more). Iron and manganese are dissolved and clear in the ground; the orange and black specks stand for them, as the brief asks. The badge on the yard condenser is painted over (no brand in frame).",
+   "roles_rank": {
+    "establish": 1,
+    "mechanism": 2
+   },
+   "camera": "one slow move: from eye level at the well head down the cut to the screen",
+   "file": "water__WQ-W3a.mp4",
+   "lesson": "water"
+  },
+  "homeowner-clips/water__WQ-W3b.mp4": {
+   "v": "3fd2910858",
+   "bytes": 2616591,
+   "topic": "water",
+   "shot": "WQ-W3b",
+   "seconds": 9.07,
+   "poster": "homeowner-clips/water__WQ-W3b_poster.jpg",
+   "poster_v": "0081390598",
+   "title": "Iron and manganese stains in a white sink",
+   "shows": "The well water reaching a white sink: an orange ring and a black stain forming at the drain.",
+   "roles": [
+    "problem",
+    "result"
+   ],
+   "setting": "the training house hall bath: white cultured marble vanity top and bowl, chrome faucet running",
+   "lighting": "the vanity light over the mirror and the ceiling light",
+   "mood": "problem",
+   "camera_move": "one slow push in from standing height",
+   "lens": "35 to 42 mm",
+   "has_people": false,
+   "scene_file": "_cards/water_quality/homeowner_clips/scripts/wq_w3b.py on _cards/water_quality/homeowner_clips/work/wq_w/house_copy.blend (a byte copy of training_house/training_house_assembled.blend, 2026-12-09; opened, built on at run time, never saved)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-11T08:53:00Z",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     3,
+     "the white sink, the faucet running"
+    ],
+    [
+     3,
+     9,
+     "an orange ring and a black stain grow at the drain (time lapse)"
+    ]
+   ],
+   "made_by": "Blender 5.2 Cycles, local session, training house copy, water quality W/L group",
+   "notes": "A time lapse: the stains are drawn on the bowl's own material and grow through the clip (orange brown ring and a streak from where the water lands = iron; black at the drain's mouth and on the stopper = manganese). The water itself runs clear.",
+   "roles_rank": {
+    "problem": 1,
+    "result": 2
+   },
+   "camera": "one slow push in from standing height",
+   "file": "water__WQ-W3b.mp4",
+   "lesson": "water"
   }
  },
  "challenge_art": {
