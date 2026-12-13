@@ -1,7 +1,7 @@
 {
- "published": "2026-12-09T15:27:31",
- "house": "r100a4zg",
- "note": "r100a4zg: round 113 Treatment Plant Parts (FieldWise): pressure switch and tube off a brass tee at the air pump outlet, gauge on the test port, packed filter, kinked and broken air line, worn diaphragm cutaway; Lee diffuser part with fouled state, spray pump cutaway with impellers, packed impeller, pump chamber sludge, run with no flow, taped wire nut",
+ "published": "2026-12-12T23:54:28",
+ "house": "r100a4zh",
+ "note": "r100a4zh: round 114, Jake's three house fixes (dryer vent hood, smooth sewer belly, tankless purge ports)",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -48,8 +48,8 @@
    "bytes": 480120
   },
   "drains.json": {
-   "v": "a4624e89bf",
-   "bytes": 11702
+   "v": "aa109c40f7",
+   "bytes": 12770
   },
   "dryer.glb": {
    "v": "0c266ce22a",
@@ -112,12 +112,12 @@
    "bytes": 2355816
   },
   "gas_tankless_water_heater_condensing.glb": {
-   "v": "4f380be912",
-   "bytes": 2126040
+   "v": "4255f550db",
+   "bytes": 2180412
   },
   "gas_tankless_water_heater_noncondensing.glb": {
-   "v": "cab27a05a5",
-   "bytes": 1868720
+   "v": "075b770311",
+   "bytes": 1892124
   },
   "gloves.glb": {
    "v": "349fa3cb70",
@@ -144,8 +144,8 @@
    "bytes": 29444
   },
   "house_floor1.glb": {
-   "v": "4906b96b8f",
-   "bytes": 606028
+   "v": "ac35db17a1",
+   "bytes": 607540
   },
   "house_framing.glb": {
    "v": "3dd47f5b64",
@@ -260,7 +260,7 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "0e2160c32e",
+   "v": "87bdf7f0c4",
    "bytes": 43241
   },
   "induct_purifier.glb": {
@@ -320,8 +320,8 @@
    "bytes": 598472
   },
   "parts.json": {
-   "v": "a578985f7c",
-   "bytes": 144302
+   "v": "eb80366381",
+   "bytes": 145270
   },
   "pipes.json": {
    "v": "32158dbd5c",
@@ -348,8 +348,8 @@
    "bytes": 157508
   },
   "pipes_dwv__sewer-city_gravity_and_fault-belly.glb": {
-   "v": "0f267c1821",
-   "bytes": 312408
+   "v": "52978097d7",
+   "bytes": 609620
   },
   "pipes_dwv__sewer-city_gravity_and_fault-none.glb": {
    "v": "53a8c002ad",
@@ -568,8 +568,8 @@
    "bytes": 134214
   },
   "pipes_hvac__common.glb": {
-   "v": "f2bb3860a1",
-   "bytes": 1463564
+   "v": "3a8db5e363",
+   "bytes": 1500148
   },
   "pipes_hvac__dehumidifier__182fe2b3.glb": {
    "v": "0f3bf5dfee",
@@ -1464,12 +1464,12 @@
    "bytes": 27304
   },
   "slab_drains.json": {
-   "v": "ad7e26eba4",
-   "bytes": 13086
+   "v": "e26c368c83",
+   "bytes": 14155
   },
   "slab_house_floor1.glb": {
-   "v": "b145ea0ba6",
-   "bytes": 671088
+   "v": "e2ad133d50",
+   "bytes": 672656
   },
   "slab_house_framing.glb": {
    "v": "db67071e0f",
@@ -1508,8 +1508,8 @@
    "bytes": 156036
   },
   "slab_pipes_dwv__sewer-city_gravity_and_fault-belly.glb": {
-   "v": "08912e4e89",
-   "bytes": 283308
+   "v": "31de52c8e3",
+   "bytes": 579320
   },
   "slab_pipes_dwv__sewer-city_gravity_and_fault-none.glb": {
    "v": "379863c386",
@@ -1736,8 +1736,8 @@
    "bytes": 36084
   },
   "slab_pipes_hvac__common.glb": {
-   "v": "f2bb3860a1",
-   "bytes": 1463564
+   "v": "3a8db5e363",
+   "bytes": 1500148
   },
   "slab_pipes_hvac__dehumidifier__182fe2b3.glb": {
    "v": "0f3bf5dfee",
