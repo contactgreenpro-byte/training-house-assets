@@ -11971,6 +11971,709 @@
    "camera": "one slow push in from standing height",
    "file": "water__WQ-W3b.mp4",
    "lesson": "water"
+  },
+  "homeowner-clips/equipment_monitoring__em1_pan_filling.mp4": {
+   "v": "a8b7eca1dd",
+   "bytes": 1995616,
+   "topic": "equipment_monitoring",
+   "shot": "em1_pan_filling",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/equipment_monitoring__em1_pan_filling_poster.jpg",
+   "poster_v": "a953889a44",
+   "title": "Water slowly spreading in the attic unit's pan",
+   "shows": "In the attic, the overflow pan under the air handler: water coming out from under the unit and slowly spreading across the pan toward a small sensor beside the float switch; the sensor is still dry and its light is calm.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "attic, at the air handler's overflow pan",
+   "lighting": "a warm work light, a soft lamp over the pan",
+   "mood": "problem",
+   "camera_move": "one slow eased push in from over the platform, looking down into the pan's north end",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/equipment_monitoring/homeowner_clips/scripts/em_shots.py (on a copy of training_house.blend, house models placed as walk.js does; the sensor is set geometry only)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "water spreading slowly across the pan, the sensor still dry"
+    ]
+   ],
+   "made_by": "Claude (equipment monitoring homeowner clips session), training house set",
+   "notes": "The attic air handler (Rheem RH2TY laid over, electric_attic) on its galvanised overflow pan (aux_pan). One small plain puck sensor (76 mm across, 22 mm tall, no brand, no name, no logo) sitting flat on the overflow pan's floor beside the float switch on the pan's west rim, with a tiny status light on top. Built in the clip set only, not in the house. A puddle about 3 mm deep, the galvanised floor darker where it is wet, its edge wandering; it comes from under the unit's north end (the primary pan running over with the drain stopped) and creeps about 6 cm in 8 s (time compressed). Well short of the float switch. No flood.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased push in from over the platform, looking down into the pan's north end",
+   "file": "equipment_monitoring__em1_pan_filling.mp4",
+   "lesson": "equipment_monitoring"
+  },
+  "homeowner-clips/equipment_monitoring__em2_sensor_alerts.mp4": {
+   "v": "d001a70462",
+   "bytes": 1963661,
+   "topic": "equipment_monitoring",
+   "shot": "em2_sensor_alerts",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/equipment_monitoring__em2_sensor_alerts_poster.jpg",
+   "poster_v": "fb2a01bac5",
+   "title": "The water reaches the pan sensor and its light pulses",
+   "shows": "Close on the small sensor in the attic unit's overflow pan: the thin sheet of water reaches its side and its small status light changes from a calm green to a slow soft red pulse.",
+   "roles": [
+    "mechanism"
+   ],
+   "setting": "attic, at the air handler's overflow pan",
+   "lighting": "a warm work light, a soft lamp over the pan",
+   "mood": "neutral",
+   "camera_move": "one slow eased push in on the sensor, the float switch on the rim beside it",
+   "lens": "35 mm",
+   "has_people": false,
+   "scene_file": "_cards/equipment_monitoring/homeowner_clips/scripts/em_shots.py (on a copy of training_house.blend, house models placed as walk.js does; the sensor is set geometry only)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     2.8,
+     "the water's edge creeping up to the sensor, light calm"
+    ],
+    [
+     2.8,
+     8,
+     "the water at the sensor, its light pulsing"
+    ]
+   ],
+   "made_by": "Claude (equipment monitoring homeowner clips session), training house set",
+   "notes": "One small plain puck sensor (76 mm across, 22 mm tall, no brand, no name, no logo) sitting flat on the overflow pan's floor beside the float switch on the pan's west rim, with a tiny status light on top. Built in the clip set only, not in the house. The water touches the puck's side at 2.8 s and runs on about 3 cm under it; still about 3 mm deep and well short of the float switch, which has not lifted (the sensor warns long before the float would shut the unit down). No screens, no phone, no text.",
+   "roles_rank": {
+    "mechanism": 1
+   },
+   "camera": "one slow eased push in on the sensor, the float switch on the rim beside it",
+   "file": "equipment_monitoring__em2_sensor_alerts.mp4",
+   "lesson": "equipment_monitoring"
+  },
+  "homeowner-clips/equipment_monitoring__em3_pan_dry.mp4": {
+   "v": "5b389ec839",
+   "bytes": 1878514,
+   "topic": "equipment_monitoring",
+   "shot": "em3_pan_dry",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/equipment_monitoring__em3_pan_dry_poster.jpg",
+   "poster_v": "96eaea3170",
+   "title": "The pan dry and the sensor calm",
+   "shows": "The same overflow pan, clean and dry, the unit on its rails above it, the small sensor beside the float switch with its light a calm steady green.",
+   "roles": [
+    "result"
+   ],
+   "setting": "attic, at the air handler's overflow pan",
+   "lighting": "a warm work light, a soft lamp over the pan",
+   "mood": "solved",
+   "camera_move": "one slow eased push in, the same as EM-1",
+   "lens": "28 mm",
+   "has_people": false,
+   "scene_file": "_cards/equipment_monitoring/homeowner_clips/scripts/em_shots.py (on a copy of training_house.blend, house models placed as walk.js does; the sensor is set geometry only)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "attic",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0,
+     8,
+     "the pan dry, the sensor light calm"
+    ]
+   ],
+   "made_by": "Claude (equipment monitoring homeowner clips session), training house set",
+   "notes": "One small plain puck sensor (76 mm across, 22 mm tall, no brand, no name, no logo) sitting flat on the overflow pan's floor beside the float switch on the pan's west rim, with a tiny status light on top. Built in the clip set only, not in the house. Same camera as EM-1. The unit's doors are on (as installed), so its running is not shown by any moving part; the drain line is out of frame (the condensate drain clips show it clear).",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased push in, the same as EM-1",
+   "file": "equipment_monitoring__em3_pan_dry.mp4",
+   "lesson": "equipment_monitoring"
+  },
+  "homeowner-clips/tankless_flush__tl1_scaled_exchanger.mp4": {
+   "v": "9f446ce505",
+   "bytes": 3596481,
+   "topic": "tankless_flush",
+   "shot": "tl1_scaled_exchanger",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/tankless_flush__tl1_scaled_exchanger_poster.jpg",
+   "poster_v": "ead30b1db3",
+   "title": "Scale inside a tankless heater's heat exchanger",
+   "shows": "A gas tankless water heater with its cover off and its copper heat exchanger cut open across the water tubes: each tube is lined with a chalky off white crust of hard water scale, thickest along the bottom, so the opening left for the water is smaller.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "the garage, the gas tankless water heater on the wall, front cover off, its heat exchanger cut through across the water tubes",
+   "lighting": "cool, dim garage light, a soft key into the cut",
+   "mood": "problem",
+   "camera_move": "one slow eased push from the open heater in to the cut face of the heat exchanger's water tubes",
+   "lens": "35 mm",
+   "has_people": false,
+   "scene_file": "_cards/tankless_flush/homeowner_clips/work/tl_set.blend (a copy of training_house_r92_wh_garage_tankless.blend) + scripts/tl_shots.py",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "garage",
+   "lighting_kind": "interior cool",
+   "phases": [
+    [
+     0.0,
+     3.5,
+     "the open heater, the heat exchanger cut through"
+    ],
+    [
+     3.5,
+     8.0,
+     "in close on the tubes, the scale crust lining each one"
+    ]
+   ],
+   "made_by": "Claude (tankless flush session), render_queue GPU lane, Cycles 128 spp",
+   "notes": "The house's own garage tankless (primary_heat_exchanger, hx_scale). Scale kept to a real amount: about 1 mm on the walls, up to about 2 mm along the bottom, lumpy, a few spots where it flaked off. The house models the exchanger as a closed box with ring ends; for the cutaway the four water passes are drawn ring to ring (22 mm copper, 0.9 mm wall) and the crust lines them. The house's own hx_scale is a 3.5 cm block on top of the exchanger (a stand-in); the clip uses the crust instead. No text, no readable digits (display and data plate hidden).",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased push from the open heater in to the cut face of the heat exchanger's water tubes",
+   "file": "tankless_flush__tl1_scaled_exchanger.mp4",
+   "lesson": "tankless_flush"
+  },
+  "homeowner-clips/tankless_flush__tl2_flush_running.mp4": {
+   "v": "b498ac3eae",
+   "bytes": 5601645,
+   "topic": "tankless_flush",
+   "shot": "tl2_flush_running",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/tankless_flush__tl2_flush_running_poster.jpg",
+   "poster_v": "b8a712ac95",
+   "title": "Flushing a tankless water heater",
+   "shows": "Under a gas tankless water heater the hot and cold isolation valves are turned off, and two clear braided hoses run from the valves' service ports down into a 5 gallon bucket. A small pump sitting in the bucket pushes descaling solution up one hose into the heater, and it comes back down the other hose into the bucket, stirring the surface where it comes out.",
+   "roles": [
+    "mechanism",
+    "fix"
+   ],
+   "setting": "the garage, under the gas tankless water heater on the wall: its isolation valves and service ports, a flush bucket on the floor below",
+   "lighting": "the garage's ceiling light, warm",
+   "mood": "neutral",
+   "camera_move": "one slow eased move from the valves under the heater down into the bucket",
+   "lens": "35 mm",
+   "has_people": false,
+   "scene_file": "_cards/tankless_flush/homeowner_clips/work/tl_set.blend (a copy of training_house_r92_wh_garage_tankless.blend) + scripts/tl2_kit.py",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "garage",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     3.5,
+     "the valves turned off, hoses on the service ports"
+    ],
+    [
+     3.5,
+     8.0,
+     "down the hoses into the bucket, the pump circulating, the surface stirring at the return hose"
+    ]
+   ],
+   "made_by": "Claude (tankless flush session), render_queue GPU lane, Cycles 128 spp",
+   "notes": "The house's own tankless, cold_isolation_valve and hot_isolation_valve. The house valves carried a side branch with no usable cap or handle, the hot one aimed into the condensate drop 15 mm away; for the clip (set copy only, the house source untouched) that branch is replaced by the common kit purge port facing forward under the main stem: brass, 3/4 in hose thread, its own small lever, its cap off for the flush. Main levers a quarter turn across (closed), purge levers along the port (open). Kit: plain white 5 gal bucket, small unbranded submersible utility pump, two clear braided washer style hoses (pump to the cold port, hot port back into the bucket, its end under the surface), about 3.4 gal of descaler with a faint straw tint. Flow shown only as gentle rings spreading from the return hose's end under the surface. Heater display and data plate hidden (no readable digits; the heater is off for a flush).",
+   "roles_rank": {
+    "mechanism": 1,
+    "fix": 2
+   },
+   "camera": "one slow eased move from the valves under the heater down into the bucket",
+   "file": "tankless_flush__tl2_flush_running.mp4",
+   "lesson": "tankless_flush"
+  },
+  "homeowner-clips/tankless_flush__tl3_clean_exchanger.mp4": {
+   "v": "3135bebc4e",
+   "bytes": 3599137,
+   "topic": "tankless_flush",
+   "shot": "tl3_clean_exchanger",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/tankless_flush__tl3_clean_exchanger_poster.jpg",
+   "poster_v": "31cbc97043",
+   "title": "A tankless heat exchanger clean after a flush",
+   "shows": "The same tankless water heater and the same cut through its copper heat exchanger after a descaling flush: the water tubes are bare, clean copper at their full size, the water's surface clear.",
+   "roles": [
+    "result"
+   ],
+   "setting": "the garage, the gas tankless water heater on the wall, front cover off, its heat exchanger cut through across the water tubes",
+   "lighting": "warm garage light, a soft key into the cut",
+   "mood": "solved",
+   "camera_move": "one slow eased push from the open heater in to the cut face of the heat exchanger's water tubes",
+   "lens": "35 mm",
+   "has_people": false,
+   "scene_file": "_cards/tankless_flush/homeowner_clips/work/tl_set.blend (a copy of training_house_r92_wh_garage_tankless.blend) + scripts/tl_shots.py",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "garage",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     3.5,
+     "the open heater, the heat exchanger cut through"
+    ],
+    [
+     3.5,
+     8.0,
+     "in close on the tubes, clean copper, full bore"
+    ]
+   ],
+   "made_by": "Claude (tankless flush session), render_queue GPU lane, Cycles 128 spp",
+   "notes": "Same framing and move as TL-1 so the two read as before and after; hx_scale hidden. A flush descales the water side only, so the fire side copper (fins) looks the same in both. The flush itself is TL-2.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased push from the open heater in to the cut face of the heat exchanger's water tubes",
+   "file": "tankless_flush__tl3_clean_exchanger.mp4",
+   "lesson": "tankless_flush"
+  },
+  "homeowner-clips/dryer_vent__dv1_lint_packed_in_run.mp4": {
+   "v": "b934456ebb",
+   "bytes": 2493605,
+   "topic": "dryer_vent",
+   "shot": "dv1_lint_packed_in_run",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/dryer_vent__dv1_lint_packed_in_run_poster.jpg",
+   "poster_v": "0d1b451a98",
+   "title": "Lint packed in the dryer vent",
+   "shows": "Looking down the gap behind the dryer, along the rigid metal vent with its upper room-side quarter cut away: soft grey-white lint lies packed along the bottom of the duct, a third to nearly half of the pipe deep, from behind the dryer all the way into the wall.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "the laundry room, standing at the dryer's side and looking down into the gap behind it, where the dryer's 4 in rigid galvanized vent runs from the dryer's exhaust collar along the floor into the wall",
+   "lighting": "the laundry's own warm ceiling light with very little ambient, and one small warm key from above the dryer side raking into the cut, so the inside of the duct keeps its own shade",
+   "mood": "problem",
+   "camera_move": "one slow eased push down the run toward the dryer, zooming in a little",
+   "lens": "24 to 28 mm",
+   "has_people": false,
+   "scene_file": "_cards/dryer_vent/homeowner_clips/work/dv_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/dv_shots.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "room",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the cut vent behind the dryer, lint packed along its bottom"
+    ]
+   ],
+   "made_by": "Claude (dryer vent homeowner clips session, batch 10)",
+   "notes": "The house's own vent (duct_dryer_vent, 4 in rigid galvanized) and lint part (duct_dryer_vent_lint). The house lint part is a short full-bore plug; in this set it is given a truer shape: a felted bed about 12 mm deep just past the elbow, building to 30 to 45 mm (of a 99 mm bore) along the visible stretch and on into the wall, lumpy, with the faint colours of the wash in it. Not a reroute and no second duct. The laundry basket is moved out of the way. Cutaway: only the upper room-side quarter of the duct is cut away (a box from 22 mm below the axis up, on the room side of the axis), from the elbow to the wall, so the crown and far wall stay and the inside keeps its shade. Second pass (coordinating session, 2026-12-12): closer camera looking down the run toward the dryer, contrast from real light, lint that reads as lint. The outside hood and the garage stretch of the run are not shown in this clip (the house hood has no outlet and the garage stretch has no hangers; Jake asked for both to be fixed on 2026-12-12, the fixes are built in this set as check views and wait for his look before the house changes; the hood version of DV-3 is DV-3H).",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased push down the run toward the dryer, zooming in a little",
+   "file": "dryer_vent__dv1_lint_packed_in_run.mp4",
+   "lesson": "dryer_vent"
+  },
+  "homeowner-clips/dryer_vent__dv2_run_cleaned.mp4": {
+   "v": "3c24257ad9",
+   "bytes": 2250306,
+   "topic": "dryer_vent",
+   "shot": "dv2_run_cleaned",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/dryer_vent__dv2_run_cleaned_poster.jpg",
+   "poster_v": "e5395f782a",
+   "title": "The dryer vent cleaned out",
+   "shows": "The same stretch of cut vent behind the dryer: the packed lint clears away in patches, the clean stretch moving from the dryer end toward the wall (the way a cleaning pushes it out), until the bare metal bore is clean all the way into the wall.",
+   "roles": [
+    "mechanism",
+    "fix"
+   ],
+   "setting": "the laundry room, standing at the dryer's side and looking down into the gap behind it, where the dryer's 4 in rigid galvanized vent runs from the dryer's exhaust collar along the floor into the wall",
+   "lighting": "the laundry's own warm ceiling light with very little ambient, and one small warm key from above the dryer side raking into the cut, so the inside of the duct keeps its own shade",
+   "mood": "solved",
+   "camera_move": "one slow eased pull back up the run, widening a little",
+   "lens": "28 to 24 mm",
+   "has_people": false,
+   "scene_file": "_cards/dryer_vent/homeowner_clips/work/dv_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/dv_shots.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "room",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     2.5,
+     "the lint as found, packed along the bottom of the duct"
+    ],
+    [
+     2.5,
+     5.5,
+     "the lint clears in patches, the clean stretch moving toward the wall"
+    ],
+    [
+     5.5,
+     8.0,
+     "the bare bore, clean into the wall"
+    ]
+   ],
+   "made_by": "Claude (dryer vent homeowner clips session, batch 10)",
+   "notes": "No brush, tool or hands on screen (no people): the lint dissolves away in patches along the run, the clean front moving toward the outside as a vent cleaning pushes it out. Same lint bed and framing as DV-1, so the two read as before and after. The brief also asked for the hood flap opening in this clip; it is shown in DV-3H (the hood fix), not here. Cutaway: only the upper room-side quarter of the duct is cut away (a box from 22 mm below the axis up, on the room side of the axis), from the elbow to the wall, so the crown and far wall stay and the inside keeps its shade. Second pass (coordinating session, 2026-12-12): closer camera looking down the run toward the dryer, contrast from real light, lint that reads as lint. The outside hood and the garage stretch of the run are not shown in this clip (the house hood has no outlet and the garage stretch has no hangers; Jake asked for both to be fixed on 2026-12-12, the fixes are built in this set as check views and wait for his look before the house changes; the hood version of DV-3 is DV-3H).",
+   "roles_rank": {
+    "mechanism": 1,
+    "fix": 2
+   },
+   "camera": "one slow eased pull back up the run, widening a little",
+   "file": "dryer_vent__dv2_run_cleaned.mp4",
+   "lesson": "dryer_vent"
+  },
+  "homeowner-clips/dryer_vent__dv3_clean_run_dryer_running.mp4": {
+   "v": "5dcc0dfc9a",
+   "bytes": 2876423,
+   "topic": "dryer_vent",
+   "shot": "dv3_clean_run_dryer_running",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/dryer_vent__dv3_clean_run_dryer_running_poster.jpg",
+   "poster_v": "96bd221213",
+   "title": "A clean dryer vent with the dryer running",
+   "shows": "The dryer running: its drum turns behind the smoked door glass with a load tumbling in it. The view moves round the dryer's side and down into the gap behind it, to the same cut vent, clean bare metal all the way into the wall; once in a while a single small wisp of lint drifts along the bottom on the dryer's air.",
+   "roles": [
+    "result"
+   ],
+   "setting": "the laundry room, standing at the dryer's side and looking down into the gap behind it, where the dryer's 4 in rigid galvanized vent runs from the dryer's exhaust collar along the floor into the wall",
+   "lighting": "the laundry's own warm ceiling light with very little ambient, and one small warm key from above the dryer side raking into the cut, so the inside of the duct keeps its own shade",
+   "mood": "solved",
+   "camera_move": "one slow eased move from the dryer's front, round its side and down to the cut vent behind it",
+   "lens": "26 to 28 mm",
+   "has_people": false,
+   "scene_file": "_cards/dryer_vent/homeowner_clips/work/dv_set.blend (copy of training_house_assembled.blend + scripts/build_set.py; shots in scripts/dv_shots.py)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "room",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     3.0,
+     "the dryer running, its load tumbling behind the door glass"
+    ],
+    [
+     3.0,
+     8.0,
+     "down behind the dryer: the clean cut run, a stray wisp riding the air"
+    ]
+   ],
+   "made_by": "Claude (dryer vent homeowner clips session, batch 10)",
+   "notes": "Laundry only (coordinating session's call, 2026-12-11); the hood version is DV-3H, on the fixed set. The drum turns at about 50 rpm. The load is five bunched pieces of real size (14 to 20 cm), each lifted about 110 degrees by the drum and dropping back every 1.3 s, seen through the house's own smoked door glass, which is left as it is (so the load reads subtly). Two small wisps of lint (7 strands, 1 to 2 cm) in 8 s, 0.3 to 0.45 m/s along the bottom: a clean run lets very little past the screen. Cutaway: only the upper room-side quarter of the duct is cut away (a box from 22 mm below the axis up, on the room side of the axis), from the elbow to the wall, so the crown and far wall stay and the inside keeps its shade. Second pass (coordinating session, 2026-12-12): closer camera looking down the run toward the dryer, contrast from real light, lint that reads as lint. The outside hood and the garage stretch of the run are not shown in this clip (the house hood has no outlet and the garage stretch has no hangers; Jake asked for both to be fixed on 2026-12-12, the fixes are built in this set as check views and wait for his look before the house changes; the hood version of DV-3 is DV-3H).",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased move from the dryer's front, round its side and down to the cut vent behind it",
+   "file": "dryer_vent__dv3_clean_run_dryer_running.mp4",
+   "lesson": "dryer_vent"
+  },
+  "homeowner-clips/dryer_vent__dv3h_hood_flap_opens.mp4": {
+   "v": "ee37da548d",
+   "bytes": 2050766,
+   "topic": "dryer_vent",
+   "shot": "dv3h_hood_flap_opens",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/dryer_vent__dv3h_hood_flap_opens_poster.jpg",
+   "poster_v": "d02433f1f0",
+   "title": "The dryer vent hood flap opening",
+   "shows": "Outside on the wall, the dryer vent's metal hood: its flap hangs shut, then the dryer starts and the flap lifts on the air coming out and rides it, open, with a small flutter.",
+   "roles": [
+    "result"
+   ],
+   "setting": "outside the house at the foot of the garage's north wall, standing and looking down at the dryer vent's wall hood",
+   "lighting": "daylight, sun from the side and open sky",
+   "mood": "solved",
+   "camera_move": "one slow eased push and zoom in toward the hood",
+   "lens": "50 to 58 mm",
+   "has_people": false,
+   "scene_file": "_cards/dryer_vent/homeowner_clips/work/dv_set.blend + scripts/dv_fix.py (the hood fix built in the set copy; shot dv3h)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     3.0,
+     "the hood, its flap hanging shut"
+    ],
+    [
+     3.0,
+     8.0,
+     "the dryer starts: the flap lifts on its air and rides it, open"
+    ]
+   ],
+   "made_by": "Claude (dryer vent homeowner clips session, batch 10)",
+   "notes": "Built on the hood fix Jake asked for on 2026-12-12 ('fix those things'), in this set copy only; the house source is not changed until the coordinator applies the fix after Jake looks at the check views (work/checks/chk_hood_fix_f0001.png, chk_hood_fix_cut_f0001.png). The fix: a standard 4 in flapper hood, galvanized, one material: a 165 mm square flange on the siding, a 4 in tail pipe through the wall with the duct's end inside it, a 140 x 140 mm hood box projecting 80 mm, its top sloped to shed rain, and a hinged flap on the open face. The old gravity disc in the wall sleeve is removed: the hood's flap is the one damper. The flap is shut 0 to 3 s, then eases open to about 40 degrees in 0.9 s and flutters 1 to 2 degrees. The run is clean (no lint) and nothing comes out that could be seen; no air is drawn. The laundry and garage stretches of the run are not shown in this clip.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased push and zoom in toward the hood",
+   "file": "dryer_vent__dv3h_hood_flap_opens.mp4",
+   "lesson": "dryer_vent"
+  },
+  "homeowner-clips/sewer_line__sw1_roots_joint.mp4": {
+   "v": "a88fcd9e65",
+   "bytes": 6195429,
+   "topic": "sewer_line",
+   "shot": "sw1_roots_joint",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/sewer_line__sw1_roots_joint_poster.jpg",
+   "poster_v": "915b69122a",
+   "title": "Roots in a sewer line joint, on the camera",
+   "shows": "The sewer camera's own view inside an old clay tile sewer line: the camera creeps slowly down the cleared line, a thin trickle running along the bottom, toward a pipe joint where a clump of pale roots has grown in through the gap and hangs into the pipe.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "inside the buried sewer line, seen by the push camera from the cleanout side",
+   "lighting": "the camera head's own white light in a dark pipe, falling off down the line",
+   "mood": "problem",
+   "camera_move": "one slow eased push down the line, stopping short of the roots",
+   "lens": "the push camera's wide lens (about 104 degrees on the tall side)",
+   "has_people": false,
+   "scene_file": "_cards/sewer_line/homeowner_clips/work/sewer_line_conditions_copy.blend (a copy of sewer_camera/out, round 112), scripts/sw_shots.py sw1",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "yard",
+   "lighting_kind": "night",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the camera creeps down the cleared clay line to the root clump at a joint"
+    ]
+   ],
+   "made_by": "Claude (sewer_line set session, batch 10), render_queue GPU lane, Cycles 128 spp",
+   "notes": "The roots_joint stretch of round 112 (sewer_camera/build_conditions.py): 4 in vitrified clay tile in 2 ft pieces, the roots in through the open joint 1.22 m in. The line is cleared and running (a 4 mm trickle), never full: Jake's camera ruling. The head stops about 20 cm short of the roots; the camera is never the snake. Clay because roots find clay joints; the house's own lateral is PVC (sw3 shows it).",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased push down the line, stopping short of the roots",
+   "file": "sewer_line__sw1_roots_joint.mp4",
+   "lesson": "sewer_line"
+  },
+  "homeowner-clips/sewer_line__sw2_belly_pool.mp4": {
+   "v": "9d5243b536",
+   "bytes": 8472540,
+   "topic": "sewer_line",
+   "shot": "sw2_belly_pool",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/sewer_line__sw2_belly_pool_poster.jpg",
+   "poster_v": "0129cecf89",
+   "title": "A belly in the sewer line holding water",
+   "shows": "The yard dug open beside the sewer line, the pipe cut open along its length on the dig's wall: the line runs level, sags about 7 inches where the ground settled, and rises level again. Dirty grey-brown water stands only in the low stretch while the line runs, deepest at the bottom of the dip and thinning out to nothing toward the downstream end; the pipe is dry on either side.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "side yard, a dig 2.9 m wide and 2.1 m deep beside the city sewer lateral at its belly, the pipe cut open on its centreline in the dig's west wall",
+   "lighting": "daylight from the south-east across the dig, a soft fill into it",
+   "mood": "problem",
+   "camera_move": "one slow eased pull back and up, from close on the pooled water to the whole sag seen three-quarter from above the dig",
+   "lens": "30 mm",
+   "has_people": false,
+   "scene_file": "_cards/sewer_line/homeowner_clips/work/house_copy.blend (a copy of training_house_assembled.blend), scripts/sw_shots.py sw2v2",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "yard",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "close on the water standing in the low stretch, pulling back and up to the whole sag: level, the dip with its pool, level again"
+    ]
+   ],
+   "made_by": "Claude (sewer_line set session, batch 10), render_queue GPU lane, Cycles 128 spp",
+   "notes": "The house's belly layout (sewer=city_gravity, fault=belly): the same 18 cm low spot at y -5 between y -3 and -7 (build_pipes BELLY), drawn in the set copy as one smooth settled sag of plain 4 in PVC with no fittings (the house lays it as a 45 pair drop and a straight rise; the smooth sag is offered to Jake as a house fix, check views in the README). True scale, no vertical exaggeration: at true scale an 18 cm dip over about 4 m is a gentle one, which is how a real belly looks; the three-quarter view and the end on the whole sag let it read. The water is level with the downstream lip's invert (about 14 cm deep at the low point, filling the bore there) from y -3.8 to the lip at -6.9, with a thin film running on past the lip. Kit oak leaf cards masked in the copy (gas_line cutout).",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased pull back and up, from close on the pooled water to the whole sag seen three-quarter from above the dig",
+   "file": "sewer_line__sw2_belly_pool.mp4",
+   "lesson": "sewer_line"
+  },
+  "homeowner-clips/sewer_line__sw3_clear_bore.mp4": {
+   "v": "e86052abc8",
+   "bytes": 2001733,
+   "topic": "sewer_line",
+   "shot": "sw3_clear_bore",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/sewer_line__sw3_clear_bore_poster.jpg",
+   "poster_v": "4e3e3aa736",
+   "title": "A clean, straight sewer line after the repair",
+   "shows": "The sewer camera's view down a clean, straight PVC sewer line: smooth white walls, a thin clear trickle along the bottom, the bore open as far as the light reaches.",
+   "roles": [
+    "result",
+    "fix"
+   ],
+   "setting": "inside the buried city sewer lateral, seen by the push camera",
+   "lighting": "the camera head's own white light in a dark pipe, falling off down the line",
+   "mood": "solved",
+   "camera_move": "one slow eased push down the line (the same move as sw1)",
+   "lens": "the push camera's wide lens (about 104 degrees on the tall side)",
+   "has_people": false,
+   "scene_file": "_cards/sewer_line/homeowner_clips/work/house_copy.blend (a copy of training_house_assembled.blend), scripts/sw_shots.py sw3",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "yard",
+   "lighting_kind": "night",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the camera creeps down the clean, straight PVC bore"
+    ]
+   ],
+   "made_by": "Claude (sewer_line set session, batch 10), render_queue GPU lane, Cycles 128 spp",
+   "notes": "The house's plain city lateral (pipe_dwv_sewer_city) on its straight run down the side yard at 2 percent fall. Same lens, light and creep as sw1, so the two read as before and after.",
+   "roles_rank": {
+    "result": 1,
+    "fix": 2
+   },
+   "camera": "one slow eased push down the line (the same move as sw1)",
+   "file": "sewer_line__sw3_clear_bore.mp4",
+   "lesson": "sewer_line"
+  },
+  "homeowner-clips/hot_water_wait__hw1_far_faucet_runs_cold.mp4": {
+   "v": "61e0171e5c",
+   "bytes": 2561327,
+   "topic": "hot_water_wait",
+   "shot": "hw1_far_faucet_runs_cold",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/hot_water_wait__hw1_far_faucet_runs_cold_poster.jpg",
+   "poster_v": "781c95b84d",
+   "title": "Waiting at the far faucet for hot water",
+   "shows": "The hall bath sink, the bathroom farthest from the water heater: the hot handle is open and the faucet runs a plain, clear stream into the bowl. Nothing changes the whole time: no steam, just water running while you wait.",
+   "roles": [
+    "problem"
+   ],
+   "setting": "the training house hall bath vanity (cultured marble top, two handle chrome faucet), from standing in front",
+   "lighting": "the bathroom's warm vanity light over the mirror and a dim ceiling light",
+   "mood": "problem",
+   "camera_move": "one slow eased push in and down toward the faucet",
+   "lens": "32 to 38 mm",
+   "has_people": false,
+   "scene_file": "_cards/hot_water_wait/homeowner_clips/work/house_copy.blend (byte copy of training_house_assembled.blend, 2026-12-11; set built at run time by scripts/hw_common.py, never saved)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     8.0,
+     "the hot side open, a plain stream running, no steam: the water that sat in the hot line has gone cold"
+    ]
+   ],
+   "made_by": "Claude (hot_water_wait homeowner clips session, batch 10)",
+   "notes": "The house's own hall bath vanity, the lavatory farthest from the attic heater by hot pipe run (round 106: 7.3 m from where the attic drop meets the crawl trunk). The hot lever is turned a quarter toward the front; the stream is the same from first frame to last (no steam because the water is still cold). Behind the closed cabinet doors the crossover valve is in place (the house's recirc_pump layout), but with no pump running the water still waits.",
+   "roles_rank": {
+    "problem": 1
+   },
+   "camera": "one slow eased push in and down toward the faucet",
+   "file": "hot_water_wait__hw1_far_faucet_runs_cold.mp4",
+   "lesson": "hot_water_wait"
+  },
+  "homeowner-clips/hot_water_wait__hw2_crossover_loop.mp4": {
+   "v": "3d4a3c9d78",
+   "bytes": 7615159,
+   "topic": "hot_water_wait",
+   "shot": "hw2_crossover_loop",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/hot_water_wait__hw2_crossover_loop_poster.jpg",
+   "poster_v": "5fe593418f",
+   "title": "How the loop keeps hot water at the far sink",
+   "shows": "A cutaway of the house. It starts close on the small pump on the water heater's hot line in the attic; a soft warm colour leaves the pump and runs along the real hot pipe. The camera follows it across the attic, over the opened floor where the hot line runs under the house, over the hall bath wall and down to the open sink cabinet, where the warmth comes up the hot stop and passes through the crossover valve into the cold side.",
+   "roles": [
+    "mechanism",
+    "fix"
+   ],
+   "setting": "the training house, roof, ceilings and parts of the floors opened: the attic gas water heater with its mixing valve and recirculation pump, the crawl space runs under the hall, the hall bath vanity with its doors off",
+   "lighting": "daylight from above through the opened roof; the vanity end lit by the bathroom's daylight",
+   "mood": "neutral",
+   "camera_move": "one eased move: from close on the pump, along the attic run, over the floor cutouts and the bath wall, down to the open vanity",
+   "lens": "28 to 34 mm",
+   "has_people": false,
+   "scene_file": "_cards/hot_water_wait/homeowner_clips/work/house_copy.blend (byte copy of training_house_assembled.blend, 2026-12-11; set built at run time by scripts/hw_common.py, never saved)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "attic",
+   "lighting_kind": "day",
+   "phases": [
+    [
+     0.0,
+     2.5,
+     "the pump on the heater's hot line starts the warm water moving"
+    ],
+    [
+     2.5,
+     5.5,
+     "warm water runs along the hot line under the house toward the far bath"
+    ],
+    [
+     5.5,
+     8.0,
+     "down into the far bath: up the hot stop and through the crossover valve under the sink into the cold side"
+    ]
+   ],
+   "made_by": "Claude (hot_water_wait homeowner clips session, batch 10)",
+   "notes": "The warm colour is an illustration of hot water travel, not something you would see on a real pipe; it is kept to a tint (no glow, no arrows, no text) and the brass and chrome at the sink still read as themselves. The vanity doors are a cutaway (hidden), as are the roof, rafters, attic insulation, ceilings, ceiling lights and attic ducts; trenches are cut in the floors over the crawl runs and a slot in the wall round the drop. Nothing is added. The house's round 106 CROSSOVER layout (recirc_pump add on, r100a4o; the dedicated return add on is off): the pump after the mixing valve's mixed outlet, the crossover valve between the hall vanity's stops (recirc_loop.glb); every pipe shown is the house's own and the tint follows the real run. Time is compressed: the warm front reaches the crossover valve at about 6.8 s. For about a second (frames 90 to 130) the warm line is behind kitchen cabinets and the wall at the drop.",
+   "roles_rank": {
+    "mechanism": 1,
+    "fix": 2
+   },
+   "camera": "one eased move: from close on the pump, along the attic run, over the floor cutouts and the bath wall, down to the open vanity",
+   "file": "hot_water_wait__hw2_crossover_loop.mp4",
+   "lesson": "hot_water_wait"
+  },
+  "homeowner-clips/hot_water_wait__hw3_hot_almost_at_once.mp4": {
+   "v": "ee35514636",
+   "bytes": 2838265,
+   "topic": "hot_water_wait",
+   "shot": "hw3_hot_almost_at_once",
+   "seconds": 8.07,
+   "poster": "homeowner-clips/hot_water_wait__hw3_hot_almost_at_once_poster.jpg",
+   "poster_v": "9ff6d9e70d",
+   "title": "Hot water at the far faucet almost at once",
+   "shows": "The same hall bath sink with the loop running: the hot handle turns on (no hand), the stream starts, and within about two seconds a light wisp of steam lifts off where it lands and rises past the faucet.",
+   "roles": [
+    "result"
+   ],
+   "setting": "the training house hall bath vanity, close on the faucet from the hot handle's side",
+   "lighting": "the bathroom's warm vanity light over the mirror and a dim ceiling light",
+   "mood": "solved",
+   "camera_move": "one slow eased push in toward the faucet",
+   "lens": "34 to 40 mm",
+   "has_people": false,
+   "scene_file": "_cards/hot_water_wait/homeowner_clips/work/house_copy.blend (byte copy of training_house_assembled.blend, 2026-12-11; set built at run time by scripts/hw_common.py, never saved)",
+   "approved_by": "Jake",
+   "approved_at": "2026-12-13T07:06:53Z",
+   "location": "bathroom",
+   "lighting_kind": "interior warm",
+   "phases": [
+    [
+     0.0,
+     2.5,
+     "the hot handle turns and the stream starts"
+    ],
+    [
+     2.5,
+     8.0,
+     "a light wisp of steam rises: hot almost at once"
+    ]
+   ],
+   "made_by": "Claude (hot_water_wait homeowner clips session, batch 10)",
+   "notes": "The handle turns on its own (no people on screen). The steam is light and thin, what hot tap water at a normal heater setting gives off in a cool bathroom; it starts about 1.5 to 3 s after the stream, it is not a cloud. The crossover valve behind the doors is the house's own.",
+   "roles_rank": {
+    "result": 1
+   },
+   "camera": "one slow eased push in toward the faucet",
+   "file": "hot_water_wait__hw3_hot_almost_at_once.mp4",
+   "lesson": "hot_water_wait"
   }
  },
  "challenge_art": {
