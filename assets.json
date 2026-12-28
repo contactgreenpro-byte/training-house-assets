@@ -1,15 +1,15 @@
 {
- "published": "2026-12-28T12:29:22",
+ "published": "2026-12-28T12:58:56",
  "house": "r122lukeracks",
- "note": "The racks at their real sizes and spots from the Stock Map",
+ "note": "Start at this house, a steady excavator seat, a solid trailer, doors you can tap",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
    "bytes": 349616
   },
   "app_shell.html": {
-   "v": "7ee535f6af",
-   "bytes": 149464
+   "v": "d41d8ccea2",
+   "bytes": 149570
   },
   "asset-shim.js": {
    "v": "d5ae3a2ead",
@@ -3600,8 +3600,8 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "fb24eee082",
-   "bytes": 2034162
+   "v": "8645ee54ad",
+   "bytes": 2039265
   },
   "excavator.js": {
    "v": "14c27a3eb6",

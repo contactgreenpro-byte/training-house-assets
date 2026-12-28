@@ -273,7 +273,7 @@
 <div id="setup">
   <div class="wrap">
     <h1>Training House</h1>
-    <p class="sub">Pick the house you want to work in while it is being built.</p>
+    <p class="sub">Pick where you want to start. The whole street is open: both houses, the double-wide, the store and our shop. Walk or drive to any of it.</p>
     <div class="build" id="build">
       <span id="bstatus">Building the house...</span>
       <svg class="hb" id="hb" viewBox="0 -64 560 164" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -389,12 +389,12 @@
         <g class="eq eq2 onpropane"><rect x="78" y="62" width="46" height="14" rx="7"/><path d="M100 76 V98 M86 76 V80 M116 76 V80 M101 62 V58"/></g>
       </svg>
     </div>
-    <h2>Start from</h2>
+    <h2>Start at</h2>
     <div class="presets" id="presets"></div>
     <h2>Change the details</h2>
     <div id="choices"><span class="note">The details appear as soon as the house page is up.</span></div>
     <div class="go" id="go">
-      <button id="enter" disabled>Enter the house</button>
+      <button id="enter" disabled>Start at this house</button>
       <span class="note" id="enternote"></span>
     </div>
     <p class="note" id="ver" style="margin-top:18px;opacity:.7"></p>
@@ -883,7 +883,7 @@
     document.querySelectorAll('#choices select').forEach(function (sel) { sel.value = picked[sel.dataset.key]; });
     markPreset(matchPreset()); summarize();
     setupEl.querySelector('h1').textContent = 'House layout';
-    setupEl.querySelector('.sub').textContent = 'Pick a house to start from, or open a section and change one thing. The house is rebuilt when you go back.';
+    setupEl.querySelector('.sub').textContent = 'Pick where to start, or open a section and change one thing. The whole street stays open, and the house is rebuilt when you go back.';
     $('build').style.display = 'none'; $('enternote').textContent = '';
     $('enter').textContent = 'Back to the house'; $('enter').disabled = false;
     var help = document.getElementById('help'); if (help) help.open = false;
