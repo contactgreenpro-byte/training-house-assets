@@ -1,15 +1,15 @@
 {
- "published": "2026-12-28T14:37:25",
- "house": "r123station",
- "note": "The station, the double-wide and the shop overhauled: running water, room for a trailer, lived in rooms, our own parts",
+ "published": "2026-12-28T15:46:06",
+ "house": "r124places",
+ "note": "The shopping center, the townhomes, the single wide, the electric dirt bike and the storefront showroom, on top of the station, double-wide and shop work",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
    "bytes": 349616
   },
   "app_shell.html": {
-   "v": "156dd89bd1",
-   "bytes": 149570
+   "v": "5cb18078e3",
+   "bytes": 149643
   },
   "asset-shim.js": {
    "v": "d5ae3a2ead",
@@ -260,8 +260,8 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "e979418cf5",
-   "bytes": 43244
+   "v": "72fbe5bc67",
+   "bytes": 43243
   },
   "induct_purifier.glb": {
    "v": "1a2cebb5af",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "5865f7b24b",
-   "bytes": 597660
+   "v": "420bf5af4a",
+   "bytes": 598428
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,20 +3600,20 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "0abc196b86",
-   "bytes": 2039375
+   "v": "26a7602517",
+   "bytes": 2077806
   },
   "excavator.js": {
-   "v": "0abc196b86",
-   "bytes": 2039375
+   "v": "26a7602517",
+   "bytes": 2077806
   },
   "convenience_store.glb": {
-   "v": "9dba77d63e",
-   "bytes": 2449192
+   "v": "1c527df60e",
+   "bytes": 2449336
   },
   "convenience_store_inside.glb": {
-   "v": "7c5a9c099a",
-   "bytes": 2328880
+   "v": "35d7c2c339",
+   "bytes": 2328844
   },
   "double_wide.glb": {
    "v": "ac4dc61cce",
@@ -3628,28 +3628,52 @@
    "bytes": 3136568
   },
   "house_street.glb": {
-   "v": "c08a1cdcb8",
-   "bytes": 3217536
+   "v": "8433c6b1a1",
+   "bytes": 3223264
   },
   "shop.glb": {
-   "v": "ec65ce190a",
-   "bytes": 583524
+   "v": "85bcce15c4",
+   "bytes": 583972
   },
   "shop_inside.glb": {
-   "v": "798106b215",
-   "bytes": 8676692
+   "v": "3fcd3971cb",
+   "bytes": 9548960
   },
   "slab_house_outside.glb": {
    "v": "c749f61423",
    "bytes": 3120336
   },
   "shop_layout.json": {
-   "v": "19ad161bdb",
-   "bytes": 8976
+   "v": "78f5a7df98",
+   "bytes": 8853
   },
   "slab_house_extras.glb": {
    "v": "0a89031636",
    "bytes": 490456
+  },
+  "single_wide.glb": {
+   "v": "c0fd1c7ed0",
+   "bytes": 1248536
+  },
+  "single_wide_inside.glb": {
+   "v": "a8f1fc11ea",
+   "bytes": 4859344
+  },
+  "strip_center.glb": {
+   "v": "6ba40e487a",
+   "bytes": 1306024
+  },
+  "strip_center_inside.glb": {
+   "v": "9a1107c77e",
+   "bytes": 4045428
+  },
+  "townhome.glb": {
+   "v": "ebcf74e88c",
+   "bytes": 1437688
+  },
+  "townhome_inside.glb": {
+   "v": "81b221760e",
+   "bytes": 5275368
   }
  },
  "menu_art": {

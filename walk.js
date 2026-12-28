@@ -258,7 +258,9 @@
   // What stands on the street and is never swapped (Jake 2026-12-28: a double-wide past the slab house, a store across from it, our shop at the end). x along the street, y back from the houses' own line, up over the crawl house's
   // floor. The shell is always there; the inside
   // loads when you walk up to it (Jake, 2026-12-28: "They're just shells ... not until you approach the door") and rests when you are well away. From a driver's seat it takes pulling right in.
-  const EXTRA = { double_wide: { x: 172, y: 0, up: 0.10, w: 18.3 }, convenience_store: { x: 165, y: -65.92, up: -0.76, w: 24 }, shop: { x: 262, y: 6, up: -0.86, w: 18.29 } }, extras = {};
+  const EXTRA = { double_wide: { x: 172, y: 0, up: 0.10, w: 18.3 }, convenience_store: { x: 165, y: -65.92, up: -0.76, w: 24 }, shop: { x: 262, y: 6, up: -0.86, w: 18.29 },
+    // 2026-12-28, Jake: "beside the service station, let us put in a shopping center ... a townhome ... on the other side of the shop ... a single wide trailer home"
+    strip_center: { x: 212, y: -65.92, up: -0.76, w: 60 }, townhome: { x: 294, y: 0, up: -0.80, w: 18.3 }, single_wide: { x: 208, y: 0, up: 0.10, w: 23.2 } }, extras = {};
   async function loadExtra(n) {
     let g; try { g = await load('./' + n + '.glb'); } catch (e) { return; }
     const x = extras[n] = { root: new T.Group(), floors: [], overhead: [], colliders: [], doors: [], lids: [], kits: [], taps: [], wet: {}, main: true, inside: null }; x.root.name = n; x.root.position.set(EXTRA[n].x, EXTRA[n].up, -EXTRA[n].y); street.add(x.root); takeExtra(x, g.scene); shadowsDirty();
@@ -284,7 +286,9 @@
   // builder gives (_lib/plumb_kit.py): tap_ and stop_ handles, flush_ handles, main_ for the whole building; stream_ and swirl_ are the water itself, hidden
   // till it runs. The last letter is the axis a handle turns on.
   const WET = /^(tap|stop|flush|main|gasvalve|stream|swirl)_/, HANDLE = /^(tap|stop|flush|main|gasvalve)_(.+?)(?:_(h|c))?_a([xyz])$/, tapAnim = [], flushing = [];
-  const wetName = id => { const t = id.replace(/_/g, ' ').replace(/mens\b/, "men's"); return t[0].toUpperCase() + t.slice(1); };
+  // in the shopping center each suite has its own heater: shut the water to it and that suite's hot is gone
+  const HEATS = { sc_dental_heater: /^sc_dental/, sc_salon_heater: /^sc_(salon|shampoo|color)/, sc_tankless: /^sc_(three|pre_rinse|kitchen|pizza)/ };
+  const wetName = id => { const t = id.replace(/^(th|sw|sc|dw)_/, '').replace(/_/g, ' ').replace(/mens\b/, "men's"); return t[0].toUpperCase() + t.slice(1); };
   function takeWet(x, o) {
     const n = nodeName(o), m = HANDLE.exec(n);
     if (!m) { o.visible = false; x.wet[n] = o; return; }
@@ -294,7 +298,7 @@
     const pad = new T.Mesh(new T.BoxGeometry(d.x, d.y, d.z), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false })); pad.position.copy(o.worldToLocal(c)); pad.name = 'tap_pad'; o.add(pad);
   }
   function runWater(x) {
-    const T_ = x.taps.map(o => o.userData.tapOf), open = (id, side) => !T_.some(p => p.kind === 'stop' && !p.on && ((p.id === id && (!p.side || p.side === side)) || /_backflow_(in|out)$/.test(p.id) || (side === 'h' && p.id === 'water_heater')));
+    const T_ = x.taps.map(o => o.userData.tapOf), open = (id, side) => !T_.some(p => p.kind === 'stop' && !p.on && ((p.id === id && (!p.side || p.side === side)) || /_backflow_(in|out)$/.test(p.id) || (side === 'h' && (p.id === 'water_heater' || HEATS[p.id]?.test(id)))));
     for (const k of Object.keys(x.wet)) if (/^stream_/.test(k)) { const id = k.slice(7); x.wet[k].visible = x.main && T_.some(p => p.kind === 'tap' && p.id === id && p.on && open(id, p.side)); }
     return open;
   }
@@ -431,7 +435,7 @@
     bar.appendChild(row);
   }
   // ---------------------------------------------------------------- the Views tab takes you to any building on the street
-  const PLACES = { crawl: ['Crawl space house'], slab: ['Slab house'], double_wide: ['Double-wide', 9, -7, 0], convenience_store: ['Store', 12, 6.5, Math.PI], shop: ['Our shop', 9.1, -9, 0] };
+  const PLACES = { crawl: ['Crawl space house'], slab: ['Slab house'], double_wide: ['Double-wide', 9, -7, 0], convenience_store: ['Store', 12, 6.5, Math.PI], shop: ['Our shop', 9.1, -9, 0], single_wide: ['Single wide', 11, -8, 0], strip_center: ['Shopping center', 30, 9, Math.PI], townhome: ['Townhomes', 9, -9, 0] };
   async function goPlace(k) {
     const p = PLACES[k]; if (!p || crossing) return; if (elev) return;
     if (!EXTRA[k]) { if (k !== CONFIG.foundation) { crossing = true; try { await switchFoundation(k); } finally { crossing = false; } } else goTo('spawn_door'); return; }
