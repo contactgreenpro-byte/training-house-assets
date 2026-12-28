@@ -1,7 +1,7 @@
 {
- "published": "2026-12-28T12:58:56",
+ "published": "2026-12-28T13:32:23",
  "house": "r122lukeracks",
- "note": "Start at this house, a steady excavator seat, a solid trailer, doors you can tap",
+ "note": "Driving, the trucks and the excavator in regular Comms, the same file as test",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -3604,8 +3604,8 @@
    "bytes": 2039265
   },
   "excavator.js": {
-   "v": "14c27a3eb6",
-   "bytes": 1907027
+   "v": "8645ee54ad",
+   "bytes": 2039265
   },
   "convenience_store.glb": {
    "v": "3887c074e2",
