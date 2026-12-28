@@ -1,7 +1,7 @@
 {
- "published": "2026-12-12T23:54:28",
- "house": "r100a4zh",
- "note": "r100a4zh: round 114, Jake's three house fixes (dryer vent hood, smooth sewer belly, tankless purge ports)",
+ "published": "2026-12-28T07:07:52",
+ "house": "r115street",
+ "note": "The house fixes, the street and the shop",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -136,28 +136,28 @@
    "bytes": 400056
   },
   "house_attic.glb": {
-   "v": "ae96e266f9",
-   "bytes": 28524
+   "v": "fb6773c852",
+   "bytes": 109452
   },
   "house_crawl.glb": {
-   "v": "f855d88bad",
-   "bytes": 29444
+   "v": "8b39e70194",
+   "bytes": 139676
   },
   "house_floor1.glb": {
-   "v": "ac35db17a1",
-   "bytes": 607540
+   "v": "6ffc7c421b",
+   "bytes": 1257260
   },
   "house_framing.glb": {
-   "v": "3dd47f5b64",
-   "bytes": 603244
+   "v": "1c9226ffa7",
+   "bytes": 705080
   },
   "house_furniture.glb": {
-   "v": "28d9edeaf0",
-   "bytes": 8755904
+   "v": "a029b356d1",
+   "bytes": 8771460
   },
   "house_site.glb": {
-   "v": "f70673701a",
-   "bytes": 8602260
+   "v": "e63769c4f8",
+   "bytes": 9483052
   },
   "house_slab.glb": {
    "v": "e170461dbb",
@@ -260,8 +260,8 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "87bdf7f0c4",
-   "bytes": 43241
+   "v": "2dd4bed644",
+   "bytes": 43243
   },
   "induct_purifier.glb": {
    "v": "1a2cebb5af",
@@ -1468,24 +1468,24 @@
    "bytes": 14155
   },
   "slab_house_floor1.glb": {
-   "v": "e2ad133d50",
-   "bytes": 672656
+   "v": "f0c3cb2833",
+   "bytes": 1211940
   },
   "slab_house_framing.glb": {
-   "v": "db67071e0f",
-   "bytes": 114996
+   "v": "b7eb31bcaa",
+   "bytes": 111204
   },
   "slab_house_garagefurn.glb": {
-   "v": "22987b15c6",
+   "v": "3f35283ebc",
    "bytes": 382648
   },
   "slab_house_site.glb": {
-   "v": "ee4043defa",
-   "bytes": 8548924
+   "v": "dcaae52819",
+   "bytes": 9430328
   },
   "slab_house_slab.glb": {
-   "v": "d3d59f21ee",
-   "bytes": 2242520
+   "v": "725b1a8af4",
+   "bytes": 2212504
   },
   "slab_pipes_alternates__hvac-gas_pack_and_gas-natural.glb": {
    "v": "7a4a09ddd8",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "35bf6b1bae",
-   "bytes": 560446
+   "v": "cf72bf15ec",
+   "bytes": 582263
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3606,6 +3606,46 @@
   "excavator.js": {
    "v": "14c27a3eb6",
    "bytes": 1907027
+  },
+  "convenience_store.glb": {
+   "v": "e1eff7d83a",
+   "bytes": 568788
+  },
+  "convenience_store_inside.glb": {
+   "v": "2ed11fd9cc",
+   "bytes": 1435668
+  },
+  "double_wide.glb": {
+   "v": "d5590ebc41",
+   "bytes": 612336
+  },
+  "double_wide_inside.glb": {
+   "v": "e7ce25b80d",
+   "bytes": 2659388
+  },
+  "house_outside.glb": {
+   "v": "23630a4e43",
+   "bytes": 3136568
+  },
+  "house_street.glb": {
+   "v": "5b614157e7",
+   "bytes": 3216220
+  },
+  "shop.glb": {
+   "v": "694bf6d1cd",
+   "bytes": 135016
+  },
+  "shop_inside.glb": {
+   "v": "9bd9b1bdd5",
+   "bytes": 222044
+  },
+  "slab_house_outside.glb": {
+   "v": "c749f61423",
+   "bytes": 3120336
+  },
+  "shop_layout.json": {
+   "v": "87a93523f3",
+   "bytes": 2508
   }
  },
  "menu_art": {

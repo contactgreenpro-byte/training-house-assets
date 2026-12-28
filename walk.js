@@ -27,7 +27,32 @@
   const status = document.getElementById('status'), loadEl = document.getElementById('load'), labelEl = document.getElementById('label');
   const view = document.getElementById('view');
   const renderer = new T.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight); renderer.outputEncoding = T.sRGBEncoding; view.appendChild(renderer.domElement);
-  const scene = new T.Scene(); scene.background = new T.Color(0x8fb4d9); scene.fog = new T.Fog(0x8fb4d9, 60, 160);
+  // 2026-12-28: a real sky (deep blue overhead, haze at the horizon, a few clouds) drawn once into a picture. The haze is the fog's own colour, so
+  // the far land and the tree line fade into it with no edge.
+  const HAZE = 0xc3d6e6;
+  const scene = new T.Scene(); scene.background = new T.Color(HAZE); scene.fog = new T.Fog(HAZE, 70, 190);
+  function skyPicture() {
+    const W = 1536, H = 768, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, H / 2); gr.addColorStop(0, '#3f78bd'); gr.addColorStop(0.45, '#74a5d8'); gr.addColorStop(0.85, '#b1cce4'); gr.addColorStop(1, '#c3d6e6');
+    g.fillStyle = '#c3d6e6'; g.fillRect(0, 0, W, H); g.fillStyle = gr; g.fillRect(0, 0, W, H / 2);
+    let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let k = 0; k < 24; k++) {     // clouds: heaps of soft puffs, flat underneath, smaller and flatter toward the horizon; each drawn again a turn over so the seam never cuts one
+      const cx = rnd() * W, up = 0.12 + 0.62 * rnd(), cy = H / 2 * (1 - up), size = 22 + 70 * up * rnd(), n = 16 + Math.floor(rnd() * 14);
+      for (let i = 0; i < n; i++) {
+        const t = rnd() * 2 - 1, px = cx + t * size * 2.1, r = size * (0.22 + 0.36 * rnd()) * (1 - 0.55 * Math.abs(t)), py = cy - r * 0.45 * rnd();
+        for (const ox of [-W, 0, W]) {
+          if (px + ox < -200 || px + ox > W + 200) continue;
+          const q = g.createRadialGradient(px + ox, py, 0, px + ox, py, r); q.addColorStop(0, 'rgba(255,255,255,0.30)'); q.addColorStop(0.6, 'rgba(250,252,255,0.13)'); q.addColorStop(1, 'rgba(245,249,255,0)');
+          g.fillStyle = q; g.save(); g.translate(0, py); g.scale(1, 0.55); g.translate(0, -py); g.beginPath(); g.arc(px + ox, py, r, 0, 6.3); g.fill(); g.restore();
+        }
+      }
+    }
+    const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.generateMipmaps = false; t.minFilter = T.LinearFilter; return t;
+  }
+  // The picture is on a dome that goes where the camera goes. As the scene's own background three.js left flat wedges in it, depending on where you looked.
+  const skyDome = new T.Mesh(new T.SphereGeometry(40, 48, 24), new T.MeshBasicMaterial({ map: skyPicture(), side: T.BackSide, depthTest: false, depthWrite: false, fog: false, toneMapped: false }));
+  skyDome.name = 'sky_dome'; skyDome.frustumCulled = false; skyDome.renderOrder = -1000; skyDome.raycast = () => { }; scene.add(skyDome);
+  skyDome.onBeforeRender = function (r, s, cam) { this.matrixWorld.makeTranslation(cam.matrixWorld.elements[12], cam.matrixWorld.elements[13], cam.matrixWorld.elements[14]); };
   // Round 20: metals need something to reflect. Chrome and brass (metalness 1) rendered BLACK here, which is what Jake read as a
   // black thing stubbed up on the sink deck (the air gap and the RO faucet). A soft room: a graded sky sphere and four white
   // panels, prefiltered once into scene.environment.
@@ -49,6 +74,21 @@
   // reads as lit and an unlit one still reads as a room.
   const sky = new T.HemisphereLight(0xdfe8f5, 0x5a5040, 0.52); scene.add(sky);
   const sun = new T.DirectionalLight(0xffffff, 0.72); sun.position.set(30, 60, 20); scene.add(sun);
+  // 2026-12-28: the sun throws shadows on the YARD only (lawn, drive, walks, road, beds): the house, the trees and what stands outside throw them,
+  // and nothing indoors takes one, so the rooms keep exactly the light above. The yard does not move, so the shadow picture is drawn once
+  // when things have loaded or the layout changed (shadowsDirty), never every frame.
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+  { const c = sun.shadow.camera; c.left = -34; c.right = 34; c.top = 34; c.bottom = -34; c.near = 1; c.far = 170; sun.position.set(30, 60, 24).add(new T.Vector3(0, 0, -2)); sun.target.position.set(0, 0, -2); scene.add(sun.target); }
+  const SHADE_ON = /^(floor_(lot|driveway|walkway|walkup|sidewalk|street|patch_lawn|terrain|porch|stoop)|site_(mow|beds)|trim_(road|sidewalk))/;
+  const SHADE_FROM = /^(roof|wall_1_main|wall_crawl_stem|site_(tree|shrub|forest)|fix_(van|mailbox|porch|column|rail)|trim_(eave|rake|porch|corner)|porch|rail|gable|fix_play|site_play)/;
+  function markShadows(root, outdoors) {
+    root.traverse(o => { if (!o.isMesh) return; const n = nodeName(o);
+      if (SHADE_ON.test(n) || (o.parent && SHADE_ON.test(nodeName(o.parent)))) o.receiveShadow = true;
+      else if (outdoors || SHADE_FROM.test(n) || (o.parent && SHADE_FROM.test(nodeName(o.parent)))) o.castShadow = true; });
+    shadowsDirty();
+  }
+  let shadowT = 0; function shadowsDirty() { clearTimeout(shadowT); shadowT = setTimeout(() => { renderer.shadowMap.needsUpdate = true; }, 250); }
   // ------------------------------------------------------------ the fixtures are ON
   // The 12 ceiling fixtures and the 5 table lamps were shape only: a chrome canopy and a plain globe, nothing
   // emissive, and the whole scene had exactly two lights in it, so the rooms were lit like an open field and a
@@ -141,11 +181,187 @@
   // warped flapper all showed in the house, and its bowl and its section stood there together.
   function nodeName(o) { if (o.userData && o.userData.part) return o.userData.part; const b = base(o.name); if (o.parent && o.parent.name) { const pb = base(o.parent.name); if (b.startsWith(pb + '_') && /^\d+$/.test(b.slice(pb.length + 1))) return pb; } return b; }
   // ---------------------------------------------------------------- house
+  // the pine and bush kits come blended: every needle card was sorted and laid over the others, and a card cannot throw its own shadow that way. Cut out instead.
+  function cutLeaves(root) { root.traverse(o => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) if (m && m.transparent && /kit_bk_(pine|bush|oak)/.test(m.name || '')) { m.transparent = false; m.alphaTest = 0.45; m.depthWrite = true; m.needsUpdate = true; } }); }
+  // the tree line past the lot is one pine, 52 times: drawn as instances, 9 draws instead of 468, which a phone feels
+  function batchFar(root) {
+    const T_ = []; root.traverse(o => { if (/^site_far_pine/.test(o.name) && !/^site_far_pine/.test((o.parent && o.parent.name) || '')) T_.push(o); });
+    if (T_.length < 2) return 0;
+    root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), parts = o => { const l = []; o.traverse(q => { if (q.isMesh) l.push(q); }); return l; }, P0 = parts(T_[0]);
+    P0.forEach((m, k) => { const im = new T.InstancedMesh(m.geometry, m.material, T_.length); im.name = 'site_far_trees'; im.frustumCulled = false; if (!k) im.userData.trunks = T_.map(o => [o.matrixWorld.elements[12], o.matrixWorld.elements[14]]);     // Comms makes the trunks solid to the excavator
+      T_.forEach((o, i) => im.setMatrixAt(i, inv.clone().multiply(parts(o)[k].matrixWorld))); im.instanceMatrix.needsUpdate = true; root.add(im); });
+    T_.forEach(o => o.parent.remove(o)); return T_.length;
+  }
+  // ---------------------------------------------------------------- the street (2026-12-28, Jake: the slab house beside this one, with a big yard, and the street goes on)
+  // house_street.glb is all the land that is not somebody's lot, in the crawl house's metres. Each house has a light file of its outside too
+  // (scripts/build_outsides.py). The house you are in is always at the origin, exactly as it was when there was only one, so nothing that
+  // knows where things stand had to change: the STREET moves. Walk past the creek and the next house loads in full while you walk, and the
+  // one you left becomes its outside. LOTS: how far along the street a house is, and how far under its floor the crawl house's floor is.
+  const LOTS = { crawl: { x: 0, up: 0, out: 'house_outside' }, slab: { x: 121.92, up: 0.75, out: 'slab_house_outside' } };
+  const street = new T.Group(); street.name = 'street'; house.add(street);
+  const outsides = {}, streetFloors = [], farTrees = []; let crossing = false, booted = false; bootDone.then(() => { booted = true; });
+  async function loadStreet() {
+    let g; try { g = await load('./house_street.glb'); } catch (e) { return false; }     // a site without the street is the one lot it always was
+    const land_ = g.scene; land_.name = 'house_street'; street.add(land_); placeStreet(CONFIG.foundation); tuneMaterials(land_); cutLeaves(land_); batchFar(land_); markShadows(land_, false);
+    land_.traverse(o => { if (!o.isMesh) return; if (/^floor_/.test(nodeName(o))) streetFloors.push(o); if (o.userData.trunks) farTrees.push([o, o.userData.trunks.map(t => [t[0] - street.position.x, t[1]])]); for (const m of [].concat(o.material)) m.side = T.DoubleSide; });
+    for (const o of streetFloors) floors.push(o);
+    for (const f of Object.keys(LOTS)) if (f !== CONFIG.foundation) await outside(f, true);
+    bootDone.then(() => Object.keys(EXTRA).forEach(loadExtra)); shadowsDirty(); return true;
+  }
+  // What stands on the street and is never swapped (Jake 2026-12-28: a double-wide past the slab house, a store across from it, our shop at the end). x along the street, y back from the houses' own line, up over the crawl house's
+  // floor. The shell is always there; the inside loads when you come within NEAR metres of it and rests when you are past FAR.
+  const EXTRA = { double_wide: { x: 172, y: 0, up: 0.10, w: 18.3 }, convenience_store: { x: 165, y: -51.92, up: -0.76, w: 24 }, shop: { x: 262, y: 6, up: -0.86, w: 18.29 } }, extras = {}, NEAR = 45, FAR = 60;
+  async function loadExtra(n) {
+    let g; try { g = await load('./' + n + '.glb'); } catch (e) { return; }
+    const x = extras[n] = { root: new T.Group(), floors: [], overhead: [], colliders: [], doors: [], lids: [], kits: [], inside: null }; x.root.name = n; x.root.position.set(EXTRA[n].x, EXTRA[n].up, -EXTRA[n].y); street.add(x.root); takeExtra(x, g.scene); shadowsDirty();
+  }
+  function takeExtra(x, root) {
+    x.root.add(root); x.root.updateMatrixWorld(true); tuneMaterials(root); markShadows(root, true); const at = {}; for (const k of ['floors', 'overhead', 'colliders', 'doors', 'lids']) at[k] = x[k].length;
+    root.traverse(o => { const n = nodeName(o);
+      if (/^door_/.test(n) && !/^door_/.test(nodeName(o.parent))) { Object.assign(o.userData, { isDoor: true, open: false, target: 0, dir: /outside/.test(n) ? -1 : 1 }); x.doors.push(o); if (/^door_roll_/.test(n)) rollUp(o, x); }
+      if (/^kit_/.test(n) && !/^kit_/.test(nodeName(o.parent))) x.kits.push(o);
+      if (!o.isMesh) return;
+      if (/^col_/.test(n)) { o.visible = false; x.colliders.push(o); x.floors.push(o); }
+      else if (/^(floor_(?!joists)|stair_)/.test(n)) x.floors.push(o);
+      if (/^(floor_|ceil_|roof_|fix_dw_frame)/.test(n)) x.overhead.push(o);
+      if (/^lid_/.test(n)) x.lids.push(o);
+      for (const m of [].concat(o.material)) m.side = T.DoubleSide; });
+    listExtra(x, at); if (x.kits.length) shopShelves(x);
+  }
+  // a pull up roll door: the curtain goes straight up and is cut off at its head, where it winds onto the coil. Down, it stops you, unlike a leaf
+  const rolls = [];
+  function rollUp(o, x) {
+    const bb = new T.Box3(); o.updateMatrixWorld(true); bb.setFromObject(o); o.userData.rollH = bb.max.y - bb.min.y; o.userData.rollT = 0; o.userData.rollY = o.position.y; o.userData.head = new T.Plane(new T.Vector3(0, -1, 0), 0); rolls.push(o);
+    o.traverse(m => { if (!m.isMesh) return; m.material = Array.isArray(m.material) ? m.material.map(q => q.clone()) : m.material.clone(); for (const q of [].concat(m.material)) { q.clippingPlanes = [o.userData.head]; q.side = T.DoubleSide; } x.colliders.push(m); }); poseRoll(o);
+  }
+  function poseRoll(o) { const u = o.userData; o.position.y = u.rollY + u.rollT * (u.rollH - 0.10); o.updateMatrixWorld(true); u.head.constant = o.parent.getWorldPosition(new T.Vector3()).y + u.rollY + u.rollH; }
+  // into the page's own tables; a house switch empties those, so it lists them all again
+  function listExtra(x, from) { for (const [k, A] of [['floors', floors], ['overhead', overhead], ['colliders', colliders], ['doors', doors], ['lids', lids]]) A.push(...x[k].slice(from ? from[k] : 0)); }
+  function nearExtra() {
+    if (!booted) return;
+    for (const n of Object.keys(extras)) { const x = extras[n], sx = pos.x + LOTS[CONFIG.foundation].x, d = Math.max(EXTRA[n].x - sx, sx - EXTRA[n].x - EXTRA[n].w, 0);
+      if (d < NEAR && !x.inside) { x.inside = 'loading'; load('./' + n + '_inside.glb').then(g => { x.inside = g.scene; takeExtra(x, g.scene); shadowsDirty(); }, () => { }); }
+      else if (x.inside && x.inside.isObject3D) x.inside.visible = d < FAR; }
+  }
+  // ---------------------------------------------------------------- the shop's shelves, placed by hand (2026-12-28, Jake: "a whole bunch of shelving and stuff in it ... I want them to be able to place it")
+  // shop_inside.glb carries one of each piece (kit_<key>), shop_layout.json says which stand where to begin with, the rooms they must stay in and
+  // what is already on the floor. Move shelves (only there while you stand in the shop): tap a piece and it goes where you look, against the wall
+  // when you look at the wall; tap again and it stands. The layout is kept on this phone or computer. Copy gives it as text, for the file.
+  const shop = { x: null, lay: null, items: [], on: false, sel: null, undo: [], was: null, ui: null }, SHOP_KEY = 'hp_shop_layout_v1', IN3 = 0.0762;
+  const shopText = () => JSON.stringify(shop.items.filter(i => i !== shop.sel || shop.was).map(i => { const q = i === shop.sel ? shop.was : i; return { t: i.t, x: +q.x.toFixed(3), y: +q.y.toFixed(3), yaw: q.yaw }; }));
+  async function shopShelves(x) {
+    for (const k of x.kits) k.visible = false;
+    if (shop.x) return; shop.x = x; let l; try { l = await jsonLater('./shop_layout.json'); } catch (e) { return; } if (!l) return;
+    shop.lay = l; let mine = null; try { mine = JSON.parse(localStorage.getItem(SHOP_KEY)); } catch (e) { }
+    shopSet(Array.isArray(mine) ? mine : l.pieces); shopUI();
+  }
+  function shopSet(list) { for (const i of [...shop.items]) shopDrop(i); for (const p of list) if (shop.lay.kit[p.t]) shopAdd(p); shadowsDirty(); }
+  function shopAdd(p) {
+    const K = shop.lay.kit[p.t], src = shop.x.kits.find(k => nodeName(k) === 'kit_' + p.t); if (!src) return null;
+    const i = { t: p.t, x: +p.x, y: +p.y, yaw: ((+p.yaw || 0) % 360 + 360) % 360, g: new T.Group() }, m = src.clone(); m.visible = true; i.g.add(m); i.g.name = 'shop_piece';
+    i.col = new T.Mesh(new T.BoxGeometry(K.w, K.h, K.d), src.material && !Array.isArray(src.material) ? src.material : new T.MeshBasicMaterial()); i.col.position.y = K.h / 2; i.col.visible = false; i.col.name = 'col_shop_piece'; i.g.add(i.col);
+    m.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+    shop.x.root.add(i.g); shop.items.push(i); shopPose(i); shopSolid(i, true); return i;
+  }
+  function shopPose(i) { i.g.position.set(i.x, 0.004, -i.y); i.g.rotation.y = i.yaw * Math.PI / 180; i.g.updateMatrixWorld(true); }
+  function shopSolid(i, on) { for (const A of [colliders, shop.x.colliders]) { const k = A.indexOf(i.col); if (on && k < 0) A.push(i.col); if (!on && k >= 0) A.splice(k, 1); } }
+  function shopDrop(i) { shopSolid(i, false); shop.x.root.remove(i.g); i.col.geometry.dispose(); shop.items.splice(shop.items.indexOf(i), 1); }
+  function shopFoot(i) { const K = shop.lay.kit[i.t], side = i.yaw % 180 !== 0, a = (side ? K.d : K.w) / 2, b = (side ? K.w : K.d) / 2; return [i.x - a, i.y - b, i.x + a, i.y + b, a, b]; }
+  function shopFits(i) {
+    const f = shopFoot(i), e = 0.004, hit = r => f[0] < r[2] - e && f[2] > r[0] + e && f[1] < r[3] - e && f[3] > r[1] + e;
+    return shop.lay.rooms.some(r => f[0] >= r[0] - e && f[1] >= r[1] - e && f[2] <= r[2] + e && f[3] <= r[3] + e) && !shop.lay.keep.some(hit) && !shop.items.some(o => o !== i && hit(shopFoot(o)));
+  }
+  function shopLocal(p) { const v = shop.x.root.worldToLocal(p.clone()); return [v.x, -v.z]; }
+  function inShop() { if (!shop.lay) return false; const [x, y] = shopLocal(pos); return x > -1 && x < 19.3 && y > -1 && y < 13.2; }
+  function shopSave() { try { localStorage.setItem(SHOP_KEY, shopText()); } catch (e) { } shadowsDirty(); }
+  function shopTake(i) { shop.sel = i; shop.was = { x: i.x, y: i.y, yaw: i.yaw }; shopSolid(i, false); shopUI(); }
+  function shopNew(t) { if (shop.sel) shopCancel(); const [x, y] = shopLocal(pos), i = shopAdd({ t, x, y, yaw: 0 }); if (!i) return; shopTake(i); shop.was = null; shopUI(); }
+  function shopKeep(before) { shop.undo.push(before); if (shop.undo.length > 40) shop.undo.shift(); shopSave(); shopUI(); }
+  function shopPut() { const i = shop.sel; if (!i || !shopFits(i)) return false; const before = shopText(); shop.sel = null; shop.was = null; shopSolid(i, true); shopKeep(before); return true; }
+  function shopAway() { const i = shop.sel; if (!i) return; const before = shopText(); shop.sel = null; shop.was = null; shopDrop(i); shopKeep(before); }
+  function shopCancel() { const i = shop.sel; if (!i) return; shop.sel = null; if (shop.was) { Object.assign(i, shop.was); shopPose(i); shopSolid(i, true); } else shopDrop(i); shop.was = null; shopUI(); }
+  function shopUndo() { if (shop.sel) return shopCancel(); if (!shop.undo.length) return; shopSet(JSON.parse(shop.undo.pop())); shopSave(); shopUI(); }
+  // where you look, on the floor, kept inside the room you look into: aim at a wall and the piece stands against it
+  function shopAim(i) {
+    const d = camera.getWorldDirection(new T.Vector3()), fy = shop.x.root.getWorldPosition(new T.Vector3()).y, flat = Math.hypot(d.x, d.z) || 1e-6;
+    const far = Math.max(1.3, Math.min(9, d.y < -0.02 ? (pos.y - fy) / -d.y * flat : 9)), [x, y] = shopLocal(new T.Vector3(pos.x + d.x / flat * far, fy, pos.z + d.z / flat * far)), [mx, my] = shopLocal(pos);
+    const R = shop.lay.rooms, inR = (r, a, b) => a >= r[0] - .1 && a <= r[2] + .1 && b >= r[1] - .1 && b <= r[3] + .1, r = R.find(q => inR(q, mx, my)) || R.find(q => inR(q, x, y)) || R[R.length - 1], f = shopFoot(i);
+    const to = (v, lo, hi) => lo > hi ? (lo + hi) / 2 : v <= lo + IN3 ? lo : v >= hi - IN3 ? hi : lo + Math.round((v - lo) / IN3) * IN3;
+    i.x = to(x, r[0] + f[4], r[2] - f[4]); i.y = to(y, r[1] + f[5], r[3] - f[5]); shopPose(i);
+  }
+  function shopStep() {
+    if (!shop.lay || !shop.ui) return; const here = inShop() && !CHECK && !fly && !ball && !elev;
+    if (!here && shop.on) shopMode(false); shop.ui.btn.style.display = here && !shop.on ? '' : 'none';
+    if (!shop.sel) { if (shop.box) shop.box.visible = false; return; }
+    const i = shop.sel, K = shop.lay.kit[i.t]; shopAim(i); const ok = shopFits(i);
+    if (!shop.box) { shop.box = new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ transparent: true, opacity: 0.28, depthWrite: false })); shop.x.root.add(shop.box); }
+    const b = shop.box; b.visible = true; b.material.color.setHex(ok ? 0x35c46a : 0xe5372b); b.position.set(i.x, K.h / 2 + 0.01, -i.y); b.rotation.y = i.g.rotation.y; b.scale.set(K.w + 0.03, K.h, K.d + 0.03);
+    if (shop.ok !== ok) { shop.ok = ok; shopUI(); }
+  }
+  function shopMode(on) { if (!on && shop.sel) shopCancel(); shop.on = on; shop.adding = false; shopUI(); }
+  // a tap while the shelves are being moved: pick one up, or stand the one you have. True when it was the shelves' tap
+  function shopTap() {
+    if (!shop.on) return false; if (shop.sel) { shopPut(); return true; }
+    ray.far = 12; const h = ray.intersectObjects(shop.items.map(i => i.g.children[0]), true)[0]; if (!h) return false;
+    const i = shop.items.find(q => { let o = h.object; while (o && o !== q.g) o = o.parent; return !!o; }); if (i) shopTake(i); return !!i;
+  }
+  function shopUI() {
+    if (!shop.ui) {
+      const st = document.createElement('style'); st.textContent = '#shopbtn{position:absolute;right:136px;bottom:16px;z-index:9;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--glass);color:var(--text);font:600 13px/1 var(--font);cursor:pointer}#shopbar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:9;max-width:calc(100vw - 280px);display:none;flex-direction:column;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:14px;background:var(--glass-strong);color:var(--text);font:500 13px/1.3 var(--font);text-align:center}#shopbar div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#shopbar button{min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--text);font:600 13px/1 var(--font);cursor:pointer}#shopbar button.main{background:var(--hp-amber);color:var(--hp-ink);border-color:transparent}#shopbar button:disabled{opacity:.45}@media (max-height:500px){#shopbtn{right:124px;bottom:12px}#shopbar{bottom:12px;padding:6px 10px;gap:6px}}body.showmode #shopbtn{display:none!important}'; document.head.appendChild(st);
+      const btn = document.createElement('button'), bar = document.createElement('div'); btn.id = 'shopbtn'; btn.textContent = 'Move shelves'; btn.style.display = 'none'; btn.onclick = () => shopMode(true); bar.id = 'shopbar'; document.body.append(btn, bar); shop.ui = { btn, bar };
+    }
+    const bar = shop.ui.bar; bar.style.display = shop.on ? 'flex' : 'none'; bar.textContent = ''; if (!shop.on) return;
+    const say = t => { const p = document.createElement('span'); p.textContent = t; bar.appendChild(p); }, row = document.createElement('div'), but = (t, f, main, off) => { const b = document.createElement('button'); b.textContent = t; b.onclick = f; if (main) b.className = 'main'; b.disabled = !!off; row.appendChild(b); };
+    if (shop.sel) {
+      say(shop.lay.kit[shop.sel.t].n + (shop.ok === false ? ': no room there' : ': look where it goes'));
+      but('Turn', () => { shop.sel.yaw = (shop.sel.yaw + 90) % 360; }); but('Put it down', shopPut, true, shop.ok === false); but('Take it away', shopAway); but('Never mind', shopCancel);
+    } else if (shop.adding) { say('Pick one to add'); for (const k of Object.keys(shop.lay.kit)) but(shop.lay.kit[k].n, () => { shop.adding = false; shopNew(k); }); but('Back', () => { shop.adding = false; shopUI(); });
+    } else {
+      say(shop.said || 'Tap a shelf to pick it up'); shop.said = '';
+      but('Add', () => { shop.adding = true; shopUI(); }); but('Undo', shopUndo, false, !shop.undo.length); but('Start over', () => { const b = shopText(); shopSet(shop.lay.pieces); shopKeep(b); });
+      but('Copy', () => { const t = shopText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { shop.said = 'Copied. Send it to Claude to make it everyone\'s'; shopUI(); }, () => { prompt('Copy this', t); }); }); but('Done', () => shopMode(false), true);
+    }
+    bar.appendChild(row);
+  }
+  // ---------------------------------------------------------------- the Views tab takes you to any building on the street
+  const PLACES = { crawl: ['Crawl space house'], slab: ['Slab house'], double_wide: ['Double-wide', 9, -7, 0], convenience_store: ['Store', 12, 6.5, Math.PI], shop: ['Our shop', 9.1, -9, 0] };
+  async function goPlace(k) {
+    const p = PLACES[k]; if (!p || crossing) return; if (elev) return;
+    if (!EXTRA[k]) { if (k !== CONFIG.foundation) { crossing = true; try { await switchFoundation(k); } finally { crossing = false; } } else goTo('spawn_door'); return; }
+    for (let i = 0; !extras[k] && i < 120; i++) await new Promise(r => setTimeout(r, 250));      // pressed before the street has come in: it waits for the building
+    if (!extras[k] || crossing) return; const E = EXTRA[k], L = LOTS[CONFIG.foundation]; glide = null; pos.set(E.x + p[1] - L.x, E.up + L.up + EYE, -(E.y + p[2])); yaw = p[3]; pitch = 0;
+  }
+  (() => { const pg = document.querySelector('[data-page="views"]'); if (!pg) return; const r = document.createElement('div'); r.className = 'row'; r.id = 'places'; for (const k of Object.keys(PLACES)) { const b = document.createElement('button'); b.textContent = PLACES[k][0]; b.onclick = () => goPlace(k); r.appendChild(b); } pg.appendChild(r); })();
+  function placeStreet(f) {
+    street.position.set(-LOTS[f].x, LOTS[f].up, 0); street.updateMatrixWorld(true);
+    rolls.forEach(poseRoll);
+    for (const [o, at] of farTrees) o.userData.trunks = at.map(t => [t[0] - LOTS[f].x, t[1]]);
+  }
+  // the light outside of a house, up or down; what you can stand on and walk into goes with it
+  async function outside(f, up) {
+    let r = outsides[f];
+    if (!r) { if (!up) return; let g; try { g = await load('./' + LOTS[f].out + '.glb'); } catch (e) { return; }
+      r = outsides[f] = { root: g.scene, floor: [], wall: [] }; r.root.name = LOTS[f].out; r.root.position.set(LOTS[f].x, -LOTS[f].up, 0); tuneMaterials(r.root); cutLeaves(r.root);
+      r.root.traverse(o => { if (!o.isMesh) return; const n = nodeName(o); if (/^col_/.test(n)) { o.visible = false; r.floor.push(o); r.wall.push(o); } else if (/^floor_/.test(n)) r.floor.push(o); for (const m of [].concat(o.material)) m.side = T.DoubleSide; }); }
+    for (const [A, L] of [[floors, r.floor], [colliders, r.wall]]) for (const o of L) { const i = A.indexOf(o); if (up && i < 0) A.push(o); if (!up && i >= 0) A.splice(i, 1); }
+    if (up) { street.add(r.root); r.root.updateMatrixWorld(true); } else street.remove(r.root);
+  }
+  // on foot past the creek: the house on that side is the one to have in full. Not while flying (or in a machine's seat), looking inside a pipe or gliding.
+  function whichHouse() {
+    if (crossing || !booted || !streetFloors.length || fly || ball || elev || glide) return;
+    const x = pos.x + LOTS[CONFIG.foundation].x, f = x < 57 ? 'crawl' : x > 65 ? 'slab' : CONFIG.foundation;
+    if (f !== CONFIG.foundation && outsides[f]) crossTo(f);
+  }
+  async function crossTo(f) {
+    crossing = true;
+    try { const first = filesOf(f).first.map(q => './' + q + '.glb'); prefetch(first); await Promise.all(first.map(u => prefetched[u])); await switchFoundation(f, true); }
+    catch (e) { console.error(e); } finally { crossing = false; }
+  }
   async function loadHouse(files) {
     for (const f of (files || HOUSE_FILES)) {
       // round 98 progress hook: the app's loading screen reads window.__walkProgress (stage, file, counts; the shim adds the bytes). Nothing else changes.
       window.__walkProgress = { stage: files === HOUSE_FIRST ? 'house' : 'rest', file: f, filesDone: house.children.length, filesTotal: HOUSE_FIRST.length + HOUSE_REST.length + PIPE_FILES.length, bytesDone: 0, bytesTotal: 0 };
-      status.textContent = 'loading ' + f; const g = await load('./' + f + '.glb'); const root = g.scene; root.name = f; house.add(root); root.updateMatrixWorld(true); tuneMaterials(root);
+      status.textContent = 'loading ' + f; const g = await load('./' + f + '.glb'); const root = g.scene; root.name = f; house.add(root); root.updateMatrixWorld(true); tuneMaterials(root); if (/house_site|house_floor1|house_attic|house_crawl|slab_house_slab/.test(f)) { cutLeaves(root); batchFar(root); markShadows(root, false); }
       // 2026-09-25, the slab house: it shares the crawl house's furniture, less the two garage pieces it carries at its own garage slab's height
       if (f === 'house_furniture' && CONFIG.foundation === 'slab') root.traverse(o => { let p = o; while (p && p !== root) { if (/^furn_(tool_chest|shelving)_garage/.test(p.name)) { o.userData.slabSkip = true; o.visible = false; break; } p = p.parent; } });
       root.traverse(o => {
@@ -270,9 +486,10 @@
   function foundationSet(f) { const out = {}; for (const k in CONFIG) if (!fits(k, CONFIG[k], f)) { const d = (FOUNDATION_DEFAULT[f] || {})[k]; out[k] = d !== undefined ? d : ((CONFIG_CHOICES[k] || []).find(v => fits(k, v, f)) || CONFIG[k]); } out.foundation = f; return out; }
   // The files each house loads. Both share the attic, the furniture (less two garage pieces) and every model; the slab house's own
   // files carry the prefix slab_ (the page's file map matches by name only, so they cannot live in a folder of their own).
+  function filesOf(f) { return { first: f === 'slab' ? ['slab_house_site', 'slab_house_floor1', 'house_attic', 'slab_house_slab'] : ['house_site', 'house_floor1', 'house_attic', 'house_crawl'] }; }
   function setFiles() {
     const S = CONFIG.foundation === 'slab';
-    HOUSE_FIRST = S ? ['slab_house_site', 'slab_house_floor1', 'house_attic', 'slab_house_slab'] : ['house_site', 'house_floor1', 'house_attic', 'house_crawl'];
+    HOUSE_FIRST = filesOf(CONFIG.foundation).first;
     HOUSE_REST = S ? ['house_furniture', 'slab_house_garagefurn', 'slab_house_framing'] : ['house_furniture', 'house_framing'];
     PIPE_FILES = ['pipes_supply', 'pipes_dwv', 'pipes_gas', 'pipes_hvac', 'pipes_alternates'].map(f => (S ? 'slab_' : '') + f);
     J_groups = jsonLater('./pipes_groups.json');     // round 99 (speed lever 1): asked for now, read in loadPipes(); the shim answers null where the site has none
@@ -285,6 +502,7 @@
   // showFlows(), which lights only the ones that are running AND in this layout.
   function applyPipeConfig() {
     for (const root of [pipes, house]) root.traverse(o => { if (o.userData && o.userData.config !== undefined && !/^flow_/.test(nodeName(o))) o.visible = inConfig(o.userData.config) && (groundOn || !o.isMesh || !isGround(o)) && !checkHides(o); });
+    shadowsDirty();
     if (typeof showFlows === 'function' && flows.length) showFlows();
   }
   // May this mesh be seen at all in this yard? Not if its placement hides it, not if it belongs to another layout, and a
@@ -438,6 +656,7 @@
     const off = pl.offset || [0, 0, 0];
     const m = new T.Matrix4().copy(sock.matrixWorld).multiply(new T.Matrix4().makeRotationY(T.MathUtils.degToRad(pl.yaw || 0))).multiply(new T.Matrix4().makeTranslation(off[0], off[2], -off[1]));
     inst.matrixAutoUpdate = false; inst.matrix.copy(m); inst.matrixWorld.copy(m); inst.updateMatrixWorld(true);
+    if (m.elements[13] < -0.5) markShadows(inst, true);     // what stands out in the yard (the condenser, the tanks' lids) throws a shadow
     inst.userData.pl = pl;     // round 46: the unit keeps its own placement, so its add ons can be offered where it stands
     equip.add(inst);
     retargetSignals(inst);     // round 104: lora_signal's far ends on the hub and the leak sensor of this layout
@@ -579,8 +798,11 @@
   // every part and every clip is filed under the component it belongs to, by name, and the panel is one section per component with the
   // clicked one first and open. The unit's own things (elevation, the whole unit out, the wall) sit last under the unit's name.
   const COMPONENTS = [
+    // 2026-10-29: the RO first. Its parts are their own nodes now (ro_sediment_cartridge, ro_faucet_air_gap, ro_drain_saddle ...), and
+    // 'cartridge', 'air_gap' and 'drain' further down took them for the faucet, the dishwasher line and the trap
+    [/^ro_|filter_housing|membrane|storage_tank/, 'RO system'],
     [/disposal|grind|turntable|splash_guard|flange_weep|mount_gap|cord_scorch/, 'Garbage disposal'], [/^faucet|sprayer|pulldown|aerator|cartridge|spout|diverter|^handle|escutcheon|mixing|shower_head|trim_plate|valve_body/, 'Faucet and valve'],
-    [/^ro_|filter_housing|membrane|storage_tank/, 'RO system'], [/dishwasher|^dw_|air_gap/, 'Dishwasher line'], [/trap|tailpiece|waste_arm|waste_tee|slip_nut|p_trap|drain|standpipe|overflow|strainer|basket/, 'Drain and trap'],
+    [/dishwasher|^dw_|air_gap/, 'Dishwasher line'], [/trap|tailpiece|waste_arm|waste_tee|slip_nut|p_trap|drain|standpipe|overflow|strainer|basket/, 'Drain and trap'],
     [/^stop|supply|angle_stop|braided|shutoff/, 'Supply stops'], [/door|drawer|cabinet|toe_kick|shelf|hinge/, 'Cabinet'], [/bowl|tank_lid|flush|flapper|fill_valve|float_cup|trip_lever|rim|jet|wax_ring|closet_bolt/, 'Toilet'],
     [/burner|flame|igniter|ignition|gas_valve|gas_|manifold|orifice|pilot|thermocouple/, 'Burner and gas'], [/fan|blower|venturi|inducer|motor|wheel/, 'Fan and blower'], [/heat_exchanger|^hx|flue|exhaust|intake|vent|collector|draft/, 'Heat exchanger and venting'],
     [/compressor|evap|coil|condens|refrigerant|lineset|txv|capacitor|contactor/, 'Refrigeration'], [/element|thermostat|high_limit|anode|dip_tube|t_?p_|relief|tp_/, 'Tank and elements'], [/float|pump|impeller|check_valve|discharge|riser|lid|splice|cord|uf_|zip_tie|grip/, 'Pump and float'],
@@ -606,7 +828,10 @@
   // by the unit AND the component clicked (componentOf), over the top of that component's visible meshes, not the unit's whole box (which took
   // in the tall hidden context parts)
   let bubble = null;
-  const CHECK_ALIAS = { garbage_disposal: 'disposal', faucet_and_valve: 'kitchen_sink', drain_and_trap: 'kitchen_sink', supply_stops: 'kitchen_sink', ro_system: 'water_filter' };
+  // 2026-10-29: the RO sits under the kitchen sink, not on the service line. It used to alias to water_filter, so clicking it opened the
+  // whole house filter's card; it opens the kitchen sink's card now, cut down to its own row (CHECK_ROWS: "Under sink filter or RO: ...").
+  const CHECK_ALIAS = { garbage_disposal: 'disposal', faucet_and_valve: 'kitchen_sink', drain_and_trap: 'kitchen_sink', supply_stops: 'kitchen_sink', ro_system: 'kitchen_sink' };
+  const CHECK_ROWS = { ro_system: /under sink filter|\bRO\b/ };
   function noteUnit(o) {
     const inst = o && o.userData.inst; if (!inst) return;
     const comp = componentOf(partName(o) || o.userData.label || '', inst); const key = inst.uuid + '|' + comp;
@@ -640,7 +865,10 @@
     const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const unitName = pretty(P.name || pack);
     let h = '<div class="about"><h3>' + esc(cc ? comp + ' (' + unitName + ')' : unitName) + '</h3>';
-    if (c) {
+    const rows = cc && CHECK_ROWS[ck] ? cc.checks.filter(x => CHECK_ROWS[ck].test(x)) : [];     // a part with its own row: that row alone, not the whole unit's card
+    if (rows.length) {
+      h += '<p><b>What we check.</b></p><ul>' + rows.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+    } else if (c) {
       h += '<p><b>What it is.</b> ' + esc(c.what) + '</p><p><b>How it works.</b> ' + esc(c.how) + '</p><p><b>What we check.</b></p><ul>' + c.checks.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
     } else if (P.text) h += '<p>' + esc(P.text) + '</p>';
     else h += '<p>No notes for this unit yet.</p>';
@@ -958,6 +1186,7 @@
   function step() {
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (ball) { ballStep(dt); stepDoors(dt); for (const m of mixers) m.update(dt); stepExplode(dt); stepAim(); renderer.render(scene, camera); requestAnimationFrame(step); return; }     // round 43: inside the drain
+    whichHouse(); nearExtra(); shopStep();
     const speed = (keys.ShiftLeft || keys.ShiftRight ? 5.5 : 2.6) * dt * (crawlOn ? 0.5 : 1);
     // Round 60 (Jake, on his phone: "I push to the left, it pushes me to the right"). The thumb stick was pressing the right keys. THIS
     // was mirrored: at yaw 0 you face -z and your right hand is +x, and (fwd.z, 0, -fwd.x) comes out as -x. So A and D and the
@@ -1453,6 +1682,7 @@
     for (let i = doorAnim.length - 1; i >= 0; i--) {
       const d = doorAnim[i]; const st = d.userData;
       if (st.garageCtl) { const v = 0.28 * dt; d.t += Math.max(-v, Math.min(v, d.target - d.t)); poseGarageDoor(); if (d.t === d.target) doorAnim.splice(i, 1); }     // about 3.5 s end to end, at an opener's steady pace
+      else if (st.rollH) { const v = 0.4 * dt, to = st.open ? 1 : 0; st.rollT += Math.max(-v, Math.min(v, to - st.rollT)); poseRoll(d); if (st.rollT === to) { doorAnim.splice(i, 1); shadowsDirty(); } }
       else { const k = Math.min(1, dt * 5); d.rotation.y += (st.target - d.rotation.y) * k; if (Math.abs(st.target - d.rotation.y) < 0.01) { d.rotation.y = st.target; doorAnim.splice(i, 1); } }
     }
   }
@@ -3807,7 +4037,7 @@
     // inside the pipe: both faces drawn, the walls a shade darker (white PVC under a headlamp read as a blank white screen), a dark fog so
     // the pipe falls away ahead of you, the sky gone
     const mats_ = new Map(); pipes.traverse(m => { if (m.isMesh && m.material && !mats_.has(m.material)) { mats_.set(m.material, { side: m.material.side, color: m.material.color ? m.material.color.clone() : null }); m.material.side = T.DoubleSide; if (m.material.color) m.material.color.multiplyScalar(0.62); } });
-    const fog0 = scene.fog, bg0 = scene.background; scene.fog = new T.Fog(0x15181b, 0.05, 2.6); scene.background = new T.Color(0x15181b);
+    const fog0 = scene.fog, bg0 = scene.background; scene.fog = new T.Fog(0x15181b, 0.05, 2.6); scene.background = new T.Color(0x15181b); skyDome.visible = false;
     const hidden = []; pipes.traverse(m => { if (m.isMesh && m.visible && (/^flow_/.test(m.name) || m.userData.isStream)) { m.visible = false; hidden.push(m); } });
     const lamp = new T.PointLight(0xffefd8, 1.3, 3.0, 1.6); camera.add(lamp); if (!camera.parent) scene.add(camera);
     ball = { runs, R, s: s0, dir: downhillDir(R, s0), from: pos.clone(), yaw, pitch, near: camera.near, mats: mats_, hidden, lamp, fog0, bg0, trail: [], up: new T.Vector3(0, 1, 0), start: runPoint(R, s0), done: null, ly: 0, lp: 0 };
@@ -3870,7 +4100,7 @@
   function endBall(msg) {
     if (!ball) return;
     for (const [m, was] of ball.mats) { m.side = was.side; if (was.color && m.color) m.color.copy(was.color); } for (const m of ball.hidden) m.visible = true; camera.remove(ball.lamp);
-    scene.fog = ball.fog0; scene.background = ball.bg0;
+    scene.fog = ball.fog0; scene.background = ball.bg0; skyDome.visible = true;
     camera.near = ball.near; camera.updateProjectionMatrix(); pos.copy(ball.from); yaw = ball.yaw; pitch = ball.pitch; camera.up.set(0, 1, 0);
     showInvert(null); if (aimDot) aimDot.style.display = 'none';
     if (meterObj) meterObj.visible = true;
@@ -4202,6 +4432,7 @@
   }
   function pick() {
     ray.setFromCamera(pickNDC || new T.Vector2(0, 0), camera);
+    if (shopTap()) { pickNDC = null; labelEl.style.display = 'none'; return; }
     // the cursor, not the crosshair, since round 33. Round 34: this range line sat after a comment on the line above and never ran
     // round 60: a UNIT can be picked from across the room (15 m) so a click carries you to it; everything else still works at arm's reach (REACH)
     const REACH = 6; ray.far = (elev && elev.orbit) ? 80 : 15; pickNDC = null;
@@ -5758,9 +5989,10 @@
     // under the floor) and the placed models arrive behind you, in the same order as before, and 'ready:' still means all of it.
     // The layout tags are applied as soon as the site is in, or every layout's lawn and street patch would show at once.
     try {
-      setFiles(); prefetch(HOUSE_FIRST.map(f => './' + f + '.glb')); if (FETCH_PIPE_WITH_HOUSE) prefetch(['./' + PIPE_FILES[0] + '.glb']);     // round 98 (speed lever 4)
+      setFiles(); prefetch(HOUSE_FIRST.concat('house_street').map(f => './' + f + '.glb')); if (FETCH_PIPE_WITH_HOUSE) prefetch(['./' + PIPE_FILES[0] + '.glb']);     // round 98 (speed lever 4)
       await loadHouse(HOUSE_FIRST); poseGarageDoor(); applyPipeConfig(); goTo('spawn_door'); step();
       window.__walkCanEnter = true; status.textContent = 'the house is up: furniture, pipes and equipment are still arriving';
+      await loadStreet();
       prefetch(HOUSE_REST.map(f => './' + f + '.glb'));     // round 98 (speed lever 4): the furniture and the framing side by side, behind the door
       await loadHouse(HOUSE_REST); collectFixtures(); updateLights();
       await loadPipes(); applyPipeConfig(); await loadPlacements(); chooseDoorSides(); status.textContent = 'ready: ' + Object.keys(sockets).length + ' sockets, ' + equip.children.length + ' models placed'; loadEl.style.display = 'none'; }
@@ -5785,19 +6017,23 @@
   // 2026-09-25, the slab house: change houses without leaving the page. Nothing loaded is ever unloaded anywhere else, so this takes down
   // everything the house, the pipes and the equipment put in the page's tables, then runs the start up again with the other house's files.
   // The frame loop and the controls keep running. selfTestFoundation() proves a crawl, slab, crawl round trip ends where it began.
-  async function switchFoundation(f) {
+  async function switchFoundation(f, stay) {     // stay: you walked there (whichHouse), so you keep your place on the street
     await bootDone;
     if (f === CONFIG.foundation) return 'already the ' + f + ' house';
     if (ball) { try { endBall(); } catch (e) { } }
     // round 109: the smoke test's kit stands in the yard that is about to go
     smokeDown(true);
-    Object.assign(CONFIG, foundationSet(f)); setFiles(); placeEpoch++;
-    for (const grp of [house, pipes, equip]) for (const c of [...grp.children]) { grp.remove(c); c.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+    const was = CONFIG.foundation; Object.assign(CONFIG, foundationSet(f)); setFiles(); placeEpoch++;
+    for (const grp of [house, pipes, equip]) for (const c of [...grp.children]) { if (c === street) continue; grp.remove(c); c.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
     for (const A of [colliders, floors, overhead, doors, doorAnim, lids, flows, mixers, placedFloors, placedColliders, fixtures, garageDoor.nodes, plantSims]) A.length = 0;
     for (const O of [sockets, waypoints, houseByName, layers, roomBoxes]) for (const k of Object.keys(O)) delete O[k];
     PEND = []; plugs.clear(); bibsOn.clear(); pumpOn = false; sprayOn = false; garageDoor.t = 0; garageDoor.target = 0; pipeParts.clear();     // round 99: the other house's parts have their own names
-    status.textContent = 'building the ' + (f === 'slab' ? 'slab' : 'crawl space') + ' house'; loadEl.style.display = '';
-    await loadHouse(HOUSE_FIRST); poseGarageDoor(); applyPipeConfig(); goTo('spawn_door');
+    status.textContent = 'building the ' + (f === 'slab' ? 'slab' : 'crawl space') + ' house'; if (!stay) loadEl.style.display = '';
+    placeStreet(f); for (const o of streetFloors) floors.push(o); for (const x of Object.values(extras)) listExtra(x);
+    const shift = [LOTS[was].x - LOTS[f].x, LOTS[f].up - LOTS[was].up]; if (stay) { pos.x += shift[0]; pos.y += shift[1]; camera.position.copy(pos); }
+    if (streetFloors.length) { if (outsides[f]) await outside(f, true); await outside(was, true); }
+    window.dispatchEvent(new CustomEvent('walk:lot', { detail: { house: f, shift } }));     // for whoever parks things beside the walk page (Comms)
+    await loadHouse(HOUSE_FIRST); await outside(f, false); poseGarageDoor(); applyPipeConfig(); if (!stay) goTo('spawn_door');
     await loadHouse(HOUSE_REST); collectFixtures(); updateLights();
     await loadPipes(); applyPipeConfig();
     queuePlacements(placements.placements.filter(wants)); await placeNearest(6); pumpsOnByDefault(); chooseDoorSides();
@@ -5805,12 +6041,13 @@
     return 'now the ' + f + ' house';
   }
   async function selfTestFoundation() {
-    const count = () => ({ colliders: colliders.length, floors: floors.length, sockets: Object.keys(sockets).length, doors: doors.length, lids: lids.length, layers: Object.keys(layers).length, fixtures: fixtures.length, placed: equip.children.length + PEND.length });
+    // the house's own: a unit's walls and floors come in as you walk near it, so they depend on where you have been
+    const count = () => ({ colliders: colliders.length - placedColliders.length, floors: floors.length - placedFloors.length, sockets: Object.keys(sockets).length, doors: doors.length, lids: lids.length, layers: Object.keys(layers).length, fixtures: fixtures.length, placed: equip.children.length + PEND.length });
     await bootDone; const f0 = CONFIG.foundation, a = count(); const other = f0 === 'slab' ? 'crawl' : 'slab';
     await switchFoundation(other); const b = count(); await switchFoundation(f0); const c = count();
     return { start: f0, first: a, other: b, back: c, same: JSON.stringify(a) === JSON.stringify(c) };
   }
-  window.walk = { switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
+  window.walk = { street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
     // round 90 verification: would a step from Blender (x, y) at the current eye height along (dx, dy) be stopped, and how many
     // colliders the walker has (the house's col_ walls and furniture must survive a reconfigure)
     blockedAt: (bx, by, dx, dy) => blocked(new T.Vector3(bx, pos.y, -by), new T.Vector3(dx, 0, -dy).normalize()), colliderCount: () => colliders.length,
