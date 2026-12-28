@@ -1,7 +1,7 @@
 {
- "published": "2026-12-28T07:07:52",
- "house": "r115street",
- "note": "The house fixes, the street and the shop",
+ "published": "2026-12-28T10:35:34",
+ "house": "r119ongrade",
+ "note": "On-grade house, Kanban room, beds and mirrors",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -152,8 +152,8 @@
    "bytes": 705080
   },
   "house_furniture.glb": {
-   "v": "a029b356d1",
-   "bytes": 8771460
+   "v": "6909425cd0",
+   "bytes": 8988208
   },
   "house_site.glb": {
    "v": "e63769c4f8",
@@ -260,8 +260,8 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "7c72f7c3a3",
-   "bytes": 43242
+   "v": "070b1e22b3",
+   "bytes": 43244
   },
   "induct_purifier.glb": {
    "v": "1a2cebb5af",
@@ -1476,8 +1476,8 @@
    "bytes": 111204
   },
   "slab_house_garagefurn.glb": {
-   "v": "3f35283ebc",
-   "bytes": 382648
+   "v": "3ade8bcacd",
+   "bytes": 415144
   },
   "slab_house_site.glb": {
    "v": "dcaae52819",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "179a9635de",
-   "bytes": 582744
+   "v": "32836f4607",
+   "bytes": 589799
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,8 +3600,8 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "f5bba730e3",
-   "bytes": 2024165
+   "v": "533b08b57a",
+   "bytes": 2026823
   },
   "excavator.js": {
    "v": "14c27a3eb6",
@@ -3632,20 +3632,24 @@
    "bytes": 3217356
   },
   "shop.glb": {
-   "v": "116359d915",
-   "bytes": 494104
+   "v": "3535d18338",
+   "bytes": 494972
   },
   "shop_inside.glb": {
-   "v": "78839a6831",
-   "bytes": 222052
+   "v": "f6bf4ff3bb",
+   "bytes": 1344452
   },
   "slab_house_outside.glb": {
    "v": "c749f61423",
    "bytes": 3120336
   },
   "shop_layout.json": {
-   "v": "87a93523f3",
-   "bytes": 2508
+   "v": "4c4f77ed4b",
+   "bytes": 2903
+  },
+  "slab_house_extras.glb": {
+   "v": "0a89031636",
+   "bytes": 490456
   }
  },
  "menu_art": {

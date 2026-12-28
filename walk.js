@@ -67,7 +67,53 @@
   })();
   // The environment is for the METALS. It lit every painted wall and floor as well (Jake: stupid washed out and bright), so
   // a material only takes it in proportion to its metalness; matte things keep the sun and the fixtures they had.
-  function tuneMaterials(root) { root.traverse(o => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) { if (!m || m.envMapIntensity === undefined) continue; const k = m.metalness === undefined ? 0 : m.metalness; m.envMapIntensity = k > 0.5 ? 1.0 : 0.06 + 0.3 * k; m.needsUpdate = true; } }); }
+  // 2026-12-28: mirrors that reflect. Every glass (material mat_mirror*, and the framed one in the foyer) gets a sheet that shows the room from the
+  // other side. Only ONE is drawn at a time: the nearest you stand in front of, within 4.5 m and in view, every other frame at 512 px. A
+  // mirror nobody is looking at costs nothing.
+  const mirrors = [], MR = { rt: null, cam: new T.PerspectiveCamera(), tick: 0, on: null };
+  function mirrorSheet(host, geo, pos, normal) {
+    const m = new T.ShaderMaterial({ uniforms: { pic: { value: null }, tm: { value: new T.Matrix4() } },
+      vertexShader: 'uniform mat4 tm; varying vec4 q; void main() { vec4 w = modelMatrix * vec4(position, 1.0); q = tm * w; gl_Position = projectionMatrix * viewMatrix * w; }',
+      fragmentShader: 'uniform sampler2D pic; varying vec4 q; void main() { gl_FragColor = vec4(texture2DProj(pic, q).rgb * vec3(0.93, 0.96, 0.95), 1.0); }' });
+    const s = new T.Mesh(geo, m); s.name = 'mirror_sheet'; s.position.copy(pos); s.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), normal); s.visible = false; s.raycast = () => { }; host.add(s); mirrors.push(s);
+  }
+  function findMirrors(root) {
+    root.traverse(o => {
+      if (!o.isMesh || Array.isArray(o.material) || !o.material || o.children.some(c => c.name === 'mirror_sheet')) return;
+      const n = o.material.name || '', kit = /ornate_mirror/.test(n); if (!kit && !/^mat_mirror/.test(n)) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox, d = b.getSize(new T.Vector3()), c = b.getCenter(new T.Vector3());
+      if (kit) {     // the arched one: the glass inside its frame, square at the bottom, half an oval on top
+        const w = 0.212, sh = new T.Shape(); sh.moveTo(-w, 0.035); sh.lineTo(w, 0.035); sh.lineTo(w, 0.545); sh.absellipse(0, 0.545, w, 0.150, 0, Math.PI, false); sh.lineTo(-w, 0.035);
+        const r = new T.Raycaster(new T.Vector3(0, 0.3, 1).applyMatrix4(o.matrixWorld), new T.Vector3(0, 0, -1).transformDirection(o.matrixWorld)), h = r.intersectObject(o, false)[0];
+        mirrorSheet(o, new T.ShapeGeometry(sh, 24), new T.Vector3(0, 0, (h ? o.worldToLocal(h.point.clone()).z : b.max.z) + 0.004), new T.Vector3(0, 0, 1)); return;
+      }
+      const ax = d.x < d.y && d.x < d.z ? 'x' : d.z < d.y ? 'z' : null; if (!ax) return; const wide = ax === 'x' ? d.z : d.x; if (wide * d.y < 0.15) return;
+      // the front is the side the vanity (the rest of its own model) stands on; a mirror on its own faces its +
+      const box = new T.Box3(); if (o.parent) for (const k of o.parent.children) if (k.isMesh && k !== o) { if (!k.geometry.boundingBox) k.geometry.computeBoundingBox(); box.union(k.geometry.boundingBox); }
+      const mid = box.isEmpty() ? c[ax] + 1 : box.getCenter(new T.Vector3())[ax], sg = Math.abs(mid - c[ax]) < 0.05 || mid > c[ax] ? 1 : -1, nv = new T.Vector3(); nv[ax] = sg;
+      const at = c.clone(); at[ax] = (sg > 0 ? b.max[ax] : b.min[ax]) + sg * 0.0015; mirrorSheet(o, new T.PlaneGeometry(wide, d.y), at, nv);
+    });
+  }
+  const _mp = new T.Vector3(), _mn = new T.Vector3(), _mc = new T.Vector3(), _mv = new T.Vector3(), _ml = new T.Vector3(), _mq = new T.Matrix4(), _mpl = new T.Plane(), _m4 = new T.Vector4(), _mk = new T.Vector4(), _mf = new T.Frustum(), _ms = new T.Sphere();
+  function mirrorsDraw() {
+    if (!mirrors.length || (MR.tick++ & 1)) return;
+    camera.updateMatrixWorld(); _mc.setFromMatrixPosition(camera.matrixWorld); _mf.setFromProjectionMatrix(_mq.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); let best = null, bd = 4.5;
+    for (let i = mirrors.length - 1; i >= 0; i--) {
+      const s = mirrors[i]; let top = s, vis = true; while (top.parent) { top = top.parent; if (!top.visible) vis = false; } if (top !== scene) { if (!s.userData.gone) s.userData.gone = performance.now(); else if (performance.now() - s.userData.gone > 60000) mirrors.splice(i, 1); continue; } s.userData.gone = 0; if (!vis) continue;
+      _mp.setFromMatrixPosition(s.matrixWorld); const d = _mp.distanceTo(_mc); if (d >= bd) continue; _mn.set(0, 0, 1).transformDirection(s.matrixWorld); if (_mv.subVectors(_mc, _mp).dot(_mn) < 0.05) continue; _ms.set(_mp, 0.6); if (!_mf.intersectsSphere(_ms)) continue; best = s; bd = d;
+    }
+    if (MR.on && MR.on !== best) MR.on.visible = false; MR.on = best; if (!best) return;
+    if (!MR.rt) { MR.rt = new T.WebGLRenderTarget(512, 512, { minFilter: T.LinearFilter, magFilter: T.LinearFilter, format: T.RGBAFormat }); MR.rt.texture.encoding = renderer.outputEncoding; }
+    // the camera on the other side of the glass, and its near plane 4 mm in front of the glass, or the mirror shows its own back
+    const v = MR.cam; _mp.setFromMatrixPosition(best.matrixWorld); _mn.set(0, 0, 1).transformDirection(best.matrixWorld); _mv.subVectors(_mp, _mc).reflect(_mn).negate().add(_mp); camera.getWorldDirection(_ml).add(_mc); const tg = _ml.subVectors(_mp, _ml).reflect(_mn).negate().add(_mp);
+    v.position.copy(_mv); v.up.set(0, 1, 0).applyQuaternion(camera.quaternion).reflect(_mn); v.lookAt(tg); v.far = camera.far; v.updateMatrixWorld(); v.matrixWorldInverse.copy(v.matrixWorld).invert(); v.projectionMatrix.copy(camera.projectionMatrix);
+    best.material.uniforms.tm.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(v.projectionMatrix).multiply(v.matrixWorldInverse);
+    _mpl.setFromNormalAndCoplanarPoint(_mn, _ml.copy(_mp).addScaledVector(_mn, 0.004)).applyMatrix4(v.matrixWorldInverse); _m4.set(_mpl.normal.x, _mpl.normal.y, _mpl.normal.z, _mpl.constant); const P = v.projectionMatrix.elements;
+    _mk.set((Math.sign(_m4.x) + P[8]) / P[0], (Math.sign(_m4.y) + P[9]) / P[5], -1, (1 + P[10]) / P[14]); _m4.multiplyScalar(2 / _m4.dot(_mk)); P[2] = _m4.x; P[6] = _m4.y; P[10] = _m4.z + 1; P[14] = _m4.w;
+    best.visible = false; const was = renderer.getRenderTarget(); const held = camera.children.filter(c => c.visible && !c.isLight); for (const c of held) c.visible = false; renderer.setRenderTarget(MR.rt); renderer.clear(); renderer.render(scene, v); renderer.setRenderTarget(was); for (const c of held) c.visible = true;     // the gloves hang on the camera: two loose hands in the glass look wrong
+    best.material.uniforms.pic.value = MR.rt.texture; best.visible = true;
+  }
+  function tuneMaterials(root) { findMirrors(root); root.traverse(o => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) { if (!m || m.envMapIntensity === undefined) continue; const k = m.metalness === undefined ? 0 : m.metalness; m.envMapIntensity = k > 0.5 ? 1.0 : 0.06 + 0.3 * k; m.needsUpdate = true; } }); }
   const camera = new T.PerspectiveCamera(70, innerWidth / innerHeight, 0.05, 400);
   // Daylight, backed off from 0.9/0.9. Nothing here casts a shadow, so the sun reaches every interior surface as if
   // there were no roof, and at full strength it drowns anything the fixtures add. This is the level where a lit room
@@ -358,13 +404,17 @@
     try { const first = filesOf(f).first.map(q => './' + q + '.glb'); prefetch(first); await Promise.all(first.map(u => prefetched[u])); await switchFoundation(f, true); }
     catch (e) { console.error(e); } finally { crossing = false; }
   }
+  const ceilGlow = [];
   async function loadHouse(files) {
+    if (files === HOUSE_FIRST) ceilGlow.length = 0;
     for (const f of (files || HOUSE_FILES)) {
       // round 98 progress hook: the app's loading screen reads window.__walkProgress (stage, file, counts; the shim adds the bytes). Nothing else changes.
       window.__walkProgress = { stage: files === HOUSE_FIRST ? 'house' : 'rest', file: f, filesDone: house.children.length, filesTotal: HOUSE_FIRST.length + HOUSE_REST.length + PIPE_FILES.length, bytesDone: 0, bytesTotal: 0 };
-      status.textContent = 'loading ' + f; const g = await load('./' + f + '.glb'); const root = g.scene; root.name = f; house.add(root); root.updateMatrixWorld(true); tuneMaterials(root); if (/house_site|house_floor1|house_attic|house_crawl|slab_house_slab/.test(f)) { cutLeaves(root); batchFar(root); markShadows(root, false); }
+      status.textContent = 'loading ' + f; let g; try { g = await load('./' + f + '.glb'); } catch (e) { if (f === 'slab_house_extras') { console.warn('no ' + f); continue; } throw e; } const root = g.scene; root.name = f; house.add(root);     // the extras are dressing: the house never waits on them
+ root.updateMatrixWorld(true); tuneMaterials(root); if (/house_site|house_floor1|house_attic|house_crawl|slab_house_slab/.test(f)) { cutLeaves(root); batchFar(root); markShadows(root, false); }
+      if (f === 'slab_house_extras') markShadows(root, true);
       // 2026-09-25, the slab house: it shares the crawl house's furniture, less the two garage pieces it carries at its own garage slab's height
-      if (f === 'house_furniture' && CONFIG.foundation === 'slab') root.traverse(o => { let p = o; while (p && p !== root) { if (/^furn_(tool_chest|shelving)_garage/.test(p.name)) { o.userData.slabSkip = true; o.visible = false; break; } p = p.parent; } });
+      if (f === 'house_furniture' && CONFIG.foundation === 'slab') root.traverse(o => { let p = o; while (p && p !== root) { if (/^furn_((tool_chest|shelving)_garage|garage_)/.test(p.name)) { o.userData.slabSkip = true; o.visible = false; break; } p = p.parent; } });
       root.traverse(o => {
         if (o.userData.slabSkip) return;
         houseByName[o.name] = o;
@@ -384,7 +434,7 @@
           if (o.name.startsWith('roof_') || o.name.startsWith('ceil_') || o.name.startsWith('floor_')) overhead.push(o);     // round 32: in the crawl the floor is over your head
           if (o.material && o.material.transparent === false && o.name.startsWith('win_')) { }
           o.material = Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone();
-          for (const m of (Array.isArray(o.material) ? o.material : [o.material])) m.side = T.DoubleSide;
+          for (const m of (Array.isArray(o.material) ? o.material : [o.material])) { m.side = T.DoubleSide; if (o.name.startsWith('ceil_') && m.emissive) { m.emissive.copy(m.color).multiplyScalar(lightsOn ? 0.36 : 0); ceilGlow.push(m); } }     // round 119: a lit room's ceiling takes light off the floor and walls, which nothing here works out: without it every ceiling was brown
         }
       });
       root.traverse(o => { let p = o, c; while (p && c === undefined) { c = p.userData && p.userData.config; p = p.parent; } if (c !== undefined) o.userData.config = c; });
@@ -491,7 +541,7 @@
   function setFiles() {
     const S = CONFIG.foundation === 'slab';
     HOUSE_FIRST = filesOf(CONFIG.foundation).first;
-    HOUSE_REST = S ? ['house_furniture', 'slab_house_garagefurn', 'slab_house_framing'] : ['house_furniture', 'house_framing'];
+    HOUSE_REST = S ? ['house_furniture', 'slab_house_garagefurn', 'slab_house_extras', 'slab_house_framing'] : ['house_furniture', 'house_framing'];
     PIPE_FILES = ['pipes_supply', 'pipes_dwv', 'pipes_gas', 'pipes_hvac', 'pipes_alternates'].map(f => (S ? 'slab_' : '') + f);
     J_groups = jsonLater('./pipes_groups.json');     // round 99 (speed lever 1): asked for now, read in loadPipes(); the shim answers null where the site has none
     // round 109: this house's smoke test map, asked for now and read in loadPipes() the same way (crawl: smoke_test.json, slab: slab_smoke_test.json)
@@ -1227,6 +1277,7 @@
     stepSmoke(dt);
     if ((lightT -= dt) <= 0) { lightT = 0.2; updateLights(); }     // which fixtures are nearest only changes as you walk, so five times a second is plenty
  camera.position.copy(pos); camera.rotation.set(0, 0, 0); camera.rotateY(yaw); camera.rotateX(pitch);
+    mirrorsDraw();
     renderer.render(scene, camera);
     if ((held && held.view) || meterObj || pliers) {     // round 39: the viewed part and its card draw in a second pass over a cleared depth, so a wall or a door 30 cm off never hides them; round 49: the meter in your hand too, it was sinking into whatever you stood at
       const bg = scene.background; scene.background = null;     // a Color background forces a colour clear on every render, which wiped the first pass
@@ -4590,6 +4641,7 @@
   document.getElementById('lights').onclick = e => {
     lightsOn = !lightsOn; e.target.classList.toggle('on', lightsOn);
     for (const f of fixtures) for (const m of f.mats) { m.emissiveIntensity = lightsOn ? 1 : 0; m.needsUpdate = true; }
+    for (const m of ceilGlow) m.emissive.copy(m.color).multiplyScalar(lightsOn ? 0.36 : 0);
     updateLights();
   };
   // ---------------------------------------------------------------- elevation
