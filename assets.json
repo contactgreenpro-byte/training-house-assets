@@ -3546,6 +3546,62 @@
   "sewer_line_gravity_slab.glb": {
    "v": "8c48bf16f1",
    "bytes": 472244
+  },
+  "dig_clay.webp": {
+   "v": "f9e8ef1118",
+   "bytes": 254932
+  },
+  "dig_clay_n.webp": {
+   "v": "de63a1985b",
+   "bytes": 472520
+  },
+  "dig_env.hdr": {
+   "v": "f1fe082537",
+   "bytes": 131
+  },
+  "dig_film.webp": {
+   "v": "d563c44c55",
+   "bytes": 101072
+  },
+  "dig_l-hole.webp": {
+   "v": "45c0cf6517",
+   "bytes": 25220
+  },
+  "dig_l-levers.webp": {
+   "v": "31f7c7846e",
+   "bytes": 15766
+  },
+  "dig_l-trench.webp": {
+   "v": "cd84c5d694",
+   "bytes": 16126
+  },
+  "dig_l-yard.webp": {
+   "v": "f5ed1a75f4",
+   "bytes": 26400
+  },
+  "dig_lawn.webp": {
+   "v": "32a3239b60",
+   "bytes": 336614
+  },
+  "dig_lawn_n.webp": {
+   "v": "7a6f48a28f",
+   "bytes": 59638
+  },
+  "dig_loess.webp": {
+   "v": "675e02d83c",
+   "bytes": 65106
+  },
+  "dig_sky.webp": {
+   "v": "313f23d2ba",
+   "bytes": 103672
+  },
+  "dig_topsoil.webp": {
+   "v": "ba9b7a5691",
+   "bytes": 113326
+  },
+  "excavator_test.js": {
+   "v": "1c5755d2fd",
+   "bytes": 1906974
   }
  },
  "menu_art": {
@@ -5429,8 +5485,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the cracked cap, damp ring on the soil"
     ]
    ],
@@ -5469,13 +5525,13 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     4.0,
+     0,
+     4,
      "the cracked cap"
     ],
     [
-     4.0,
-     10.0,
+     4,
+     10,
      "the section: four drops through the crack, a thin dirty run down the wall from the thread, a faint wisp out"
     ]
    ],
@@ -5515,8 +5571,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "new cap, dry soil"
     ]
    ],
@@ -5940,8 +5996,8 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the tap runs, the stopper is open, and grey water stands in the basin, the level creeping up about 6 mm"
     ]
    ],
@@ -5981,18 +6037,18 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     3.0,
+     0,
+     3,
      "the cable feeds down the drain, turning, to the clog in the trap"
     ],
     [
-     3.0,
-     6.0,
+     3,
+     6,
      "the head works through the clog and it breaks up"
     ],
     [
-     6.0,
-     9.0,
+     6,
+     9,
      "the pieces wash up the outlet and along the trap arm; the water runs out"
     ]
    ],
@@ -6032,13 +6088,13 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     5.0,
+     0,
+     5,
      "the water drains fast with a small swirl round the open stopper"
     ],
     [
-     5.0,
-     8.0,
+     5,
+     8,
      "the last of it runs down and the basin is empty"
     ]
    ],
@@ -6860,7 +6916,7 @@
    "bytes": 22941342,
    "topic": "heat",
    "shot": "HT-1",
-   "seconds": 8.0,
+   "seconds": 8,
    "poster": "homeowner-clips/heat__HT-1_poster.jpg",
    "poster_v": "af91db033b",
    "title": "Thermostat at 58 in the cold hall",
@@ -6907,7 +6963,7 @@
    "bytes": 12605010,
    "topic": "heat",
    "shot": "HT-14",
-   "seconds": 6.0,
+   "seconds": 6,
    "poster": "homeowner-clips/heat__HT-14_poster.jpg",
    "poster_v": "5327f77cfc",
    "title": "Warm living room in the morning",
@@ -6952,7 +7008,7 @@
    "bytes": 15955046,
    "topic": "heat",
    "shot": "HT-1_countdown",
-   "seconds": 6.0,
+   "seconds": 6,
    "poster": "homeowner-clips/heat__HT-1_countdown_poster.jpg",
    "poster_v": "755931208c",
    "title": "Thermostat drops from 68 to 58",
@@ -6999,7 +7055,7 @@
    "bytes": 14380864,
    "topic": "heat",
    "shot": "HT-1_warm",
-   "seconds": 6.0,
+   "seconds": 6,
    "poster": "homeowner-clips/heat__HT-1_warm_poster.jpg",
    "poster_v": "bf549246c8",
    "title": "Thermostat back at 72",
@@ -7040,7 +7096,7 @@
    "bytes": 14261771,
    "topic": "heat",
    "shot": "HT-2",
-   "seconds": 6.0,
+   "seconds": 6,
    "poster": "homeowner-clips/heat__HT-2_poster.jpg",
    "poster_v": "67b93b0339",
    "title": "Cold living room at night",
@@ -7087,7 +7143,7 @@
    "bytes": 13366163,
    "topic": "heat",
    "shot": "HT-3",
-   "seconds": 6.0,
+   "seconds": 6,
    "poster": "homeowner-clips/heat__HT-3_poster.jpg",
    "poster_v": "8a01aa294e",
    "title": "Down the dark hall to the furnace closet",
@@ -7134,7 +7190,7 @@
    "bytes": 11716891,
    "topic": "heat",
    "shot": "HT-4",
-   "seconds": 6.0,
+   "seconds": 6,
    "poster": "homeowner-clips/heat__HT-4_poster.jpg",
    "poster_v": "f738d01d95",
    "title": "Cold burners in the furnace",
@@ -7176,7 +7232,7 @@
    "bytes": 21414435,
    "topic": "heat",
    "shot": "HT-5",
-   "seconds": 9.0,
+   "seconds": 9,
    "poster": "homeowner-clips/heat__HT-5_poster.jpg",
    "poster_v": "43fbf55b6c",
    "title": "The furnace lights",
@@ -7228,7 +7284,7 @@
    "bytes": 21995611,
    "topic": "heat",
    "shot": "HT-6",
-   "seconds": 9.0,
+   "seconds": 9,
    "poster": "homeowner-clips/heat__HT-6_poster.jpg",
    "poster_v": "0b73a52ffd",
    "title": "Warm air through the house",
@@ -7280,7 +7336,7 @@
    "bytes": 25022126,
    "topic": "heat",
    "shot": "HT-7",
-   "seconds": 9.0,
+   "seconds": 9,
    "poster": "homeowner-clips/heat__HT-7_poster.jpg",
    "poster_v": "e68ff0d109",
    "title": "The house warms up at blue hour",
@@ -7353,8 +7409,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the old unit running, faded and rusty, its top rattling a little"
     ]
    ],
@@ -7394,18 +7450,18 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     3.0,
+     0,
+     3,
      "the old unit on its pad"
     ],
     [
-     3.0,
-     6.0,
+     3,
+     6,
      "the old unit dissolving into the new one"
     ],
     [
-     6.0,
-     9.0,
+     6,
+     9,
      "the new unit in place, lines and disconnect connected"
     ]
    ],
@@ -7446,8 +7502,8 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the new air handler in place, lines and drain connected"
     ]
    ],
@@ -7487,8 +7543,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "a calm, evenly lit room, curtains still"
     ]
    ],
@@ -7527,8 +7583,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the new unit running quietly, fan turning"
     ]
    ],
@@ -7567,8 +7623,8 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the thermostat on the wall, steady"
     ]
    ],
@@ -7607,8 +7663,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the cut open main lined with grease, the bore narrowed, a slow trickle"
     ]
    ],
@@ -7648,13 +7704,13 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     3.0,
+     0,
+     3,
      "the hose and nozzle come down the cleanout and round the bend"
     ],
     [
-     3.0,
-     8.0,
+     3,
+     8,
      "the nozzle runs down the line, the rear jets scrub the walls clean behind it"
     ]
    ],
@@ -7694,8 +7750,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the clean main at full bore, clear water running"
     ]
    ],
@@ -7861,8 +7917,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the living room on a hot afternoon, the register's air faint and warm"
     ]
    ],
@@ -7901,13 +7957,13 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     4.0,
+     0,
+     4,
      "the line set at the service valves"
     ],
     [
-     4.0,
-     10.0,
+     4,
+     10,
      "frost spreading along the bare suction and the valve body"
     ]
    ],
@@ -7946,8 +8002,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the lines dry of frost, the suction sweating lightly, the fan running"
     ]
    ],
@@ -8111,8 +8167,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "walk up to the unit: clippings piled at its base, the coil matted behind the louvers"
     ]
    ],
@@ -8151,8 +8207,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the matted coil, the fan running, heat shimmer rising out of the top"
     ]
    ],
@@ -8191,8 +8247,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "clean: bright fins, wet panels, drops running down"
     ]
    ],
@@ -8627,8 +8683,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "plain lawn, nothing showing"
     ]
    ],
@@ -8668,13 +8724,13 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     4.0,
+     0,
+     4,
      "the lawn, nothing showing"
     ],
     [
-     4.0,
-     10.0,
+     4,
+     10,
      "the cut: turf, cover soil, the concrete lid on the tank top"
     ]
    ],
@@ -8714,8 +8770,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "two green lids at the grass"
     ]
    ],
@@ -8756,13 +8812,13 @@
    "lighting_kind": "interior cool",
    "phases": [
     [
-     0.0,
+     0,
      4.3,
      "dishwater sits and creeps down"
     ],
     [
      4.3,
-     8.0,
+     8,
      "a bubble gurgles up, domes and pops; the water keeps creeping down"
     ]
    ],
@@ -8804,13 +8860,13 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     4.0,
+     0,
+     4,
      "the yard: two green riser lids in the lawn"
     ],
     [
-     4.0,
-     12.0,
+     4,
+     12,
      "the cutaway: crust, sludge, solids slipping under the outlet tee"
     ]
    ],
@@ -8852,13 +8908,13 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     3.0,
+     0,
+     3,
      "the hose in the open riser"
     ],
     [
-     3.0,
-     10.0,
+     3,
+     10,
      "crust, liquid and sludge drawn down to a few inches"
     ]
    ],
@@ -8899,8 +8955,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "one blowout at the low spot, standing water, the rest dry"
     ]
    ],
@@ -8919,7 +8975,7 @@
    "bytes": 22885320,
    "topic": "backflow",
    "shot": "bf1_walkup",
-   "seconds": 9.0,
+   "seconds": 9,
    "poster": "homeowner-clips/backflow__bf1_walkup_poster.jpg",
    "poster_v": "3fbc30bcac",
    "title": "Walk up to the cleanout",
@@ -8966,7 +9022,7 @@
    "bytes": 8283748,
    "topic": "backflow",
    "shot": "bf2_cap_to_valve",
-   "seconds": 10.0,
+   "seconds": 10,
    "poster": "homeowner-clips/backflow__bf2_cap_to_valve_poster.jpg",
    "poster_v": "38f8a70788",
    "title": "Cap off, valve on",
@@ -9019,7 +9075,7 @@
    "bytes": 19389065,
    "topic": "backflow",
    "shot": "bf3_cutaway_backup",
-   "seconds": 10.0,
+   "seconds": 10,
    "poster": "homeowner-clips/backflow__bf3_cutaway_backup_poster.jpg",
    "poster_v": "defc625860",
    "title": "The sewer backs up",
@@ -9071,7 +9127,7 @@
    "bytes": 3010584,
    "topic": "backflow",
    "shot": "bf4_tub_backup",
-   "seconds": 10.0,
+   "seconds": 10,
    "poster": "homeowner-clips/backflow__bf4_tub_backup_poster.jpg",
    "poster_v": "d90ea9e3b9",
    "title": "Sewage in the tub",
@@ -9124,7 +9180,7 @@
    "bytes": 12031679,
    "topic": "backflow",
    "shot": "bf5_valve_spill_then_dry_bath",
-   "seconds": 10.0,
+   "seconds": 10,
    "poster": "homeowner-clips/backflow__bf5_valve_spill_then_dry_bath_poster.jpg",
    "poster_v": "39248f9cbf",
    "title": "Valve opens, bath stays dry",
@@ -9179,7 +9235,7 @@
    "bytes": 17249945,
    "topic": "backflow",
    "shot": "bf6_yard_wet_patch",
-   "seconds": 8.0,
+   "seconds": 8,
    "poster": "homeowner-clips/backflow__bf6_yard_wet_patch_poster.jpg",
    "poster_v": "41cc2f6797",
    "title": "A wet patch in the yard",
@@ -9247,18 +9303,18 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     3.0,
+     0,
+     3,
      "steady: the kitchen lit"
     ],
     [
-     3.0,
+     3,
      5.5,
      "dip: the lights sag and shiver as the AC starts (3.0 to 3.9 s)"
     ],
     [
      5.5,
-     8.0,
+     8,
      "recover: the lights steady again"
     ]
    ],
@@ -9299,17 +9355,17 @@
    "lighting_kind": "night",
    "phases": [
     [
-     0.0,
-     3.0,
+     0,
+     3,
      "still: the unit off"
     ],
     [
-     3.0,
-     6.0,
+     3,
+     6,
      "shudder: the hard start, the cabinet rocks, the fan stutters then spins up"
     ],
     [
-     6.0,
+     6,
      8.5,
      "running: fan at speed, the unit steady"
     ]
@@ -9351,13 +9407,13 @@
    "lighting_kind": "night",
    "phases": [
     [
-     0.0,
-     4.0,
+     0,
+     4,
      "smooth start: the fan comes up from 1 s, no shake"
     ],
     [
-     4.0,
-     8.0,
+     4,
+     8,
      "steady lights: the bedroom window lit and steady"
     ]
    ],
@@ -9398,13 +9454,13 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
+     0,
      3.5,
      "the start assist on the wall: its relays behind the clear lid"
     ],
     [
      3.5,
-     8.0,
+     8,
      "the control box: the capacitor above, the contactor below"
     ]
    ],
@@ -9445,13 +9501,13 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     3.0,
+     0,
+     3,
      "the furnace's blower compartment, the board on its plate"
     ],
     [
-     3.0,
-     8.0,
+     3,
+     8,
      "the board close: its relays, the wires on its terminals"
     ]
    ],
@@ -9491,13 +9547,13 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
+     0,
      3.3,
      "the unit tries to start: a small buzz and shake, the fan barely turning"
     ],
     [
      3.3,
-     8.0,
+     8,
      "close on the capacitor: its top a little domed; the unit buzzes again"
     ]
    ],
@@ -9536,18 +9592,18 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
+     0,
      2.5,
      "the control box at rest"
     ],
     [
      2.5,
-     5.0,
+     5,
      "the contactor pulls in; the glow runs through the capacitor to the compressor and the fan"
     ],
     [
-     5.0,
-     8.0,
+     5,
+     8,
      "rise to the fan coming up to speed"
     ]
    ],
@@ -9587,13 +9643,13 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     3.0,
+     0,
+     3,
      "the start: the fan comes up smooth"
     ],
     [
-     3.0,
-     8.0,
+     3,
+     8,
      "the steady run, fan at speed"
     ]
    ],
@@ -9634,18 +9690,18 @@
    "lighting_kind": "night",
    "phases": [
     [
-     0.0,
-     4.0,
+     0,
+     4,
      "storm: rain, cloud flicker, the pole and the line"
     ],
     [
-     4.0,
+     4,
      6.5,
      "strike: the bolt hits the line, the street flashes, a pulse runs to the transformer and down the service drop"
     ],
     [
      6.5,
-     9.0,
+     9,
      "aftermath: dark and rain again, a last glow where it hit"
     ]
    ],
@@ -9686,18 +9742,18 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     4.0,
+     0,
+     4,
      "the panel and the protector, both green lights on"
     ],
     [
-     4.0,
+     4,
      6.5,
      "a flash runs in from above, through the main breaker, down to the surge breaker and into the protector"
     ],
     [
      6.5,
-     10.0,
+     10,
      "stopped: the protector's lights steady, the panel calm"
     ]
    ],
@@ -9737,13 +9793,13 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     5.0,
+     0,
+     5,
      "the kitchen in the evening, lights on"
     ],
     [
-     5.0,
-     10.0,
+     5,
+     10,
      "the AC outside running fine, fan turning, warm light"
     ]
    ],
@@ -9782,13 +9838,13 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     3.0,
+     0,
+     3,
      "the outdoor unit with its control panel cover off, the control box open"
     ],
     [
-     3.0,
-     8.0,
+     3,
+     8,
      "close: the control board scorched round its surge part, soot up the box wall"
     ]
    ],
@@ -9828,13 +9884,13 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
+     0,
      2.7,
      "the valve keeps running: the water climbs the last few millimetres up the overflow tube to its rim"
     ],
     [
      2.7,
-     8.0,
+     8,
      "the water goes over the rim: a thin sheet spills inside on the far side, small rings draw into the tube"
     ]
    ],
@@ -9874,13 +9930,13 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     4.0,
+     0,
+     4,
      "the open tank: the old fill valve running, the water up at the overflow's rim"
     ],
     [
-     4.0,
-     10.0,
+     4,
+     10,
      "the valve cut in half: the worn seal held off its seat by a grain of grit, grit carried through the gap, the whole valve from cap to inlet shank"
     ]
    ],
@@ -9920,13 +9976,13 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     5.0,
+     0,
+     5,
      "the new valve fills the last half inch: the float cup rises, the refill tube pours into the overflow"
     ],
     [
-     5.0,
-     8.0,
+     5,
+     8,
      "the valve shuts 1 in below the overflow top: the refill stops and the water goes still"
     ]
    ],
@@ -9967,8 +10023,8 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the phantom run: three thin trickles running down the back of the bowl the whole time"
     ]
    ],
@@ -10008,13 +10064,13 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     4.0,
+     0,
+     4,
      "the cutaway: the worn flapper on its seat, the seep under the curled edge, the water at the line"
     ],
     [
-     4.0,
-     10.0,
+     4,
+     10,
      "the leak and refill: the water line sinks 2 in while the seep keeps running; the fill valve kicks on at 7.1 s, rings spread round it and the water comes back to the line by 9.5 s"
     ]
    ],
@@ -10054,8 +10110,8 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the new flapper seated flat, the water line still"
     ]
    ],
@@ -10096,8 +10152,8 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the old stop with crust on its stem and handle"
     ]
    ],
@@ -10137,13 +10193,13 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     4.0,
+     0,
+     4,
      "the old stop from the side, the crust on its stem"
     ],
     [
-     4.0,
-     10.0,
+     4,
+     10,
      "the section opens along the stem (4.0 to 5.6 s) and holds: the stem, washer and seat with the scale that locks them"
     ]
    ],
@@ -10183,8 +10239,8 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the new quarter turn stop and braided line"
     ]
    ],
@@ -11454,7 +11510,7 @@
    "bytes": 8373391,
    "topic": "water",
    "shot": "WQ-S2b",
-   "seconds": 10.0,
+   "seconds": 10,
    "poster": "homeowner-clips/water__WQ-S2b_poster.jpg",
    "poster_v": "53e3f2a754",
    "title": "Chloroform passes into skin; calcium and lead bounce off",
@@ -11680,7 +11736,7 @@
    "bytes": 8571673,
    "topic": "water",
    "shot": "WQ-S4a",
-   "seconds": 10.0,
+   "seconds": 10,
    "poster": "homeowner-clips/water__WQ-S4a_poster.jpg",
    "poster_v": "dba17576b3",
    "title": "Residue in the skin barrier, water escaping",
@@ -12123,13 +12179,13 @@
    "lighting_kind": "interior cool",
    "phases": [
     [
-     0.0,
+     0,
      3.5,
      "the open heater, the heat exchanger cut through"
     ],
     [
      3.5,
-     8.0,
+     8,
      "in close on the tubes, the scale crust lining each one"
     ]
    ],
@@ -12169,13 +12225,13 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
+     0,
      3.5,
      "the valves turned off, hoses on the service ports"
     ],
     [
      3.5,
-     8.0,
+     8,
      "down the hoses into the bucket, the pump circulating, the surface stirring at the return hose"
     ]
    ],
@@ -12215,13 +12271,13 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
+     0,
      3.5,
      "the open heater, the heat exchanger cut through"
     ],
     [
      3.5,
-     8.0,
+     8,
      "in close on the tubes, clean copper, full bore"
     ]
    ],
@@ -12260,8 +12316,8 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the cut vent behind the dryer, lint packed along its bottom"
     ]
    ],
@@ -12301,7 +12357,7 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
+     0,
      2.5,
      "the lint as found, packed along the bottom of the duct"
     ],
@@ -12312,7 +12368,7 @@
     ],
     [
      5.5,
-     8.0,
+     8,
      "the bare bore, clean into the wall"
     ]
    ],
@@ -12352,13 +12408,13 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     3.0,
+     0,
+     3,
      "the dryer running, its load tumbling behind the door glass"
     ],
     [
-     3.0,
-     8.0,
+     3,
+     8,
      "down behind the dryer: the clean cut run, a stray wisp riding the air"
     ]
    ],
@@ -12397,13 +12453,13 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     3.0,
+     0,
+     3,
      "the hood, its flap hanging shut"
     ],
     [
-     3.0,
-     8.0,
+     3,
+     8,
      "the dryer starts: the flap lifts on its air and rides it, open"
     ]
    ],
@@ -12442,8 +12498,8 @@
    "lighting_kind": "night",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the camera creeps down the cleared clay line to the root clump at a joint"
     ]
    ],
@@ -12482,8 +12538,8 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "close on the water standing in the low stretch, pulling back and up to the whole sag: level, the dip with its pool, level again"
     ]
    ],
@@ -12523,8 +12579,8 @@
    "lighting_kind": "night",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the camera creeps down the clean, straight PVC bore"
     ]
    ],
@@ -12564,8 +12620,8 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
-     8.0,
+     0,
+     8,
      "the hot side open, a plain stream running, no steam: the water that sat in the hot line has gone cold"
     ]
    ],
@@ -12605,7 +12661,7 @@
    "lighting_kind": "day",
    "phases": [
     [
-     0.0,
+     0,
      2.5,
      "the pump on the heater's hot line starts the warm water moving"
     ],
@@ -12616,7 +12672,7 @@
     ],
     [
      5.5,
-     8.0,
+     8,
      "down into the far bath: up the hot stop and through the crossover valve under the sink into the cold side"
     ]
    ],
@@ -12656,13 +12712,13 @@
    "lighting_kind": "interior warm",
    "phases": [
     [
-     0.0,
+     0,
      2.5,
      "the hot handle turns and the stream starts"
     ],
     [
      2.5,
-     8.0,
+     8,
      "a light wisp of steam rises: hot almost at once"
     ]
    ],
