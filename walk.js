@@ -332,6 +332,15 @@
   }
   function shopLocal(p) { const v = shop.x.root.worldToLocal(p.clone()); return [v.x, -v.z]; }
   function inShop() { if (!shop.lay) return false; const [x, y] = shopLocal(pos); return x > -1 && x < 19.3 && y > -1 && y < 13.2; }
+  // where a piece stands, said the way the Stock Map in Comms says it: feet from the left wall and from the back wall to its left back corner, to the half foot
+  function shopSpot(i) {
+    const P = shop.lay.plan, d = shop.lay.pieces.find(p => p.t === i.t && p.p && p.x === +i.x.toFixed(3) && p.y === +i.y.toFixed(3) && p.yaw === i.yaw); if (!P) return null; if (d) return d.p;
+    const f = shopFoot(i), h = v => Math.max(0, Math.round(v * 2) / 2); return [h((i.x - P.x0) / P.sx - f[4] / 0.3048), h((P.y0 - i.y) / P.sy - f[5] / 0.3048)];
+  }
+  function shopWhere(i) { const p = shopSpot(i); return p ? p[0] + ' ft from the left wall, ' + p[1] + ' ft from the back wall' + (i.yaw % 180 ? ', turned' : '') : ''; }
+  function shopRacks() {
+    return shop.items.filter(i => shop.lay.kit[i.t].s && i !== shop.sel).map(i => { const K = shop.lay.kit[i.t]; return K.n + ': ' + K.s.join(' x ') + ' in, ' + K.r[0] + ' shelves of ' + K.r[1] + ', ' + shopWhere(i); }).sort().join('\n');
+  }
   function shopSave() { try { localStorage.setItem(SHOP_KEY, shopText()); } catch (e) { } shadowsDirty(); }
   function shopTake(i) { shop.sel = i; shop.was = { x: i.x, y: i.y, yaw: i.yaw }; shopSolid(i, false); shopUI(); }
   function shopNew(t) { if (shop.sel) shopCancel(); const [x, y] = shopLocal(pos), i = shopAdd({ t, x, y, yaw: 0 }); if (!i) return; shopTake(i); shop.was = null; shopUI(); }
@@ -355,7 +364,7 @@
     const i = shop.sel, K = shop.lay.kit[i.t]; shopAim(i); const ok = shopFits(i);
     if (!shop.box) { shop.box = new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ transparent: true, opacity: 0.28, depthWrite: false })); shop.x.root.add(shop.box); }
     const b = shop.box; b.visible = true; b.material.color.setHex(ok ? 0x35c46a : 0xe5372b); b.position.set(i.x, K.h / 2 + 0.01, -i.y); b.rotation.y = i.g.rotation.y; b.scale.set(K.w + 0.03, K.h, K.d + 0.03);
-    if (shop.ok !== ok) { shop.ok = ok; shopUI(); }
+    if (shop.ok !== ok) { shop.ok = ok; shopUI(); } else if (shop.at) { const t = shopWhere(i); if (shop.at.textContent !== t) shop.at.textContent = t; }
   }
   function shopMode(on) { if (!on && shop.sel) shopCancel(); shop.on = on; shop.adding = false; shopUI(); }
   // a tap while the shelves are being moved: pick one up, or stand the one you have. True when it was the shelves' tap
@@ -372,12 +381,13 @@
     const bar = shop.ui.bar; bar.style.display = shop.on ? 'flex' : 'none'; bar.textContent = ''; if (!shop.on) return;
     const say = t => { const p = document.createElement('span'); p.textContent = t; bar.appendChild(p); }, row = document.createElement('div'), but = (t, f, main, off) => { const b = document.createElement('button'); b.textContent = t; b.onclick = f; if (main) b.className = 'main'; b.disabled = !!off; row.appendChild(b); };
     if (shop.sel) {
-      say(shop.lay.kit[shop.sel.t].n + (shop.ok === false ? ': no room there' : ': look where it goes'));
+      say(shop.lay.kit[shop.sel.t].n + (shop.ok === false ? ': no room there' : ': look where it goes')); shop.at = document.createElement('span'); shop.at.textContent = shopWhere(shop.sel); bar.appendChild(shop.at);
       but('Turn', () => { shop.sel.yaw = (shop.sel.yaw + 90) % 360; }); but('Put it down', shopPut, true, shop.ok === false); but('Take it away', shopAway); but('Never mind', shopCancel);
     } else if (shop.adding) { say('Pick one to add'); for (const k of Object.keys(shop.lay.kit)) but(shop.lay.kit[k].n, () => { shop.adding = false; shopNew(k); }); but('Back', () => { shop.adding = false; shopUI(); });
     } else {
       say(shop.said || 'Tap a shelf to pick it up'); shop.said = '';
       but('Add', () => { shop.adding = true; shopUI(); }); but('Undo', shopUndo, false, !shop.undo.length); but('Start over', () => { const b = shopText(); shopSet(shop.lay.pieces); shopKeep(b); });
+      but('Rack list', () => { const t = shopRacks(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { shop.said = 'Every rack, its size and its spot is copied. Paste it in a message'; shopUI(); }, () => { prompt('Copy this', t); }); });
       but('Copy', () => { const t = shopText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { shop.said = 'Copied. Send it to Claude to make it everyone\'s'; shopUI(); }, () => { prompt('Copy this', t); }); }); but('Done', () => shopMode(false), true);
     }
     bar.appendChild(row);

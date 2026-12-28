@@ -1,7 +1,7 @@
 {
- "published": "2026-12-28T11:58:26",
- "house": "r121realshop",
- "note": "Our shop rebuilt from photos of the real one",
+ "published": "2026-12-28T12:29:22",
+ "house": "r122lukeracks",
+ "note": "The racks at their real sizes and spots from the Stock Map",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -260,8 +260,8 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "cb7349efc4",
-   "bytes": 43245
+   "v": "fa0ea5829a",
+   "bytes": 43246
   },
   "induct_purifier.glb": {
    "v": "1a2cebb5af",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "0893b31ed1",
-   "bytes": 591617
+   "v": "f69f4c7cb0",
+   "bytes": 593090
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3632,20 +3632,20 @@
    "bytes": 3217356
   },
   "shop.glb": {
-   "v": "c295cde4df",
-   "bytes": 583472
+   "v": "3648ca7e95",
+   "bytes": 583408
   },
   "shop_inside.glb": {
-   "v": "83f0bf2c1c",
-   "bytes": 2990752
+   "v": "8ff89579ee",
+   "bytes": 3702736
   },
   "slab_house_outside.glb": {
    "v": "c749f61423",
    "bytes": 3120336
   },
   "shop_layout.json": {
-   "v": "306f56aa30",
-   "bytes": 5849
+   "v": "f6200393be",
+   "bytes": 8839
   },
   "slab_house_extras.glb": {
    "v": "0a89031636",
