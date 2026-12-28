@@ -1,7 +1,7 @@
 {
- "published": "2026-12-28T10:35:34",
- "house": "r119ongrade",
- "note": "On-grade house, Kanban room, beds and mirrors",
+ "published": "2026-12-28T11:06:47",
+ "house": "r120shells",
+ "note": "Buildings load as you walk up; straight hoses, skip setup, 45 mph",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -260,8 +260,8 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "070b1e22b3",
-   "bytes": 43244
+   "v": "fc61d78dad",
+   "bytes": 43243
   },
   "induct_purifier.glb": {
    "v": "1a2cebb5af",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "32836f4607",
-   "bytes": 589799
+   "v": "be5264eb3d",
+   "bytes": 591027
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,8 +3600,8 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "533b08b57a",
-   "bytes": 2026823
+   "v": "3a8c2d4358",
+   "bytes": 2033928
   },
   "excavator.js": {
    "v": "14c27a3eb6",

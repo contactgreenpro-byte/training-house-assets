@@ -256,8 +256,9 @@
     bootDone.then(() => Object.keys(EXTRA).forEach(loadExtra)); shadowsDirty(); return true;
   }
   // What stands on the street and is never swapped (Jake 2026-12-28: a double-wide past the slab house, a store across from it, our shop at the end). x along the street, y back from the houses' own line, up over the crawl house's
-  // floor. The shell is always there; the inside loads when you come within NEAR metres of it and rests when you are past FAR.
-  const EXTRA = { double_wide: { x: 172, y: 0, up: 0.10, w: 18.3 }, convenience_store: { x: 165, y: -51.92, up: -0.76, w: 24 }, shop: { x: 262, y: 6, up: -0.86, w: 18.29 } }, extras = {}, NEAR = 45, FAR = 60;
+  // floor. The shell is always there; the inside
+  // loads when you walk up to it (Jake, 2026-12-28: "They're just shells ... not until you approach the door") and rests when you are well away. From a driver's seat it takes pulling right in.
+  const EXTRA = { double_wide: { x: 172, y: 0, up: 0.10, w: 18.3 }, convenience_store: { x: 165, y: -51.92, up: -0.76, w: 24 }, shop: { x: 262, y: 6, up: -0.86, w: 18.29 } }, extras = {};
   async function loadExtra(n) {
     let g; try { g = await load('./' + n + '.glb'); } catch (e) { return; }
     const x = extras[n] = { root: new T.Group(), floors: [], overhead: [], colliders: [], doors: [], lids: [], kits: [], inside: null }; x.root.name = n; x.root.position.set(EXTRA[n].x, EXTRA[n].up, -EXTRA[n].y); street.add(x.root); takeExtra(x, g.scene); shadowsDirty();
@@ -286,9 +287,18 @@
   function listExtra(x, from) { for (const [k, A] of [['floors', floors], ['overhead', overhead], ['colliders', colliders], ['doors', doors], ['lids', lids]]) A.push(...x[k].slice(from ? from[k] : 0)); }
   function nearExtra() {
     if (!booted) return;
-    for (const n of Object.keys(extras)) { const x = extras[n], sx = pos.x + LOTS[CONFIG.foundation].x, d = Math.max(EXTRA[n].x - sx, sx - EXTRA[n].x - EXTRA[n].w, 0);
+    for (const n of Object.keys(extras)) { const x = extras[n], NEAR = seated() ? 10 : 22, FAR = NEAR + 14, d = awayFrom(x);
       if (d < NEAR && !x.inside) { x.inside = 'loading'; load('./' + n + '_inside.glb').then(g => { x.inside = g.scene; takeExtra(x, g.scene); shadowsDirty(); }, () => { }); }
-      else if (x.inside && x.inside.isObject3D) x.inside.visible = d < FAR; }
+      else if (x.inside && x.inside.isObject3D) { const v = d < (x.inside.visible ? FAR : NEAR); if (v !== x.inside.visible) { x.inside.visible = v; shadowsDirty(); } } }
+    // the house itself, the same way: what is in its rooms is not drawn while you drive by or stand off down the street
+    const H = house.children.filter(o => /^(house|slab_house)_(furniture|framing|garagefurn)$/.test(o.name)); if (!H.length) return;
+    const dh = Math.max(-9 - pos.x, pos.x - 10, -17 - pos.z, pos.z - 4, 0), on = seated() ? dh < 4 : fly || dh < (H[0].visible ? 34 : 24); if (H[0].visible !== on || H.some(o => o.visible !== on)) { for (const o of H) o.visible = on; shadowsDirty(); }
+  }
+  const seated = () => document.body.classList.contains('hp-seat');
+  // metres from the walls of a building on the street, off its own roof
+  function awayFrom(x) {
+    if (!x.box) { const b = x.box = new T.Box3(), q = new T.Box3(), o = street.position; for (const m of x.overhead) if (/^roof_/.test(nodeName(m))) b.union(q.setFromObject(m)); if (b.isEmpty()) b.setFromObject(x.root); b.min.sub(o); b.max.sub(o); }
+    const X = pos.x - street.position.x, b = x.box; return Math.hypot(Math.max(b.min.x - X, X - b.max.x, 0), Math.max(b.min.z - pos.z, pos.z - b.max.z, 0));
   }
   // ---------------------------------------------------------------- the shop's shelves, placed by hand (2026-12-28, Jake: "a whole bunch of shelving and stuff in it ... I want them to be able to place it")
   // shop_inside.glb carries one of each piece (kit_<key>), shop_layout.json says which stand where to begin with, the rooms they must stay in and
