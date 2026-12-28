@@ -8,8 +8,8 @@
    "bytes": 349616
   },
   "app_shell.html": {
-   "v": "4d30dec2f2",
-   "bytes": 149243
+   "v": "7ee535f6af",
+   "bytes": 149464
   },
   "asset-shim.js": {
    "v": "d5ae3a2ead",
@@ -260,8 +260,8 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "2dd4bed644",
-   "bytes": 43243
+   "v": "7c72f7c3a3",
+   "bytes": 43242
   },
   "induct_purifier.glb": {
    "v": "1a2cebb5af",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "cf72bf15ec",
-   "bytes": 582263
+   "v": "179a9635de",
+   "bytes": 582744
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,20 +3600,20 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "b80c6613c4",
-   "bytes": 1915808
+   "v": "f5bba730e3",
+   "bytes": 2024165
   },
   "excavator.js": {
    "v": "14c27a3eb6",
    "bytes": 1907027
   },
   "convenience_store.glb": {
-   "v": "e1eff7d83a",
-   "bytes": 568788
+   "v": "3887c074e2",
+   "bytes": 2292052
   },
   "convenience_store_inside.glb": {
-   "v": "2ed11fd9cc",
-   "bytes": 1435668
+   "v": "e3e723841f",
+   "bytes": 1780292
   },
   "double_wide.glb": {
    "v": "d5590ebc41",
@@ -3628,16 +3628,16 @@
    "bytes": 3136568
   },
   "house_street.glb": {
-   "v": "5b614157e7",
-   "bytes": 3216220
+   "v": "e4dfb57b9b",
+   "bytes": 3217356
   },
   "shop.glb": {
-   "v": "694bf6d1cd",
-   "bytes": 135016
+   "v": "116359d915",
+   "bytes": 494104
   },
   "shop_inside.glb": {
-   "v": "9bd9b1bdd5",
-   "bytes": 222044
+   "v": "78839a6831",
+   "bytes": 222052
   },
   "slab_house_outside.glb": {
    "v": "c749f61423",

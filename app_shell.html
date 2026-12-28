@@ -1739,6 +1739,8 @@
       // toward the middle and move a little further off, which makes them smaller, so both fit side by side. On a wide
       // screen (anything over about 0.7 wide to 1 tall) they sit exactly where they were built.
       var L = hands.getObjectByName('glove_left'), R = hands.getObjectByName('glove_right');
+      // 2026-12-28 (Jake: "a little bit more thumb up"). They were built palm down, tipped a little the wrong way. The hose and the levers have their own.
+      if (L && R) { L.rotation.z = 0.75; R.rotation.z = -0.75; }
       if (L && R) {
         var base = { x: Math.abs(R.position.x), y: R.position.y, z: R.position.z }, lastA = 0;
         var fit = function () {

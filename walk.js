@@ -183,9 +183,10 @@
   // ---------------------------------------------------------------- house
   // the pine and bush kits come blended: every needle card was sorted and laid over the others, and a card cannot throw its own shadow that way. Cut out instead.
   function cutLeaves(root) { root.traverse(o => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) if (m && m.transparent && /kit_bk_(pine|bush|oak)/.test(m.name || '')) { m.transparent = false; m.alphaTest = 0.45; m.depthWrite = true; m.needsUpdate = true; } }); }
-  // the tree line past the lot is one pine, 52 times: drawn as instances, 9 draws instead of 468, which a phone feels
+  // the tree line past the lot is one pine, many times: drawn as instances, 9 draws instead of 468, which a phone feels
   function batchFar(root) {
     const T_ = []; root.traverse(o => { if (/^site_far_pine/.test(o.name) && !/^site_far_pine/.test((o.parent && o.parent.name) || '')) T_.push(o); });
+    for (let i = T_.length - 1; i > 0; i--) if (i % 2) { const o = T_[i]; o.parent.remove(o); T_.splice(i, 1); }     // half of them (Jake, 2026-12-28: they do not all have to be there)
     if (T_.length < 2) return 0;
     root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), parts = o => { const l = []; o.traverse(q => { if (q.isMesh) l.push(q); }); return l; }, P0 = parts(T_[0]);
     P0.forEach((m, k) => { const im = new T.InstancedMesh(m.geometry, m.material, T_.length); im.name = 'site_far_trees'; im.frustumCulled = false; if (!k) im.userData.trunks = T_.map(o => [o.matrixWorld.elements[12], o.matrixWorld.elements[14]]);     // Comms makes the trunks solid to the excavator
@@ -348,7 +349,7 @@
   }
   // on foot past the creek: the house on that side is the one to have in full. Not while flying (or in a machine's seat), looking inside a pipe or gliding.
   function whichHouse() {
-    if (crossing || !booted || !streetFloors.length || fly || ball || elev || glide) return;
+    if (crossing || !booted || !streetFloors.length || fly || ball || elev || glide || (window.walk && window.walk.stay)) return;     // stay: his truck is out here (Comms sets it), so nothing on the street moves over
     const x = pos.x + LOTS[CONFIG.foundation].x, f = x < 57 ? 'crawl' : x > 65 ? 'slab' : CONFIG.foundation;
     if (f !== CONFIG.foundation && outsides[f]) crossTo(f);
   }
@@ -2392,6 +2393,7 @@
   // come off"). Same gesture, done here: lift it and set it beside the box, click again to put it back.
   function lidOff(o) {
     if (o.userData.inst) return null;                    // a model's own lid has a clip; leave it to the clip
+    while (o.isMesh && o.parent && /^lid_/.test(nodeName(o.parent))) o = o.parent;   // a lid made of several materials comes off in one piece
     const nm = nodeName(o); if (!/_lid$|^lid_/.test(nm)) return null;
     const home = plugs.get(o);
     if (home) { o.position.copy(home); plugs.delete(o); return nm + ' (back on)'; }
@@ -6047,7 +6049,7 @@
     await switchFoundation(other); const b = count(); await switchFoundation(f0); const c = count();
     return { start: f0, first: a, other: b, back: c, same: JSON.stringify(a) === JSON.stringify(c) };
   }
-  window.walk = { street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
+  window.walk = { stay: false, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
     // round 90 verification: would a step from Blender (x, y) at the current eye height along (dx, dy) be stopped, and how many
     // colliders the walker has (the house's col_ walls and furniture must survive a reconfigure)
     blockedAt: (bx, by, dx, dy) => blocked(new T.Vector3(bx, pos.y, -by), new T.Vector3(dx, 0, -dy).normalize()), colliderCount: () => colliders.length,
