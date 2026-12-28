@@ -267,6 +267,7 @@
     x.root.add(root); x.root.updateMatrixWorld(true); tuneMaterials(root); markShadows(root, true); const at = {}; for (const k of ['floors', 'overhead', 'colliders', 'doors', 'lids']) at[k] = x[k].length;
     root.traverse(o => { const n = nodeName(o);
       if (/^door_/.test(n) && !/^door_/.test(nodeName(o.parent))) { Object.assign(o.userData, { isDoor: true, open: false, target: 0, dir: /outside/.test(n) ? -1 : 1 }); x.doors.push(o); if (/^door_roll_/.test(n)) rollUp(o, x); }
+      if (/^slide_roll_/.test(n) && !/^slide_roll_/.test(nodeName(o.parent))) { const g = new T.Group(); g.position.copy(o.position); o.parent.add(g); (x.slides = x.slides || []).push([n.replace(/^slide_/, 'door_'), g, o]); }
       if (/^kit_/.test(n) && !/^kit_/.test(nodeName(o.parent))) x.kits.push(o);
       if (!o.isMesh) return;
       if (/^col_/.test(n)) { o.visible = false; x.colliders.push(o); x.floors.push(o); }
@@ -274,6 +275,7 @@
       if (/^(floor_|ceil_|roof_|fix_dw_frame)/.test(n)) x.overhead.push(o);
       if (/^lid_/.test(n)) x.lids.push(o);
       for (const m of [].concat(o.material)) m.side = T.DoubleSide; });
+    for (const [, g, o] of x.slides || []) if (o.parent !== g) g.attach(o); for (const r of rolls) if (r.userData.slides !== undefined || x.doors.includes(r)) { r.userData.slides = (x.slides || []).filter(q => q[0] === nodeName(r)).map(q => q[1]); poseRoll(r); }
     listExtra(x, at); if (x.kits.length) shopShelves(x);
   }
   // a pull up roll door: the curtain goes straight up and is cut off at its head, where it winds onto the coil. Down, it stops you, unlike a leaf
@@ -282,7 +284,7 @@
     const bb = new T.Box3(); o.updateMatrixWorld(true); bb.setFromObject(o); o.userData.rollH = bb.max.y - bb.min.y; o.userData.rollT = 0; o.userData.rollY = o.position.y; o.userData.head = new T.Plane(new T.Vector3(0, -1, 0), 0); rolls.push(o);
     o.traverse(m => { if (!m.isMesh) return; m.material = Array.isArray(m.material) ? m.material.map(q => q.clone()) : m.material.clone(); for (const q of [].concat(m.material)) { q.clippingPlanes = [o.userData.head]; q.side = T.DoubleSide; } x.colliders.push(m); }); poseRoll(o);
   }
-  function poseRoll(o) { const u = o.userData; o.position.y = u.rollY + u.rollT * (u.rollH - 0.10); o.updateMatrixWorld(true); u.head.constant = o.parent.getWorldPosition(new T.Vector3()).y + u.rollY + u.rollH; }
+  function poseRoll(o) { const u = o.userData; o.position.y = u.rollY + u.rollT * (u.rollH - 0.10); o.updateMatrixWorld(true); u.head.constant = o.parent.getWorldPosition(new T.Vector3()).y + u.rollY + u.rollH; for (const g of u.slides || []) { g.visible = u.rollT > 0.03; g.scale.z = Math.max(0.03, u.rollT); } }
   // into the page's own tables; a house switch empties those, so it lists them all again
   function listExtra(x, from) { for (const [k, A] of [['floors', floors], ['overhead', overhead], ['colliders', colliders], ['doors', doors], ['lids', lids]]) A.push(...x[k].slice(from ? from[k] : 0)); }
   function nearExtra() {
@@ -304,7 +306,7 @@
   // shop_inside.glb carries one of each piece (kit_<key>), shop_layout.json says which stand where to begin with, the rooms they must stay in and
   // what is already on the floor. Move shelves (only there while you stand in the shop): tap a piece and it goes where you look, against the wall
   // when you look at the wall; tap again and it stands. The layout is kept on this phone or computer. Copy gives it as text, for the file.
-  const shop = { x: null, lay: null, items: [], on: false, sel: null, undo: [], was: null, ui: null }, SHOP_KEY = 'hp_shop_layout_v1', IN3 = 0.0762;
+  const shop = { x: null, lay: null, items: [], on: false, sel: null, undo: [], was: null, ui: null }, SHOP_KEY = 'hp_shop_layout_v2', IN3 = 0.0762;
   const shopText = () => JSON.stringify(shop.items.filter(i => i !== shop.sel || shop.was).map(i => { const q = i === shop.sel ? shop.was : i; return { t: i.t, x: +q.x.toFixed(3), y: +q.y.toFixed(3), yaw: q.yaw }; }));
   async function shopShelves(x) {
     for (const k of x.kits) k.visible = false;

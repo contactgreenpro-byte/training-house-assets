@@ -1,7 +1,7 @@
 {
- "published": "2026-12-28T11:06:47",
- "house": "r120shells",
- "note": "Buildings load as you walk up; straight hoses, skip setup, 45 mph",
+ "published": "2026-12-28T11:58:26",
+ "house": "r121realshop",
+ "note": "Our shop rebuilt from photos of the real one",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -260,8 +260,8 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "fc61d78dad",
-   "bytes": 43243
+   "v": "cb7349efc4",
+   "bytes": 43245
   },
   "induct_purifier.glb": {
    "v": "1a2cebb5af",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "be5264eb3d",
-   "bytes": 591027
+   "v": "0893b31ed1",
+   "bytes": 591617
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,8 +3600,8 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "3a8c2d4358",
-   "bytes": 2033928
+   "v": "fb24eee082",
+   "bytes": 2034162
   },
   "excavator.js": {
    "v": "14c27a3eb6",
@@ -3632,20 +3632,20 @@
    "bytes": 3217356
   },
   "shop.glb": {
-   "v": "3535d18338",
-   "bytes": 494972
+   "v": "c295cde4df",
+   "bytes": 583472
   },
   "shop_inside.glb": {
-   "v": "f6bf4ff3bb",
-   "bytes": 1344452
+   "v": "83f0bf2c1c",
+   "bytes": 2990752
   },
   "slab_house_outside.glb": {
    "v": "c749f61423",
    "bytes": 3120336
   },
   "shop_layout.json": {
-   "v": "4c4f77ed4b",
-   "bytes": 2903
+   "v": "306f56aa30",
+   "bytes": 5849
   },
   "slab_house_extras.glb": {
    "v": "0a89031636",
