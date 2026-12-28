@@ -1,14 +1,14 @@
 {
- "published": "2026-12-28T13:32:23",
- "house": "r122lukeracks",
- "note": "Driving, the trucks and the excavator in regular Comms, the same file as test",
+ "published": "2026-12-28T14:37:25",
+ "house": "r123station",
+ "note": "The station, the double-wide and the shop overhauled: running water, room for a trailer, lived in rooms, our own parts",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
    "bytes": 349616
   },
   "app_shell.html": {
-   "v": "d41d8ccea2",
+   "v": "156dd89bd1",
    "bytes": 149570
   },
   "asset-shim.js": {
@@ -260,8 +260,8 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "fa0ea5829a",
-   "bytes": 43246
+   "v": "e979418cf5",
+   "bytes": 43244
   },
   "induct_purifier.glb": {
    "v": "1a2cebb5af",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "f69f4c7cb0",
-   "bytes": 593090
+   "v": "5865f7b24b",
+   "bytes": 597660
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,52 +3600,52 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "8645ee54ad",
-   "bytes": 2039265
+   "v": "0abc196b86",
+   "bytes": 2039375
   },
   "excavator.js": {
-   "v": "8645ee54ad",
-   "bytes": 2039265
+   "v": "0abc196b86",
+   "bytes": 2039375
   },
   "convenience_store.glb": {
-   "v": "3887c074e2",
-   "bytes": 2292052
+   "v": "9dba77d63e",
+   "bytes": 2449192
   },
   "convenience_store_inside.glb": {
-   "v": "e3e723841f",
-   "bytes": 1780292
+   "v": "7c5a9c099a",
+   "bytes": 2328880
   },
   "double_wide.glb": {
-   "v": "d5590ebc41",
-   "bytes": 612336
+   "v": "ac4dc61cce",
+   "bytes": 876472
   },
   "double_wide_inside.glb": {
-   "v": "e7ce25b80d",
-   "bytes": 2659388
+   "v": "379a448bdf",
+   "bytes": 4514276
   },
   "house_outside.glb": {
    "v": "23630a4e43",
    "bytes": 3136568
   },
   "house_street.glb": {
-   "v": "e4dfb57b9b",
-   "bytes": 3217356
+   "v": "c08a1cdcb8",
+   "bytes": 3217536
   },
   "shop.glb": {
-   "v": "3648ca7e95",
-   "bytes": 583408
+   "v": "ec65ce190a",
+   "bytes": 583524
   },
   "shop_inside.glb": {
-   "v": "8ff89579ee",
-   "bytes": 3702736
+   "v": "798106b215",
+   "bytes": 8676692
   },
   "slab_house_outside.glb": {
    "v": "c749f61423",
    "bytes": 3120336
   },
   "shop_layout.json": {
-   "v": "f6200393be",
-   "bytes": 8839
+   "v": "19ad161bdb",
+   "bytes": 8976
   },
   "slab_house_extras.glb": {
    "v": "0a89031636",
