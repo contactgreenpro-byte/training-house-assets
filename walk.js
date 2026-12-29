@@ -5172,6 +5172,8 @@
     if (smoke) { const sm = smokeLeakTap(hits); if (sm !== undefined) { labelEl.textContent = sm; labelEl.style.display = 'block'; return; } }
     if (held && (tool === 'apart' || held.view)) { const m = putBack(); if (!hits.length) { labelEl.textContent = m; labelEl.style.display = m ? 'block' : 'none'; return; } }     // round 30: with a part in your hands, the next click puts it back first; round 39: a viewed part too
     if (tool === 'look' && !/^ladder_/.test(hits.length ? nodeName(hits[0].object) : '')) { const rt_ = rungTap(hits.length ? hits[0].distance : 99); if (rt_) hits.unshift(rt_); }
+    // the unseen box round a ladder does not take a tap meant for a valve or a faucet seen between its rungs (2026-12-29)
+    if (tool === 'look' && hits.length && hits[0].object.name === 'climb_pad') { const i = hits.findIndex(h => h.object.name !== 'climb_pad'); let q = i > 0 && hits[i].distance < 3.2 ? hits[i].object : null; while (q && !q.userData.tapOf) q = q.parent; if (q) hits.splice(0, i); }
     if (!hits.length) { labelEl.style.display = 'none'; return; }
     // r100a4zc: in check mode a tap on the unit being checked is the shell's (window.__checkTap: a part card, a panel off). It answers
     // with the line to show ('' for none), or undefined for anything that is not its own, which goes on as before
