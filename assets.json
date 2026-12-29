@@ -1,15 +1,15 @@
 {
- "published": "2026-12-28T15:46:06",
- "house": "r124places",
- "note": "The shopping center, the townhomes, the single wide, the electric dirt bike and the storefront showroom, on top of the station, double-wide and shop work",
+ "published": "2026-12-28T18:06:48",
+ "house": "r125ridge",
+ "note": "Second Street on the hill: an old cast iron house, a big house, four homes in Cedar Ridge. Tap any heater, toilet, panel or unit on the street and the whole working one loads",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
    "bytes": 349616
   },
   "app_shell.html": {
-   "v": "5cb18078e3",
-   "bytes": 149643
+   "v": "97dada0804",
+   "bytes": 149724
   },
   "asset-shim.js": {
    "v": "d5ae3a2ead",
@@ -260,16 +260,16 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "72fbe5bc67",
-   "bytes": 43243
+   "v": "dc91356ef7",
+   "bytes": 43755
   },
   "induct_purifier.glb": {
    "v": "1a2cebb5af",
    "bytes": 335628
   },
   "info.json": {
-   "v": "ee650e6968",
-   "bytes": 260472
+   "v": "8f3da5b10b",
+   "bytes": 256091
   },
   "inter-latin.woff2": {
    "v": "f11d729bb0",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "420bf5af4a",
-   "bytes": 598428
+   "v": "481b71c991",
+   "bytes": 627358
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,20 +3600,20 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "26a7602517",
-   "bytes": 2077806
+   "v": "00b2aea30b",
+   "bytes": 2078396
   },
   "excavator.js": {
-   "v": "26a7602517",
-   "bytes": 2077806
+   "v": "00b2aea30b",
+   "bytes": 2078396
   },
   "convenience_store.glb": {
-   "v": "1c527df60e",
-   "bytes": 2449336
+   "v": "04a055513c",
+   "bytes": 2449572
   },
   "convenience_store_inside.glb": {
-   "v": "35d7c2c339",
-   "bytes": 2328844
+   "v": "8e3e857610",
+   "bytes": 2337800
   },
   "double_wide.glb": {
    "v": "ac4dc61cce",
@@ -3628,16 +3628,16 @@
    "bytes": 3136568
   },
   "house_street.glb": {
-   "v": "8433c6b1a1",
-   "bytes": 3223264
+   "v": "5d990428c5",
+   "bytes": 3224504
   },
   "shop.glb": {
    "v": "85bcce15c4",
    "bytes": 583972
   },
   "shop_inside.glb": {
-   "v": "3fcd3971cb",
-   "bytes": 9548960
+   "v": "76cebbc6c4",
+   "bytes": 9550408
   },
   "slab_house_outside.glb": {
    "v": "c749f61423",
@@ -3674,6 +3674,50 @@
   "townhome_inside.glb": {
    "v": "81b221760e",
    "bytes": 5275368
+  },
+  "big_house.glb": {
+   "v": "cf5cd506c8",
+   "bytes": 1150516
+  },
+  "big_house_inside.glb": {
+   "v": "3e28ed317a",
+   "bytes": 6646112
+  },
+  "old_house.glb": {
+   "v": "3e9671cdb3",
+   "bytes": 905804
+  },
+  "old_house_inside.glb": {
+   "v": "87746d9739",
+   "bytes": 5562468
+  },
+  "ridge_ranch.glb": {
+   "v": "151f0d888c",
+   "bytes": 677444
+  },
+  "ridge_ranch_inside.glb": {
+   "v": "be3496f7f1",
+   "bytes": 3305268
+  },
+  "ridge_walkout.glb": {
+   "v": "3f1df980bc",
+   "bytes": 568200
+  },
+  "ridge_walkout_inside.glb": {
+   "v": "4c0f86ebcf",
+   "bytes": 5162156
+  },
+  "second_street.glb": {
+   "v": "3d5f83ab9c",
+   "bytes": 2194844
+  },
+  "street_units.json": {
+   "v": "40dc5706fb",
+   "bytes": 59214
+  },
+  "whole_house_spd.glb": {
+   "v": "5cd39d6893",
+   "bytes": 380148
   }
  },
  "menu_art": {

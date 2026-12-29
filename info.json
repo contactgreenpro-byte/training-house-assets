@@ -968,7 +968,7 @@
   "hvac_package": {
    "name": "Package Unit and Gas Pack",
    "clips": {
-    "run": "Call for heat and cool: fan, burners, blower"
+    "run": "Call for heat and cool"
    },
    "hotspots": {
     "outdoor_coil": [

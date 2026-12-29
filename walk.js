@@ -260,10 +260,23 @@
   // loads when you walk up to it (Jake, 2026-12-28: "They're just shells ... not until you approach the door") and rests when you are well away. From a driver's seat it takes pulling right in.
   const EXTRA = { double_wide: { x: 172, y: 0, up: 0.10, w: 18.3 }, convenience_store: { x: 165, y: -65.92, up: -0.76, w: 24 }, shop: { x: 262, y: 6, up: -0.86, w: 18.29 },
     // 2026-12-28, Jake: "beside the service station, let us put in a shopping center ... a townhome ... on the other side of the shop ... a single wide trailer home"
-    strip_center: { x: 212, y: -65.92, up: -0.76, w: 60 }, townhome: { x: 294, y: 0, up: -0.80, w: 18.3 }, single_wide: { x: 208, y: 0, up: 0.10, w: 23.2 } }, extras = {};
+    strip_center: { x: 212, y: -65.92, up: -0.76, w: 60 }, townhome: { x: 294, y: 0, up: -0.80, w: 18.3 }, single_wide: { x: 208, y: 0, up: 0.10, w: 23.2 },
+    // 2026-12-28, Jake: "maybe you want to do 2nd Street, a turn ... topographical changes ... a small subdivision ... a really big house ... a really old house".
+    // The spots, turns and floors are store-wt/_lib/ridge.py's. yaw: degrees, the front of a house at 0 looks at the main street's side, south. file: one house that
+    // stands twice, the second in its own paint. second_street is the hill itself: land, no inside
+    second_street: { x: 0, y: 0, up: 0, w: 0, land: true }, old_house: { x: 61, y: -78, up: 3.91, w: 11, yaw: 90 }, ranch_a: { x: 90, y: -100, up: 5.65, w: 19, yaw: -90, file: 'ridge_ranch' },
+    walkout_a: { x: 18, y: -171, up: 12.19, w: 15, yaw: 180, file: 'ridge_walkout' }, walkout_b: { x: -42, y: -171, up: 11.87, w: 15, yaw: 180, file: 'ridge_walkout', paint: { siding: 0x8a5a44, door: 0x23405c, shutter: 0x2a2420 } },
+    ranch_b: { x: -12, y: -139, up: 12.63, w: 19, yaw: 0, file: 'ridge_ranch', paint: { siding: 0x6f7f6a, door: 0x7a2a22, shutter: 0x2c332b } }, big_house: { x: -110, y: -155, up: 11.13, w: 30, yaw: 90 } }, extras = {};
+  const fileOf = n => (EXTRA[n] && EXTRA[n].file) || n, twins = {};
+  // a file that stands twice is fetched once: the second takes a copy (the shapes are shared), its paint its own
+  const loadFor = (n, part) => { const u = './' + fileOf(n) + part + '.glb', p = twins[u] || (twins[u] = load(u).then(g => ({ g, used: false })));
+    p.catch(() => { delete twins[u]; });
+    return p.then(t => { const root = t.used ? t.keep.clone(true) : t.g.scene; if (!t.used) { t.used = true; if (EXTRA[n].file) t.keep = t.g.scene.clone(true); }
+      const P = EXTRA[n].paint; if (P) root.traverse(o => { if (!o.isMesh) return; const one = m => { const k = Object.keys(P).find(w => (m.name || '').startsWith('mat_paint_' + w)); if (!k) return m; const c = m.clone(); c.color.setHex(P[k]); c.color.convertSRGBToLinear(); return c; }; o.material = Array.isArray(o.material) ? o.material.map(one) : one(o.material); });
+      return root; }); };
   async function loadExtra(n) {
-    let g; try { g = await load('./' + n + '.glb'); } catch (e) { return; }
-    const x = extras[n] = { root: new T.Group(), floors: [], overhead: [], colliders: [], doors: [], lids: [], kits: [], taps: [], wet: {}, main: true, inside: null }; x.root.name = n; x.root.position.set(EXTRA[n].x, EXTRA[n].up, -EXTRA[n].y); street.add(x.root); takeExtra(x, g.scene); shadowsDirty();
+    let g; try { g = await loadFor(n, ''); } catch (e) { return; } await unitsLater;
+    const x = extras[n] = { root: new T.Group(), floors: [], overhead: [], colliders: [], doors: [], lids: [], kits: [], taps: [], wet: {}, units: [], panels: [], power: {}, main: true, inside: null, key: fileOf(n) }; x.root.name = n; x.root.position.set(EXTRA[n].x, EXTRA[n].up, -EXTRA[n].y); x.root.rotation.y = (EXTRA[n].yaw || 0) * Math.PI / 180; street.add(x.root); if (EXTRA[n].land) { x.land = true; cutLeaves(g); } takeExtra(x, g); shadowsDirty();
   }
   function takeExtra(x, root) {
     x.root.add(root); x.root.updateMatrixWorld(true); tuneMaterials(root); markShadows(root, true); const at = {}; for (const k of ['floors', 'overhead', 'colliders', 'doors', 'lids', 'taps']) at[k] = x[k].length; const wets = [];
@@ -279,7 +292,7 @@
       if (/^lid_/.test(n)) x.lids.push(o);
       for (const m of [].concat(o.material)) m.side = T.DoubleSide; });
     for (const [, g, o] of x.slides || []) if (o.parent !== g) g.attach(o); for (const r of rolls) if (r.userData.slides !== undefined || x.doors.includes(r)) { r.userData.slides = (x.slides || []).filter(q => q[0] === nodeName(r)).map(q => q[1]); poseRoll(r); }
-    for (const o of wets) takeWet(x, o);
+    for (const o of wets) takeWet(x, o); takeUnits(x, root);
     listExtra(x, at); if (x.kits.length) shopShelves(x);
   }
   // Water in the street's buildings (Jake, 2026-12-28: "no way for water to be in it, so it'd be good if that could be turned on"). It goes by the names the
@@ -288,7 +301,7 @@
   const WET = /^(tap|stop|flush|main|gasvalve|stream|swirl)_/, HANDLE = /^(tap|stop|flush|main|gasvalve)_(.+?)(?:_(h|c))?_a([xyz])$/, tapAnim = [], flushing = [];
   // in the shopping center each suite has its own heater: shut the water to it and that suite's hot is gone
   const HEATS = { sc_dental_heater: /^sc_dental/, sc_salon_heater: /^sc_(salon|shampoo|color)/, sc_tankless: /^sc_(three|pre_rinse|kitchen|pizza)/ };
-  const wetName = id => { const t = id.replace(/^(th|sw|sc|dw)_/, '').replace(/_/g, ' ').replace(/mens\b/, "men's"); return t[0].toUpperCase() + t.slice(1); };
+  const wetName = id => { const t = id.replace(/^(th|sw|sc|dw|oh|bh|rw|rr|ss|sh|cs)_/, '').replace(/_/g, ' ').replace(/mens\b/, "men's"); return t[0].toUpperCase() + t.slice(1); };
   function takeWet(x, o) {
     const n = nodeName(o), m = HANDLE.exec(n);
     if (!m) { o.visible = false; x.wet[n] = o; return; }
@@ -297,28 +310,179 @@
     o.updateMatrixWorld(true); const b = new T.Box3().setFromObject(o), c = b.getCenter(new T.Vector3()), d = b.getSize(new T.Vector3()).addScalar(p.kind === 'tap' ? 0.035 : 0.07);
     const pad = new T.Mesh(new T.BoxGeometry(d.x, d.y, d.z), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false })); pad.position.copy(o.worldToLocal(c)); pad.name = 'tap_pad'; o.add(pad);
   }
+  // the valves at the heaters: hot stops when every heater of the house has one closed (a pair of tanklesses shares the load)
+  const heatersShut = T_ => { const M = new Map(); for (const p of T_) if (p.kind === 'stop' && !HEATS[p.id] && /_(water_heater|tankless(_\d)?)$/.test(p.id)) M.set(p.id, M.get(p.id) || !p.on); return M.size > 0 && [...M.values()].every(Boolean); };
   function runWater(x) {
-    const T_ = x.taps.map(o => o.userData.tapOf), open = (id, side) => !T_.some(p => p.kind === 'stop' && !p.on && ((p.id === id && (!p.side || p.side === side)) || /_backflow_(in|out)$/.test(p.id) || (side === 'h' && (p.id === 'water_heater' || HEATS[p.id]?.test(id)))));
+    const T_ = x.taps.map(o => o.userData.tapOf), flows = (id, side) => !T_.some(p => p.kind === 'stop' && !p.on && ((p.id === id && (!p.side || p.side === side)) || /_backflow_(in|out)$/.test(p.id) || (side === 'h' && (p.id === 'water_heater' || HEATS[p.id]?.test(id))))) && !(side === 'h' && heatersShut(T_));
+    // one handle for both (a kitchen faucet, a shower) or cold only (a hose bib): it runs while any side it has a stop for still flows
+    const sidesOf = id => { const has = s => T_.some(p => p.kind === 'stop' && p.id === id && p.side === s); return has('h') ? (has('c') ? ['h', 'c'] : ['h']) : ['c']; }, open = (id, side) => side ? flows(id, side) : sidesOf(id).some(s => flows(id, s));
+    open.only = id => { const S = sidesOf(id); if (S.length < 2) return ''; const h = flows(id, 'h'), c = flows(id, 'c'); return h && !c ? 'h' : c && !h ? 'c' : ''; };
     for (const k of Object.keys(x.wet)) if (/^stream_/.test(k)) { const id = k.slice(7); x.wet[k].visible = x.main && T_.some(p => p.kind === 'tap' && p.id === id && p.on && open(id, p.side)); }
     return open;
   }
   function tapTurn(p) {
     const x = p.x, deg = Math.PI / 180, nm = wetName(p.id), hc = p.side === 'h' ? ' hot' : p.side === 'c' ? ' cold' : '', go = a => { p.to = a; if (!tapAnim.includes(p)) tapAnim.push(p); };
-    if (p.kind === 'gasvalve') { p.on = !p.on; go(p.on ? 0 : 90 * deg); return 'Gas shut off: ' + (p.on ? 'open' : 'closed'); }
+    if (p.kind === 'gasvalve') { p.on = !p.on; go(p.on ? 0 : 90 * deg); const w = GAS_TO.exec(p.id); return (w ? wetName(p.id).replace(/ gas$/, '') + ' gas' : 'Gas') + ' shut off: ' + (p.on ? 'open' : 'closed') + gasCut(x); }
     if (p.kind === 'main') { p.on = x.main = !p.on; go(p.on ? 0 : 90 * deg); runWater(x); return p.on ? 'Main water: ON. The whole building has water' : 'Main water: OFF. Nothing runs until you open it again'; }
+    if (p.kind === 'stop' && /_gas$/.test(p.id)) { p.on = !p.on; go(p.on ? 0 : 90 * deg); return wetName(p.id) + ' shut off: ' + (p.on ? 'open' : 'closed') + gasCut(x); }
     if (p.kind === 'stop') { p.on = !p.on; go(p.on ? 0 : 90 * deg); runWater(x); return nm + hc + ' shut off: ' + (p.on ? 'open' : 'closed'); }
-    const open = runWater(x), dry = !x.main ? 'no water, the main is shut off' : !open(p.id, p.side || 'c') ? 'no water, a shut off to it is closed' : '';
+    const open = runWater(x), dry = !x.main ? 'no water, the main is shut off' : !open(p.id, p.side) ? 'no water, a shut off to it is closed' : '';
     if (p.kind === 'flush') {
       p.a = 16 * deg; go(0); if (dry) return nm + ': ' + dry;
       for (const k of ['swirl_' + p.id, 'swirl_' + p.id + '_sheet']) { const w = x.wet[k]; if (!w) continue; w.visible = true; const f = flushing.find(q => q.w === w); if (f) f.t = 0; else flushing.push({ w, t: 0, spin: !/_sheet$/.test(k), y: w.position.y }); }
       return nm + ': flushed';
     }
-    p.on = !p.on; go(p.on ? (p.ax === 'x' ? 12 : 70) * deg * (p.side === 'h' ? 1 : -1) : 0); runWater(x); return nm + hc + ': ' + (p.on ? dry || 'water ON' : 'off');
+    p.on = !p.on; go(p.on ? (p.ax === 'x' ? 12 : 70) * deg * (p.side === 'h' ? 1 : -1) : 0); runWater(x); return nm + hc + ': ' + (p.on ? dry || (p.side === 'h' && coldHot(x, p.id) ? 'water ON, but it runs cold: the water heater is off' : !p.side && open.only(p.id) ? (open.only(p.id) === 'h' ? 'water ON, hot only: the cold is shut off' : 'water ON, cold only: the hot is shut off') : 'water ON') : 'off');
   }
   function stepTaps(dt) {
     for (let i = tapAnim.length - 1; i >= 0; i--) { const p = tapAnim[i]; p.a += (p.to - p.a) * Math.min(1, dt * 9); if (Math.abs(p.to - p.a) < 0.01) { p.a = p.to; tapAnim.splice(i, 1); } if (p.ax === 'x') p.o.rotation.x = p.a; else if (p.ax === 'z') p.o.rotation.y = p.a; else p.o.rotation.z = -p.a; }
     for (let i = flushing.length - 1; i >= 0; i--) { const f = flushing[i]; f.t += dt; if (f.spin) { const k = Math.min(1, f.t / 3.2); f.w.rotation.y -= dt * 9; f.w.scale.set(1 - 0.55 * k, 1, 1 - 0.55 * k); f.w.position.y = f.y + 0.02 * Math.sin(Math.min(1, f.t / 0.7) * Math.PI) - 0.05 * k; } if (f.t > 3.4) { f.w.visible = false; f.w.scale.set(1, 1, 1); f.w.position.y = f.y; flushing.splice(i, 1); } }
   }
+  // ---------------------------------------------------------------- the REAL units in the street's buildings
+  // (2026-12-28, Jake: "you're really rendering shells ... When we come up to the tankless water heater and we click on it, we can go ahead and choose to render it
+  // then on the inside and load it ... be able to turn stuff off, turn stuff on"). Every heater, toilet, panel and condenser out there is the outside of one of our
+  // finished models. street_units.json (made from the builders' <name>.units.json) says which one and where it stands. Tap it and the whole model goes in on top
+  // of it, through the same place() the house uses, so everything a unit does at the house it does here: cutaway, take apart, run, panel, meters. The shell comes
+  // back when you walk off. Its water is the building's (the main, its own stops) and its power is the building's own panel, never the house's.
+  const UNITS = {}, unitsLater = jsonLater('./street_units.json').then(j => { Object.assign(UNITS, j); }, () => { });
+  const plainName = n => String(n || '').replace(/[^\w-]/g, ''), PANEL_NODE = /^(?:hw|fix)_[a-z]{2,4}_(?:([a-z]+)_)?panel(?:_[a-z0-9]+)?$/, NOT_PANEL = /alarm|lift|access|riser|solar|wiring/;
+  let streetSeq = 0;
+  function takeUnits(x, root) {
+    const by = {}; root.traverse(o => { (by[plainName(o.name)] || (by[plainName(o.name)] = [])).push(o); const m = PANEL_NODE.exec(o.name || ''); if (m && !NOT_PANEL.test(o.name) && !(UNITS[x.key] || []).some(u => plainName(u.node) === plainName(o.name) || plainName(u.node) === plainName(o.name).replace(/_\d+$/, ''))) { o.userData.streetPanel = { x, suite: m[1] || '' }; x.panels.push(o); } });
+    for (const u of UNITS[x.key] || []) {
+      const nodes = by[plainName(u.node)]; if (!nodes) continue;
+      const id = u.model + '@' + u.at.map(v => v.toFixed(2)).join(',') + '/' + u.yaw;      // two shells of one model in one spot (a basin and its gear) are one unit
+      let q = x.units.find(k => k.id === id); if (!q) x.units.push(q = { x, id, model: u.model, at: u.at, yaw: u.yaw, suite: u.suite || '', with: u.with || '', name: u.node, parts: new Set(), nodes: [], inst: null, handles: [] });
+      for (const n of u.parts) q.parts.add(n); q.nodes.push(...nodes); for (const o of nodes) o.userData.shellOf = q;
+    }
+  }
+  // small things the builders did not draw (a thermostat on the wall): the model itself hangs there, and is its own shell. harness/street_extra.json has the list
+  function hangReal(x, root) {
+    for (const u of UNITS[x.key] || []) if (u.add) load('./' + u.model + '.glb').then(g => {
+      const name = siteModel(u.model), src = placements.placements.find(p => p.model === name) || {}, off = new Set(src.hide || []), s = new T.Group(), parts = new Set(); s.name = u.node; s.add(g.scene);
+      g.scene.traverse(o => { if (off.has(o.name)) o.visible = false; }); g.scene.traverse(o => { if (!o.isMesh) return; for (let p = o; p && p !== s; p = p.parent) if (!p.visible) return; parts.add(o.name.replace(/_\d+$/, '')); });
+      s.position.set(u.at[0], u.at[2], -u.at[1]); s.rotation.y = u.yaw * Math.PI / 180; root.add(s); s.updateMatrixWorld(true);
+      const q = { x, id: u.node, model: u.model, at: u.at, yaw: u.yaw, suite: u.suite || '', with: '', name: u.node, parts, nodes: [s], inst: null, handles: [] }; s.traverse(o => { o.userData.shellOf = q; }); x.units.push(q); }, () => { });
+  }
+  const shellMeshes = () => { const A = []; for (const x of Object.values(extras)) { if (x.inside && x.inside.isObject3D === true && !x.inside.visible && !x.units.length) continue; for (const q of x.units) if (!q.inst) for (const o of q.nodes) if (shownInTree(o)) A.push(o); for (const o of x.panels) if (shownInTree(o)) A.push(o); } return A; };
+  // a shell drawn from a model the site does not carry under that name: the one it does carry, and what to show or put away on it
+  const ALT_MODEL = { whole_house_spd: { hide: ['hub_section', 'leds_dark', 'spd_body_section', 'spd_internals_burnt', 'spd_leads_loose', 'surge_bolt', 'surge_bolt_ground', 'ctx_can', 'ctx_wall'] }, kitchen_sink_ro: { file: 'kitchen_sink', show: ['ro_system', 'ro_tank', 'ro_tubing', 'ro_faucet', 'ro_feed_valve', 'ro_drain_saddle'], hide: ['deck_plug_ro'] } };
+  const siteModel = n => { n = (ALT_MODEL[n] || {}).file || n; const has = f => placements.placements.some(p => p.model && p.model.replace(/^little\//, '') === f); return [n + '.glb', n + '_house.glb'].find(has) || n + '.glb'; };
+  // is there water to it, is there power to it: at the house the house's, out here the building's
+  const wetOn = inst => { const q = inst && inst.userData.st; if (!q) return waterOn; const dead = {}; for (const o of q.x.taps) { const p = o.userData.tapOf; if (p.kind === 'stop' && q.ids.has(p.id)) { const d = dead[p.id] = dead[p.id] || {}; d[p.side] = d[p.side] || !p.on; } } return q.x.main && !Object.values(dead).some(d => d[''] || Object.values(d).every(Boolean)); };   // a sink with only its hot shut still runs cold
+  const brkKey = (q, k) => k + (q.suite ? ':' + q.suite : ''), brkOn = (inst, k) => { const q = inst && inst.userData.st; return q ? q.x.power[brkKey(q, k)] !== false : !!breakers[k]; };
+  // a tank or a basin opened up: the street's grass runs on under every lot, and would be seen inside it. The ground is left out right over the hole, no more
+  function openGround(q) {
+    if (!/grease|lift_station_duplex$|lift_station_r12|septic|pump_tank/.test(q.model) || !q.inst) return; const b = new T.Box3(), v = new T.Vector3(), W = []; q.inst.traverse(o => { if (o.isMesh && o.visible && /^(basin|tank|wet_well|interceptor)/.test(nodeName(o))) W.push(o); });
+    if (W.length) W.forEach(o => b.union(new T.Box3().setFromObject(o))); else b.copy(q.box); b.expandByScalar(-0.04); b.max.y = Math.max(b.max.y, q.box.max.y); const round = /lift_station/.test(q.model); q.pits = [];
+    const G = []; for (const o of new Set([...streetFloors, ...Object.values(extras).flatMap(x => x.floors)])) if (o.isMesh && !q.nodes.includes(o) && /^floor_/.test(o.name)) { const g = new T.Box3().setFromObject(o); if (g.intersectsBox(b)) G.push(o); }
+    const rc = new T.Raycaster(), down = new T.Vector3(0, -1, 0), c = b.getCenter(new T.Vector3()); const under = new Set(), pad = new Set();
+    for (const [i, j] of [[0, 0], [-.4, 0], [.4, 0], [0, -.4], [0, .4]]) { rc.set(v.set(c.x + i * (b.max.x - b.min.x), b.max.y + 0.3, c.z + j * (b.max.z - b.min.z)), down); rc.far = b.max.y - b.min.y + 0.3; const top = new Set(); for (const h of rc.intersectObjects(G, false)) { if (top.has(h.object)) continue; top.add(h.object); if (h.point.y < q.box.max.y - 0.06) under.add(h.object); else pad.add(h.object); } }
+    for (const o of pad) under.delete(o);      // the pad its lids sit in stays
+    for (const o of under) { const P = o.userData.pits || (o.userData.pits = { list: [], was: o.material, A: { value: [0, 1, 2, 3].map(() => new T.Vector4()) }, R: { value: [0, 0, 0, 0] } });
+      if (o.material === P.was) { const cut = m => { const k = m.clone(), old = m.onBeforeCompile; k.customProgramCacheKey = () => 'pit' + (old ? old.toString().length : 0); k.onBeforeCompile = (s, r) => { if (old) old.call(m, s, r); s.uniforms.pitA = P.A; s.uniforms.pitR = P.R;
+          s.vertexShader = 'varying vec3 vPit;\n' + s.vertexShader.replace('#include <fog_vertex>', '#include <fog_vertex>\n  vPit = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+          s.fragmentShader = 'varying vec3 vPit; uniform vec4 pitA[4]; uniform float pitR[4];\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n  for (int i = 0; i < 4; i++) { vec2 d = abs(vPit.xz - pitA[i].xy) / max(pitA[i].zw, vec2(1e-4)); if (pitR[i] > 1.5 ? dot(d, d) < 1.0 : pitR[i] > 0.5 && max(d.x, d.y) < 1.0) discard; }'); }; return k; };
+        o.material = Array.isArray(P.was) ? P.was.map(cut) : cut(P.was); }
+      P.list.push({ q, a: [c.x, c.z, (b.max.x - b.min.x) / 2, (b.max.z - b.min.z) / 2], r: round ? 2 : 1 }); setPits(o); q.pits.push(o); }
+  }
+  function setPits(o) { const P = o.userData.pits; if (!P.list.length) { for (const m of [].concat(o.material)) m.dispose(); o.material = P.was; delete o.userData.pits; return; }
+    for (let i = 0; i < 4; i++) { const k = P.list[i]; P.R.value[i] = k ? k.r : 0; if (k) P.A.value[i].set(...k.a); } }
+  function closeGround(q) { for (const o of q.pits || []) { const P = o.userData.pits; if (!P) continue; P.list = P.list.filter(k => k.q !== q); setPits(o); } q.pits = []; }
+  async function standUp(q) {
+    if (q.inst) return q.inst; if (q.busy) return null; q.busy = true;
+    try {
+      await bootDone; const name = siteModel(q.model), src = placements.placements.find(p => p.model && p.model.replace(/^little\//, '') === name) || {};
+      const sk = new T.Object3D(); sk.name = 'sock_street_' + (++streetSeq); q.x.root.updateWorldMatrix(true, false);
+      sk.matrixWorld.copy(q.x.root.matrixWorld).multiply(new T.Matrix4().makeTranslation(q.at[0], q.at[2], -q.at[1])).multiply(new T.Matrix4().makeRotationY(q.yaw * Math.PI / 180));
+      const alt = ALT_MODEL[q.model] || {}; for (const n of alt.show || []) q.parts.add(n); for (const n of alt.hide || []) q.parts.delete(n);
+      const parts = [...q.parts], pl = Object.assign({ pack: name.replace(/\.glb$/, '') }, src, { model: src.model || name, socket: sk.name, yaw: 0, offset: [0, 0, 0], replaces: [], street: q,
+        hide: [...(src.hide || []), ...(alt.hide || [])].filter(n => !q.parts.has(n)), show: [...(src.show || []), ...parts], addon: Object.fromEntries(Object.entries(src.addon || {}).filter(([k]) => k.indexOf('=') > 0)) });
+      q.ids = new Set(); sockets[sk.name] = sk; try { await place(pl); } finally { delete sockets[sk.name]; }
+      q.inst = equip.children.find(c => c.userData.pl === pl) || null; if (!q.inst) return null;
+      if (alt.hide) q.inst.traverse(o => { if (o.isMesh && alt.hide.includes(nodeName(o))) { o.visible = false; o.userData.placeHidden = true; } });
+      for (const o of q.nodes) o.visible = false; openGround(q); if (/electric_panel/.test(q.model)) for (const k of ['hvac', 'wh', 'septic', 'ahu']) if (!brkOn(q.inst, k)) playNamed(q.inst, 'breaker_' + k, true); shadowsDirty(); return q.inst;
+    } finally { q.busy = false; }
+  }
+  // called by place() before anything of the model is made solid: what the builder left off because the building brings its own (a stub, a pad, a wall) stays off,
+  // and the building's handles that the model has its own of step aside
+  function fitStreet(inst, q) {
+    for (const n of [...q.parts]) if (/^floor_/.test(n)) q.parts.delete(n);      // the lot has its own pad: two in one place shimmer
+    inst.traverse(o => { if (o.isMesh && /^floor_/.test(nodeName(o))) { o.visible = false; o.userData.placeHidden = true; } });
+    inst.userData.st = q; const box = new T.Box3(), b = new T.Box3(); for (const o of q.nodes) { o.updateWorldMatrix(true, true); box.union(b.setFromObject(o)); } q.box = box.clone(); const big = box.clone().expandByScalar(0.03); q.trimmed = [];
+    // a part the shell shows is shown, also when the house's settings put its whole group away (the expansion tank): the rest of that group stays away
+    const mine = o => { for (let p = o; p && p !== inst; p = p.parent) if (q.parts.has(nodeName(p))) return true; return false; };
+    inst.traverse(o => { if (!o.isMesh || !mine(o)) return; for (let p = o.parent; p && p !== inst; p = p.parent) if (!p.visible) { p.traverse(k => { if (k.isMesh && !mine(k)) { k.visible = false; k.userData.placeHidden = true; } }); p.visible = true; } });
+    // what stands in the wall behind a shower is there, but only once its wall is opened
+    if (inst.userData.reveal) { const inWall = /^(riser_|shower_riser|spout_drop|valve_body)/, add = new Set(); inst.traverse(o => { if (o.isMesh && o.visible && inWall.test(nodeName(o)) && !mine(o)) { o.visible = false; add.add(nodeName(o)); } }); inst.userData.reveal = Object.assign({}, inst.userData.reveal, { show: [...(inst.userData.reveal.show || []), ...add] }); }
+    inst.traverse(o => { if (!o.isMesh || !o.visible) return; const n = nodeName(o); if (q.parts.has(n) || o.userData.isStream) return; let p = o.parent; while (p && p !== inst) { if (q.parts.has(nodeName(p))) return; p = p.parent; }
+      if (/water|flow|flame|glow|air$|_lit$|sediment|^dose_|^take_up|_spike_|scum|solids|grease_cap/.test(n)) return; if (!big.containsBox(b.setFromObject(o))) { o.visible = false; o.userData.placeHidden = true; q.trimmed.push(n); } });
+    const names = new Set(); inst.traverse(o => { if (o.isMesh && o.visible) names.add(nodeName(o)); }); const has = re => [...names].some(n => re.test(n)), near = box.clone().expandByScalar(0.05), c = new T.Vector3(); q.handles = [];
+    for (const o of q.x.taps) { const p = o.userData.tapOf; b.setFromObject(o).getCenter(c); if (!near.containsPoint(c)) continue; q.ids.add(p.id);
+      if ((p.kind === 'tap' && has(/faucet|handle|lever|knob/)) || (p.kind === 'flush' && has(/lever|flush/)) || (p.kind === 'stop' && has(/^(angle_)?stop_|supply_stop|_stop$|stop_valve/))) q.handles.push(o); }
+    for (const o of q.handles) { const p = o.userData.tapOf; o.visible = false; if (p.kind === 'tap' && p.on) tapTurn(p); }
+  }
+  function sitDown(q) {      // the shell again
+    closeGround(q); const u = q.inst; q.inst = null; if (u && heating.has(u)) callHeat(u, false); if (u) { if (blown && blown.inst === u) explodeUnit(u); if (held && held.obj && unitOf(held.parent || held.obj) === u) putBack(); if (u.parent) unplace(u); }
+    for (const o of q.nodes) o.visible = true; for (const o of q.handles) o.visible = true; q.handles = []; shadowsDirty();
+  }
+  function stepUnits() {
+    for (const x of Object.values(extras)) for (const q of x.units) { if (!q.inst) continue;
+      if (q.inst.parent !== equip) { sitDown(q); continue; }                          // the house was changed under us: every placed unit went
+      const b = q.box, d = Math.hypot(Math.max(b.min.x - pos.x, 0, pos.x - b.max.x), Math.max(b.min.z - pos.z, 0, pos.z - b.max.z)); if (d > (elev ? 60 : 11)) sitDown(q); }
+  }
+  // a tap on a shell: load it, and answer the tap as if the real one had been there all along
+  function tapShell(q, ndc) {
+    const say = t => { labelEl.textContent = t; labelEl.style.display = 'block'; }, nm = siteModel(q.model), src = placements.placements.find(p => p.model && p.model.replace(/^little\//, '') === nm) || {};
+    const title = src.title || ((INFO.packs || {})[src.pack || ''] || {}).name || pretty(q.model); say('Loading the ' + title.replace(/^(The|A) /, '') + ' ...');
+    const all = [q, ...q.x.units.filter(k => k !== q && /lift_station_duplex/.test(k.model) && /lift_station_duplex/.test(q.model))];      // a basin and its panel are one machine
+    return Promise.all(all.map(standUp)).then(() => { if (!q.inst) { say('That one did not load. Tap it again'); return null; } atUnit = q.inst; atSpot = pos.clone(); pickNDC = ndc; pick(); return q.inst; }, () => { say('That one did not load. Tap it again'); return null; });
+  }
+  // the building's own panel: a breaker for each unit it feeds, and its main
+  function streetPanel(sp) {
+    const { x, suite } = sp, C = new Map(); for (const q of x.units) { if (q.suite !== suite) continue; const k = stBreaker(siteModel(q.model)); if (k) C.set(brkKey(q, k), k); }
+    const draw = said => { infoEl.innerHTML = ''; panelFor = null; const h = document.createElement('div'); h.className = 'ititle'; h.textContent = (suite ? wetName(suite) + ' panel' : 'Electric panel'); const xb = document.createElement('button'); xb.className = 'iclose'; xb.textContent = '×'; xb.title = 'close'; xb.onclick = () => { infoEl.style.display = 'none'; }; h.insertBefore(xb, h.firstChild); infoEl.appendChild(h);
+      const w = document.createElement('div'); w.className = 'iwhat'; w.textContent = said || (C.size ? 'Read the label, then flip the breaker. What it feeds is dead till it is back on.' : 'Nothing we work on is fed from this one.'); infoEl.appendChild(w); const bar = document.createElement('div'); bar.className = 'itabs iverbs brk'; infoEl.appendChild(bar);
+      for (const [key, k] of C) { const on = x.power[key] !== false, b = document.createElement('button'); b.className = on ? 'itab' : 'itab off'; b.textContent = ({ hvac: 'HVAC', wh: 'Water heater', septic: x.units.some(q => /lift_station/.test(q.model)) ? 'Lift station' : 'Septic' }[k] || BREAKER_LABEL[k].charAt(0) + BREAKER_LABEL[k].slice(1).toLowerCase()) + ': ' + (on ? 'ON' : 'OFF'); b.onclick = () => draw(streetBreaker(x, key, k, !on)); bar.appendChild(b); }
+      infoEl.style.display = 'block'; }; draw(); return (suite ? wetName(suite) + ' panel' : 'Electric panel') + ': ' + (C.size ? C.size + (C.size > 1 ? ' breakers' : ' breaker') + ' to work' : 'nothing we work on is on it');
+  }
+  // a building with a lift station has its pumps on that breaker, not a septic one
+  const brkWord = (x, k) => k === 'septic' && x && x.units.some(q => /lift_station/.test(q.model)) ? 'LIFT STATION' : BREAKER_LABEL[k];
+  function streetBreaker(x, key, k, on) {
+    x.power[key] = on;
+    if (!on) for (const q of x.units) if (q.inst && stBreaker(q.inst.userData.model) === k && brkKey(q, k) === key) { if (heating.has(q.inst)) callHeat(q.inst, false); const A = q.inst.userData.anim; if (A) for (const [n, st] of Object.entries(A.state)) if (st.open && CLIP_WORK.test(n)) playNamed(q.inst, n, false); }
+    return brkWord(x, k) + ' breaker ' + (on ? 'ON: the circuit is live' : 'OFF: what it feeds is dead till it is back on');
+  }
+  // out here a gas tankless is on the water heater's breaker (its board and its igniter are electric), and a gas burner is on the building's gas valves
+  const stBreaker = m => /gas_tankless/.test(m || '') ? 'wh' : /minisplit/.test(m || '') ? 'hvac' : breakerOf(m);
+  // a gas valve with an appliance's name on it feeds that appliance alone; any other one feeds the building (or its suite)
+  const GAS_TO = /(furnace|water_heater|tankless(?:_\d)?|range|fireplace|grill|dryer|package|boiler)(_gas)?$/, GAS_FIRED = /^gas_|furnace|gaspack/;
+  const gasShut = q => q.x.taps.map(o => o.userData.tapOf).find(p => { if (p.on || !(p.kind === 'gasvalve' || (p.kind === 'stop' && /_gas$/.test(p.id)))) return false; const w = GAS_TO.exec(p.id); if (w) return ('_' + q.name + '_').includes('_' + w[1] + '_'); return !q.suite || p.id.replace(/^[a-z]{2}_/, '').startsWith(q.suite); });
+  // a burner that is lit goes out when its gas is closed
+  function gasCut(x) { let n = ''; for (const q of x.units) { if (!q.inst || !GAS_FIRED.test(q.inst.userData.model || '') || !gasShut(q)) continue; const A = q.inst.userData.anim; if (A) for (const [k, st] of Object.entries(A.state)) if (st.open && /^fire_up/.test(k)) { playNamed(q.inst, k, false); n = '. The burner goes out'; } } return n; }
+  const isHeater = q => /water_heater/.test(siteModel(q.model)) && !/furn_|_show_/.test(q.name);
+  const heaterDead = q => { const m = siteModel(q.model); return isHeater(q) && ((stBreaker(m) === 'wh' && q.x.power[brkKey(q, 'wh')] === false) || (/^gas_/.test(m) && !!gasShut(q))); };
+  // why a street unit will not run, in words; '' when it will
+  function streetDead(inst, clip) {
+    const q = inst && inst.userData.st; if (!q) return ''; const m = inst.userData.model || '';
+    if (/^fire_up/.test(clip || '')) {
+      const g = GAS_FIRED.test(m) && gasShut(q); if (g) return 'no gas: the shut off for this ' + (GAS_TO.test(g.id) ? 'unit' : q.suite ? 'suite' : 'building') + ' is closed, so the burner cannot light';
+      if (/tankless/.test(m) && !wetOn(inst)) return 'no water moving through it, so it does not fire: the water to it is shut off';
+    }
+    return '';
+  }
+  // an electric tank calling for heat: the upper element first, then the lower one, never both at once
+  const heating = new Map();
+  function callHeat(inst, on) {
+    const el = n => { const A = []; inst.traverse(o => { if (o.isMesh && nodeName(o) === n) A.push(o); }); return A; }, glow = (n, k) => el(n).forEach(o => { if (!o.userData.ownMat) { o.material = o.material.clone(); o.userData.ownMat = true; } if (o.material.emissive) { o.material.emissive.setHex(0xff3a08); o.material.emissiveIntensity = k; } });
+    const t = heating.get(inst); if (t) { clearTimeout(t); heating.delete(inst); } glow('upper_heating_element', 0); glow('lower_heating_element', 0);
+    if (!on) return 'heating stopped: the thermostats are satisfied';
+    if (!powered(inst)) return noPower(inst);
+    if (!wetOn(inst)) return 'do not heat it: the water to this tank is shut off, and an element out of water burns up in seconds';
+    glow('upper_heating_element', 1.4); heating.set(inst, setTimeout(() => { if (!heating.has(inst)) return; glow('upper_heating_element', 0); glow('lower_heating_element', 1.4); heating.set(inst, setTimeout(() => { }, 0)); }, 7000));
+    return 'calling for heat: the upper element heats the top of the tank first, then the upper thermostat hands the power to the lower one. Open it up to see them';
+  }
+  const coldHot = (x, id) => { const H = x.units.filter(q => isHeater(q) && (!q.suite || new RegExp('_' + q.suite).test('_' + id) || Object.entries(HEATS).some(([k, re]) => re.test(id) && (k.includes(q.suite) || q.name === 'fix_' + k)))); return H.length > 0 && H.every(heaterDead); };
   const taps = [];
   // a pull up roll door: the curtain goes straight up and is cut off at its head, where it winds onto the coil. Down, it stops you, unlike a leaf
   const rolls = [];
@@ -331,8 +495,8 @@
   function listExtra(x, from) { for (const [k, A] of [['floors', floors], ['overhead', overhead], ['colliders', colliders], ['doors', doors], ['lids', lids], ['taps', taps]]) A.push(...x[k].slice(from ? from[k] : 0)); }
   function nearExtra() {
     if (!booted) return;
-    for (const n of Object.keys(extras)) { const x = extras[n], NEAR = seated() ? 10 : 22, FAR = NEAR + 14, d = awayFrom(x);
-      if (d < NEAR && !x.inside) { x.inside = 'loading'; load('./' + n + '_inside.glb').then(g => { x.inside = g.scene; takeExtra(x, g.scene); shadowsDirty(); }, () => { }); }
+    for (const n of Object.keys(extras)) { const x = extras[n]; if (x.land) continue; const NEAR = seated() ? 10 : 22, FAR = NEAR + 14, d = awayFrom(x);
+      if (d < NEAR && !x.inside) { x.inside = 'loading'; loadFor(n, '_inside').then(async g => { await unitsLater; x.inside = g; takeExtra(x, g); hangReal(x, g); shadowsDirty(); }, () => { }); }
       else if (x.inside && x.inside.isObject3D) { const v = d < (x.inside.visible ? FAR : NEAR); if (v !== x.inside.visible) { x.inside.visible = v; shadowsDirty(); } } }
     // the house itself, the same way: what is in its rooms is not drawn while you drive by or stand off down the street
     const H = house.children.filter(o => /^(house|slab_house)_(furniture|framing|garagefurn)$/.test(o.name)); if (!H.length) return;
@@ -435,12 +599,13 @@
     bar.appendChild(row);
   }
   // ---------------------------------------------------------------- the Views tab takes you to any building on the street
-  const PLACES = { crawl: ['Crawl space house'], slab: ['Slab house'], double_wide: ['Double-wide', 9, -7, 0], convenience_store: ['Store', 12, 6.5, Math.PI], shop: ['Our shop', 9.1, -9, 0], single_wide: ['Single wide', 11, -8, 0], strip_center: ['Shopping center', 30, 9, Math.PI], townhome: ['Townhomes', 9, -9, 0] };
+  const PLACES = { crawl: ['Crawl space house'], slab: ['Slab house'], double_wide: ['Double-wide', 9, -7, 0], convenience_store: ['Store', 12, 6.5, Math.PI], shop: ['Our shop', 9.1, -9, 0], single_wide: ['Single wide', 11, -8, 0], strip_center: ['Shopping center', 30, 9, Math.PI], townhome: ['Townhomes', 9, -9, 0],
+    old_house: ['Old house', 0, -9, 0], ranch_a: ['Cedar Ridge ranch', -1, -8, 0], walkout_a: ['Walkout basement', -1, -8, 0], big_house: ['Big house', -2, -14, 0] };
   async function goPlace(k) {
     const p = PLACES[k]; if (!p || crossing) return; if (elev) return;
     if (!EXTRA[k]) { if (k !== CONFIG.foundation) { crossing = true; try { await switchFoundation(k); } finally { crossing = false; } } else goTo('spawn_door'); return; }
     for (let i = 0; !extras[k] && i < 120; i++) await new Promise(r => setTimeout(r, 250));      // pressed before the street has come in: it waits for the building
-    if (!extras[k] || crossing) return; const E = EXTRA[k], L = LOTS[CONFIG.foundation]; glide = null; pos.set(E.x + p[1] - L.x, E.up + L.up + EYE, -(E.y + p[2])); yaw = p[3]; pitch = 0;
+    if (!extras[k] || crossing) return; const E = EXTRA[k], L = LOTS[CONFIG.foundation]; glide = null; const ty = (E.yaw || 0) * Math.PI / 180; pos.set(E.x + p[1] * Math.cos(ty) - p[2] * Math.sin(ty) - L.x, E.up + L.up + EYE, -E.y - p[1] * Math.sin(ty) - p[2] * Math.cos(ty)); yaw = p[3] + ty; pitch = 0;
   }
   (() => { const pg = document.querySelector('[data-page="views"]'); if (!pg) return; const r = document.createElement('div'); r.className = 'row'; r.id = 'places'; for (const k of Object.keys(PLACES)) { const b = document.createElement('button'); b.textContent = PLACES[k][0]; b.onclick = () => goPlace(k); r.appendChild(b); } pg.appendChild(r); })();
   function placeStreet(f) {
@@ -460,6 +625,7 @@
   // on foot past the creek: the house on that side is the one to have in full. Not while flying (or in a machine's seat), looking inside a pipe or gliding.
   function whichHouse() {
     if (crossing || !booted || !streetFloors.length || fly || ball || elev || glide || (window.walk && window.walk.stay)) return;     // stay: his truck is out here (Comms sets it), so nothing on the street moves over
+    if (pos.z > 34) return;      // up Second Street neither house is next to you
     const x = pos.x + LOTS[CONFIG.foundation].x, f = x < 57 ? 'crawl' : x > 65 ? 'slab' : CONFIG.foundation;
     if (f !== CONFIG.foundation && outsides[f]) crossTo(f);
   }
@@ -771,7 +937,8 @@
     const off = pl.offset || [0, 0, 0];
     const m = new T.Matrix4().copy(sock.matrixWorld).multiply(new T.Matrix4().makeRotationY(T.MathUtils.degToRad(pl.yaw || 0))).multiply(new T.Matrix4().makeTranslation(off[0], off[2], -off[1]));
     inst.matrixAutoUpdate = false; inst.matrix.copy(m); inst.matrixWorld.copy(m); inst.updateMatrixWorld(true);
-    if (m.elements[13] < -0.5) markShadows(inst, true);     // what stands out in the yard (the condenser, the tanks' lids) throws a shadow
+    if (m.elements[13] < -0.5 && !pl.street) markShadows(inst, true);     // what stands out in the yard (the condenser, the tanks' lids) throws a shadow
+    if (pl.street) { inst.traverse(o => { if (o.isMesh) o.updateWorldMatrix(true, false); }); fitStreet(inst, pl.street); }
     inst.userData.pl = pl;     // round 46: the unit keeps its own placement, so its add ons can be offered where it stands
     equip.add(inst);
     retargetSignals(inst);     // round 104: lora_signal's far ends on the hub and the leak sensor of this layout
@@ -928,10 +1095,11 @@
   // the panel's Run buttons run the water and the air the way the old Run tool did (round 34: they used to play the clip and nothing flowed)
   function runWithFlow(inst, o, name, on) {
     if (on && !powered(inst)) return noPower(inst);
+    if (on) { const no = streetDead(inst, name); if (no) return no; }
     const d = playNamed(inst, name, on); if (!d) return null;
-    const fk = fixtureKey(inst, name) || FLOW_OF_CLIP[name] || ((RUN_PREF.test(name) && o) ? flowKeyFor(o) : null);
+    const fk = inst.userData.st ? null : fixtureKey(inst, name) || FLOW_OF_CLIP[name] || ((RUN_PREF.test(name) && o) ? flowKeyFor(o) : null);
     if (fk && !FIX_KEYS.has(fk)) { if (on) running.add(fk); else running.delete(fk); }     // round 64: a fixture's flow follows its clips (syncFixtureFlows)
-    if (/^(fan_run|fire_up|run)$/.test(name) && /furnace|air_handler|package/.test(inst.userData.model || '')) { if (on) running.add('fan'); else running.delete('fan'); }
+    if (!inst.userData.st && /^(fan_run|fire_up|run)$/.test(name) && /furnace|air_handler|package/.test(inst.userData.model || '')) { if (on) running.add('fan'); else running.delete('fan'); }
     showFlows(); refreshStreams(inst);
     return name + (on ? '' : ' (back)') + (fk ? (on ? '  ' + (FLOW_SETS[fk].say || FLOW_SETS[fk].label) : '  ' + (FLOW_SETS[fk].off || 'water off')) : '');
   }
@@ -1011,6 +1179,7 @@
       const here = componentOf(nm, inst);
       if (S && S.pairs) { let any = null; inst.traverse(x => { if (!any && x.isMesh && S.pairs[partName(x)]) any = x; }); if (any) acts.push([inst.userData.sectionOpen ? 'Close it up' : 'Cut it open', () => sectionSet(any), here]); }     // any solid of the set, visible or swapped for its section
       else if (hasSection(o) || (allowed(o, 'cut'))) acts.push([cutPipes.has(o) ? 'Close it up' : 'Cut it open', () => pipeCutaway(o, hit), here]);
+      if (/^electric_tank_/.test(inst.userData.model || '')) acts.push([heating.has(inst) ? 'Stop it: heating' : 'Run it: call for heat', () => callHeat(inst, !heating.has(inst)), here]);
       if (A) for (const c of A.clips) {
         if (/_loop$/.test(c.name)) continue;
         // round 35 (Jake): the spray filter's cap does not lift off the pipe from the panel either, an unneeded feature; the whole unit comes out instead
@@ -1018,12 +1187,12 @@
         const lab = (P.clips && P.clips[c.name]) || pretty(c.name); const on = state(A, c.name);
         const ownClip = c.tracks.some(t => mine.has(t.name.split('.')[0]));     // this clip moves the part you clicked
         const comp = ownClip ? here : componentOf(c.name, inst);
-        if (/^breaker_/.test(c.name)) { const key = c.name.slice(8); if (BREAKER_LABEL[key]) acts.push([(breakers[key] ? 'Breaker OFF: ' : 'Breaker ON: ') + BREAKER_LABEL[key], () => setBreaker(inst, key, !breakers[key]), 'Panel and breakers']); continue; }
+        if (/^breaker_/.test(c.name)) { const key = c.name.slice(8); if (!BREAKER_LABEL[key]) continue; const st_ = inst.userData.st, on_ = st_ ? brkOn(inst, key) : breakers[key]; if (st_ && !st_.x.units.some(u => stBreaker(siteModel(u.model)) === key)) continue; acts.push([(on_ ? 'Breaker OFF: ' : 'Breaker ON: ') + (st_ ? brkWord(st_.x, key) : BREAKER_LABEL[key]), () => setBreaker(inst, key, !on_), 'Panel and breakers']); continue; }
         if (CLIP_WORK.test(c.name)) acts.push([(on ? 'Stop it: ' : 'Run it: ') + lab, () => runWithFlow(inst, o, c.name, !on) || (lab + ': nothing ran'), comp]);
         else if (CLIP_REMOVE.test(c.name)) acts.push([(on ? 'Put back: ' : 'Take off: ') + lab, () => playNamed(inst, c.name, !on) && (lab + (on ? ' back' : ' off')), comp]);
         else acts.push([lab, () => playNamed(inst, c.name, !on) && lab, comp]);
       }
-      const fks = [].concat(flowKeyFor(o) ? [flowKeyFor(o)] : [], PACK_FLOWS[pack] || []).filter((v, i, arr) => arr.indexOf(v) === i && !FIX_KEYS.has(v));     // round 64: a fixture's water has no switch of its own, its Run buttons are the switch
+      const fks = [].concat(flowKeyFor(o) ? [flowKeyFor(o)] : [], (inst.userData.st ? null : PACK_FLOWS[pack]) || []).filter((v, i, arr) => arr.indexOf(v) === i && !FIX_KEYS.has(v));     // round 64: a fixture's water has no switch of its own, its Run buttons are the switch
       const FLOW_COMP = { faucet: 'Faucet and valve', disposal: 'Garbage disposal', tub: 'Faucet and valve', laundry: 'Washer' };
       for (const fk of fks) acts.push([(running.has(fk) ? 'Water off: ' : 'Water on: ') + FLOW_SETS[fk].label, () => toggleFlow(fk), FLOW_COMP[fk] || here]);
       if (inst.userData.reveal) { let trig = null; inst.traverse(x => { if (!trig && x.isMesh && inst.userData.reveal.trigger.includes(partName(x))) trig = x; }); if (trig) acts.push([inst.userData.revealOpen ? 'Close the wall' : 'Open the wall', () => reveal(trig), 'unit']); }
@@ -1032,13 +1201,13 @@
       acts.push([held && held.obj === inst ? 'Put the unit back' : 'Take the whole unit out', () => (held && held.obj === inst) ? putBack() : takeApart(o, true), 'unit']);     // round 31
       if (/attic_ladder/.test(inst.userData.model || '')) acts.push([ladderDown(inst) ? 'Climb the ladder' : 'Pull the ladder down', () => ladderDown(inst) ? ladderClimb(inst) : ladderAction(o, inst), 'Ladder']);
       acts.push(['Elevation', () => { const m = elevation(unitOf(o)); setTool('look'); return m; }, 'unit']);
-      if (drainStartFor(o) && !NO_BALL.test(String((unitOf(o) || { userData: {} }).userData.model || ''))) acts.push(['Ride the drain as a ball', () => startBall(o), 'unit']);     // round 43
+      if (!inst.userData.st && drainStartFor(o) && !NO_BALL.test(String((unitOf(o) || { userData: {} }).userData.model || ''))) acts.push(['Ride the drain as a ball', () => startBall(o), 'unit']);     // round 43
       // Round 46 (Jake: "my add ons should be specific when I actually click the component, like the gas water heater, it should have a
       // place for me to add the expansion tank"): the add ons that belong to THIS unit, offered on the unit itself.
       const addonKeys = [];
       for (const k of Object.keys((inst.userData.pl && inst.userData.pl.addon) || {})) if (k.indexOf('=') < 0) addonKeys.push(k);
-      for (const [re_, keys] of UNIT_ADDONS) if (re_.test(inst.userData.model || '')) for (const k of keys) if (!addonKeys.includes(k) && (CONFIG[k] === 'yes' || addonFits(k))) addonKeys.push(k);
-      for (const k of addonKeys) {
+      for (const [re_, keys] of UNIT_ADDONS) if (!inst.userData.st && re_.test(inst.userData.model || '')) for (const k of keys) if (!addonKeys.includes(k) && (CONFIG[k] === 'yes' || addonFits(k))) addonKeys.push(k);
+      for (const k of inst.userData.st ? [] : addonKeys) {
         const on = CONFIG[k] === 'yes'; const lab = (on ? 'Remove the ' : 'Add the ') + ADDON_NAME[k];
         acts.push([lab, async () => { CONFIG[k] = on ? 'no' : 'yes'; addonExclusive(k); await reconfigure(); return ADDON_NAME[k] + ': ' + (CONFIG[k] === 'yes' ? 'in' : 'out'); }, 'Add ons']);
       }
@@ -1301,7 +1470,7 @@
   function step() {
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (ball) { ballStep(dt); stepDoors(dt); for (const m of mixers) m.update(dt); stepExplode(dt); stepAim(); renderer.render(scene, camera); requestAnimationFrame(step); return; }     // round 43: inside the drain
-    whichHouse(); nearExtra(); shopStep();
+    whichHouse(); nearExtra(); stepUnits(); shopStep();
     const speed = (keys.ShiftLeft || keys.ShiftRight ? 5.5 : 2.6) * dt * (crawlOn ? 0.5 : 1);
     // Round 60 (Jake, on his phone: "I push to the left, it pushes me to the right"). The thumb stick was pressing the right keys. THIS
     // was mirrored: at yaw 0 you face -z and your right hand is +x, and (fwd.z, 0, -fwd.x) comes out as -x. So A and D and the
@@ -1395,6 +1564,7 @@
     return ray.intersectObjects(colliders, false).filter(h => h.object.visible !== false || h.object.name.startsWith('col_')).length === 0;
   }
   function nearUnit(u) {
+    if (u.userData.st) return true;     // out on the street you are already standing at it: that is how it came in
     if (atUnit === u && atSpot && Math.hypot(pos.x - atSpot.x, pos.z - atSpot.z) < 0.8) return true;
     const b = workBox(u); if (b.isEmpty()) return true;
     const dx = Math.max(b.min.x - pos.x, 0, pos.x - b.max.x), dz = Math.max(b.min.z - pos.z, 0, pos.z - b.max.z);
@@ -1622,8 +1792,8 @@
       // null for a part let the click fall through to the cut-open code, which sectioned the breakers.
       if ((o.userData.pack || '') === 'little/electric_panel.glb') {
         const step = inst.userData.panel ? inst.userData.panel.step : 0;
-        const bm = /^breaker_(hvac|wh|septic)(_handle)?$/.exec(lbl);
-        if (bm) { let pre = ''; if (step === 0) pre = breakerPanel(inst) + '. '; return pre + setBreaker(inst, bm[1], !breakers[bm[1]]); }     // read the label, flip the handle (the door opens first)
+        const bm = /^breaker_(hvac|wh|septic|ahu)(_handle)?$/.exec(lbl);
+        if (bm) { let pre = ''; if (step === 0) pre = breakerPanel(inst) + '. '; return pre + setBreaker(inst, bm[1], !brkOn(inst, bm[1])); }     // read the label, flip the handle (the door opens first)
         if (step !== 2 || /^(panel_door|deadfront|panel_can)$/.test(lbl)) return breakerPanel(inst);
         return PANEL_PARTS[lbl] || lbl;
       }
@@ -1649,14 +1819,14 @@
   }
   function refreshStreams(inst) {
     const A = inst.userData.anim; const wet = !!A && Object.entries(A.state).some(([k, v]) => v.open && /run$|_on$|sprayer|flush|spray|bib|flapper_cycle/.test(k));
-    inst.traverse(o => { if (o.userData.isStream) o.visible = wet && waterOn && !o.userData.placeHidden && streamOk(inst, o); });     // round 61: a stream the placement hides stays hidden (the cartridge faucet's stream ran in the other bowl)
+    inst.traverse(o => { if (o.userData.isStream) o.visible = wet && wetOn(inst) && !o.userData.placeHidden && streamOk(inst, o); });     // round 61: a stream the placement hides stays hidden (the cartridge faucet's stream ran in the other bowl)
     if (A) showerStreams(inst, A);
   }
   function showerStreams(inst, A) {
     let sp = null, so = null; inst.traverse(o => { if (!o.isMesh) return; const p = partName(o); if (p === 'shower_stream') sp = o; if (p === 'spout_stream') so = o; });
     if (!sp || !so) return;
     const on = Object.entries(A.state).some(([k, v]) => v.open && /^(shower_on|tub_on)$/.test(k)), up = !!(A.state.diverter_lift && A.state.diverter_lift.open);
-    sp.visible = on && waterOn && up; so.visible = on && waterOn && !up;
+    sp.visible = on && wetOn(inst) && up; so.visible = on && wetOn(inst) && !up;
   }
   // The load centre's cycle (round 28: breakerPanel was called and never defined, so every click on the panel threw): step 0 the
   // door opens, step 1 the dead front comes off, step 2 both go back.
@@ -1683,15 +1853,17 @@
   }
   // round 76: a unit whose own disconnect has been thrown with the pliers is dead too, and so is one with a capacitor lead in your hand or on
   // the wrong blade (the motor cannot start), so the basin's pump stops and will not come on until it is put right
-  function powered(inst) { const k = inst && breakerOf(inst.userData.model); if (k && !breakers[k]) return false;
+  const brkOf = inst => inst.userData.st ? stBreaker(inst.userData.model) : breakerOf(inst.userData.model);
+  function powered(inst) { const k = inst && brkOf(inst); if (k && !brkOn(inst, k)) return false;
     const gs = inst && typeof GRAB_STATE !== 'undefined' ? GRAB_STATE.get(inst) : null;
     if (gs && (gs.discPulled || Object.keys(gs.off || {}).length || Object.keys(gs.wrong || {}).length) && /lift_station/.test(inst.userData.model || '')) return false;
     return true; }
-  function noPower(inst) { const k = breakerOf(inst.userData.model); return 'no power: the ' + BREAKER_LABEL[k] + ' breaker in the load centre is off'; }
+  function noPower(inst) { const k = brkOf(inst); return 'no power: the ' + brkWord(inst.userData.st && inst.userData.st.x, k) + ' breaker in ' + (inst.userData.st ? 'this building\'s panel' : 'the load centre') + ' is off'; }
   function setBreaker(inst, key, on) {
+    if (inst.userData.st) { const q = inst.userData.st; playNamed(inst, 'breaker_' + key, !on); return streetBreaker(q.x, brkKey(q, key), key, on); }      // a building's own panel works that building
     breakers[key] = on; playNamed(inst, 'breaker_' + key, !on);
     if (!on) {
-      equip.children.forEach(u => { if (breakerOf(u.userData.model) !== key) return; const A = u.userData.anim; if (!A) return;
+      equip.children.forEach(u => { if (u.userData.st || breakerOf(u.userData.model) !== key) return; const A = u.userData.anim; if (!A) return;
         for (const [n, st] of Object.entries(A.state)) if (st.open && CLIP_WORK.test(n) && !/^breaker_/.test(n)) playNamed(u, n, false); });
       if (key === 'septic') { if (pumpOn) pumpSwitch(); if (sprayOn) spraySwitch(); }
       if (key === 'hvac' || key === 'ahu') { running.delete('fan'); showFlows(); }
@@ -2231,11 +2403,12 @@
       for (let k = 0; k < K; k++) { const an = 2 * Math.PI * k / K, o = (a * K + k) * 3; pos[o] = P[a].x + (n1.x * Math.cos(an) + n2.x * Math.sin(an)) * r; pos[o + 1] = P[a].y + (n1.y * Math.cos(an) + n2.y * Math.sin(an)) * r; pos[o + 2] = P[a].z + (n1.z * Math.cos(an) + n2.z * Math.sin(an)) * r; } }
     F.rope.geometry.attributes.position.needsUpdate = true; F.rope.geometry.computeVertexNormals();
   }
+  const streetGpm = x => x.main ? 4 + 3 * x.taps.filter(o => o.userData.tapOf.kind === 'tap' && o.userData.tapOf.on).length + 19 * flushing.filter(f => Object.values(x.wet).includes(f.w)).length : 0;
   function stepPlantSims(dt) {
     for (let i = plantSims.length - 1; i >= 0; i--) if (!plantSims[i].inst.parent) { const S = plantSims[i]; for (const w of S.through.concat(S.dropW ? [S.dropW] : [])) { w.kill = true; w.active = false; w.on = false; } plantSims.splice(i, 1); }
     for (const S of plantSims) {
       const cfg = S.cfg, A = S.inst.userData.anim, clip = A.clips.find(c => c.name === cfg.run_clip);
-      const inA = deliveringOn(S.feed), gpmIn = inA ? gpmOfArea(inA) : 0, flowing = gpmIn > 0;
+      const inA = S.inst.userData.st ? areaOf(streetGpm(S.inst.userData.st.x)) : deliveringOn(S.feed), gpmIn = S.inst.userData.st ? streetGpm(S.inst.userData.st.x) : inA ? gpmOfArea(inA) : 0, flowing = gpmIn > 0;
       // what is moving through the plant, and what drops into the pump chamber at the far end of it
       if (flowing !== S.wasIn || (flowing && Math.abs(inA - (S.lastA || 0)) / inA > 0.12)) { S.wasIn = flowing; S.lastA = inA; for (const w of S.through) { if (flowing) resizeWater(w, inA); setWater(w, flowing, w.lead, 0); } }
       for (const w of S.through) if (w.mesh.material.depthTest !== !elev) { w.mesh.material.depthTest = !elev; w.mesh.material.needsUpdate = true; }
@@ -2460,7 +2633,7 @@
   function stepModelWater() {
     for (let i = waters.length - 1; i >= 0; i--) { const w = waters[i]; if (w.inst && !w.inst.parent) { w.mesh.geometry.dispose(); waters.splice(i, 1); } }     // the yard was changed: its models went
     const byInst = new Map();
-    for (const w of waters) { if (!w.inst) continue; const A = w.inst.userData.anim; const on = !!A && waterOn && w.clips.some(c => A.state[c] && A.state[c].open); w.wantOn = on; if (on && w.kind === 'waste') byInst.set(w.inst, true); }
+    for (const w of waters) { if (!w.inst) continue; const A = w.inst.userData.anim; const on = !!A && wetOn(w.inst) && w.clips.some(c => A.state[c] && A.state[c].open); w.wantOn = on; if (on && w.kind === 'waste') byInst.set(w.inst, true); }
     for (const w of waters) { if (!w.inst) continue; const on = w.wantOn && !(w.kind === 'water' && byInst.get(w.inst));
       if (on && !w.on) { const pl = w.inst.userData.pl, fx = pl && FIXTURES.filter(x => x.socket === pl.socket && (w.kind === 'waste') === (x.key === 'disposal')); if (fx && fx.length) resizeWater(w, areaOf(GPM[fx[0].key] || 2)); }
       setWater(w, on, w.lead, 0); }
@@ -2491,7 +2664,7 @@
     if (on && !fa && waterOn && A.clips.some(c => c.name === 'faucet_run')) { inst.userData.autoFaucet = true; playNamed(inst, 'faucet_run', true); running.add('faucet'); showFlows(); }
     else if (!on && inst.userData.autoFaucet) { inst.userData.autoFaucet = false; if (fa) { playNamed(inst, 'faucet_run', false); running.delete('faucet'); showFlows(); } }
   }
-  function flowKeyFor(o) {
+  function flowKeyFor(o) { if (o && o.userData.inst && o.userData.inst.userData.st) return null;
     const n = nodeName(o), inst = o.userData.inst, sock = inst && inst.userData.pl && inst.userData.pl.socket;
     if (sock === 'sock_kitchen_sink_kitchen' || !sock) {
       if (/^(faucet|sprayer|pulldown|aerator|diverter)/.test(n)) return 'faucet';
@@ -4342,6 +4515,7 @@
   function workPart(o) {
     if (!o.userData.inst && /^(pipe_dwv_sewer|pipe_dwv_building_drain|cleanout_dwv|pipe_dwv_effluent)/.test(nodeName(o))) return systemRun();
     if (o.userData.inst && !powered(o.userData.inst)) return nodeName(o) + ': ' + noPower(o.userData.inst);     // round 29: a dead circuit runs nothing
+    { const u = o.userData.inst; if (u && /^electric_tank_/.test(u.userData.model || '')) return pretty(u.userData.model) + ': ' + callHeat(u, !heating.has(u)); const c = u && unitRunClip(u), A = u && u.userData.anim; if (c && !(A.state[c.name] && A.state[c.name].open)) { const no = streetDead(u, c.name); if (no) return pretty(u.userData.model) + ': ' + no; } }
     // Round 52: a lead off a capacitor tab, or on the wrong one, is not a thing the unit shrugs at. This is the payoff of the
     // grab tool: put it back wrong and the machine tells you, the way it would in a driveway.
     const gf = grabFault(o.userData.inst || unitOf(o));
@@ -4398,13 +4572,14 @@
   // other pump comes on 3 seconds later; both run the basin down to the OFF float; the lead swaps every cycle; the ALARM float lights
   // the beacon. Each pump has its own HOA and its own breaker, and the control circuit has its own breaker. The amps are Liberty's:
   // 15 A full load and 53 A locked rotor for the LSG202M (D3672 spec p4).
-  const duplexSim = () => plantSims.find(S => S.cfg.duplex && S.inst.visible && S.inst.parent) || null;
-  const duplexPanel = () => equip.children.find(u => u.visible && /lift_station_duplex_panel/.test(u.userData.model || '')) || null;
+  const sameYard = (a, b) => ((a && a.userData.st) || {}).x === ((b && b.userData.st) || {}).x;
+  const duplexSim = u => plantSims.find(S => S.cfg.duplex && S.inst.visible && S.inst.parent && sameYard(S.inst, u)) || null;
+  const duplexPanel = b => equip.children.find(u => u.visible && sameYard(u, b) && /lift_station_duplex_panel/.test(u.userData.model || '')) || null;
   function duplexState(S) { return S.dx || (S.dx = { lead: 1, on: { 1: false, 2: false }, onAt: { 1: 0, 2: 0 }, hoa: { 1: 'auto', 2: 'auto' }, brk: { 1: true, 2: true, c: true }, lagAt: 0, lagOn: false, cycle: false, cycles: 0, ctlSw: true, sel: 'alt', fuse: { c: true, a: true }, silenced: false, testUntil: 0 }); }
   function duplexOut(S, k) { const A = S.inst.userData.anim, st = (A && A.state) || {}; return { pulled: !!(st['pump_' + k + '_pull'] && st['pump_' + k + '_pull'].open), shut: !!(st['valve_' + k + '_close'] && st['valve_' + k + '_close'].open) }; }
   function duplexStep(S, cfg, dt) {
     const D = duplexState(S), f = r => S.floats.find(F => F.d.role === r), off = f('off'), lead = f('on'), lag = f('lag'), al = f('alarm');
-    const panel = duplexPanel(), now = performance.now(), pw = !(breakers && breakers.septic === false), ctl = pw && D.brk.c && D.ctlSw && D.fuse.c;
+    const panel = duplexPanel(S.inst), now = performance.now(), pw = brkOn(S.inst, 'septic'), ctl = pw && D.brk.c && D.ctlSw && D.fuse.c;
     if (D.sel !== 'alt' && !D.cycle) D.lead = +D.sel;     // round 83: LEAD SELECT held on 1 or 2 stops the alternation and that pump leads every cycle
     if (ctl && off && lead && off.made && lead.made) D.cycle = true;
     if (!off || !off.made || !ctl) { if (D.cycle && off && !off.made) { if (D.sel === 'alt') D.lead = D.lead === 1 ? 2 : 1; D.cycles++; } D.cycle = false; D.lagAt = 0; D.lagOn = false; }
@@ -4434,7 +4609,7 @@
   }
   function duplexClick(o) {
     const inst = o.userData.inst || unitOf(o); if (!inst || !/lift_station_duplex/.test(inst.userData.model || '')) return null;
-    const S = duplexSim(); if (!S) return null; const D = duplexState(S); const nm = partName(o) || base(o.name); let m;
+    const S = duplexSim(inst); if (!S) return null; const D = duplexState(S); const nm = partName(o) || base(o.name); let m;
     if ((m = /^hoa_(?:switch|lever)_([12])/.exec(nm))) { const k = +m[1], nx = { auto: 'hand', hand: 'off', off: 'auto' }[D.hoa[k]]; D.hoa[k] = nx;
       playNamed(inst, 'hoa_' + k + '_hand', nx === 'hand'); playNamed(inst, 'hoa_' + k + '_off', nx === 'off');
       return 'Pump ' + k + ' HOA: ' + (nx === 'hand' ? 'HAND. It runs whatever the floats say. Watch the level, a grinder run dry cooks its seal' : nx === 'off' ? 'OFF. This pump is out. The other one carries the basin, and the LAG float still brings it on' : 'AUTO. The floats and the alternator have it') + '. Tap again for the next position.'; }
@@ -4450,10 +4625,10 @@
       return 'CONTROL POWER: ' + (D.ctlSw ? 'ON. The floats, the alternator and the contactor coils have their 115 volts back' : 'OFF. The floats and the alternator are dead, so nothing starts in AUTO. HAND is on the same control power in a 122, so it will not pull a contactor in either. The alarm is on its own hot and still works'); }
     if (/^lead_select_lever/.test(nm)) { D.sel = { alt: '1', '1': '2', '2': 'alt' }[D.sel]; playNamed(inst, 'lead_select_1', D.sel === '1'); playNamed(inst, 'lead_select_2', D.sel === '2');
       return 'LEAD SELECT: ' + (D.sel === 'alt' ? 'ALT. The lead pump swaps every cycle, so both wear evenly. This is where it lives' : 'pump ' + D.sel + ' leads EVERY cycle and the other only comes on with the LAG float. Use it to keep a weak pump off lead until it is changed, then put it back to ALT'); }
-    if ((m = /^fuse_(control|alarm)/.exec(nm))) { const key = m[1] === 'control' ? 'c' : 'a'; if (D.fuse[key] && D.brk.c && !(breakers && breakers.septic === false)) return 'That fuse is LIVE: 115 volts on its clips. Turn the CONTROL breaker off before you pull it.';
+    if ((m = /^fuse_(control|alarm)/.exec(nm))) { const key = m[1] === 'control' ? 'c' : 'a'; if (D.fuse[key] && D.brk.c && brkOn(inst, 'septic')) return 'That fuse is LIVE: 115 volts on its clips. Turn the CONTROL breaker off before you pull it.';
       D.fuse[key] = !D.fuse[key]; playNamed(inst, 'fuse_' + m[1] + '_pull', !D.fuse[key]);
       return (key === 'c' ? 'F1, the 2 amp control fuse' : 'F2, the 1 amp alarm fuse') + (D.fuse[key] ? ' is back in its clips.' : ' is out. Ohm it end to end: a good one reads near zero, a blown one reads OL. ' + (key === 'c' ? 'With F1 out nothing runs in AUTO' : 'With F2 out a high water alarm is silent and dark, which is how basements flood')); }
-    if (/^test_button/.test(nm)) { if (!(D.brk.c && D.fuse.a) || (breakers && breakers.septic === false)) return 'TEST: nothing. No beacon, no horn. The alarm circuit has no power: check the control breaker and fuse F2.'; D.testUntil = performance.now() + 3000; return 'TEST: the beacon lights and the horn sounds for as long as you hold it. Do this on every visit. An alarm nobody has tested is not an alarm.'; }
+    if (/^test_button/.test(nm)) { if (!(D.brk.c && D.fuse.a) || !brkOn(inst, 'septic')) return 'TEST: nothing. No beacon, no horn. The alarm circuit has no power: check the control breaker and fuse F2.'; D.testUntil = performance.now() + 3000; return 'TEST: the beacon lights and the horn sounds for as long as you hold it. Do this on every visit. An alarm nobody has tested is not an alarm.'; }
     if (/^silence_button/.test(nm)) { const al = S.floats.find(F => F.d.role === 'alarm'); if (!(al && al.made)) return 'SILENCE: there is no alarm to silence right now.'; D.silenced = true; return 'SILENCE: the horn stops, the beacon STAYS lit until the water drops below the alarm float. Silencing it fixes nothing: find out why the water got that high.'; }
     if (/^control_board|^alternating_relay|^lag_delay/.test(nm)) return 'SJE 122 board. ' + duplexSay(S);
     return null;
@@ -4461,12 +4636,12 @@
   // what the clamp reads in the 122 panel: Liberty's own figures for the LSG202M
   function duplexAmps(o, nm) {
     const inst = o.userData.inst || unitOf(o); if (!inst || !/lift_station_duplex/.test(inst.userData.model || '')) return null;
-    const S = duplexSim(); if (!S) return null; const D = duplexState(S); let m;
+    const S = duplexSim(inst); if (!S) return null; const D = duplexState(S); let m;
     if (/^pump_cord_[12]$/.test(nm)) return { text: '0.0 A', note: 'the jaw is round the whole pump cord, so its two conductors cancel. Clamp ONE conductor, at the panel' };
     if (/^wire_ctl_(l1|n)$/.test(nm)) return { text: (D.brk.c ? '0.3 A' : '0.0 A'), note: D.brk.c ? 'the 115 volt control feed: the board, the float circuits and the contactor coils. A fraction of an amp' : 'the control breaker is off' };
     if (!(m = /^(?:wire|jumper|lead)_p([12])_/.exec(nm))) return null;
     const k = +m[1], o_ = duplexOut(S, k);
-    if (breakers && breakers.septic === false) return { text: '0.0 A', note: 'the SEPTIC breaker in the load centre is off, so nothing in this panel is drawing' };
+    if (!brkOn(inst, 'septic')) return { text: '0.0 A', note: 'the SEPTIC breaker in the load centre is off, so nothing in this panel is drawing' };
     if (!D.brk[k]) return { text: '0.0 A', note: 'pump ' + k + ' breaker is off in this panel' };
     if (!D.on[k]) return { text: '0.0 A', note: 'pump ' + k + ' is not running. ' + (D.hoa[k] === 'off' ? 'Its HOA is OFF' : 'In AUTO it waits for the floats, and it only takes every other cycle: put its HOA in HAND to test it') };
     const age = performance.now() - D.onAt[k];
@@ -4478,7 +4653,7 @@
   // what a meter lead is on in the 122 panel
   function duplexPoint(o, nm, inst) {
     if (!inst || !/lift_station_duplex_panel/.test(inst.userData.model || '')) return null;
-    const S = duplexSim(); if (!S) return null; const D = duplexState(S), pw = !(breakers && breakers.septic === false); let m;
+    const S = duplexSim(inst); if (!S) return null; const D = duplexState(S), pw = brkOn(inst, 'septic'); let m;
     const dead = why => ({ nm, p: { v: 0, node: 'dead:' + nm }, why });
     if ((m = /^wire_p([12])_l([12])$/.exec(nm))) return pw ? { nm, p: m[2] === '1' ? HOT_A : HOT_B, why: 'L' + m[2] + ' of the pump ' + m[1] + ' feed, ahead of its breaker' } : dead('the SEPTIC breaker in the load centre is off');
     if ((m = /^jumper_p([12])_l([12])$/.exec(nm))) return pw && D.brk[+m[1]] ? { nm, p: m[2] === '1' ? HOT_A : HOT_B, why: 'L' + m[2] + ' between the pump ' + m[1] + ' breaker and its contactor' } : dead('pump ' + m[1] + ' breaker is off');
@@ -4493,10 +4668,10 @@
   function duplexOhms(a, b) {
     const ia = a.o.userData.inst || unitOf(a.o); if (!ia || !/lift_station_duplex_panel/.test(ia.userData.model || '')) return null;
     const ma = /^tb1_(\d+)$/.exec(a.nm), mb = /^tb1_(\d+)$/.exec(b.nm); if (!ma || !mb) return null;
-    const S = duplexSim(); if (!S) return null; const D = duplexState(S), lo = Math.min(+ma[1], +mb[1]), hi = Math.max(+ma[1], +mb[1]);
+    const S = duplexSim(ia); if (!S) return null; const D = duplexState(S), lo = Math.min(+ma[1], +mb[1]), hi = Math.max(+ma[1], +mb[1]);
     const PAIR = { '3-4': ['off', 'the STOP float'], '5-6': ['on', 'the LEAD float'], '7-8': ['lag', 'the LAG float'], '9-10': ['alarm', 'the ALARM float'] }[lo + '-' + hi];
     if (!PAIR) return { text: 'OL', note: 'TB1 ' + lo + ' and ' + hi + ' are not one float\'s pair. The pairs are 3-4 stop, 5-6 lead, 7-8 lag, 9-10 alarm' };
-    if (D.brk.c && !(breakers && breakers.septic === false)) return { text: 'OL', note: 'the control circuit is LIVE: there is 115 volts on these terminals. Turn the control breaker off before you put an ohmmeter on a float' };
+    if (D.brk.c && brkOn(ia, 'septic')) return { text: 'OL', note: 'the control circuit is LIVE: there is 115 volts on these terminals. Turn the control breaker off before you put an ohmmeter on a float' };
     const F = S.floats.find(x => x.d.role === PAIR[0]), made = !!(F && F.made);
     return { text: made ? '0.4' : 'OL', note: PAIR[1] + ' across TB1 ' + lo + ' and ' + hi + ': ' + (made ? 'CLOSED, it is tipped up in the water' : 'OPEN, it is hanging down. Lift it with the hook, or run water in, and it should close') };
   }
@@ -4512,6 +4687,7 @@
     const sv = shutoffValve(o) || meterCover(o); if (sv) return (sv);
     // round 55: a disconnect is a control, like a valve handle. Look pulls it.
     if (/^disconnect(_pullout|_cover)?$/.test(nm) && (o.userData.inst || unitOf(o))) { const m_ = discPull(o.userData.inst || unitOf(o)); if (m_) return pk + m_; }
+    if (/electric_panel/.test(o.userData.pack || '')) { const m_ = playClipFor(o, 'look'); if (m_) return 'Electric panel: ' + m_; }      // say which breaker it was and what that did, not the part's name
     const bib = hoseBib(o); if (bib) return (bib);
     const rv = reveal(o); if (rv) return (pk + rv);
     const inst = o.userData.inst;
@@ -4548,6 +4724,9 @@
     }
     return pk + nm + (inst.userData.anim && actionOf(o) && actionOf(o).work ? ' (Run runs it)' : '');
   }
+  // a solid between you and what you tapped, not the unit's own box
+  // a wall in the way is a wall you can see: the walker's bump boxes round a gym rack or a counter are not one (you can reach past those)
+  function behindWall(h) { const rc = new T.Raycaster(ray.ray.origin.clone(), ray.ray.direction.clone(), 0.05, Math.max(0.06, h.distance - 0.12)), W = []; for (const x of Object.values(extras)) { if (awayFrom(x) > 8) continue; for (const r of [x.root, x.inside]) if (r && r.isObject3D) r.traverseVisible(o => { if (o.isMesh && /^(wall|roof|ceil)_/.test(nodeName(o)) && !o.userData.shellOf) W.push(o); }); } return rc.intersectObjects(W, false).length > 0; }
   function pick() {
     ray.setFromCamera(pickNDC || new T.Vector2(0, 0), camera);
     if (shopTap()) { pickNDC = null; labelEl.style.display = 'none'; return; }
@@ -4555,7 +4734,8 @@
     // round 60: a UNIT can be picked from across the room (15 m) so a click carries you to it; everything else still works at arm's reach (REACH)
     const REACH = 6; ray.far = (elev && elev.orbit) ? 80 : 15; pickNDC = null;
     // A click goes THROUGH the contents of a tank to the part under them, and through the tub's glass doors (round 17)
-    const hits = ray.intersectObjects([...equip.children, ...pipes.children, ...doors, ...lids, ...taps], true).filter(h => h.object.visible && !/^(water|bubbles|mix_arrows|airlift_spurt|scum|sludge|glass_doors)/.test(partName(h.object)));
+    const ndc_ = new T.Vector2(); { const v = ray.ray.origin.clone().add(ray.ray.direction).project(camera); ndc_.set(v.x, v.y); }
+    const hits = ray.intersectObjects([...equip.children, ...pipes.children, ...doors, ...lids, ...taps, ...shellMeshes()], true).filter(h => shownInTree(h.object) && !/^(water|bubbles|mix_arrows|airlift_spurt|scum|sludge|glass_doors)/.test(partName(h.object)));
     // round 109: with the smoke test's fog showing at the leak, a tap on that fog (or on the part it comes out of) is the find
     if (smoke) { const sm = smokeLeakTap(hits); if (sm !== undefined) { labelEl.textContent = sm; labelEl.style.display = 'block'; return; } }
     if (held && (tool === 'apart' || held.view)) { const m = putBack(); if (!hits.length) { labelEl.textContent = m; labelEl.style.display = m ? 'block' : 'none'; return; } }     // round 30: with a part in your hands, the next click puts it back first; round 39: a viewed part too
@@ -4565,6 +4745,8 @@
     if (CHECK && window.__checkTap && tool === 'look' && !(held && held.view)) { const ct_ = window.__checkTap(hits); if (ct_ !== undefined) { labelEl.textContent = ct_ || ''; labelEl.style.display = ct_ ? 'block' : 'none'; return; } }
     const o = hits[0].object; let dr = o; while (dr && !dr.userData.isDoor) dr = dr.parent;
     const say = t => { labelEl.textContent = t || ''; labelEl.style.display = t ? 'block' : 'none'; };
+    { let q = o; while (q && !q.userData.shellOf && !q.userData.streetPanel) q = q.parent;
+      if (q) { if (hits[0].distance > 4.5 || behindWall(hits[0])) { labelEl.style.display = 'none'; return; } return q.userData.shellOf ? void tapShell(q.userData.shellOf, ndc_) : say(streetPanel(q.userData.streetPanel)); } }
     { let q = o; while (q && !q.userData.tapOf) q = q.parent; if (q && tool === 'look') { if (hits[0].distance > 3.2) { labelEl.style.display = 'none'; return; } return say(tapTurn(q.userData.tapOf)); } }
     if (!(elev && elev.orbit)) {
       // round 60, the working view: a click on a placed unit you are not standing at takes you in front of it and does nothing else
@@ -6167,7 +6349,7 @@
     await switchFoundation(other); const b = count(); await switchFoundation(f0); const c = count();
     return { start: f0, first: a, other: b, back: c, same: JSON.stringify(a) === JSON.stringify(c) };
   }
-  window.walk = { stay: false, tapTurn, taps, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
+  window.walk = { stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
     // round 90 verification: would a step from Blender (x, y) at the current eye height along (dx, dy) be stopped, and how many
     // colliders the walker has (the house's col_ walls and furniture must survive a reconfigure)
     blockedAt: (bx, by, dx, dy) => blocked(new T.Vector3(bx, pos.y, -by), new T.Vector3(dx, 0, -dy).normalize()), colliderCount: () => colliders.length,
