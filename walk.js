@@ -392,8 +392,8 @@
     ranch_b: { x: -12, y: -139, up: 12.63, w: 19, yaw: 0, file: 'ridge_ranch', paint: { siding: 0x6f7f6a, door: 0x7a2a22, shutter: 0x2c332b } }, big_house: { x: -110, y: -155, up: 11.13, w: 30, yaw: 90 },
     // 2026-12-29, Jake: "probably need water tower with the wells and pumps". south_land is the hill behind Second Street that it stands on; what it took the place of is out of second_street.glb (harness/cut_land.mjs)
     south_land: { x: 0, y: 0, up: 0, w: 0, land: true }, water_works: { x: 32, y: -232, up: 14.20, w: 50, yaw: 180 },
-    // TRYOUT: where these two go comes with north_land
-    mansion: { x: -15, y: 230, up: 20, w: 60 }, wastewater: { x: 200, y: 207.5, up: -1, w: 90 } }, extras = {};
+    // Jake: "a long driveway through woods and like a mountainous type feel ... a friggin' mansion up there", "behind the school ... a wastewater treatment plant". north_land is the mountain, both roads and their ground
+    north_land: { x: 0, y: 0, up: 0, w: 0, land: true }, mansion: { x: -50, y: 242, up: 26.5, w: 60, yaw: 180 }, wastewater: { x: 172, y: 212, up: -0.90, w: 90 } }, extras = {};
   const fileOf = n => (EXTRA[n] && EXTRA[n].file) || n, twins = {};
   // a file that stands twice is fetched once: the second takes a copy (the shapes are shared), its paint its own
   const loadFor = (n, part) => { const u = './' + fileOf(n) + part + '.glb', p = twins[u] || (twins[u] = load(u).then(g => ({ g, used: false })));
