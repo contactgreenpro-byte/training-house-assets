@@ -774,12 +774,26 @@
   }
   // the light outside of a house, up or down; what you can stand on and walk into goes with it
   async function outside(f, up) {
-    let r = outsides[f];
-    if (!r) { if (!up) return; let g; try { g = await load('./' + LOTS[f].out + '.glb'); } catch (e) { return; }
-      r = outsides[f] = { root: g.scene, floor: [], wall: [] }; r.root.name = LOTS[f].out; r.root.position.set(LOTS[f].x, -LOTS[f].up, 0); tuneMaterials(r.root); cutLeaves(r.root);
-      r.root.traverse(o => { if (!o.isMesh) return; const n = nodeName(o); if (/^col_/.test(n)) { o.visible = false; r.floor.push(o); r.wall.push(o); } else if (/^floor_/.test(n)) r.floor.push(o); for (const m of [].concat(o.material)) m.side = T.DoubleSide; }); }
+    if (!outsides[f]) { if (!up) return; await outsideOf(f); } const r = outsides[f]; if (!r) return;
     for (const [A, L] of [[floors, r.floor], [colliders, r.wall]]) for (const o of L) { const i = A.indexOf(o); if (up && i < 0) A.push(o); if (!up && i >= 0) A.splice(i, 1); }
     if (up) { street.add(r.root); r.root.updateMatrixWorld(true); } else street.remove(r.root);
+  }
+  async function outsideOf(f) {
+    let r; { let g; try { g = await load('./' + LOTS[f].out + '.glb'); } catch (e) { return; } if (outsides[f]) return;
+      r = outsides[f] = { root: g.scene, floor: [], wall: [] }; r.root.name = LOTS[f].out; r.root.position.set(LOTS[f].x, -LOTS[f].up, 0); tuneMaterials(r.root); cutLeaves(r.root);
+      r.root.traverse(o => { if (!o.isMesh) return; const n = nodeName(o); if (/^col_/.test(n)) { o.visible = false; r.floor.push(o); r.wall.push(o); } else if (/^floor_/.test(n)) r.floor.push(o); for (const m of [].concat(o.material)) m.side = T.DoubleSide; }); }
+  }
+  // 2026-12-29: the house you came from was drawn whole, every pipe and cabinet, from the far end of the street (2.7 of 3.5 million triangles). From down the road it is its
+  // light outside too. Only the drawing changes: what you stand on and walk into stays the real one's.
+  const home = { f: '', hid: false, busy: false, off: [] };      // off: what was put out, to bring back just that (the street hangs in the house's own group and stays)
+  function stepHome() {
+    const f = CONFIG.foundation, show = () => { if (!home.hid) return; home.hid = false; for (const o of home.off) o.visible = true; home.off.length = 0; shadowsDirty(); };
+    if (home.f !== f) { show(); home.f = f; } if (crossing || !booted || !streetFloors.length) return show();
+    const d = Math.hypot(Math.max(Math.abs(pos.x) - 12, 0), Math.max(Math.abs(pos.z) - 12, 0)), far = !elev && !ball && !glide && d > (home.hid ? 40 : 50);
+    if (!far) { if (home.hid) { show(); const r = outsides[f]; if (r) street.remove(r.root); } return; }
+    if (home.hid) for (const o of house.children) if (o !== street && o.visible) { o.visible = false; home.off.push(o); }      // a piece that came in after you left
+    if (home.hid || home.busy) return; if (!outsides[f]) { home.busy = true; outsideOf(f).finally(() => { home.busy = false; }); return; }
+    street.add(outsides[f].root); outsides[f].root.updateMatrixWorld(true); home.hid = true; for (const o of [...house.children, pipes, equip]) if (o !== street && o.visible) { o.visible = false; home.off.push(o); } shadowsDirty();
   }
   // on foot past the creek: the house on that side is the one to have in full. Not while flying (or in a machine's seat), looking inside a pipe or gliding.
   function whichHouse() {
@@ -1708,7 +1722,7 @@
   function step() {
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (ball) { ballStep(dt); stepDoors(dt); for (const m of mixers) m.update(dt); stepExplode(dt); stepAim(); renderer.render(scene, camera); requestAnimationFrame(step); return; }     // round 43: inside the drain
-    whichHouse(); nearExtra(); stepStandIns(dt); stepUnits(); shopStep(); keepPace(now - lastPic); lastPic = now;
+    whichHouse(); nearExtra(); stepStandIns(dt); stepHome(); stepUnits(); shopStep(); keepPace(now - lastPic); lastPic = now;
     const speed = (keys.ShiftLeft || keys.ShiftRight ? 5.5 : 2.6) * dt * (crawlOn ? 0.5 : 1);
     // Round 60 (Jake, on his phone: "I push to the left, it pushes me to the right"). The thumb stick was pressing the right keys. THIS
     // was mirrored: at yaw 0 you face -z and your right hand is +x, and (fwd.z, 0, -fwd.x) comes out as -x. So A and D and the
