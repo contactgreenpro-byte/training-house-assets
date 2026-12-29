@@ -1,5 +1,5 @@
 {
- "published": "2026-12-29T09:12:45",
+ "published": "2026-12-29T09:28:17",
  "house": "r126tools",
  "note": "Take tools off the trucks and use them, ladders you can climb, a locator, and washers, dryers, ranges and pumps that run off their own breakers",
  "files": {
@@ -2276,8 +2276,8 @@
    "bytes": 692104
   },
   "walk.js": {
-   "v": "b4e6ab1802",
-   "bytes": 702814
+   "v": "c7bf3bec1e",
+   "bytes": 703273
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -4000,8 +4000,8 @@
    "bytes": 667872
   },
   "hospital_inside.glb": {
-   "v": "37e963d27d",
-   "bytes": 5305320
+   "v": "ba3b9b6664",
+   "bytes": 5309152
   },
   "hospital_land.glb": {
    "v": "5f428dfd87",

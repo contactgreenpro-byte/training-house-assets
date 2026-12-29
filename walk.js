@@ -505,11 +505,12 @@
   function takeClimbs(x, root) {
     const C = CLIMBS[x.root.name]; if (!C) return;
     root.traverse(o => { const c = C[nodeName(o)]; if (c && !(o.parent && C[nodeName(o.parent)])) { o.userData.climbOf = { x, o, ...c };
-        if (c.roof) { const b = new T.Box3().setFromObject(o), a = x.root.worldToLocal(b.min.clone()), d = x.root.worldToLocal(b.max.clone()), X = (a.x + d.x) / 2, y = Math.max(a.y, d.y) - 1.05, z = Math.min(a.z, d.z); Object.assign(o.userData.climbOf, { foot: [X, 0, z - 0.42], top: [X, y - 0.1, z - 0.42], land: [X, y, z + 1.6], off: [X, 0, z - 0.9] }); }
+        if (c.roof) { const b = new T.Box3().setFromObject(o), a = x.root.worldToLocal(b.min.clone()), d = x.root.worldToLocal(b.max.clone()), X = (a.x + d.x) / 2, y = Math.max(a.y, d.y) - 1.05, k = []; root.traverse(q => { if (q.isMesh && c.roof.test(nodeName(q))) k.push(q); }); const deck = new T.Box3(); for (const q of k) deck.expandByObject(q); const mid = x.root.worldToLocal(deck.getCenter(new T.Vector3())).z, S = mid > (a.z + d.z) / 2 ? 1 : -1, z = S > 0 ? Math.min(a.z, d.z) : Math.max(a.z, d.z);      // S: which way the roof lies from the ladder
+          Object.assign(o.userData.climbOf, { foot: [X, 0, z - 0.42 * S], top: [X, y - 0.1, z - 0.42 * S], land: [X, y, z + 1.6 * S], off: [X, 0, z - 0.9 * S] }); }
         o.updateMatrixWorld(true); const b = new T.Box3().setFromObject(o), s = b.getSize(new T.Vector3()).addScalar(0.06), m = new T.Mesh(new T.BoxGeometry(s.x, s.y, s.z), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false })); m.position.copy(o.worldToLocal(b.getCenter(new T.Vector3()))); m.name = 'climb_pad'; o.add(m); climbs.push(o); }      // between the rungs is the ladder too
       if (o.isMesh) for (const k in C) if (C[k].roof && C[k].roof.test(nodeName(o))) x.floors.push(o); });
   }
-  const climbUp = c => c.x.root.worldToLocal(pos.clone()).y - eye > c.top[1] - 0.6;
+  const climbUp = c => c.x.root.worldToLocal(pos.clone()).y - eye > (c.top[1] + c.foot[1]) / 2;      // nearer its top than its foot: a roof can lie well under the ladder's top
   function climbTap(c) { if (c.run) return c.run();
     if (climbing) return ''; if (fly || seated()) return 'Get out first'; const up = !climbUp(c), W_ = q => c.x.root.localToWorld(new T.Vector3(...q)), a = W_(up ? c.off : c.land), from = pos.clone(); from.y -= eye;
     if (Math.hypot(from.x - a.x, from.z - a.z) > 3.4) return 'Walk up to the ladder to climb it'; if (held) return 'You need both hands on the ladder. Set that down first';
