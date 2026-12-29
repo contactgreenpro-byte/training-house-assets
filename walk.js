@@ -1537,6 +1537,51 @@
     return false;
   }
   let last = performance.now();
+  // ---------------------------------------------------------------- what can not be seen is not drawn (2026-12-28)
+  // Standing in the driveway the page drew every part of the panel, the toilets, the sinks and the crawl pipes through the walls: 3,345 draws
+  // a picture, and a phone paid for all of them. What sits whole inside the house's walls is skipped while the eye is outside and well away,
+  // and the crawl and the rooms over it are skipped for each other. It is put back right after the picture, so nothing else ever sees it gone.
+  let hid = { at: -1e9, box: null, L: [], S: [], sx: 0, floor: 0 };
+  function hidList() {
+    hid.at = performance.now(); hid.L = []; hid.S = []; hid.sx = street.position.x;
+    const shell = new T.Box3(), b = new T.Box3();
+    for (const g of house.children) if (/^house_floor1$/.test(g.name)) g.traverse(o => { if (o.isMesh && /^wall_/.test(o.name)) shell.union(b.setFromObject(o)); });
+    if (shell.isEmpty()) { hid.box = null; return; }
+    hid.box = shell.clone(); hid.floor = 0; const ins = shell.clone(); ins.min.x += 0.06; ins.min.z += 0.06; ins.max.x -= 0.06; ins.max.z -= 0.06; ins.min.y -= 1.6;
+    // the box of a branch, or null when it holds something that can not be put away: a lamp (every material is built for how many there are), a picture that always faces him
+    const walk = o => {
+      if (o.isLight || o.isSprite || o.isPoints || o.isInstancedMesh || o.isSkinnedMesh || o.isCamera) return { bad: true, box: null, kids: [] };
+      const box = new T.Box3(); let bad = false; const kids = [];
+      if (o.isMesh || o.isLine) { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); if (o.geometry.boundingBox && !o.geometry.boundingBox.isEmpty()) box.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); }
+      for (const c of o.children) { const q = walk(c); if (q.bad) bad = true; if (q.box && !q.box.isEmpty()) box.union(q.box); kids.push([c, q]); }
+      return { bad, box, kids };
+    };
+    const take = (o, q) => { if (!q.box || q.box.isEmpty()) return; if (!q.bad && ins.containsBox(q.box)) { hid.L.push({ o, p: o.parent, b: q.box }); return; } for (const [c, k] of q.kids) take(c, k); };
+    for (const g of scene.children) if (g !== house && !g.isCamera && !/^hp_/.test(g.name || '')) take(g, walk(g));
+    // and each single part by its size: a screw down the street is less than a dot. in: it is inside that building's walls
+    const c = new T.Vector3(), rooms = {};
+    for (const k in extras) { const w = new T.Box3(); extras[k].root.traverse(o => { if (o.isMesh && /^wall_/.test(o.name || '')) w.union(b.setFromObject(o)); }); if (!w.isEmpty()) { w.min.x += 0.06; w.min.z += 0.06; w.max.x -= 0.06; w.max.z -= 0.06; w.min.y -= 0.5; rooms[k] = w; } }
+    const one = (o, room) => { if (o.isMesh && !o.children.length && !o.isInstancedMesh && !o.isSkinnedMesh && o.frustumCulled) { const G = o.geometry; if (!G.boundingSphere) G.computeBoundingSphere(); const q = G.boundingSphere; if (q && q.radius > 0) { c.copy(q.center).applyMatrix4(o.matrixWorld); if (room && !G.boundingBox) G.computeBoundingBox(); hid.S.push({ o, p: o.parent, x: c.x, y: c.y, z: c.z, r: q.radius * o.matrixWorld.getMaxScaleOnAxis(), in: !!room && room.containsBox(b.copy(G.boundingBox).applyMatrix4(o.matrixWorld)) }); } } for (const k of o.children) one(k, room); };
+    for (const g of scene.children) if (g !== house && !g.isCamera && !/^hp_/.test(g.name || '')) one(g, null);
+    for (const g of street.children) one(g, rooms[g.name] || null);
+  }
+  /** Puts away what this eye can not see. Gives back the way to undo it. */
+  function unseen(eyeAt) {
+    if (ball || elev || renderer.shadowMap.needsUpdate) return () => {};
+    if (performance.now() - hid.at > 9000 || hid.sx !== street.position.x) hidList();
+    const B = hid.box; if (!B) return () => {};
+    const out = eyeAt.x < B.min.x - 0.05 || eyeAt.x > B.max.x + 0.05 || eyeAt.z < B.min.z - 0.05 || eyeAt.z > B.max.z + 0.05, low = eyeAt.y < hid.floor - 0.1, gone = [];
+    for (const { o, p, b } of hid.L) {
+      if (!o.visible || o.parent !== p) continue;     // picked up and carried off: it is wherever he is
+      const far = b.distanceToPoint(eyeAt);
+      if (out ? far > 7 : CONFIG.foundation === 'crawl' && far > 4 && (low ? b.min.y > hid.floor + 0.02 : b.max.y < hid.floor - 0.12)) { o.visible = false; gone.push(o); }
+    }
+    for (const q of hid.S) {
+      const dx = q.x - eyeAt.x, dy = q.y - eyeAt.y, dz = q.z - eyeAt.z, dd = dx * dx + dy * dy + dz * dz, k = q.r / (q.in ? 0.02 : 0.0011);
+      if (dd > 100 && dd > k * k && q.o.visible && q.o.parent === q.p) { q.o.visible = false; gone.push(q.o); }
+    }
+    return () => { for (const o of gone) o.visible = true; };
+  }
   let lightT = 0;
   function step() {
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -1582,7 +1627,7 @@
     if ((lightT -= dt) <= 0) { lightT = 0.2; updateLights(); }     // which fixtures are nearest only changes as you walk, so five times a second is plenty
  camera.position.copy(pos); camera.rotation.set(0, 0, 0); camera.rotateY(yaw); camera.rotateX(pitch);
     mirrorsDraw();
-    renderer.render(scene, camera);
+    const back = unseen(camera.position); renderer.render(scene, camera); back();
     if ((held && held.view) || meterObj || pliers) {     // round 39: the viewed part and its card draw in a second pass over a cleared depth, so a wall or a door 30 cm off never hides them; round 49: the meter in your hand too, it was sinking into whatever you stood at
       const bg = scene.background; scene.background = null;     // a Color background forces a colour clear on every render, which wiped the first pass
       renderer.autoClear = false; renderer.clearDepth(); camera.layers.set(1); renderer.render(scene, camera); camera.layers.set(0); renderer.autoClear = true; scene.background = bg;
@@ -6507,7 +6552,7 @@
     await switchFoundation(other); const b = count(); await switchFoundation(f0); const c = count();
     return { start: f0, first: a, other: b, back: c, same: JSON.stringify(a) === JSON.stringify(c) };
   }
-  window.walk = { waterOn: () => waterOn, camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
+  window.walk = { unseen, hidList, hid: () => hid, waterOn: () => waterOn, camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
     // round 90 verification: would a step from Blender (x, y) at the current eye height along (dx, dy) be stopped, and how many
     // colliders the walker has (the house's col_ walls and furniture must survive a reconfigure)
     blockedAt: (bx, by, dx, dy) => blocked(new T.Vector3(bx, pos.y, -by), new T.Vector3(dx, 0, -dy).normalize()), colliderCount: () => colliders.length,
