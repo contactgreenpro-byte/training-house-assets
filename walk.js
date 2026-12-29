@@ -132,7 +132,7 @@
   // when things have loaded or the layout changed (shadowsDirty), never every frame.
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
-  { const c = sun.shadow.camera; c.left = -34; c.right = 34; c.top = 34; c.bottom = -34; c.near = 1; c.far = 170; sun.position.set(30, 60, 24).add(new T.Vector3(0, 0, -2)); sun.target.position.set(0, 0, -2); scene.add(sun.target); }
+  { const c = sun.shadow.camera; c.left = -46; c.right = 46; c.top = 46; c.bottom = -46; c.near = 1; c.far = 170; sun.position.set(30, 60, 24).add(new T.Vector3(0, 0, -2)); sun.target.position.set(0, 0, -2); scene.add(sun.target); }
   // 2026-12-29: a footing's top lay at the very height of the grass and the two flickered as a white strip along the wall, and a stoop's sides stopped level with it and let the sky through. Both go into the ground a little.
   function footIn(root) {
     root.updateMatrixWorld(true); const v = new T.Vector3(), low = [], sink = [];
@@ -143,6 +143,28 @@
   }
   const SHADE_ON = /^(floor_(lot|driveway|walkway|walkup|sidewalk|street|patch_lawn|terrain|porch|stoop)|site_(mow|beds)|trim_(road|sidewalk))/;
   const SHADE_FROM = /^(roof|wall_1_main|wall_crawl_stem|site_(tree|shrub|forest)|fix_(van|mailbox|porch|column|rail)|trim_(eave|rake|porch|corner)|porch|rail|gable|fix_play|site_play)/;
+  // 2026-12-29 (Jake: "give it the right shadowing ... really make it pop"): the whole town takes the sun's shadow, not one yard. Where you are is where the shadow picture is taken (SHADE below).
+  // A place's outside throws and takes one; what is inside its walls does neither (its roof shades it), and nothing smaller than a hand throws one.
+  const LEAFY = /kit_bk_|leaf|leaves|tuft|grass_blade|needle/;
+  function markPlace(root, inside) {
+    if (inside) return; const s = new T.Vector3();
+    root.traverse(o => { if (!o.isMesh || /^col_/.test(nodeName(o))) return; const m = [].concat(o.material)[0] || {}; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); o.getWorldScale(s);
+      o.castShadow = !m.transparent && o.geometry.boundingSphere.radius * Math.max(s.x, s.y, s.z) > 0.12; o.receiveShadow = !m.transparent && !LEAFY.test(m.name || ''); });
+  }
+  const SHADE = { x: 0, z: -2, half: 46 };
+  // Out under the sky the sun is strong and warm and the shade is cool. Under a ceiling it goes back to the light the rooms were made in: nothing in a room takes the sun's shadow, so there it would only wash the walls out.
+  const DAY = { t: 0, next: 0, roofed: false, ray: new T.Raycaster(), up: new T.Vector3(0, 1, 0), sunOut: new T.Color(0xfff0dc), sunIn: new T.Color(0xffffff), skyOut: new T.Color(0xcfe0f7), skyIn: new T.Color(0xdfe8f5) };
+  function dayStep(dt) {
+    if ((DAY.next -= dt) <= 0) { DAY.next = 0.35; DAY.ray.set(pos, DAY.up); DAY.ray.far = 12; const h = DAY.ray.intersectObjects(overhead, false)[0]; DAY.roofed = !!h && (h.distance < 3 || /^(ceil_|floor_)/.test(nodeName(h.object))); }
+    const to = DAY.roofed ? 0 : 1; if (DAY.t === to) return; DAY.t += Math.max(-dt * 1.4, Math.min(dt * 1.4, to - DAY.t));
+    sun.intensity = 0.72 + 0.53 * DAY.t; sky.intensity = 0.52 - 0.10 * DAY.t; sun.color.copy(DAY.sunIn).lerp(DAY.sunOut, DAY.t); sky.color.copy(DAY.skyIn).lerp(DAY.skyOut, DAY.t);
+  }
+  function shadeStep() {
+    const d = Math.hypot(pos.x - SHADE.x, pos.z - SHADE.z); if (d < (pacing.v > 12 ? 20 : 11)) return;
+    // a whole number of the shadow picture's own dots at a time, or every edge would crawl as it moves
+    const k = 2 * SHADE.half / 2048 * 64; SHADE.x = Math.round(pos.x / k) * k; SHADE.z = Math.round(pos.z / k) * k;
+    const y = pos.y - 1.5; sun.target.position.set(SHADE.x, y, SHADE.z); sun.position.set(SHADE.x + 30, y + 60, SHADE.z + 26); sun.target.updateMatrixWorld(); sun.updateMatrixWorld(); renderer.shadowMap.needsUpdate = true;
+  }
   function markShadows(root, outdoors) {
     root.traverse(o => { if (!o.isMesh) return; const n = nodeName(o);
       if (SHADE_ON.test(n) || (o.parent && SHADE_ON.test(nodeName(o.parent)))) o.receiveShadow = true;
@@ -315,7 +337,7 @@
   // loads when you walk up to it (Jake, 2026-12-28: "They're just shells ... not until you approach the door") and rests when you are well away. From a driver's seat it takes pulling right in.
   const EXTRA = { double_wide: { x: 172, y: 0, up: 0.10, w: 18.3 }, convenience_store: { x: 165, y: -65.92, up: -0.76, w: 24 }, shop: { x: 327.09, y: 19.87, up: -0.86, w: 18.29, yaw: 69.49 },
     // our real place (store-wt/facility/scripts/fa_plan.py has every spot, turn and height)
-    facility: { x: 0, y: 0, up: 0, w: 0, land: true }, office_trailer: { x: 329.82, y: 75.08, up: -6.37, w: 18.3, yaw: 92 }, connexes: { x: 331.17, y: 134.17, up: -9.43, w: 27.8, yaw: 90 },
+    facility: { x: 0, y: 0, up: 0, w: 0, land: true }, office_trailer: { x: 329.82, y: 75.08, up: -6.37, w: 18.3, yaw: 92 }, connexes: { x: 331.17, y: 134.17, up: -9.43, w: 27.8, yaw: 90 }, fuel_yard: { x: 347.97, y: 138.67, up: -9.43, w: 8.2, yaw: -85 },
     // 2026-12-29, Jake: "build a town hall, high school, football field, soccer fields, locker rooms". campus_land is School Road and the ground they all stand on
     campus_land: { x: 0, y: 0, up: 0, w: 0, land: true }, ball_fields: { x: 101, y: 117.5, up: -0.88, w: 0, land: true }, high_school: { x: 212, y: 86, up: -0.75, w: 92 }, field_house: { x: 102, y: 69, up: -0.73, w: 26 }, town_hall: { x: 78.5, y: 6, up: -0.45, w: 28 },
     // 2026-12-28, Jake: "beside the service station, let us put in a shopping center ... a townhome ... on the other side of the shop ... a single wide trailer home"
@@ -356,7 +378,7 @@
     }
   }
   function takeExtra(x, root) {
-    x.root.add(root); x.root.updateMatrixWorld(true); tuneMaterials(root); markShadows(root, true); const at = {}; for (const k of ['floors', 'overhead', 'colliders', 'doors', 'lids', 'taps']) at[k] = x[k].length; const wets = [];
+    x.root.add(root); x.root.updateMatrixWorld(true); tuneMaterials(root); markPlace(root, x.inside === root); shadowsDirty(); const at = {}; for (const k of ['floors', 'overhead', 'colliders', 'doors', 'lids', 'taps']) at[k] = x[k].length; const wets = [];
     root.traverse(o => { const n = nodeName(o);
       if (/^door_/.test(n) && !/^door_/.test(nodeName(o.parent))) { Object.assign(o.userData, { isDoor: true, open: false, target: 0, dir: /outside/.test(n) ? -1 : 1 }); x.doors.push(o); if (/^door_roll_/.test(n)) rollUp(o, x); }
       if (/^slide_roll_/.test(n) && !/^slide_roll_/.test(nodeName(o.parent))) { const g = new T.Group(); g.position.copy(o.position); o.parent.add(g); (x.slides = x.slides || []).push([n.replace(/^slide_/, 'door_'), g, o]); }
@@ -381,6 +403,7 @@
     strip_center: { fix_sc_roof_ladder: { roof: /^roof_sc_deck$/, say: 'On the roof. Tap the ladder to go down', down: 'You are back on the ground' } },
     town_hall: { fix_ct_roof_ladder: { roof: /^roof_ct_deck$/, say: 'On the roof. Tap the ladder to go down', down: 'You are back on the ground' } },
     grocery: { fix_gr_roof_ladder: { roof: /^roof_gr_deck$/, say: 'On the roof. Tap the ladder to go down', down: 'You are back on the ground' } },
+    fuel_yard: { fix_fy_tank_ladder: { foot: [2.95, 0.07, -3.05], top: [2.95, 3.42, -3.05], land: [2.95, 3.52, -4.30], off: [2.95, 0.08, -2.35], say: 'On top of the fuel tank. Tap the ladder to go down', down: 'You are back on the ground' } },
   };
   let climbing = null; const climbs = [];
   function takeClimbs(x, root) {
@@ -1732,7 +1755,7 @@
   function step() {
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (ball) { ballStep(dt); stepDoors(dt); for (const m of mixers) m.update(dt); stepExplode(dt); stepAim(); renderer.render(scene, camera); requestAnimationFrame(step); return; }     // round 43: inside the drain
-    whichHouse(); nearExtra(); stepStandIns(dt); stepHome(); stepUnits(); shopStep(); keepPace(now - lastPic); lastPic = now;
+    whichHouse(); nearExtra(); stepStandIns(dt); shadeStep(); dayStep(dt); stepHome(); stepUnits(); shopStep(); keepPace(now - lastPic); lastPic = now;
     const speed = (keys.ShiftLeft || keys.ShiftRight ? 5.5 : 2.6) * dt * (crawlOn ? 0.5 : 1);
     // Round 60 (Jake, on his phone: "I push to the left, it pushes me to the right"). The thumb stick was pressing the right keys. THIS
     // was mirrored: at yaw 0 you face -z and your right hand is +x, and (fwd.z, 0, -fwd.x) comes out as -x. So A and D and the
@@ -6723,7 +6746,7 @@
     await switchFoundation(other); const b = count(); await switchFoundation(f0); const c = count();
     return { start: f0, first: a, other: b, back: c, same: JSON.stringify(a) === JSON.stringify(c) };
   }
-  window.walk = { loadFile: load, job: null, liftSwitch, discPull, pipeNode, shutoffValve, meterCover, over: false, heldMeter: () => meterObj, heldPliers: () => pliers, loadLike, unseen, hidList, hid: () => hid, waterOn: () => waterOn, camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, powered, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
+  window.walk = { loadFile: load, sunLook: { renderer, sun, sky, scene, redo: shadowsDirty, day: DAY }, job: null, liftSwitch, discPull, pipeNode, shutoffValve, meterCover, over: false, heldMeter: () => meterObj, heldPliers: () => pliers, loadLike, unseen, hidList, hid: () => hid, waterOn: () => waterOn, camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, powered, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
     // round 90 verification: would a step from Blender (x, y) at the current eye height along (dx, dy) be stopped, and how many
     // colliders the walker has (the house's col_ walls and furniture must survive a reconfigure)
     blockedAt: (bx, by, dx, dy) => blocked(new T.Vector3(bx, pos.y, -by), new T.Vector3(dx, 0, -dy).normalize()), colliderCount: () => colliders.length,
