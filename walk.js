@@ -2759,7 +2759,8 @@
     if (home) { o.position.copy(home); plugs.delete(o); return nm + ' (back on)'; }
     plugs.set(o, o.position.clone());
     const w = new T.Box3().setFromObject(o).getSize(new T.Vector3());
-    o.position.add(new T.Vector3(Math.max(0.35, w.x * 1.1), 0.02, 0));
+    if (/grease/.test(nm)) o.position.add(new T.Vector3(0, 0.02, w.z * 1.1));     // the trap's lids stand in a row: one laid beside the next would cover its hole
+    else o.position.add(new T.Vector3(Math.max(0.35, w.x * 1.1), 0.02, 0));
     return nm + ' (cover off)';
   }
   // ---------------------------------------------------------------- the house shutoff and the meter cover (Jake 2026-09-13)
