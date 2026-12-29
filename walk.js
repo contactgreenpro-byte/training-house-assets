@@ -69,6 +69,8 @@
     for (let i = 0; i < pa.count; i++) { const t = (pa.getY(i) / 40 + 1) / 2; cols.push(0.22 + 0.22 * t, 0.24 + 0.22 * t, 0.28 + 0.24 * t); }
     sg.setAttribute('color', new T.Float32BufferAttribute(cols, 3));
     env.add(new T.Mesh(sg, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
+    { const f = new T.Mesh(new T.CircleGeometry(38, 40), new T.MeshBasicMaterial({ color: 0x2c2a27 })); f.rotation.x = -Math.PI / 2; f.position.y = -7; env.add(f); }
+    for (const [x, y, z, w, h, c] of [[-24, 5, 9, 4, 13, 0xffffff], [-24, 5, -3, 4, 13, 0xffffff], [25, 2, -8, 9, 3, 0xe9d8bd], [6, 19, 4, 13, 2.2, 0xffffff], [-6, 19, -7, 13, 2.2, 0xffffff]]) { const p = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: c })); p.position.set(x, y, z); p.lookAt(0, 0, 0); env.add(p); }
     for (const [x, z] of [[20, 0], [-20, 0], [0, 20], [0, -20]]) { const p = new T.Mesh(new T.PlaneGeometry(9, 7), new T.MeshBasicMaterial({ color: 0xffffff })); p.position.set(x, 11, z); p.lookAt(0, 6, 0); env.add(p); }
     scene.environment = pm.fromScene(env, 0.04).texture;
   })();
@@ -120,7 +122,17 @@
     best.visible = false; const was = renderer.getRenderTarget(); const held = camera.children.filter(c => c.visible && !c.isLight); for (const c of held) c.visible = false; renderer.setRenderTarget(MR.rt); renderer.clear(); renderer.render(scene, v); renderer.setRenderTarget(was); for (const c of held) c.visible = true;     // the gloves hang on the camera: two loose hands in the glass look wrong
     best.material.uniforms.pic.value = MR.rt.texture; best.visible = true;
   }
-  function tuneMaterials(root) { findMirrors(root); root.traverse(o => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) { if (!m || m.envMapIntensity === undefined) continue; const k = m.metalness === undefined ? 0 : m.metalness; m.envMapIntensity = k > 0.5 ? 1.0 : 0.06 + 0.3 * k; m.needsUpdate = true; } }); }
+  // 2026-12-29 (Jake: "make pipes look like pipe, give it the shiny"): what a pipe, a valve or a fixture is made of decides how it shines, in one place for every building: [name, metal, roughness, how much
+  // of the room it mirrors, its colour when the file's own was mixed for a duller finish]. Bare metal mirrors; plastic and enamel have a soft sheen; paint and wood are left alone.
+  const FINISH = [
+    [/copper/, 1, 0.24, 1.25, 0xe08a5c], [/brass|gold/, 1, 0.27, 1.2, 0xdcae58], [/chrome|polished|mirror_steel/, 1, 0.07, 1.25, 0xdfe2e6], [/nickel/, 1, 0.24, 1.1, 0], [/bronze/, 0.8, 0.38, 0.9, 0],
+    [/stainless|brushed|steel/, 1, 0.31, 1.05, 0], [/galv|alu|conduit/, 0.9, 0.42, 1, 0], [/cpvc|pvc|abs_|pex/, 0, 0.27, 0.34, 0], [/porcelain|ceramic|vitreous|enamel|china/, 0, 0.1, 0.42, 0], [/cast_iron|iron|blackpipe|black_pipe/, 0.45, 0.46, 0.6, 0] ];
+  const NOT_BARE = /paint|door|wall|roof|siding|sign|label|frame|sheet_music|counter|tile|floor|brick|wood|cloth|fabric|glass|water|ladder_far/;
+  function finish(m) {
+    const n = (m.name || '').toLowerCase(); if (m.userData.hpFinish || m.transparent || NOT_BARE.test(n)) return; m.userData.hpFinish = true;
+    for (const [re, metal, rough, mirror, colour] of FINISH) if (re.test(n)) { m.metalness = metal; if (!m.roughnessMap) m.roughness = rough; m.envMapIntensity = mirror; if (colour && !m.map) m.color.lerp(new T.Color(colour).convertSRGBToLinear(), 0.7); return; }
+  }
+  function tuneMaterials(root) { findMirrors(root); root.traverse(o => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) { if (!m || m.envMapIntensity === undefined) continue; const k = m.metalness === undefined ? 0 : m.metalness; m.envMapIntensity = k > 0.5 ? 1.0 : 0.06 + 0.3 * k; finish(m); m.needsUpdate = true; } }); }
   const camera = new T.PerspectiveCamera(70, innerWidth / innerHeight, 0.05, 400);
   // Daylight, backed off from 0.9/0.9. Nothing here casts a shadow, so the sun reaches every interior surface as if
   // there were no roof, and at full strength it drowns anything the fixtures add. This is the level where a lit room
@@ -130,9 +142,9 @@
   // 2026-12-28: the sun throws shadows on the YARD only (lawn, drive, walks, road, beds): the house, the trees and what stands outside throw them,
   // and nothing indoors takes one, so the rooms keep exactly the light above. The yard does not move, so the shadow picture is drawn once
   // when things have loaded or the layout changed (shadowsDirty), never every frame.
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
-  { const c = sun.shadow.camera; c.left = -46; c.right = 46; c.top = 46; c.bottom = -46; c.near = 1; c.far = 170; sun.position.set(30, 60, 24).add(new T.Vector3(0, 0, -2)); sun.target.position.set(0, 0, -2); scene.add(sun.target); }
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+  sun.castShadow = true; { const px = PHONE ? 2048 : 4096; sun.shadow.mapSize.set(px, px); } sun.shadow.bias = -0.0007; sun.shadow.normalBias = PHONE ? 0.075 : 0.045;
+  { const c = sun.shadow.camera; c.left = -40; c.right = 40; c.top = 40; c.bottom = -40; c.near = 1; c.far = 170; sun.position.set(30, 60, 24).add(new T.Vector3(0, 0, -2)); sun.target.position.set(0, 0, -2); scene.add(sun.target); }
   // 2026-12-29: a footing's top lay at the very height of the grass and the two flickered as a white strip along the wall, and a stoop's sides stopped level with it and let the sky through. Both go into the ground a little.
   function footIn(root) {
     root.updateMatrixWorld(true); const v = new T.Vector3(), low = [], sink = [];
@@ -151,7 +163,7 @@
     root.traverse(o => { if (!o.isMesh || /^col_/.test(nodeName(o))) return; const m = [].concat(o.material)[0] || {}; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); o.getWorldScale(s);
       o.castShadow = !m.transparent && o.geometry.boundingSphere.radius * Math.max(s.x, s.y, s.z) > 0.12; o.receiveShadow = !m.transparent && !LEAFY.test(m.name || ''); });
   }
-  const SHADE = { x: 0, z: -2, half: 46 };
+  const SHADE = { x: 0, z: -2, half: 40 };
   // Out under the sky the sun is strong and warm and the shade is cool. Under a ceiling it goes back to the light the rooms were made in: nothing in a room takes the sun's shadow, so there it would only wash the walls out.
   const DAY = { t: 0, next: 0, roofed: false, ray: new T.Raycaster(), up: new T.Vector3(0, 1, 0), sunOut: new T.Color(0xfff0dc), sunIn: new T.Color(0xffffff), skyOut: new T.Color(0xcfe0f7), skyIn: new T.Color(0xdfe8f5) };
   function dayStep(dt) {
@@ -6775,7 +6787,7 @@
     await switchFoundation(other); const b = count(); await switchFoundation(f0); const c = count();
     return { start: f0, first: a, other: b, back: c, same: JSON.stringify(a) === JSON.stringify(c) };
   }
-  window.walk = { loadFile: load, packed: packed.stats, sunLook: { renderer, sun, sky, scene, redo: shadowsDirty, day: DAY }, job: null, liftSwitch, discPull, pipeNode, shutoffValve, meterCover, over: false, heldMeter: () => meterObj, heldPliers: () => pliers, loadLike, unseen, hidList, hid: () => hid, waterOn: () => waterOn, camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, powered, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
+  window.walk = { loadFile: load, packed: packed.stats, redoShade: shadowsDirty, sunLook: { renderer, sun, sky, scene, redo: shadowsDirty, day: DAY }, job: null, liftSwitch, discPull, pipeNode, shutoffValve, meterCover, over: false, heldMeter: () => meterObj, heldPliers: () => pliers, loadLike, unseen, hidList, hid: () => hid, waterOn: () => waterOn, camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, powered, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
     // round 90 verification: would a step from Blender (x, y) at the current eye height along (dx, dy) be stopped, and how many
     // colliders the walker has (the house's col_ walls and furniture must survive a reconfigure)
     blockedAt: (bx, by, dx, dy) => blocked(new T.Vector3(bx, pos.y, -by), new T.Vector3(dx, 0, -dy).normalize()), colliderCount: () => colliders.length,
