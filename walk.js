@@ -264,6 +264,8 @@
   function batchFar(root) {
     const T_ = []; root.traverse(o => { if (/^site_far_pine/.test(o.name) && !/^site_far_pine/.test((o.parent && o.parent.name) || '')) T_.push(o); });
     for (let i = T_.length - 1; i > 0; i--) if (i % 2) { const o = T_[i]; o.parent.remove(o); T_.splice(i, 1); }     // half of them (Jake, 2026-12-28: they do not all have to be there)
+    // 2026-12-29: the grocery store took the ground two of them stood on: those go back to the line behind it
+    for (const o of T_) if (o.position.x > 274 && o.position.z > 28 && o.position.z < 114) o.position.z += 42;
     if (T_.length < 2) return 0;
     root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), parts = o => { const l = []; o.traverse(q => { if (q.isMesh) l.push(q); }); return l; }, P0 = parts(T_[0]);
     P0.forEach((m, k) => { const im = new T.InstancedMesh(m.geometry, m.material, T_.length); im.name = 'site_far_trees'; im.frustumCulled = false; if (!k) im.userData.trunks = T_.map(o => [o.matrixWorld.elements[12], o.matrixWorld.elements[14]]);     // Comms makes the trunks solid to the excavator
@@ -278,9 +280,19 @@
   const LOTS = { crawl: { x: 0, up: 0, out: 'house_outside' }, slab: { x: 121.92, up: 0.75, out: 'slab_house_outside' } };
   const street = new T.Group(); street.name = 'street'; house.add(street);
   const outsides = {}, streetFloors = [], farTrees = []; let crossing = false, booted = false; bootDone.then(() => { booted = true; });
+  // 2026-12-29: the land stopped at x 330, two steps past the grocery store. The road, the walk and the grass run on from there: every corner on that line goes out to
+  // EAST, its picture with it, so nothing is added to draw. New float arrays, since the packed ones cannot hold a longer reach
+  const EAST = 470;
+  function stretchEast(root) {
+    root.updateMatrixWorld(true); const v = new T.Vector3(), w = new T.Matrix4();
+    root.traverse(o => { if (!o.isMesh || !/^floor_/.test(o.name || '') && !/^floor_/.test((o.parent && o.parent.name) || '')) return; const g0 = o.geometry, p = g0.attributes.position, uv = g0.attributes.uv; let hit = false;
+      const P = new Float32Array(p.count * 3), U = uv ? new Float32Array(p.count * 2) : null; w.copy(root.matrixWorld).invert().multiply(o.matrixWorld); const back = w.clone().invert();
+      for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(w); let u = uv ? uv.getX(i) : 0; if (v.x > 329.9) { hit = true; u *= EAST / v.x; v.x = EAST; } v.applyMatrix4(back); P.set([v.x, v.y, v.z], i * 3); if (U) U.set([u, uv.getY(i)], i * 2); }
+      if (!hit) return; const g = o.geometry = g0.clone(); g.setAttribute('position', new T.BufferAttribute(P, 3)); if (U) g.setAttribute('uv', new T.BufferAttribute(U, 2)); g.computeBoundingBox(); g.computeBoundingSphere(); });
+  }
   async function loadStreet() {
     let g; try { g = await load('./house_street.glb'); } catch (e) { return false; }     // a site without the street is the one lot it always was
-    const land_ = g.scene; land_.name = 'house_street'; street.add(land_); placeStreet(CONFIG.foundation); tuneMaterials(land_); cutLeaves(land_); batchFar(land_); markShadows(land_, false);
+    const land_ = g.scene; land_.name = 'house_street'; stretchEast(land_); street.add(land_); placeStreet(CONFIG.foundation); tuneMaterials(land_); cutLeaves(land_); batchFar(land_); markShadows(land_, false);
     land_.traverse(o => { if (!o.isMesh) return; if (/^floor_/.test(nodeName(o))) streetFloors.push(o); if (o.userData.trunks) farTrees.push([o, o.userData.trunks.map(t => [t[0] - street.position.x, t[1]])]); for (const m of [].concat(o.material)) m.side = T.DoubleSide; });
     for (const o of streetFloors) floors.push(o);
     for (const f of Object.keys(LOTS)) if (f !== CONFIG.foundation) await outside(f, true);
@@ -291,7 +303,7 @@
   // loads when you walk up to it (Jake, 2026-12-28: "They're just shells ... not until you approach the door") and rests when you are well away. From a driver's seat it takes pulling right in.
   const EXTRA = { double_wide: { x: 172, y: 0, up: 0.10, w: 18.3 }, convenience_store: { x: 165, y: -65.92, up: -0.76, w: 24 }, shop: { x: 262, y: 6, up: -0.86, w: 18.29 },
     // 2026-12-28, Jake: "beside the service station, let us put in a shopping center ... a townhome ... on the other side of the shop ... a single wide trailer home"
-    strip_center: { x: 212, y: -65.92, up: -0.76, w: 60 }, townhome: { x: 294, y: 0, up: -0.80, w: 18.3 }, single_wide: { x: 208, y: 0, up: 0.10, w: 23.2 },
+    strip_center: { x: 212, y: -65.92, up: -0.76, w: 60 }, townhome: { x: 294, y: 0, up: -0.80, w: 18.3 }, single_wide: { x: 208, y: 0, up: 0.10, w: 23.2 }, grocery: { x: 278, y: -62, up: -0.76, w: 50 },   // 2026-12-29, Jake: "build a town hall, high school, football field ... Yeah, grocery store"
     // 2026-12-28, Jake: "maybe you want to do 2nd Street, a turn ... topographical changes ... a small subdivision ... a really big house ... a really old house".
     // The spots, turns and floors are store-wt/_lib/ridge.py's. yaw: degrees, the front of a house at 0 looks at the main street's side, south. file: one house that
     // stands twice, the second in its own paint. second_street is the hill itself: land, no inside
@@ -351,6 +363,7 @@
   const CLIMBS = {
     shop: { furn_shop_ladder: { foot: [7.10, 0, -6.70], top: [6.27, 2.66, -6.70], land: [5.45, 2.66, -5.45], off: [7.45, 0, -6.70], say: 'Storage deck. Tap the ladder to go down', down: 'You are back on the shop floor' } },
     strip_center: { fix_sc_roof_ladder: { roof: /^roof_sc_deck$/, say: 'On the roof. Tap the ladder to go down', down: 'You are back on the ground' } },
+    grocery: { fix_gr_roof_ladder: { roof: /^roof_gr_deck$/, say: 'On the roof. Tap the ladder to go down', down: 'You are back on the ground' } },
   };
   let climbing = null; const climbs = [];
   function takeClimbs(x, root) {
@@ -378,7 +391,7 @@
   const WET = /^(tap|stop|flush|main|gasvalve|stream|swirl)_/, HANDLE = /^(tap|stop|flush|main|gasvalve)_(.+?)(?:_(h|c))?_a([xyz])$/, tapAnim = [], flushing = [];
   // in the shopping center each suite has its own heater: shut the water to it and that suite's hot is gone
   const HEATS = { sc_dental_heater: /^sc_dental/, sc_salon_heater: /^sc_(salon|shampoo|color)/, sc_tankless: /^sc_(three|pre_rinse|kitchen|pizza)/ };
-  const wetName = id => { const t = id.replace(/^(th|sw|sc|dw|oh|bh|rw|rr|ss|sh|cs)_/, '').replace(/_/g, ' ').replace(/mens\b/, "men's"); return t[0].toUpperCase() + t.slice(1); };
+  const wetName = id => { const t = id.replace(/^(th|sw|sc|dw|oh|bh|rw|rr|ss|sh|cs|gr|ct|hs|fh|bf)_/, '').replace(/_/g, ' ').replace(/mens\b/, "men's"); return t[0].toUpperCase() + t.slice(1); };
   function takeWet(x, o) {
     const n = nodeName(o), m = HANDLE.exec(n);
     if (!m) { o.visible = false; x.wet[n] = o; return; }
@@ -398,8 +411,9 @@
     return open;
   }
   // a fire goes out with its gas, and comes back with it (2026-12-28). The burner in a fireplace is on its own shut off and on the building's main gas
+  // a fire glows. Happy Plaza's sprinkler pipes are painted with the same name, and went out with the gas
   function firesOf(x) { const T_ = x.taps.map(o => o.userData.tapOf), main = !T_.some(p => p.kind === 'gasvalve' && !p.on && !GAS_TO.test(p.id)), own = !T_.some(p => /fireplace_gas$/.test(p.id) && !p.on);
-    for (const g of [x.root, x.inside]) if (g && g.isObject3D) g.traverse(o => { if (!o.isMesh || o.material.name !== 'mat_fire') return; const lit = main && (own || !/fireplace/.test(nodeName(o))); if (o.visible !== lit) { o.visible = lit; shadowsDirty(); } }); }
+    for (const g of [x.root, x.inside]) if (g && g.isObject3D) g.traverse(o => { if (!o.isMesh || o.material.name !== 'mat_fire' || !(o.material.emissive && o.material.emissive.getHex())) return; const lit = main && (own || !/fireplace/.test(nodeName(o))); if (o.visible !== lit) { o.visible = lit; shadowsDirty(); } }); }
   function tapTurn(p) { const say = turnTap(p); if (/gas/.test(p.kind + p.id)) firesOf(p.x); return say; }
   function turnTap(p) {
     const x = p.x, deg = Math.PI / 180, nm = wetName(p.id), hc = p.side === 'h' ? ' hot' : p.side === 'c' ? ' cold' : '', go = a => { p.to = a; if (!tapAnim.includes(p)) tapAnim.push(p); };
@@ -729,7 +743,7 @@
     bar.appendChild(row);
   }
   // ---------------------------------------------------------------- the Views tab takes you to any building on the street
-  const PLACES = { crawl: ['Crawl space house'], slab: ['Slab house'], double_wide: ['Double-wide', 9, -7, 0], convenience_store: ['Store', 12, 6.5, Math.PI], shop: ['Our shop', 9.1, -9, 0], single_wide: ['Single wide', 11, -8, 0], strip_center: ['Shopping center', 30, 9, Math.PI], townhome: ['Townhomes', 9, -9, 0],
+  const PLACES = { crawl: ['Crawl space house'], slab: ['Slab house'], double_wide: ['Double-wide', 9, -7, 0], convenience_store: ['Store', 12, 6.5, Math.PI], shop: ['Our shop', 9.1, -9, 0], single_wide: ['Single wide', 11, -8, 0], strip_center: ['Shopping center', 30, 9, Math.PI], grocery: ['Grocery store', 25, 9, Math.PI], townhome: ['Townhomes', 9, -9, 0],
     old_house: ['Old house', 0, -9, 0], ranch_a: ['Happy Lane ranch', -1, -8, 0], walkout_a: ['Walkout basement', -1, -8, 0], big_house: ['Big house', -2, -14, 0] };
   async function goPlace(k) {
     const p = PLACES[k]; if (!p || crossing) return; if (elev) return;
