@@ -1,5 +1,5 @@
 {
- "published": "2026-12-29T06:57:46",
+ "published": "2026-12-29T07:23:07",
  "house": "r126tools",
  "note": "Take tools off the trucks and use them, ladders you can climb, a locator, and washers, dryers, ranges and pumps that run off their own breakers",
  "files": {
@@ -2276,8 +2276,8 @@
    "bytes": 692104
   },
   "walk.js": {
-   "v": "8ceb3d0bdd",
-   "bytes": 692873
+   "v": "26fea7182b",
+   "bytes": 693489
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,12 +3600,12 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "4cae919bdf",
-   "bytes": 2349985
+   "v": "c23c6c0f9d",
+   "bytes": 2350461
   },
   "excavator.js": {
-   "v": "4cae919bdf",
-   "bytes": 2349985
+   "v": "c23c6c0f9d",
+   "bytes": 2350461
   },
   "convenience_store.glb": {
    "v": "2d515ad7f7",
@@ -3708,8 +3708,8 @@
    "bytes": 5910416
   },
   "second_street.glb": {
-   "v": "bd19069a8d",
-   "bytes": 2712588
+   "v": "48dcd94e5f",
+   "bytes": 2638456
   },
   "street_units.json": {
    "v": "67f8e523b3",
@@ -3752,8 +3752,8 @@
    "bytes": 416172
   },
   "second_street_far.glb": {
-   "v": "5670d64a89",
-   "bytes": 1848736
+   "v": "549be8046f",
+   "bytes": 1460736
   },
   "shop_far.glb": {
    "v": "b632342f2b",
@@ -3930,6 +3930,26 @@
   "basis_transcoder.wasm": {
    "v": "cdc7dfe893",
    "bytes": 527333
+  },
+  "south_land.glb": {
+   "v": "3ca174e40a",
+   "bytes": 2999040
+  },
+  "south_land_far.glb": {
+   "v": "2ab04ec226",
+   "bytes": 892456
+  },
+  "water_works.glb": {
+   "v": "a99ad5d22d",
+   "bytes": 1827772
+  },
+  "water_works_far.glb": {
+   "v": "21dfae2c28",
+   "bytes": 392516
+  },
+  "water_works_inside.glb": {
+   "v": "7507529601",
+   "bytes": 2288264
   }
  },
  "menu_art": {

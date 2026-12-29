@@ -332,6 +332,7 @@
     for (let i = T_.length - 1; i >= 0; i--) if (T_[i].position.x > 252 && T_[i].position.z < 14) { T_[i].parent.remove(T_[i]); T_.splice(i, 1); }      // our hill has its own woods
     // 2026-12-29: School Road, the ball fields and the school stand where these did; campus_land brings its own trees
     for (let i = T_.length - 1; i >= 0; i--) { const p = T_[i].position; if (p.x > -26 && p.x < 254 && p.z < -92 && p.z > -116 || p.x > 32 && p.x < 49 && p.z < -56 && p.z > -78) { T_[i].parent.remove(T_[i]); T_.splice(i, 1); } }
+    for (let i = T_.length - 1; i >= 0; i--) if (T_[i].position.z > 200) { T_[i].parent.remove(T_[i]); T_.splice(i, 1); }      // south_land's hill is over the line behind Second Street: one of them came up through the valve vault's floor
     if (T_.length < 2) return 0;
     root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), parts = o => { const l = []; o.traverse(q => { if (q.isMesh) l.push(q); }); return l; }, P0 = parts(T_[0]);
     P0.forEach((m, k) => { const im = new T.InstancedMesh(m.geometry, m.material, T_.length); im.name = 'site_far_trees'; im.frustumCulled = false; if (!k) im.userData.trunks = T_.map(o => [o.matrixWorld.elements[12], o.matrixWorld.elements[14]]);     // Comms makes the trunks solid to the excavator
@@ -388,7 +389,9 @@
     // stands twice, the second in its own paint. second_street is the hill itself: land, no inside
     second_street: { x: 0, y: 0, up: 0, w: 0, land: true }, old_house: { x: 61, y: -78, up: 3.91, w: 11, yaw: 90 }, ranch_a: { x: 90, y: -100, up: 5.65, w: 19, yaw: -90, file: 'ridge_ranch' },
     walkout_a: { x: 18, y: -171, up: 12.19, w: 15, yaw: 180, file: 'ridge_walkout' }, walkout_b: { x: -42, y: -171, up: 11.87, w: 15, yaw: 180, file: 'ridge_walkout', paint: { siding: 0x8a5a44, door: 0x23405c, shutter: 0x2a2420 } },
-    ranch_b: { x: -12, y: -139, up: 12.63, w: 19, yaw: 0, file: 'ridge_ranch', paint: { siding: 0x6f7f6a, door: 0x7a2a22, shutter: 0x2c332b } }, big_house: { x: -110, y: -155, up: 11.13, w: 30, yaw: 90 } }, extras = {};
+    ranch_b: { x: -12, y: -139, up: 12.63, w: 19, yaw: 0, file: 'ridge_ranch', paint: { siding: 0x6f7f6a, door: 0x7a2a22, shutter: 0x2c332b } }, big_house: { x: -110, y: -155, up: 11.13, w: 30, yaw: 90 },
+    // 2026-12-29, Jake: "probably need water tower with the wells and pumps". south_land is the hill behind Second Street that it stands on; what it took the place of is out of second_street.glb (harness/cut_land.mjs)
+    south_land: { x: 0, y: 0, up: 0, w: 0, land: true }, water_works: { x: 32, y: -232, up: 14.20, w: 50, yaw: 180 } }, extras = {};
   const fileOf = n => (EXTRA[n] && EXTRA[n].file) || n, twins = {};
   // a file that stands twice is fetched once: the second takes a copy (the shapes are shared), its paint its own
   const loadFor = (n, part) => { const u = './' + fileOf(n) + part + '.glb', p = twins[u] || (twins[u] = load(u).then(g => ({ g, used: false })));
@@ -829,7 +832,7 @@
   }
   // ---------------------------------------------------------------- the Views tab takes you to any building on the street
   const PLACES = { crawl: ['Crawl space house'], slab: ['Slab house'], double_wide: ['Double-wide', 9, -7, 0], convenience_store: ['Store', 12, 6.5, Math.PI], shop: ['Our shop', 9.1, -9, 0], office_trailer: ['Our office', 0, -8, 0], connexes: ['Our Connexes', 0, -11, 0], town_hall: ['Town hall', 0, -11, 0], high_school: ['High school', 0, -8, 0], field_house: ['Field house', 0, -8, 0], ball_fields: ['Football field', 0, -22, 0], single_wide: ['Single wide', 11, -8, 0], strip_center: ['Shopping center', 30, 9, Math.PI], grocery: ['Grocery store', 25, 9, Math.PI], townhome: ['Townhomes', 9, -9, 0],
-    old_house: ['Old house', 0, -9, 0], ranch_a: ['Happy Lane ranch', -1, -8, 0], walkout_a: ['Walkout basement', -1, -8, 0], big_house: ['Big house', -2, -14, 0] };
+    old_house: ['Old house', 0, -9, 0], ranch_a: ['Happy Lane ranch', -1, -8, 0], walkout_a: ['Walkout basement', -1, -8, 0], big_house: ['Big house', -2, -14, 0], water_works: ['Water tower', 0, -9, 0] };
   async function goPlace(k) {
     const p = PLACES[k]; if (!p || crossing) return; if (elev) return;
     if (!EXTRA[k]) { if (k !== CONFIG.foundation) { crossing = true; try { await switchFoundation(k); } finally { crossing = false; } } else goTo('spawn_door'); return; }
