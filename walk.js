@@ -938,6 +938,25 @@
     }
     A.mixer.uncacheClip(old); A.clips[i] = new T.AnimationClip(old.name, old.duration, tracks);
   }
+  // One clip took both doors, or all three tank lids, together. A man opens one at a time, so each has a clip of its own (Jake 2026-12-28, "utilization of actual thing")
+  const TOGETHER = /^(doors_open|doors_off|lids_off|panels_off)$/;
+  const ONE_LAB = { lid_aer_off: 'Aeration lid', lid_inlet_off: 'Inlet lid', lid_dosing_off: 'Pump lid', door_left_open: 'Left door', door_right_open: 'Right door', blower_door_off: 'Blower door', burner_door_off: 'Burner door', coil_door_off: 'Coil door', upper_panel_off: 'Upper panel', lower_panel_off: 'Lower panel' };
+  function oneAtATime(clips) {
+    const out = [];
+    for (const c of clips) {
+      if (!TOGETHER.test(c.name)) { out.push(c); continue; }
+      const sets = {}, end = c.name.split('_')[1];
+      for (const t of c.tracks) { const n = t.name.split('.')[0], m = /^(?:lid|bolts)_(aer|inlet|pump)/.exec(n) || /^door_(left|right)/.exec(n) || /^(blower|burner|coil)_door/.exec(n) || /^(upper|lower)_/.exec(n), k = m ? m[1] : ''; (sets[k] = sets[k] || []).push(t); }
+      if (sets[''] || Object.keys(sets).length < 2) { out.push(c); continue; }
+      for (const [k, tracks] of Object.entries(sets)) {
+        const q = c.clone(); q.tracks = tracks.map(t => t.clone()); let a = Infinity, b = 0;
+        for (const t of q.tracks) { const w = t.getValueSize(), V = t.values, N = t.times; for (let i = 1; i < N.length; i++) for (let j = 0; j < w; j++) if (Math.abs(V[i * w + j] - V[(i - 1) * w + j]) > 1e-5) { a = Math.min(a, N[i - 1]); b = Math.max(b, N[i]); break; } }
+        if (b > a) for (const t of q.tracks) { t.trim(a, b); t.shift(-a); }
+        q.name = /^lids/.test(c.name) ? 'lid_' + (k === 'pump' ? 'dosing' : k) + '_off' : /^panels/.test(c.name) ? k + '_panel_off' : end === 'open' ? 'door_' + k + '_open' : k + '_door_off'; q.uuid = T.MathUtils ? T.MathUtils.generateUUID() : q.name + Math.random(); q.resetDuration(); out.push(q);
+      }
+    }
+    return out;
+  }
   async function place(pl) {
     const sock = sockets[pl.socket]; if (!sock) { console.warn('no socket', pl.socket); return; }
     // round 98 progress hook: the unit about to arrive (stage equipment), and below, the count once it stands
@@ -947,7 +966,7 @@
     // (the layout was changed while the model was on its way: the new layout places its own)
     if (epoch !== placeEpoch) return;
     const inst = g.scene.clone(true); stampParts(g, inst); inst.userData.elevGroup = pl.elevation_group || null; tuneMaterials(inst); inst.userData.model = pl.slab_of || pl.stands_for || pl.model;     /* round 94: a Rheem unit stands for the old stand in's model name (links, clicks, add ons) */ inst.userData.socket = pl.socket;     // 2026-09-22: the socket tells the hall bath toilet from the master's for the show link
-    if (g.animations && g.animations.length) { const mixer = new T.AnimationMixer(inst); mixers.push(mixer); inst.userData.anim = { mixer, clips: g.animations.map(c => c.clone()), state: {} }; }
+    if (g.animations && g.animations.length) { const mixer = new T.AnimationMixer(inst); mixers.push(mixer); inst.userData.anim = { mixer, clips: oneAtATime(g.animations.map(c => c.clone())), state: {} }; }
     // the shower's two streams belong to the valve AND the diverter (Jake: the diverter sends the water to the spout or the head),
     // so the page owns them: their scale tracks come out of the clips and showerStreams() below shows the one the diverter picks
     if (inst.userData.anim && /^shower\.glb$/.test(pl.model)) { for (const c of inst.userData.anim.clips) c.tracks = c.tracks.filter(t => !/^(shower_stream|spout_stream)\./.test(t.name)); inst.traverse(o => { if (o.isMesh && /^(shower_stream|spout_stream)$/.test(partName(o))) o.scale.setScalar(1); }); }
@@ -1230,11 +1249,12 @@
         if (/_loop$/.test(c.name)) continue;
         // round 35 (Jake): the spray filter's cap does not lift off the pipe from the panel either, an unneeded feature; the whole unit comes out instead
         const nc = NO_CLIPS[(inst.userData.model || '').replace(/\.glb$/, '')]; if (nc && nc.test(c.name)) continue;
-        const lab = (P.clips && P.clips[c.name]) || pretty(c.name); const on = state(A, c.name);
+        const lab = (P.clips && P.clips[c.name]) || ONE_LAB[c.name] || pretty(c.name); const on = state(A, c.name);
         const ownClip = c.tracks.some(t => mine.has(t.name.split('.')[0]));     // this clip moves the part you clicked
         const comp = ownClip ? here : componentOf(c.name, inst);
         if (/^breaker_/.test(c.name)) { const key = c.name.slice(8); if (!BREAKER_LABEL[key]) continue; (inst.userData.brkClips = inst.userData.brkClips || new Set()).add(key); const st_ = inst.userData.st, on_ = st_ ? brkOn(inst, key) : breakers[key]; if (st_ && !st_.x.units.some(u => stBreaker(siteModel(u.model)) === key)) continue; acts.push([(on_ ? 'Turn off: ' : 'Turn on: ') + (st_ ? brkWord(st_.x, key) : BREAKER_LABEL[key]) + ' breaker', () => setBreaker(inst, key, !on_), 'Panel and breakers']); continue; }
         if (CLIP_WORK.test(c.name)) acts.push([(on ? 'Stop it: ' : 'Run it: ') + lab, () => runWithFlow(inst, o, c.name, !on) || (lab + ': nothing ran'), comp]);
+        else if (/^door_(left|right)_open$/.test(c.name)) acts.push([(on ? 'Shut: ' : 'Open: ') + lab, () => playNamed(inst, c.name, !on) && (lab + (on ? ' shut' : ' open')), comp]);
         else if (CLIP_REMOVE.test(c.name)) acts.push([(on ? 'Put back: ' : 'Take off: ') + lab, () => playNamed(inst, c.name, !on) && (lab + (on ? ' back' : ' off')), comp]);
         else acts.push([lab, () => playNamed(inst, c.name, !on) && lab, comp]);
       }
@@ -6130,7 +6150,7 @@
     if (Math.abs(n.x) > Math.abs(n.z)) n.set(Math.sign(n.x), 0, 0); else n.set(0, 0, Math.sign(n.z) || 1);
     const face = n.x ? (n.x > 0 ? doors.max.x : doors.min.x) : (n.z > 0 ? doors.max.z : doors.min.z), y = doors.max.y + 0.004;
     const seg = n.x ? [new T.Vector3(face + n.x * 0.012, y, doors.min.z), new T.Vector3(face + n.x * 0.012, y, doors.max.z)] : [new T.Vector3(doors.min.x, y, face + n.z * 0.012), new T.Vector3(doors.max.x, y, face + n.z * 0.012)];
-    const open = () => { const A = u.userData.anim; return !!(A && A.state.doors_open && A.state.doors_open.open); };
+    const open = () => { const A = u.userData.anim; return !!(A && ['doors_open', 'door_left_open', 'door_right_open'].some(k => A.state[k] && A.state[k].open)); };
     return { n, d: n.x ? n.x * face : n.z * face, ceil: doors.max.y - 0.03, seg, open, push: 0 };
   }
   function smokeLeakTry(S) {
