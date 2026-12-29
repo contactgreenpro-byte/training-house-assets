@@ -236,13 +236,42 @@
   // compressed now (tools/compress_walk_glbs.mjs, 73.6 MB to about a third), which needs this decoder; a plain GLB still loads the same.
   const loader = new T.GLTFLoader(); const cache = {};
   if (window.MeshoptDecoder && loader.setMeshoptDecoder) loader.setMeshoptDecoder(window.MeshoptDecoder);
+  // 2026-12-29 (Jake: "Definitely do compressed pictures"): a picture in a model is a .ktx2 now (harness/ktx_pack.mjs). It is turned into the graphics chip's own packed form, on two threads of
+  // its own, and stays packed there: a quarter to an eighth of the room a jpeg takes once it is on the chip. basis_transcoder.js/.wasm is the Khronos one that comes with three.js.
+  const packed = (() => {
+    const gl = renderer.getContext(), has = n => !!(gl.getExtension(n) || gl.getExtension('WEBKIT_' + n));
+    const can = { astc: has('WEBGL_compressed_texture_astc'), etc: has('WEBGL_compressed_texture_etc'), s3: has('WEBGL_compressed_texture_s3tc'), bc7: has('EXT_texture_compression_bptc') };
+    // [the transcoder's number, three's number]
+    const ASTC = [10, 37808], ETC = [0, 37492], ETCA = [1, 37496], BC1 = [2, 33776], BC3 = [3, 33779], BC7 = [6, 36492], RAW = [13, 0];
+    const pick = (fine, alpha) => fine ? (can.astc ? ASTC : can.bc7 ? BC7 : can.etc ? (alpha ? ETCA : ETC) : can.s3 ? (alpha ? BC3 : BC1) : RAW) : can.etc ? (alpha ? ETCA : ETC) : can.s3 ? (alpha ? BC3 : BC1) : can.astc ? ASTC : RAW;
+    const table = {}; for (const f of [0, 1]) for (const a of [0, 1]) table[f + '' + a] = pick(f, a);
+    const work = `let M; onmessage = async e => { const d = e.data; if (d.wasm) { M = new Promise(ok => BASIS({ wasmBinary: d.wasm }).then(m => { m.initializeBasis(); ok(m); })); return; } try { const m = await M, k = new m.KTX2File(new Uint8Array(d.bytes)); if (!k.isValid()) throw new Error('not a ktx2');
+      const w = k.getWidth(), h = k.getHeight(), a = k.getHasAlpha() ? 1 : 0, f = k.isUASTC() ? 1 : 0, [to, as] = d.table[f + '' + a], n = k.getLevels(); if (!k.startTranscoding()) throw new Error('would not start'); const out = [], give = []; let from = 0; while (from < n - 1 && Math.max(w, h) >> from > d.most) from++;
+      for (let i = from; i < n; i++) { const L = k.getImageLevelInfo(i, 0, 0), b = new Uint8Array(k.getImageTranscodedSizeInBytes(i, 0, 0, to)); if (!k.transcodeImage(b, i, 0, 0, to, 0, -1, -1)) throw new Error('level ' + i); out.push({ data: b, width: L.origWidth, height: L.origHeight }); give.push(b.buffer); }
+      k.close(); k.delete(); postMessage({ id: d.id, out, as }, give); } catch (x) { postMessage({ id: d.id, bad: String(x && x.message || x) }); } };`;
+    let team = null, id = 0; const wait = {};
+    const hands = () => team || (team = (async () => {
+      const at = n => (window.__resolveAsset ? window.__resolveAsset('./' + n).url : './' + n), get = window.__realFetch || fetch;
+      const [js, wasm] = await Promise.all([get(at('basis_transcoder.js')).then(r => r.text()), get(at('basis_transcoder.wasm')).then(r => r.arrayBuffer())]);
+      const u = URL.createObjectURL(new Blob([js, '\n', work], { type: 'text/javascript' }));
+      return [0, 1].map(() => { const w = new Worker(u); w.postMessage({ wasm }); w.onmessage = e => { const q = wait[e.data.id]; delete wait[e.data.id]; if (q) q(e.data); }; w.onerror = () => { for (const k in wait) { wait[k]({ bad: 'the thread stopped' }); delete wait[k]; } }; return w; });
+    })());
+    const stats = { n: 0, bytes: 0, bad: 0, table };
+    return { stats, load(url, done, _p, fail) {
+      fetch(url).then(r => r.arrayBuffer()).then(async bytes => { const T2 = await hands(), k = ++id; const d = await new Promise(ok => { wait[k] = ok; T2[k & 1].postMessage({ id: k, bytes, table, most: PHONE ? 1024 : 4096 }, [bytes]); });
+        if (d.bad) throw new Error(d.bad); const [top] = d.out; let t; if (d.as) { t = new T.CompressedTexture(d.out, top.width, top.height, d.as, T.UnsignedByteType); } else { t = new T.DataTexture(top.data, top.width, top.height, T.RGBAFormat); t.generateMipmaps = true; }
+        t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.needsUpdate = true; stats.n++; for (const l of d.out) stats.bytes += l.data.length; done(t);
+      }).catch(e => { stats.bad++; console.warn('picture', e); if (fail) fail(e); });
+    } };
+  })();
+  if (loader.setKTX2Loader) loader.setKTX2Loader(packed);
   // cache buster on every model: the page is reloaded right after a rebuild, and a browser holding a stale GLB shows old
   // geometry and old clips, which reads as a bug that was already fixed
   const CB = '?v=' + Date.now();
   function loadRaw(url) { return new Promise((res, rej) => loader.load(url + CB, g => { if (PHONE) try { smaller(g.scene); } catch (e) { console.warn('smaller', e); } res(g); }, undefined, e => rej(e))); }
   // a picture on the graphics chip takes the same room however small its file is. On a phone none is over 1024 across (2026-12-29)
   function smaller(root) {
-    const done = new Set(); root.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) for (const k in m) { const t = m[k]; if (!t || !t.isTexture || !t.image || done.has(t)) continue; done.add(t); const i = t.image, W = i.width, H = i.height, f = 1024 / Math.max(W, H); if (!(f < 1) || i.data) continue;
+    const done = new Set(); root.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) for (const k in m) { const t = m[k]; if (!t || !t.isTexture || !t.image || t.isCompressedTexture || done.has(t)) continue; done.add(t); const i = t.image, W = i.width, H = i.height, f = 1024 / Math.max(W, H); if (!(f < 1) || i.data) continue;
       if (!i.hpSmall) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * f)); c.height = Math.max(1, Math.round(H * f)); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); i.hpSmall = c; } t.image = i.hpSmall; t.needsUpdate = true; } });
   }
   // round 98 (speed lever 4, SPEED_2026-10-01.md section 4.4): the files a start up is about to ask for one by one are fetched ahead,
@@ -6746,7 +6775,7 @@
     await switchFoundation(other); const b = count(); await switchFoundation(f0); const c = count();
     return { start: f0, first: a, other: b, back: c, same: JSON.stringify(a) === JSON.stringify(c) };
   }
-  window.walk = { loadFile: load, sunLook: { renderer, sun, sky, scene, redo: shadowsDirty, day: DAY }, job: null, liftSwitch, discPull, pipeNode, shutoffValve, meterCover, over: false, heldMeter: () => meterObj, heldPliers: () => pliers, loadLike, unseen, hidList, hid: () => hid, waterOn: () => waterOn, camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, powered, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
+  window.walk = { loadFile: load, packed: packed.stats, sunLook: { renderer, sun, sky, scene, redo: shadowsDirty, day: DAY }, job: null, liftSwitch, discPull, pipeNode, shutoffValve, meterCover, over: false, heldMeter: () => meterObj, heldPliers: () => pliers, loadLike, unseen, hidList, hid: () => hid, waterOn: () => waterOn, camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, powered, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
     // round 90 verification: would a step from Blender (x, y) at the current eye height along (dx, dy) be stopped, and how many
     // colliders the walker has (the house's col_ walls and furniture must survive a reconfigure)
     blockedAt: (bx, by, dx, dy) => blocked(new T.Vector3(bx, pos.y, -by), new T.Vector3(dx, 0, -dy).normalize()), colliderCount: () => colliders.length,

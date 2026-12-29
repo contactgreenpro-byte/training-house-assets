@@ -1,5 +1,5 @@
 {
- "published": "2026-12-29T06:13:28",
+ "published": "2026-12-29T06:33:30",
  "house": "r126tools",
  "note": "Take tools off the trucks and use them, ladders you can climb, a locator, and washers, dryers, ranges and pumps that run off their own breakers",
  "files": {
@@ -152,12 +152,12 @@
    "bytes": 705080
   },
   "house_furniture.glb": {
-   "v": "6909425cd0",
-   "bytes": 8988208
+   "v": "aaca3f724d",
+   "bytes": 15669944
   },
   "house_site.glb": {
-   "v": "b3d3d0f6ff",
-   "bytes": 9482972
+   "v": "e9dedcceab",
+   "bytes": 7870964
   },
   "house_slab.glb": {
    "v": "e170461dbb",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "74e5ab48f2",
-   "bytes": 685595
+   "v": "d500d35727",
+   "bytes": 689700
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3628,8 +3628,8 @@
    "bytes": 3136568
   },
   "house_street.glb": {
-   "v": "5d990428c5",
-   "bytes": 3224504
+   "v": "26e5b3a39a",
+   "bytes": 2076736
   },
   "shop.glb": {
    "v": "361dbe057c",
@@ -3852,12 +3852,12 @@
    "bytes": 4792032
   },
   "facility.glb": {
-   "v": "e0cc66e9ca",
-   "bytes": 1625096
+   "v": "cb243327a2",
+   "bytes": 1579036
   },
   "facility_far.glb": {
-   "v": "47d9cb6ac9",
-   "bytes": 1922688
+   "v": "7519beeab0",
+   "bytes": 955560
   },
   "field_house.glb": {
    "v": "8979f5b8e0",
@@ -3896,16 +3896,16 @@
    "bytes": 1922548
   },
   "office_trailer.glb": {
-   "v": "b7d9500c4a",
-   "bytes": 838572
+   "v": "46f55c37c4",
+   "bytes": 758652
   },
   "office_trailer_far.glb": {
-   "v": "a0b8d7dcf6",
-   "bytes": 598584
+   "v": "c28b491fa0",
+   "bytes": 551068
   },
   "office_trailer_inside.glb": {
-   "v": "bea9114663",
-   "bytes": 1540680
+   "v": "a6657da436",
+   "bytes": 1537672
   },
   "campus_land.glb": {
    "v": "9a3ea79422",
@@ -3916,12 +3916,20 @@
    "bytes": 913704
   },
   "fuel_yard.glb": {
-   "v": "0b47f41422",
-   "bytes": 904948
+   "v": "87fcff8925",
+   "bytes": 819184
   },
   "fuel_yard_far.glb": {
-   "v": "5d332f4fac",
-   "bytes": 305124
+   "v": "a6348b05c2",
+   "bytes": 286568
+  },
+  "basis_transcoder.js": {
+   "v": "25247a3057",
+   "bytes": 57529
+  },
+  "basis_transcoder.wasm": {
+   "v": "cdc7dfe893",
+   "bytes": 527333
   }
  },
  "menu_art": {
