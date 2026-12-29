@@ -1,5 +1,5 @@
 {
- "published": "2026-12-29T03:07:21",
+ "published": "2026-12-29T03:59:16",
  "house": "r126tools",
  "note": "Take tools off the trucks and use them, ladders you can climb, a locator, and washers, dryers, ranges and pumps that run off their own breakers",
  "files": {
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "a6244c7255",
-   "bytes": 676761
+   "v": "3b592e5dbe",
+   "bytes": 679270
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,12 +3600,12 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "591814921e",
-   "bytes": 2347931
+   "v": "ddaeb2d474",
+   "bytes": 2346810
   },
   "excavator.js": {
-   "v": "591814921e",
-   "bytes": 2347931
+   "v": "ddaeb2d474",
+   "bytes": 2346810
   },
   "convenience_store.glb": {
    "v": "bcd59caee2",
@@ -3712,8 +3712,8 @@
    "bytes": 2193204
   },
   "street_units.json": {
-   "v": "fd96a1307a",
-   "bytes": 70489
+   "v": "9716889d36",
+   "bytes": 73425
   },
   "whole_house_spd.glb": {
    "v": "5cd39d6893",
@@ -3830,6 +3830,70 @@
   "grocery_inside.glb": {
    "v": "e618de4bb5",
    "bytes": 5573952
+  },
+  "ball_fields.glb": {
+   "v": "cb23811e96",
+   "bytes": 605224
+  },
+  "ball_fields_far.glb": {
+   "v": "5312047c5a",
+   "bytes": 190748
+  },
+  "connexes.glb": {
+   "v": "44d81c6faa",
+   "bytes": 1326460
+  },
+  "connexes_far.glb": {
+   "v": "090323031c",
+   "bytes": 385892
+  },
+  "connexes_inside.glb": {
+   "v": "a08eea1d18",
+   "bytes": 4870840
+  },
+  "facility.glb": {
+   "v": "09e219df78",
+   "bytes": 1561420
+  },
+  "facility_far.glb": {
+   "v": "14e892c386",
+   "bytes": 1914316
+  },
+  "field_house.glb": {
+   "v": "8979f5b8e0",
+   "bytes": 174456
+  },
+  "field_house_far.glb": {
+   "v": "597744bc8d",
+   "bytes": 104524
+  },
+  "field_house_inside.glb": {
+   "v": "ead88d9eaa",
+   "bytes": 1260740
+  },
+  "high_school.glb": {
+   "v": "9a816b38ed",
+   "bytes": 867636
+  },
+  "high_school_far.glb": {
+   "v": "9e9cfca6a4",
+   "bytes": 1012456
+  },
+  "high_school_inside.glb": {
+   "v": "2c136cc9ac",
+   "bytes": 3321240
+  },
+  "town_hall.glb": {
+   "v": "6a4a697a01",
+   "bytes": 675768
+  },
+  "town_hall_far.glb": {
+   "v": "d671f28873",
+   "bytes": 531056
+  },
+  "town_hall_inside.glb": {
+   "v": "8cb314d4c7",
+   "bytes": 1922548
   }
  },
  "menu_art": {
