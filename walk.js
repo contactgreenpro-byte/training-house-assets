@@ -320,7 +320,11 @@
     for (const k of Object.keys(x.wet)) if (/^stream_/.test(k)) { const id = k.slice(7); x.wet[k].visible = x.main && T_.some(p => p.kind === 'tap' && p.id === id && p.on && open(id, p.side)); }
     return open;
   }
-  function tapTurn(p) {
+  // a fire goes out with its gas, and comes back with it (2026-12-28). The burner in a fireplace is on its own shut off and on the building's main gas
+  function firesOf(x) { const T_ = x.taps.map(o => o.userData.tapOf), main = !T_.some(p => p.kind === 'gasvalve' && !p.on && !GAS_TO.test(p.id)), own = !T_.some(p => /fireplace_gas$/.test(p.id) && !p.on);
+    for (const g of [x.root, x.inside]) if (g && g.isObject3D) g.traverse(o => { if (!o.isMesh || o.material.name !== 'mat_fire') return; const lit = main && (own || !/fireplace/.test(nodeName(o))); if (o.visible !== lit) { o.visible = lit; shadowsDirty(); } }); }
+  function tapTurn(p) { const say = turnTap(p); if (/gas/.test(p.kind + p.id)) firesOf(p.x); return say; }
+  function turnTap(p) {
     const x = p.x, deg = Math.PI / 180, nm = wetName(p.id), hc = p.side === 'h' ? ' hot' : p.side === 'c' ? ' cold' : '', go = a => { p.to = a; if (!tapAnim.includes(p)) tapAnim.push(p); };
     if (p.kind === 'gasvalve') { p.on = !p.on; go(p.on ? 0 : 90 * deg); const w = GAS_TO.exec(p.id); return (w ? wetName(p.id).replace(/ gas$/, '') + ' gas' : 'Gas') + ' shut off: ' + (p.on ? 'open' : 'closed') + gasCut(x); }
     if (p.kind === 'main') { p.on = x.main = !p.on; go(p.on ? 0 : 90 * deg); runWater(x); return p.on ? 'Main water: ON. The whole building has water' : 'Main water: OFF. Nothing runs until you open it again'; }
@@ -450,11 +454,12 @@
   const brkWord = (x, k) => k === 'septic' && x && x.units.some(q => /lift_station/.test(q.model)) ? 'LIFT STATION' : BREAKER_LABEL[k];
   function streetBreaker(x, key, k, on) {
     x.power[key] = on;
-    if (!on) for (const q of x.units) if (q.inst && stBreaker(q.inst.userData.model) === k && brkKey(q, k) === key) { if (heating.has(q.inst)) callHeat(q.inst, false); const A = q.inst.userData.anim; if (A) for (const [n, st] of Object.entries(A.state)) if (st.open && CLIP_WORK.test(n)) playNamed(q.inst, n, false); }
+    if (!on) for (const q of x.units) if (q.inst && stBreaker(q.inst.userData.model) === k && brkKey(q, k) === key) { if (heating.has(q.inst)) callHeat(q.inst, false); applianceStop(q.inst); const A = q.inst.userData.anim; if (A) for (const [n, st] of Object.entries(A.state)) if (st.open && CLIP_WORK.test(n)) playNamed(q.inst, n, false); }
     return brkWord(x, k) + ' breaker ' + (on ? 'ON: the circuit is live' : 'OFF: what it feeds is dead till it is back on');
   }
   // out here a gas tankless is on the water heater's breaker (its board and its igniter are electric), and a gas burner is on the building's gas valves
-  const stBreaker = m => /gas_tankless/.test(m || '') ? 'wh' : /minisplit/.test(m || '') ? 'hvac' : breakerOf(m);
+  const OWN_BREAKER = [[/sump_pump/, 'sump'], [/(^|\/)erv/, 'erv'], [/condensate_pump/, 'ahu'], [/(^|\/)washer(\.|$)/, 'washer'], [/(^|\/)dryer(\.|$)/, 'dryer'], [/(^|\/)range(\.|$)/, 'range']];
+  const stBreaker = m => /gas_tankless/.test(m || '') ? 'wh' : /minisplit/.test(m || '') ? 'hvac' : (OWN_BREAKER.find(([re]) => re.test(m || '')) || [])[1] || breakerOf(m);
   // a gas valve with an appliance's name on it feeds that appliance alone; any other one feeds the building (or its suite)
   const GAS_TO = /(furnace|water_heater|tankless(?:_\d)?|range|fireplace|grill|dryer|package|boiler)(_gas)?$/, GAS_FIRED = /^gas_|furnace|gaspack/;
   const gasShut = q => q.x.taps.map(o => o.userData.tapOf).find(p => { if (p.on || !(p.kind === 'gasvalve' || (p.kind === 'stop' && /_gas$/.test(p.id)))) return false; const w = GAS_TO.exec(p.id); if (w) return ('_' + q.name + '_').includes('_' + w[1] + '_'); return !q.suite || p.id.replace(/^[a-z]{2}_/, '').startsWith(q.suite); });
@@ -481,6 +486,47 @@
     if (!wetOn(inst)) return 'do not heat it: the water to this tank is shut off, and an element out of water burns up in seconds';
     glow('upper_heating_element', 1.4); heating.set(inst, setTimeout(() => { if (!heating.has(inst)) return; glow('upper_heating_element', 0); glow('lower_heating_element', 1.4); heating.set(inst, setTimeout(() => { }, 0)); }, 7000));
     return 'calling for heat: the upper element heats the top of the tank first, then the upper thermostat hands the power to the lower one. Open it up to see them';
+  }
+  // ---------------------------------------------------------------- the washer, the dryer and the range (2026-12-28, Jake: "be able to act on stuff, be able to turn stuff off, turn stuff on")
+  // Their models carry no motion of their own. A tap on the door swings it on its hinge. A tap anywhere else runs it: the drum turns, or the burners light. An open
+  // door stops it, and so does its breaker, its water or its gas.
+  const appliances = new Map(), APPLIANCE = /(?:^|\/)(washer|dryer|range)(?:\.glb)?$/;
+  function applianceOf(inst) {
+    const k = inst && APPLIANCE.exec(inst.userData.model || ''); if (!k) return null; if (appliances.has(inst)) return appliances.get(inst);
+    inst.updateWorldMatrix(true, true); const kind = k[1], inv = inst.matrixWorld.clone().invert(), named = n => { const L = []; inst.traverse(o => { if (o.isMesh && nodeName(o) === n) L.push(o); }); return L; };
+    const boxOf = L => { const b = new T.Box3(), t = new T.Box3(), m = new T.Matrix4(); for (const o of L) { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); b.union(t.copy(o.geometry.boundingBox).applyMatrix4(m.multiplyMatrices(inv, o.matrixWorld))); } return b; };
+    const V = () => new T.Vector3(), door = named(kind === 'range' ? 'oven_door' : kind + '_door'), body = named(kind === 'range' ? 'range_body' : kind + '_cabinet'); if (!door.length || !body.length) return null;
+    const D = boxOf(door), B = boxOf(body), dc = D.getCenter(V()), bc = B.getCenter(V()), ds = D.getSize(V()), ax = ds.x < ds.z ? 'x' : 'z', f = V(); f[ax] = Math.sign(dc[ax] - bc[ax]) || 1; const up_ = new T.Vector3(0, 1, 0), right = f.clone().negate().cross(up_);
+    const wide = ax === 'x' ? ds.z : ds.x, back = dc.clone().addScaledVector(f, -ds[ax] / 2), a = { inst, kind, open: false, t: 0, run: false, v: 0, drum: null, fire: null };
+    const hang = (L, at, name) => { const g = new T.Group(); g.name = name; g.position.copy(at); inst.add(g); g.updateWorldMatrix(true, false); for (const o of L) { o.userData.part = name; g.attach(o); o.updateMatrix(); } g.updateMatrixWorld(true); return g; };
+    if (kind === 'range') { a.axis = up_.clone().cross(f).normalize(); a.most = 1.42; a.door = hang(door, back.clone().setY(D.min.y), 'oven_door'); }
+    else { const side = kind === 'washer' ? -1 : 1; a.axis = up_; a.most = side * 1.9; a.door = hang(door, back.clone().addScaledVector(right, side * wide / 2), kind + '_door'); const L = named(kind + '_drum'); if (L.length) { a.drum = hang(L, boxOf(L).getCenter(V()), kind + '_drum'); a.spin = f; } }
+    if (kind === 'range') { const L = named('burners'), P = [[], [], [], []], v = V(), b = boxOf(L), c = b.getCenter(V()), m = new T.Matrix4();
+      for (const o of L) { const q = o.geometry.attributes.position, A = q.array, k_ = q.normalized ? (A instanceof Int16Array ? 1 / 32767 : A instanceof Int8Array ? 1 / 127 : A instanceof Uint16Array ? 1 / 65535 : 1) : 1; m.multiplyMatrices(inv, o.matrixWorld); for (let i = 0; i < q.count; i += 3) { v.set(q.getX(i) * k_, q.getY(i) * k_, q.getZ(i) * k_).applyMatrix4(m); P[(v.x > c.x ? 1 : 0) + (v.z > c.z ? 2 : 0)].push(v.x, v.z); } }
+      const N = 22, at = P.filter(l => l.length).map(l => { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < l.length; i += 2) { x0 = Math.min(x0, l[i]); x1 = Math.max(x1, l[i]); z0 = Math.min(z0, l[i + 1]); z1 = Math.max(z1, l[i + 1]); } return [(x0 + x1) / 2, (z0 + z1) / 2]; });
+      const g = new T.ConeGeometry(0.0065, 0.026, 7); g.translate(0, 0.013, 0); a.fire = new T.InstancedMesh(g, new T.MeshBasicMaterial({ color: 0x3f86ff, transparent: true, opacity: 0.82, depthWrite: false }), N * at.length); a.fire.raycast = () => { }; a.fire.frustumCulled = false; a.fire.visible = false; a.at = at; a.N = N; a.top = b.max.y - 0.006; a.fire.name = 'burner_flame'; inst.add(a.fire); }
+    appliances.set(inst, a); return a;
+  }
+  const APPLIANCE_SAY = { washer: ['The washer is running', 'The washer has stopped'], dryer: ['The dryer is running', 'The dryer has stopped'], range: ['The burners are lit', 'The burners are off'] };
+  function applianceStop(inst) { const a = appliances.get(inst); if (a) a.run = false; }
+  function applianceDoor(a) { a.open = !a.open; const stop = a.open && a.run && a.kind !== 'range'; if (stop) a.run = false; return (a.kind === 'range' ? 'Oven' : a.kind === 'washer' ? 'Washer' : 'Dryer') + ' door: ' + (a.open ? 'open' : 'shut') + (stop ? '. It stops when the door is opened' : ''); }
+  function applianceRun(a) {
+    const q = a.inst.userData.st, say = APPLIANCE_SAY[a.kind]; if (a.run) { a.run = false; return say[1]; }
+    if (!powered(a.inst)) return 'The ' + a.kind + ' has ' + noPower(a.inst); if (a.open && a.kind !== 'range') return 'Shut the door first. It will not start with the door open';
+    if (a.kind === 'washer' && !wetOn(a.inst)) return 'The washer has no water. The water to it is shut off'; if (a.kind === 'range' && q && gasShut(q)) return 'No gas. The shut off to the range is closed, so the burners will not light';
+    a.run = true; return say[0];
+  }
+  function applianceTap(o, run) { const a = applianceOf(o && o.userData.inst); if (!a) return ''; const n = nodeName(o); if (/toe_panel|drawer|power_cord|hose|gas_|drain_outlet|lint/.test(n)) return ''; return !run && /door(?!_boot)/.test(n) ? applianceDoor(a) : applianceRun(a); }
+  function applianceActs(inst) { const a = applianceOf(inst); return a ? [[a.run ? (a.kind === 'range' ? 'Turn the burners off' : 'Stop it') : (a.kind === 'range' ? 'Light the burners' : 'Run it'), () => applianceRun(a)], [(a.open ? 'Shut the ' : 'Open the ') + (a.kind === 'range' ? 'oven' : 'door'), () => applianceDoor(a)]] : []; }
+  const _am = new T.Matrix4(), _aq = new T.Quaternion(), _ap = new T.Vector3(), _as = new T.Vector3();
+  function stepAppliances(dt) {
+    for (const a of appliances.values()) {
+      if (!a.inst.parent) { appliances.delete(a.inst); continue; }
+      const to = a.open ? 1 : 0; if (a.t !== to) { a.t += (to - a.t) * Math.min(1, dt * 6); if (Math.abs(to - a.t) < 0.004) { a.t = to; shadowsDirty(); } a.door.quaternion.setFromAxisAngle(a.axis, a.most * a.t); a.door.updateMatrix(); a.door.updateMatrixWorld(true); }
+      if (a.run && !powered(a.inst)) a.run = false;
+      if (a.drum) { a.v += ((a.run ? (a.kind === 'washer' ? 7.5 : 5) : 0) - a.v) * Math.min(1, dt * 1.4); if (a.v > 0.02) { a.drum.rotateOnAxis(a.spin, a.v * dt); a.drum.updateMatrix(); a.drum.updateMatrixWorld(true); } }
+      if (a.fire) { if (a.run && a.inst.userData.st && gasShut(a.inst.userData.st)) a.run = false; a.fire.visible = a.run; if (a.run) { const t = performance.now() * 0.012; let i = 0; for (const [x, z] of a.at) for (let n = 0; n < a.N; n++) { const w = n / a.N * Math.PI * 2; _ap.set(x + Math.cos(w) * 0.043, a.top, z + Math.sin(w) * 0.043); _as.set(1, 0.85 + 0.25 * Math.sin(t + n * 2.4 + x * 9), 1); a.fire.setMatrixAt(i++, _am.compose(_ap, _aq, _as)); } a.fire.instanceMatrix.needsUpdate = true; } }
+    }
   }
   const coldHot = (x, id) => { const H = x.units.filter(q => isHeater(q) && (!q.suite || new RegExp('_' + q.suite).test('_' + id) || Object.entries(HEATS).some(([k, re]) => re.test(id) && (k.includes(q.suite) || q.name === 'fix_' + k)))); return H.length > 0 && H.every(heaterDead); };
   const taps = [];
@@ -1192,6 +1238,9 @@
         else if (CLIP_REMOVE.test(c.name)) acts.push([(on ? 'Put back: ' : 'Take off: ') + lab, () => playNamed(inst, c.name, !on) && (lab + (on ? ' back' : ' off')), comp]);
         else acts.push([lab, () => playNamed(inst, c.name, !on) && lab, comp]);
       }
+      if (inst.userData.st && /electric_panel/.test(inst.userData.model || '')) { const x_ = inst.userData.st.x, seen_ = new Set(['hvac', 'wh', 'septic', 'ahu']);
+        for (const u of x_.units) { const k = stBreaker(siteModel(u.model)); if (!k || seen_.has(k)) continue; seen_.add(k); const key = brkKey(u, k), on_ = x_.power[key] !== false; acts.push([(on_ ? 'Breaker OFF: ' : 'Breaker ON: ') + brkWord(x_, k), () => streetBreaker(x_, key, k, !on_), 'Panel and breakers']); } }
+      for (const [t, fn] of applianceActs(inst)) acts.push([t, fn, here]);
       const fks = [].concat(flowKeyFor(o) ? [flowKeyFor(o)] : [], (inst.userData.st ? null : PACK_FLOWS[pack]) || []).filter((v, i, arr) => arr.indexOf(v) === i && !FIX_KEYS.has(v));     // round 64: a fixture's water has no switch of its own, its Run buttons are the switch
       const FLOW_COMP = { faucet: 'Faucet and valve', disposal: 'Garbage disposal', tub: 'Faucet and valve', laundry: 'Washer' };
       for (const fk of fks) acts.push([(running.has(fk) ? 'Water off: ' : 'Water on: ') + FLOW_SETS[fk].label, () => toggleFlow(fk), FLOW_COMP[fk] || here]);
@@ -1200,6 +1249,7 @@
       if (o.isMesh) acts.push([held && held.obj === partRoot(o) && held.view ? 'Put it back' : 'View it', () => (held && held.obj === partRoot(o) && held.view) ? putBack() : viewPart(o), here]);     // round 39: fills the view at its real proportions
       acts.push([held && held.obj === inst ? 'Put the unit back' : 'Take the whole unit out', () => (held && held.obj === inst) ? putBack() : takeApart(o, true), 'unit']);     // round 31
       if (/attic_ladder/.test(inst.userData.model || '')) acts.push([ladderDown(inst) ? 'Climb the ladder' : 'Pull the ladder down', () => ladderDown(inst) ? ladderClimb(inst) : ladderAction(o, inst), 'Ladder']);
+      if (/attic_ladder/.test(inst.userData.model || '') && ladderDown(inst)) acts.push(['Fold the ladder up', () => { playNamed(inst, 'ladder_down', false); return 'Ladder folded back up into the ceiling'; }, 'Ladder']);
       acts.push(['Elevation', () => { const m = elevation(unitOf(o)); setTool('look'); return m; }, 'unit']);
       if (!inst.userData.st && drainStartFor(o) && !NO_BALL.test(String((unitOf(o) || { userData: {} }).userData.model || ''))) acts.push(['Ride the drain as a ball', () => startBall(o), 'unit']);     // round 43
       // Round 46 (Jake: "my add ons should be specific when I actually click the component, like the gas water heater, it should have a
@@ -1227,13 +1277,13 @@
     }
     panelFor = { o, hit };
     infoEl.innerHTML = '';
-    const h = document.createElement('div'); h.className = 'ititle'; h.textContent = title; infoEl.appendChild(h);
+    const h = document.createElement('div'); h.className = 'ititle'; h.textContent = title.charAt(0).toUpperCase() + title.slice(1); infoEl.appendChild(h);
     // Round 60 (Jake: "I clicked it, gas furnace, burner door. It doesn't need to say burner door. It just needs to say gas furnace, and
     // then what all I can do with it"). The part line is gone; the tab of the component you touched is the one that opens, which says it.
     // The close button sits in the title row now, so the panel can dock at the very top without a row of its own at the bottom.
     const xb = document.createElement('button'); xb.className = 'iclose'; xb.textContent = '×'; xb.title = 'close'; xb.onclick = () => { infoEl.style.display = 'none'; }; h.insertBefore(xb, h.firstChild);
     // Round 87: the part's own card, right under the title: its name, what it is, how it works. From parts.json; nothing when the part has none.
-    const card = partCard(nm, pack); if (card) { const w = document.createElement('div'); w.className = 'iwhat'; const cm = /^([^.]{1,48})\.(?:\s+([\s\S]*))?$/.exec(card); const b = document.createElement('b'); b.textContent = cm ? cm[1] : plainId(nm); const p = document.createElement('span'); p.textContent = cm ? (cm[2] || '') : card; w.appendChild(b); w.appendChild(p); infoEl.appendChild(w); }
+    const card = partCard(nm, pack); if (card && card.replace(/\.$/, '').toLowerCase() !== title.toLowerCase()) { const w = document.createElement('div'); w.className = 'iwhat'; const cm = /^([^.]{1,48})\.(?:\s+([\s\S]*))?$/.exec(card); const b = document.createElement('b'); b.textContent = cm ? cm[1] : plainId(nm); const p = document.createElement('span'); p.textContent = cm ? (cm[2] || '') : card; w.appendChild(b); w.appendChild(p); infoEl.appendChild(w); }
     // Round 60 (Jake: "someone that built the app, like myself, I know where to go and what to do, but it's not very conducive to
     // someone being like, what's capable with this app? Can I see an elevation of something? Can I flush the toilet?"). Every unit
     // wears THE SAME verbs in THE SAME order: Use, Open, Cut away, Take apart, Elevation, About, and More for what is only on
@@ -1250,7 +1300,8 @@
       if (/^(View it|What it is)/.test(lab)) return 'about';
       if (/^(Add the|Remove the)/.test(lab)) return 'more';
       if (/^(Take off|Put back):|^(Open the wall|Close the wall|Lift the hatch|Put the hatch|Take the door off|Put the door back)/.test(lab)) return 'open';
-      if (/^(Run it|Stop it|Water on|Water off|Breaker|Ride|Run water|Hose bib|House water|Climb|Pull the ladder|Set point|Mode:|Fan:|Hold the|Back on)/.test(lab)) return 'use';
+      if (/^(Open|Shut) the (door|oven)$/.test(lab)) return 'open';
+      if (/^(Light the|Turn the burners|Run it|Stop it|Water on|Water off|Breaker|Ride|Run water|Hose bib|House water|Climb|Pull the ladder|Set point|Mode:|Fan:|Hold the|Back on)/.test(lab)) return 'use';
       return /door|lid|cover|cap\b|panel|access|filter|drawer|hatch|\boff\b/i.test(lab) ? 'open' : 'use';
     };
     if (inst) acts.push(['What it is and what we check', () => { aboutUnit(inst, componentOf(nm, inst)); return false; }, 'unit']);
@@ -1842,7 +1893,7 @@
   const BREAKER_LABEL = { hvac: 'HVAC', wh: 'WATER HTR', septic: 'SEPTIC', kitchen_a: 'KITCHEN A', kitchen_b: 'KITCHEN B', laundry: 'LAUNDRY',
     garage: 'GARAGE', dishwasher: 'DISHWASHER', exterior: 'EXTERIOR', disposal: 'DISPOSAL', living: 'LIVING', fridge: 'FRIDGE', dining: 'DINING',
     bed2: 'BEDROOM 2', bed3: 'BEDROOM 3', master: 'MASTER', lights_1: 'LIGHTS 1', lights_2: 'LIGHTS 2', washer: 'WASHER', smoke: 'SMOKE',
-    bath: 'BATHS', gdo: 'GARAGE DOOR', softener: 'SOFTENER', spd: 'SURGE', ahu: 'AIR HANDLER' };
+    bath: 'BATHS', gdo: 'GARAGE DOOR', softener: 'SOFTENER', spd: 'SURGE', ahu: 'AIR HANDLER', sump: 'SUMP PUMP', erv: 'FRESH AIR UNIT', dryer: 'DRYER', range: 'RANGE' };
   function breakerOf(model) {
     const m = model || '';
     if (/air_handler/.test(m)) return 'ahu';     // round 95
@@ -1967,7 +2018,7 @@
     if (d.userData.garage) { garageDoor.target = garageDoor.target ? 0 : 1; for (const n of garageDoor.nodes) n.userData.open = garageDoor.target === 1; if (!doorAnim.includes(garageDoor)) doorAnim.push(garageDoor); return; }
     const st = d.userData; st.open = !st.open; st.target = st.open ? st.dir * Math.PI * 0.5 : 0; if (!doorAnim.includes(d)) doorAnim.push(d); }
   function stepDoors(dt) {
-    stepTaps(dt);
+    stepTaps(dt); stepAppliances(dt); stepNotes();
     for (let i = doorAnim.length - 1; i >= 0; i--) {
       const d = doorAnim[i]; const st = d.userData;
       if (st.garageCtl) { const v = 0.28 * dt; d.t += Math.max(-v, Math.min(v, d.target - d.t)); poseGarageDoor(); if (d.t === d.target) doorAnim.splice(i, 1); }     // about 3.5 s end to end, at an opener's steady pace
@@ -4365,6 +4416,7 @@
   function stepAim() {
     if (!ball) { if (aimDot) { aimDot.style.display = 'none'; } return; }
     if (!aimDot) { aimDot = document.createElement('div'); aimDot.className = 'aimdot'; document.body.appendChild(aimDot); }
+    if (ball.cam) { aimDot.style.display = 'none'; return; }
     const ahead = runPoint(ball.R, ball.s + ball.dir * 1.1);
     const p = ahead.clone().project(camera);
     const on = p.z < 1 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1;
@@ -4394,7 +4446,7 @@
     scene.fog = ball.fog0; scene.background = ball.bg0; skyDome.visible = true;
     camera.near = ball.near; camera.updateProjectionMatrix(); pos.copy(ball.from); yaw = ball.yaw; pitch = ball.pitch; camera.up.set(0, 1, 0);
     showInvert(null); if (aimDot) aimDot.style.display = 'none';
-    if (meterObj) meterObj.visible = true;
+    if (meterObj) meterObj.visible = true; camClear();
     ball = null; labelEl.textContent = msg || 'out of the drain'; labelEl.style.display = 'block';
   }
   function endOfLine(p) {
@@ -4415,9 +4467,53 @@
     b.inTank = p.clone().add(into.multiplyScalar(Math.min(0.9, bb.getSize(new T.Vector3()).length() * 0.16)));
     b.inTank.y = Math.min(p.y + 0.10, bb.max.y - 0.25);
   }
+  // our sewer camera goes down the line the way the ball does (2026-12-28). What the screen on the reel says is drawn by whoever holds it
+  // what the camera sees: the pipe's own inside, drawn on a tube that follows the run. The bottom of the picture is the bottom of the pipe, so the wet track and the
+  // stain it leaves lie where the water runs. No light of ours on it: near is bright and far is black, as under the ring of lights on a camera head
+  let camSkin = null;
+  function camPicture() {
+    if (camSkin) return camSkin; const W_ = 1024, H_ = 512, c = document.createElement('canvas'); c.width = W_; c.height = H_; const k = c.getContext('2d'); let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, TAU = Math.PI * 2;
+    k.fillStyle = '#b9b7ae'; k.fillRect(0, 0, W_, H_);
+    for (let i = 0; i < 260; i++) { k.fillStyle = `rgba(${rnd() > .5 ? '255,255,250' : '90,84,70'},${.02 + rnd() * .05})`; const y = rnd() * H_, w = 60 + rnd() * 340, x = rnd() * W_; k.fillRect(x, y, w, 1 + rnd() * 5); k.fillRect(x - W_, y, w, 2); }
+    const band = (h, col, wob) => { k.fillStyle = col; k.beginPath(); const e = (x, s) => H_ / 2 + s * (h + wob * Math.sin(x / W_ * TAU * 3 + s) + wob * .6 * Math.sin(x / W_ * TAU * 7 + 2 * s)); k.moveTo(0, e(0, -1)); for (let x = 0; x <= W_; x += 8) k.lineTo(x, e(x, -1)); for (let x = W_; x >= 0; x -= 8) k.lineTo(x, e(x, 1)); k.fill(); };
+    band(128, 'rgba(120,96,58,.16)', 13); band(100, 'rgba(104,78,42,.24)', 10); band(74, 'rgba(84,62,34,.42)', 8); band(52, 'rgba(58,50,38,.72)', 5); band(46, 'rgba(70,78,76,.80)', 4);
+    for (let i = 0; i < 150; i++) { const y = H_ / 2 + (rnd() - .5) * 74, x = rnd() * W_, w = 20 + rnd() * 130; k.fillStyle = `rgba(214,226,228,${.05 + rnd() * .20})`; k.fillRect(x, y, w, 1 + rnd() * 1.6); }
+    for (let i = 0; i < 90; i++) { const s = rnd() > .5 ? 1 : -1, y = H_ / 2 + s * (56 + rnd() * 70), x = rnd() * W_, r = 1.5 + rnd() * 7; k.fillStyle = `rgba(${rnd() > .4 ? '96,74,44' : '196,184,150'},${.25 + rnd() * .4})`; k.beginPath(); k.ellipse(x, y, r * (1 + rnd()), r, rnd() * 3, 0, TAU); k.fill(); }
+    for (let i = 0; i < 26; i++) { const x = rnd() * W_, s = rnd() > .5 ? 1 : -1, l = 40 + rnd() * 120, g = k.createLinearGradient(0, H_ / 2 + s * (70 + l), 0, H_ / 2 + s * 60); g.addColorStop(0, 'rgba(120,92,54,0)'); g.addColorStop(1, 'rgba(110,82,46,.45)'); k.fillStyle = g; k.fillRect(x, Math.min(H_ / 2 + s * 60, H_ / 2 + s * (70 + l)), 2 + rnd() * 9, l + 10); }
+    camSkin = new T.CanvasTexture(c); camSkin.wrapS = camSkin.wrapT = T.RepeatWrapping; camSkin.encoding = T.sRGBEncoding; camSkin.anisotropy = 8; return camSkin;
+  }
+  // past: metres of pipe drawn on beyond the last point, so a line that runs off to the street goes dark instead of showing the yard
+  function camTube(R, past) {
+    const g = new T.Group(), r = R.r * 0.84, len = R.len + past, n = Math.max(8, Math.ceil(len / 0.03)), S = 28, P = [], U = [], I = [], up = new T.Vector3(0, 1, 0), side = new T.Vector3(1, 0, 0), t = new T.Vector3(), u = new T.Vector3(), q = new T.Vector3();
+    const frame = s => { t.copy(runPoint(R, Math.min(R.len, s + 0.02))).sub(runPoint(R, Math.max(0, Math.min(R.len, s) - 0.02))).normalize(); if (Math.abs(t.y) < 0.93) q.crossVectors(t, up); else q.copy(side).addScaledVector(t, -side.dot(t)); side.copy(q.normalize()); u.crossVectors(side, t).normalize(); };
+    for (let i = 0; i <= n; i++) { const s = len * i / n; frame(s); const c = runPoint(R, s).addScaledVector(t, Math.max(0, s - R.len)); for (let j = 0; j <= S; j++) { const a = j / S * Math.PI * 2, x = Math.sin(a) * r, y = Math.cos(a) * r; P.push(c.x + side.x * x + u.x * y, c.y + side.y * x + u.y * y, c.z + side.z * x + u.z * y); U.push(s / 0.42, j / S); } }
+    for (let i = 0; i < n; i++) for (let j = 0; j < S; j++) { const a = i * (S + 1) + j, b = a + S + 1; I.push(a, b, a + 1, b, b + 1, a + 1); }
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); geo.setIndex(I);
+    g.add(new T.Mesh(geo, new T.MeshBasicMaterial({ map: camPicture(), side: T.DoubleSide, color: 0xd8d8d4 })));
+    // a glued joint either side of each fitting, and one every ten feet of straight pipe
+    const at = new Set(); let run = 0; for (let i = 1; i < R.pts.length; i++) { const d = R.pts[i].distanceTo(R.pts[i - 1]); for (const e of [run + R.r * 2.4, run + d - R.r * 2.4]) if (e > 0.05 && e < R.len - 0.05 && d > R.r * 6) at.add(+e.toFixed(3)); for (let k = 3.05; k < d - 0.5; k += 3.05) at.add(+(run + k).toFixed(3)); run += d; }
+    const seam = new T.MeshBasicMaterial({ color: 0x4a4338 }), lip = new T.MeshBasicMaterial({ color: 0xe4e2d8 });
+    for (const s of at) { frame(s); const c = runPoint(R, s); for (const [m, off, w] of [[seam, 0, R.r * 0.035], [lip, 0.004, R.r * 0.02]]) { const o = new T.Mesh(new T.TorusGeometry(r * 0.985, w, 5, 30), m); o.position.copy(c).addScaledVector(t, off); o.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), t); g.add(o); } }
+    if (past) { frame(R.len); const o = new T.Mesh(new T.CircleGeometry(R.r, 24), new T.MeshBasicMaterial({ color: 0x020303, side: T.DoubleSide })); o.position.copy(runPoint(R, R.len)).addScaledVector(t, past); o.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), t); g.add(o); }
+    g.traverse(o => { o.raycast = () => { }; o.frustumCulled = false; }); g.name = 'camera_view'; scene.add(g); return g;
+  }
+  function camClear(keep) { for (const [R, g] of ball && ball.tubes ? [...ball.tubes] : []) if (!keep || !keep.includes(R)) { scene.remove(g); g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); ball.tubes.delete(R); } }
+  function camWalls() {
+    const b = ball; if (b.wallsFor === b.R) return; b.wallsFor = b.R; b.tubes = b.tubes || new Map();
+    const end = runPoint(b.R, b.dir > 0 ? b.R.len : 0), nx = nextRun(b.runs, b.R, end), was = b.trail.length ? b.trail[b.trail.length - 1].R : null, keep = [b.R, nx && nx.B, was].filter(Boolean); camClear(keep);
+    let open = false; if (!nx && b.dir > 0) { const t0 = b.tank; b.tank = null; endOfLine(end); open = !b.tank; b.tank = t0; }
+    if (open && b.tubes.has(b.R)) { const g = b.tubes.get(b.R); scene.remove(g); g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); b.tubes.delete(b.R); }
+    for (const R of keep) if (!b.tubes.has(R)) b.tubes.set(R, camTube(R, open && R === b.R ? 1.9 : 0));
+  }
+  function camOn() { if (!ball) return; ball.s = Math.max(0, Math.min(ball.R.len, ball.s + ball.dir * Math.min(0.16, ball.R.len / 3))); ball.cam = true; ball.feet = 0; ball.lamp.intensity = 0.62; ball.lamp.distance = 1.7; ball.lamp.color.setHex(0xeef3ff); scene.fog.far = 1.7; scene.fog.color.setHex(0x050607); scene.background.setHex(0x050607); showInvert(null); labelEl.style.display = 'none'; }
+  function camInfo() {
+    const b = ball; if (!b || !b.cam) return null; const say = n => { n = (labels[n] || n).split(',')[0].replace(/^pipe[_ ](dwv[_ ])?/, '').replace(/[_ ]+(quarter|eighth|half)$/, '').replace(/ alternate$/, '').replace(/[_ ]+/g, ' ').trim(); return /drain|sewer|vent|line|pipe|stack|branch|effluent/i.test(n) ? n : n + ' drain'; }, od = b.R.r * 2 / 0.0254, size = [[6.4, 6], [4.3, 4], [3.3, 3], [2.2, 2], [1.75, 1.5]].find(q => od >= q[0]), end = runPoint(b.R, b.dir > 0 ? b.R.len : 0), nx = b.done ? null : nextRun(b.runs, b.R, end), left = Math.abs((b.dir > 0 ? b.R.len : 0) - b.s) / 0.3048;
+    return { feet: Math.round((b.feet || 0) * 10) / 10, pipe: say(b.R.name), inch: size ? size[1] : Math.round(od * 2) / 2 || 0, down: Math.round(Math.max(0, b.start.y - runPoint(b.R, b.s).y) / 0.0254), next: nx ? say(nx.B.name) : '', left: Math.round(left), end: b.done || '', inTank: !!b.inTank };
+  }
   function ballStep(dt) {
     const b = ball; const v = (keys.ShiftLeft || keys.ShiftRight ? 3.2 : 1.1) * dt;
-    let go = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
+    let go = Math.max(-1, Math.min(1, (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0) + (b.push || 0))); if (b.cam) go *= 0.55;
+    if (go > 0 ? !b.done : go < 0) b.feet = Math.max(0, (b.feet || 0) + go * v / 0.3048);
     if (go > 0 && !b.done) {
       b.s += b.dir * v;
       if (b.s < 0 || b.s > b.R.len) {
@@ -4431,17 +4527,19 @@
         if (b.trail.length) { const t = b.trail.pop(); b.R = t.R; b.dir = t.dir; b.s = t.s; showInvert(b.R, b.dir); } else b.s = b.dir > 0 ? 0 : b.R.len;
       }
     }
+    if (b.cam) { showInvert(null); camWalls(); if (aimDot) aimDot.style.display = 'none'; }
     if (b.done && b.tank) intoTank(b);
     if (b.inTank && b.done) {
       camera.position.lerp(b.inTank, Math.min(1, dt * 4)); camera.up.lerp(new T.Vector3(0, 1, 0), Math.min(1, dt * 4)).normalize();
       const fwd = new T.Vector3(0, 0, -1).applyAxisAngle(new T.Vector3(0, 1, 0), b.ly).applyAxisAngle(new T.Vector3(1, 0, 0), b.lp);
       camera.lookAt(camera.position.clone().add(fwd));
+      if (b.cam) { labelEl.style.display = 'none'; return; }
       if (b.note > 0) { b.note -= dt; labelEl.style.display = 'block'; return; }
       labelEl.textContent = 'you are inside the ' + b.done + '. Drag to look round in here, S rolls back up the pipe, Esc gets out';
       labelEl.style.display = 'block'; return;
     }
     const here = runPoint(b.R, b.s); let ahead = runPoint(b.R, b.s + b.dir * 0.35);
-    if (ahead.distanceTo(here) < 0.05) { const nx = nextRun(b.runs, b.R, here); ahead = nx ? runPoint(nx.B, nx.pr.s + nx.dir * 0.35) : here.clone().add(new T.Vector3(0, -0.1, 0)); }
+    if (ahead.distanceTo(here) < 0.05) { const nx = nextRun(b.runs, b.R, here); ahead = nx ? runPoint(nx.B, nx.pr.s + nx.dir * 0.35) : b.cam ? here.clone().multiplyScalar(2).sub(runPoint(b.R, b.s - b.dir * 0.2)) : here.clone().add(new T.Vector3(0, -0.1, 0)); }
     const dirv = ahead.clone().sub(here); if (dirv.lengthSq() < 1e-8) dirv.set(0, -1, 0); dirv.normalize();
     // Round 45 (Jake: "I need to be able to look around while I'm in there, my mouse drag should still work"): the drag turns
     // the head inside the pipe. The roll still follows the pipe, so W keeps going the way the drain goes however you look.
@@ -4453,6 +4551,7 @@
     if (Math.abs(dirv.y) < 0.9) b.up.set(0, 1, 0); else { const h = new T.Vector3(dirv.x, 0, dirv.z); if (h.lengthSq() > 1e-6) b.up.copy(h.normalize()); }
     camera.position.lerp(here, Math.min(1, dt * 10)); camera.up.lerp(b.up, Math.min(1, dt * 4)).normalize();
     const look = camera.position.clone().add(dirv); camera.lookAt(look);
+    if (b.cam) { labelEl.style.display = 'none'; return; }
     const lab = labels[b.R.name] || b.R.name.replace(/_/g, ' ');
     if (b.note > 0) { b.note -= dt; if (b.note > 0) { labelEl.style.display = 'block'; return; } }     // round 45: the double click answer stays up for a few seconds
     labelEl.textContent = (b.done ? 'end of the line: ' + b.done + '. S rolls back, Esc gets out' : 'ball: ' + lab + '  (fell ' + Math.max(0, b.start.y - here.y).toFixed(2) + ' m)  W down, S back, Esc out');
@@ -4513,6 +4612,7 @@
     return runs.find(c => RUN_PREF.test(c.name)) || runs[0] || null;
   }
   function workPart(o) {
+    { const ap = applianceTap(o, true); if (ap) return ap; }
     if (!o.userData.inst && /^(pipe_dwv_sewer|pipe_dwv_building_drain|cleanout_dwv|pipe_dwv_effluent)/.test(nodeName(o))) return systemRun();
     if (o.userData.inst && !powered(o.userData.inst)) return nodeName(o) + ': ' + noPower(o.userData.inst);     // round 29: a dead circuit runs nothing
     { const u = o.userData.inst; if (u && /^electric_tank_/.test(u.userData.model || '')) return pretty(u.userData.model) + ': ' + callHeat(u, !heating.has(u)); const c = u && unitRunClip(u), A = u && u.userData.anim; if (c && !(A.state[c.name] && A.state[c.name].open)) { const no = streetDead(u, c.name); if (no) return pretty(u.userData.model) + ': ' + no; } }
@@ -4537,6 +4637,13 @@
   function ladderDown(inst) { const A = inst.userData.anim; return !!(A && A.state.ladder_down && A.state.ladder_down.open); }
   function ladderClimb(inst) {
     if (!ladderDown(inst)) return 'the ladder is folded up: click the door to pull it down first';
+    // in a building on the street: its own attic, straight over its own ladder (2026-12-28)
+    if (inst.userData.st) { const x = inst.userData.st.x, b = new T.Box3(), t = new T.Box3(); inst.traverse(o => { if (o.isMesh && nodeName(o) === 'ladder_frame') b.union(t.setFromObject(o)); }); if (b.isEmpty()) b.setFromObject(inst);
+      const c = x.root.worldToLocal(b.getCenter(new T.Vector3())), at_ = (dx, dz) => x.root.localToWorld(new T.Vector3(c.x + dx, c.y, c.z + dz)), up_ = at_(0.95, 0), dn = at_(0.95, -0.9), deck = floorBelow(up_.x, up_.z, b.max.y + 1.2);
+      if (deck === null || deck < b.min.y - 0.1) return 'there is no floor to stand on up there';
+      eye = EYE; pitch = -0.1; const turn = Math.atan2(at_(1, 0).x - at_(0, 0).x, at_(1, 0).z - at_(0, 0).z);
+      if (pos.y < b.max.y + 0.6) { pos.set(up_.x, deck + EYE, up_.z); yaw = turn + Math.PI; return 'up the ladder: you are in the attic. Tap the ladder to go back down'; }
+      const g = floorBelow(dn.x, dn.z, b.min.y - 0.1); pos.set(dn.x, (g === null ? b.min.y - 2.45 : g) + EYE, dn.z); yaw = turn; return 'down the ladder'; }
     const top = new T.Vector3(); (waypoints.wp_attic_hatch || inst).getWorldPosition(top);
     if (pos.y < top.y - 0.5) { pos.set(top.x, top.y + EYE, top.z); yaw = 0; pitch = 0; eye = EYE; return 'up the ladder: on the attic walkway over the garage, the hatch at your feet'; }
     const foot = new T.Vector3(); inst.getWorldPosition(foot);
@@ -4544,8 +4651,10 @@
   }
   function ladderAction(o, inst) {
     const nm = partName(o), down = ladderDown(inst);
-    if (/^ladder_sec/.test(nm)) return ladderClimb(inst);
-    playNamed(inst, 'ladder_down', !down); return down ? 'ladder folded back up into the ceiling' : 'ladder down: click the ladder to climb it';
+    if (/^ladder_sec/.test(nm) || (down && pos.y > new T.Box3().setFromObject(inst).max.y + 0.5)) return ladderClimb(inst);
+    // the door seen between the rungs, or from up top, is the ladder too: only its bare back folds it up
+    if (down && nm === 'ladder_door') { const c = n => { const b = new T.Box3(), t = new T.Box3(); inst.traverse(q => { if (q.isMesh && nodeName(q) === n) b.union(t.setFromObject(q)); }); return b.getCenter(new T.Vector3()); }, d = c('ladder_door'), v = c('ladder_sec1').sub(d); v.y = 0; if (v.dot(new T.Vector3(pos.x - d.x, 0, pos.z - d.z)) > 0 || pos.y > d.y + 1.6) return ladderClimb(inst); }
+    playNamed(inst, 'ladder_down', !down); return down ? 'folded back up into the ceiling' : 'down. Tap the rungs to climb it';
   }
   // Round 74 (Jake wanted manual dampers on every takeoff off the attic trunk; this makes them work). A tap on a damper's lever or
   // blade turns both about the shaft: as the balancer left it (a quarter closed), wide open, half, shut, and round again. The
@@ -4679,6 +4788,7 @@
     // round 109: with the smoke test set out, its kit, its plug and this yard's cleanout answer to the test, step by step
     if (smoke) { const sm = smokeAct(o); if (sm !== undefined) return sm; }
     { const dc_ = duplexClick(o); if (dc_) return dc_; }
+    { const ap = applianceTap(o); if (ap) return ap; }
     const nm = partName(o) || o.userData.label || base(o.name), pk = o.userData.pack ? o.userData.pack + ': ' : '';
     if (o.userData.inst && /attic_ladder/.test(o.userData.inst.userData.model || '')) return pk + ladderAction(o, o.userData.inst);
     // Look: the first obvious layer. Controls and switches, then whatever comes off (a plug, a lid, a door, a cover), then the
@@ -4727,6 +4837,21 @@
   // a solid between you and what you tapped, not the unit's own box
   // a wall in the way is a wall you can see: the walker's bump boxes round a gym rack or a counter are not one (you can reach past those)
   function behindWall(h) { const rc = new T.Raycaster(ray.ray.origin.clone(), ray.ray.direction.clone(), 0.05, Math.max(0.06, h.distance - 0.12)), W = []; for (const x of Object.values(extras)) { if (awayFrom(x) > 8) continue; for (const r of [x.root, x.inside]) if (r && r.isObject3D) r.traverseVisible(o => { if (o.isMesh && /^(wall|roof|ceil)_/.test(nodeName(o)) && !o.userData.shellOf) W.push(o); }); } return rc.intersectObjects(W, false).length > 0; }
+  // what a tap did, in words a tech uses: the unit by its name, never the file's, and a motion as on or off (2026-12-28)
+  // the line and the card about something are put away once he has walked off from it
+  const noteAt = { t: '', p: new T.Vector3(), c: null, q: new T.Vector3() };
+  function stepNotes() {
+    if (labelEl.style.display !== 'none') { if (labelEl.textContent !== noteAt.t) { noteAt.t = labelEl.textContent; noteAt.p.copy(pos); } else if (pos.distanceTo(noteAt.p) > 3 && !smoke && !elev && !document.body.classList.contains('metering')) labelEl.style.display = 'none'; } else noteAt.t = '';
+    if (infoEl.style.display === 'block') { if (noteAt.c !== panelFor) { noteAt.c = panelFor; noteAt.q.copy(pos); } else if (pos.distanceTo(noteAt.q) > 5 && !elev && !held) infoEl.style.display = 'none'; } else noteAt.c = null;
+  }
+  function plainSay(t, o) {
+    if (!t) return ''; const inst = o && o.userData.inst, pack = o && o.userData.pack, unit = inst ? unitNameOf(inst) : ''; let s = String(t), u = '';
+    if (pack && s.startsWith(pack + ': ')) { s = s.slice(pack.length + 2); u = unit; }
+    const m = /^(.*?)\s{2}\[([^\]]+?)( \(back\))?\](?:\s*(.*))?$/.exec(s);
+    if (m) { const clip = m[2].replace(/_loop$/, ''), P = (INFO.packs && INFO.packs[pack]) || {}, lab = (P.clips && P.clips[clip]) || pretty(clip), back = !!m[3]; u = u || unit;
+      s = (/^(run|spin)$/.test(clip) ? (back ? 'stopped' : 'running') : CLIP_WORK.test(clip) ? lab + (back ? ': off' : ': on') : back ? lab + ': put back' : lab) + (m[4] ? '. ' + m[4] : ''); }
+    s = s.replace(/\b[a-z0-9]+(?:_[a-z0-9]+)+\b/g, w => pretty(w)); s = u ? u + ': ' + s : s; return s.charAt(0).toUpperCase() + s.slice(1);
+  }
   function pick() {
     ray.setFromCamera(pickNDC || new T.Vector2(0, 0), camera);
     if (shopTap()) { pickNDC = null; labelEl.style.display = 'none'; return; }
@@ -4744,7 +4869,7 @@
     // with the line to show ('' for none), or undefined for anything that is not its own, which goes on as before
     if (CHECK && window.__checkTap && tool === 'look' && !(held && held.view)) { const ct_ = window.__checkTap(hits); if (ct_ !== undefined) { labelEl.textContent = ct_ || ''; labelEl.style.display = ct_ ? 'block' : 'none'; return; } }
     const o = hits[0].object; let dr = o; while (dr && !dr.userData.isDoor) dr = dr.parent;
-    const say = t => { labelEl.textContent = t || ''; labelEl.style.display = t ? 'block' : 'none'; };
+    const say = t => { labelEl.textContent = plainSay(t, o); labelEl.style.display = t ? 'block' : 'none'; };
     { let q = o; while (q && !q.userData.shellOf && !q.userData.streetPanel) q = q.parent;
       if (q) { if (hits[0].distance > 4.5 || behindWall(hits[0])) { labelEl.style.display = 'none'; return; } return q.userData.shellOf ? void tapShell(q.userData.shellOf, ndc_) : say(streetPanel(q.userData.streetPanel)); } }
     { let q = o; while (q && !q.userData.tapOf) q = q.parent; if (q && tool === 'look') { if (hits[0].distance > 3.2) { labelEl.style.display = 'none'; return; } return say(tapTurn(q.userData.tapOf)); } }
@@ -4789,7 +4914,8 @@
     if ((tool === 'meter' || tool === 'clamp') && meter) return say(meterClick(o, hits[0]));     // round 47: the meters
     if (tool === 'grab' && pliers) return say(grabClick(o, hits[0]));     // round 52: the pliers
     openPanel(o, hits[0]);
-    return say(lookAction(o, hits[0]));
+    const was_ = panelFor, did_ = lookAction(o, hits[0]); if (panelFor === was_ && infoEl.style.display !== 'none') openPanel(o, hits[0]);      // its buttons say what they do now, not what they did before the tap
+    return say(did_);
   }
   document.getElementById('fly').onclick = e => { fly = !fly; e.target.classList.toggle('on', fly); };
   let crouchOn = false, halfOn = false, crawlOn = false;
@@ -6349,7 +6475,7 @@
     await switchFoundation(other); const b = count(); await switchFoundation(f0); const c = count();
     return { start: f0, first: a, other: b, back: c, same: JSON.stringify(a) === JSON.stringify(c) };
   }
-  window.walk = { stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
+  window.walk = { camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
     // round 90 verification: would a step from Blender (x, y) at the current eye height along (dx, dy) be stopped, and how many
     // colliders the walker has (the house's col_ walls and furniture must survive a reconfigure)
     blockedAt: (bx, by, dx, dy) => blocked(new T.Vector3(bx, pos.y, -by), new T.Vector3(dx, 0, -dy).normalize()), colliderCount: () => colliders.length,
