@@ -281,7 +281,10 @@
   // cache buster on every model: the page is reloaded right after a rebuild, and a browser holding a stale GLB shows old
   // geometry and old clips, which reads as a bug that was already fixed
   const CB = '?v=' + Date.now();
-  function loadRaw(url) { return new Promise((res, rej) => loader.load(url + CB, g => { if (PHONE) try { smaller(g.scene); } catch (e) { console.warn('smaller', e); } res(g); }, undefined, e => rej(e))); }
+  // 2026-12-29 (Jake: "nothing on the inside is rendering when i walk in"): one pipe file that did not come down stopped the whole start up, and no fixture, heater or appliance was ever placed. Every file is asked for
+  // up to five times now; only one the site does not have is given up on at once.
+  async function loadRaw(url) { for (let k = 1; ; k++) { try { return await loadOnce(url); } catch (e) { if (k > 4 || /not uploaded/.test(e && e.message || '') || e && e.target && e.target.status === 404) throw e; await new Promise(r => setTimeout(r, 500 * k * k)); } } }
+  function loadOnce(url) { return new Promise((res, rej) => loader.load(url + CB, g => { if (PHONE) try { smaller(g.scene); } catch (e) { console.warn('smaller', e); } res(g); }, undefined, e => rej(e))); }
   // a picture on the graphics chip takes the same room however small its file is. On a phone none is over 1024 across (2026-12-29)
   function smaller(root) {
     const done = new Set(); root.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) for (const k in m) { const t = m[k]; if (!t || !t.isTexture || !t.image || t.isCompressedTexture || done.has(t)) continue; done.add(t); const i = t.image, W = i.width, H = i.height, f = 1024 / Math.max(W, H); if (!(f < 1) || i.data) continue;
@@ -296,7 +299,7 @@
   function prefetch(urls) { for (const u of urls) if (!prefetched[u]) { prefetched[u] = loadRaw(u); prefetched[u].catch(() => { }); } }
   function load(url) { if (prefetched[url]) { const p = prefetched[url]; delete prefetched[url]; return p; } return loadRaw(url); }
   // a manifest fetch started now and awaited later, so several can be in flight at once; a failure is for the await's own catch
-  function jsonLater(url) { const p = fetch(url + CB).then(r => r.json()); p.catch(() => { }); return p; }
+  function jsonLater(url) { const go = async () => { for (let k = 1; ; k++) { try { const r = await fetch(url + CB); if (!r.ok && r.status !== 404) throw new Error(url + ' ' + r.status); return await r.json(); } catch (e) { if (k > 4) throw e; await new Promise(q => setTimeout(q, 500 * k * k)); } } }, p = go(); p.catch(() => { }); return p; }
   function loadModel(file) {
     if (!cache[file]) cache[file] = (async () => { for (const d of MODEL_DIRS) { try { return await load(d + file); } catch (e) { } } throw new Error('missing ' + file); })();
     return cache[file];
@@ -561,7 +564,7 @@
   }
   // small things the builders did not draw (a thermostat on the wall): the model itself hangs there, and is its own shell. harness/street_extra.json has the list
   function hangReal(x, root) {
-    for (const u of UNITS[x.key] || []) if (u.add) load('./' + u.model + '.glb').then(g => {
+    for (const u of UNITS[x.key] || []) if (u.add) load('./' + u.model + '.glb').then(async g => { await bootDone;
       const name = siteModel(u.model), src = placements.placements.find(p => p.model === name) || {}, off = new Set(src.hide || []), s = new T.Group(), parts = new Set(); s.name = u.node; s.add(g.scene);
       g.scene.traverse(o => { if (off.has(o.name)) o.visible = false; }); g.scene.traverse(o => { if (!o.isMesh) return; for (let p = o; p && p !== s; p = p.parent) if (!p.visible) return; parts.add(o.name.replace(/_\d+$/, '')); });
       s.position.set(u.at[0], u.at[2], -u.at[1]); s.rotation.y = u.yaw * Math.PI / 180; root.add(s); s.updateMatrixWorld(true);
@@ -1667,7 +1670,7 @@
         try { const g = await load('./' + s + '.glb'); addPipeFile(g, w.lf, s); }
         catch (e) {     // a part the site does not have (a manifest left behind without its parts): the whole layer, as before, once
           if (s === w.whole || pipeParts.has(w.whole)) throw e;
-          console.warn('pipe part ' + s + ': ' + e.message + '; loading ' + w.whole + ' whole'); const g = await load('./' + w.whole + '.glb'); addPipeFile(g, w.lf, w.whole); break;
+          console.warn('pipe part ' + s + ': ' + e.message + '; loading ' + w.whole + ' whole'); try { const g = await load('./' + w.whole + '.glb'); addPipeFile(g, w.lf, w.whole); break; } catch (e2) { console.warn('no ' + w.whole + ' either: the rest goes on without ' + s); continue; }
         }
       }
     }
@@ -6776,8 +6779,9 @@
       window.__walkCanEnter = true; status.textContent = 'the house is up: furniture, pipes and equipment are still arriving';
       await loadStreet();
       prefetch(HOUSE_REST.map(f => './' + f + '.glb'));     // round 98 (speed lever 4): the furniture and the framing side by side, behind the door
-      await loadHouse(HOUSE_REST); collectFixtures(); updateLights();
-      await loadPipes(); applyPipeConfig(); await loadPlacements(); chooseDoorSides(); status.textContent = 'ready: ' + Object.keys(sockets).length + ' sockets, ' + equip.children.length + ' models placed'; loadEl.style.display = 'none'; }
+      const goOn = async (what, f) => { try { await f(); } catch (e) { console.error('went on without ' + what, e); } };      // one part that fails does not take the rest with it
+      await goOn('some furniture', () => loadHouse(HOUSE_REST)); collectFixtures(); updateLights();
+      await goOn('some pipes', loadPipes); applyPipeConfig(); await loadPlacements(); chooseDoorSides(); status.textContent = 'ready: ' + Object.keys(sockets).length + ' sockets, ' + equip.children.length + ' models placed'; loadEl.style.display = 'none'; }
     catch (e) { status.textContent = 'error: ' + e.message; console.error(e); }
     bootFinished();
     // round 109: a saved layout or a link that asked for a smell the layout had to be moved for (or that cannot be staged) says so now
