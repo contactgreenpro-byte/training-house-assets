@@ -874,6 +874,8 @@
     const e = PEND.splice(pick, 1)[0]; loadingOne = true;
     place(e.pl).then(() => { pumpsOnByDefault(); }).catch(() => { }).finally(() => { loadingOne = false; });
   }
+  // the pump truck wants the tanks in the yard from where it stands on the street, not when he gets there
+  async function loadLike(re) { for (;;) { const i = PEND.findIndex(e => re.test(String(e.pl.model || ''))); if (i < 0) return; const e = PEND.splice(i, 1)[0]; await place(e.pl); } }
   async function loadAll() { while (PEND.length) await placeNearest(4); return equip.children.length + ' models placed'; }
   // Round 99 (agent page; heaters_tankless open item 3). The readouts on a tankless water heater's front cover (the gas units' display_ok
   // and display_fault; the electric's display_ok, display_fault, display_heating, status_led and status_led_on) are the cover's
@@ -2563,7 +2565,7 @@
       const one = S.floats.find(F => F.d.role === 'onoff'), fOff = S.floats.find(F => F.d.role === 'off'), fOn = S.floats.find(F => F.d.role === 'on'), fAl = S.floats.find(F => F.d.role === 'alarm');
       const st = A.state[cfg.run_clip], manual = !cfg.run_state_only && st && st.open && !S.pumpOn, pw = powered(S.inst);
       const callOn = one ? (one.made || lifted) : (fOn && fOn.made), callOff = one ? (!one.made && !lifted) : (fOff && !fOff.made);
-      let want = S.pumpOn; if (callOn || manual) want = true; if (callOff && !manual) want = false; if (S.hand) want = S.level > cfg.floor_z + 0.12; if (!pw) want = false;
+      let want = S.pumpOn; if (callOn || manual) want = true; if (callOff && !manual) want = false; if (S.hand) want = S.level > cfg.floor_z + 0.12; if (!pw || S.out) want = false;
       if (manual && !want) { st.open = false; if (clip) A.mixer.clipAction(clip).stop(); refreshStreams(S.inst); }     // Run pressed with the switch open: nothing runs
       if (want !== S.pumpOn) { S.pumpOn = want; if (want) S.pumpOnAt = performance.now();
         if (cfg.run_state_only) { (A.state[cfg.run_clip] || (A.state[cfg.run_clip] = { open: false })).open = want; }
@@ -2805,7 +2807,15 @@
     plugs.set(o, o.position.clone());
     const w = new T.Box3().setFromObject(o).getSize(new T.Vector3());
     if (/grease/.test(nm)) o.position.add(new T.Vector3(0, 0.02, w.z * 1.1));     // the trap's lids stand in a row: one laid beside the next would cover its hole
-    else o.position.add(new T.Vector3(Math.max(0.35, w.x * 1.1), 0.02, 0));
+    else {
+      // beside its own hole, and never on top of the next one: a tank's risers can stand a foot and a half apart
+      const d = Math.max(0.35, w.x * 1.1), c = new T.Box3().setFromObject(o).getCenter(new T.Vector3()), full = [], q = new T.Box3(), r = Math.max(w.x, w.z) / 2;
+      let u = o; while (u.parent && u.parent !== equip) u = u.parent;
+      if (u.parent === equip) for (const v of equip.children) if (v.visible && /septic|pump_tank|lift_station/.test(v.userData.model || '')) v.traverse(x => { if (x !== o && /^(riser|lid)(_|$)/.test(x.name) && !/bolt|gasket|crack|buried/.test(x.name) && x.visible && !(x.parent && x.parent === o)) { q.setFromObject(x); if (!q.isEmpty() && q.max.y > c.y - 0.6) { const e = q.getCenter(new T.Vector3()); if (e.distanceTo(c) > r) full.push([e.x, e.z, Math.max(q.max.x - q.min.x, q.max.z - q.min.z) / 2]); } } });
+      let way = [1, 0], best = 1e9;
+      if (full.length) for (const k of [1, 1.35, 1.8]) for (let a = 0; a < 12; a++) { const x = Math.cos(a * Math.PI / 6) * k, z = Math.sin(a * Math.PI / 6) * k; let over = 0; for (const [ex, ez, er] of full) over += Math.max(0, er + r + 0.03 - Math.hypot(c.x + x * d - ex, c.z + z * d - ez)); const s = over * 10 + (k - 1) + a * 0.004; if (s < best) { best = s; way = [x, z]; } }
+      o.position.add(new T.Vector3(way[0] * d, 0.02, way[1] * d));
+    }
     return nm + ' (cover off)';
   }
   // ---------------------------------------------------------------- the house shutoff and the meter cover (Jake 2026-09-13)
@@ -6552,7 +6562,7 @@
     await switchFoundation(other); const b = count(); await switchFoundation(f0); const c = count();
     return { start: f0, first: a, other: b, back: c, same: JSON.stringify(a) === JSON.stringify(c) };
   }
-  window.walk = { unseen, hidList, hid: () => hid, waterOn: () => waterOn, camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
+  window.walk = { loadLike, unseen, hidList, hid: () => hid, waterOn: () => waterOn, camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, powered, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
     // round 90 verification: would a step from Blender (x, y) at the current eye height along (dx, dy) be stopped, and how many
     // colliders the walker has (the house's col_ walls and furniture must survive a reconfigure)
     blockedAt: (bx, by, dx, dy) => blocked(new T.Vector3(bx, pos.y, -by), new T.Vector3(dx, 0, -dy).normalize()), colliderCount: () => colliders.length,
