@@ -26,7 +26,14 @@
   const MODEL_DIRS = ['../models/', './little/', './'];
   const status = document.getElementById('status'), loadEl = document.getElementById('load'), labelEl = document.getElementById('label');
   const view = document.getElementById('view');
-  const renderer = new T.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight); renderer.outputEncoding = T.sRGBEncoding; view.appendChild(renderer.domElement);
+  const renderer = new T.WebGLRenderer({ antialias: true }); const PHONE = matchMedia('(pointer: coarse)').matches; let sharp = Math.min(devicePixelRatio, PHONE ? 1.75 : 2); const SHARPEST = sharp; renderer.setPixelRatio(sharp);
+  // 2026-12-29 (Jake, on his phone: "the app's a little laggy now"): when pictures come too slowly it draws fewer dots, a quarter step at a time, and takes them back when there is time to spare
+  const pace = { n: 0, slow: 0, quick: 0, last: 0 };
+  function keepPace(ms) {
+    if (ms > 250 || document.hidden) return; pace.n++; if (ms > 38) pace.slow++; if (ms < 19) pace.quick++; if (pace.n < 60) return;
+    const least = Math.min(1, SHARPEST), was = sharp, t = performance.now(); if (pace.slow > 40 && sharp > least) sharp = Math.max(least, sharp - 0.25); else if (pace.quick > 56 && sharp < SHARPEST && t - pace.last > 20000) sharp = Math.min(SHARPEST, sharp + 0.25);
+    pace.n = pace.slow = pace.quick = 0; if (sharp !== was) { pace.last = t; renderer.setPixelRatio(sharp); renderer.setSize(innerWidth, innerHeight); }
+  } renderer.setSize(innerWidth, innerHeight); renderer.outputEncoding = T.sRGBEncoding; view.appendChild(renderer.domElement);
   // 2026-12-28: a real sky (deep blue overhead, haze at the horizon, a few clouds) drawn once into a picture. The haze is the fog's own colour, so
   // the far land and the tree line fade into it with no edge.
   const HAZE = 0xc3d6e6;
@@ -189,6 +196,17 @@
     }
   }
   const house = new T.Group(), pipes = new T.Group(), equip = new T.Group(); scene.add(house, pipes, equip);
+  // 2026-12-29: three.js worked out where every one of nine thousand parts stands for every picture, moved or not, shown or not. Now only what is shown and has moved, or whose parent has.
+  { const plain = T.Object3D.prototype.updateMatrixWorld, P = '_hpAt'; let tick_ = 1;
+    const go = o => {
+      if (!o.visible) return; if (o.updateMatrixWorld !== plain && o !== scene) { o.updateMatrixWorld(true); return; }
+      let c = o[P]; if (!c) { c = { v: 0, pv: -1, p: null, a: new Float64Array(10).fill(NaN) }; Object.defineProperty(o, P, { value: c, enumerable: false, configurable: true, writable: true }); }
+      const p = o.parent, pc = p && p[P], a = c.a, q = o.position, r = o.quaternion, s = o.scale; let ch = c.p !== p || (pc ? c.pv !== pc.v : !!p) || o.matrixWorldNeedsUpdate;
+      if (o.matrixAutoUpdate) { if (a[0] !== q.x || a[1] !== q.y || a[2] !== q.z || a[3] !== r.x || a[4] !== r.y || a[5] !== r.z || a[6] !== r.w || a[7] !== s.x || a[8] !== s.y || a[9] !== s.z) { a[0] = q.x; a[1] = q.y; a[2] = q.z; a[3] = r.x; a[4] = r.y; a[5] = r.z; a[6] = r.w; a[7] = s.x; a[8] = s.y; a[9] = s.z; o.updateMatrix(); ch = true; } } else ch = true;
+      if (ch) { if (p) o.matrixWorld.multiplyMatrices(p.matrixWorld, o.matrix); else o.matrixWorld.copy(o.matrix); o.matrixWorldNeedsUpdate = false; c.v = tick_++; c.p = p; c.pv = pc ? pc.v : 0; }
+      const k = o.children; for (let i = 0; i < k.length; i++) go(k[i]);
+    };
+    scene.updateMatrixWorld = function (force) { if (force) plain.call(this, true); else go(this); }; }
   const colliders = [], floors = [], sockets = {}, waypoints = {}, houseByName = {}, layers = {}, labels = {};
   let placements = null, pipesMeta = null; const mixers = []; const flows = [];
   // Round 60 (Jake, on his phone: a minute and a half on "Building the house", "no one's going to use it"). The eleven files the
@@ -199,7 +217,12 @@
   // cache buster on every model: the page is reloaded right after a rebuild, and a browser holding a stale GLB shows old
   // geometry and old clips, which reads as a bug that was already fixed
   const CB = '?v=' + Date.now();
-  function loadRaw(url) { return new Promise((res, rej) => loader.load(url + CB, g => res(g), undefined, e => rej(e))); }
+  function loadRaw(url) { return new Promise((res, rej) => loader.load(url + CB, g => { if (PHONE) try { smaller(g.scene); } catch (e) { console.warn('smaller', e); } res(g); }, undefined, e => rej(e))); }
+  // a picture on the graphics chip takes the same room however small its file is. On a phone none is over 1024 across (2026-12-29)
+  function smaller(root) {
+    const done = new Set(); root.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) for (const k in m) { const t = m[k]; if (!t || !t.isTexture || !t.image || done.has(t)) continue; done.add(t); const i = t.image, W = i.width, H = i.height, f = 1024 / Math.max(W, H); if (!(f < 1) || i.data) continue;
+      if (!i.hpSmall) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * f)); c.height = Math.max(1, Math.round(H * f)); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); i.hpSmall = c; } t.image = i.hpSmall; t.needsUpdate = true; } });
+  }
   // round 98 (speed lever 4, SPEED_2026-10-01.md section 4.4): the files a start up is about to ask for one by one are fetched ahead,
   // in parallel, so the network is never idle while the loader parses the file before. load() hands back the fetch already in
   // flight when there is one; nothing about how a file is loaded, or what happens to it after, changes.
@@ -284,7 +307,25 @@
       return root; }); };
   async function loadExtra(n) {
     let g; try { g = await loadFor(n, ''); } catch (e) { return; } await unitsLater;
-    const x = extras[n] = { root: new T.Group(), floors: [], overhead: [], colliders: [], doors: [], lids: [], kits: [], taps: [], wet: {}, units: [], panels: [], power: {}, main: true, inside: null, key: fileOf(n) }; x.root.name = n; x.root.position.set(EXTRA[n].x, EXTRA[n].up, -EXTRA[n].y); x.root.rotation.y = (EXTRA[n].yaw || 0) * Math.PI / 180; street.add(x.root); if (EXTRA[n].land) { x.land = true; cutLeaves(g); } takeExtra(x, g); shadowsDirty();
+    const x = extras[n] = { root: new T.Group(), floors: [], overhead: [], colliders: [], doors: [], lids: [], kits: [], taps: [], wet: {}, units: [], panels: [], power: {}, main: true, inside: null, key: fileOf(n) }; x.root.name = n; x.root.position.set(EXTRA[n].x, EXTRA[n].up, -EXTRA[n].y); x.root.rotation.y = (EXTRA[n].yaw || 0) * Math.PI / 180; street.add(x.root); if (EXTRA[n].land) { x.land = true; cutLeaves(g); } takeExtra(x, g); shadowsDirty(); standIn(n, x, g);
+  }
+  // 2026-12-29 (Jake: "They're just shells. They're seen in the distance"): from down the street a building is one light piece (<name>_far.glb, harness/far_pack.mjs), and the real one is drawn when you
+  // are close and not flying by. Second Street's poles, trees and boxes the same, a block at a time. What you walk on and into is the real one's, always: only the drawing changes.
+  const blocks = [];
+  async function standIn(n, x, shell) {
+    let g; try { g = (await load('./' + (EXTRA[n].paint ? n : fileOf(n)) + '_far.glb')).scene; } catch (e) { return; }
+    tuneMaterials(g); g.traverse(o => { o.raycast = () => { }; }); g.name = n + '_far'; x.root.add(g); x.root.updateMatrixWorld(true);
+    if (!x.land) { blocks.push({ x, real: [shell], far: g, near: true, box: null }); return; }
+    const by = {}; shell.traverse(o => { const k = plainName(o.name); (by[k] || (by[k] = [])).push(o); });
+    const B = []; g.traverse(o => { if (o.userData.nodes) B.push(o); }); for (const o of B) { const real = [...new Set(o.userData.nodes.flatMap(k => by[plainName(k)] || []))].filter(q => !/^(floor_|stair_|col_)/.test(q.name)), b = new T.Box3().setFromObject(o); b.min.sub(street.position); b.max.sub(street.position); blocks.push({ x, real, far: o, near: true, box: b }); }
+  }
+  const pacing = { x: 0, z: 0, v: 0 };
+  function stepStandIns(dt) {
+    const dx = pos.x - pacing.x, dz = pos.z - pacing.z, d = Math.hypot(dx, dz); pacing.x = pos.x; pacing.z = pos.z; if (d < 12) pacing.v += (d / Math.max(dt, 0.004) - pacing.v) * Math.min(1, dt * 4);
+    for (const b of blocks) {
+      const X = pos.x - street.position.x, far = b.box ? Math.hypot(Math.max(b.box.min.x - X, X - b.box.max.x, 0), Math.max(b.box.min.z - pos.z, pos.z - b.box.max.z, 0)) : awayFrom(b.x);
+      const near = far < (b.box ? (b.near ? 16 : 10) : (b.near ? 52 : 42)) && (pacing.v < (b.near ? 27 : 18)) || !!elev; if (near === b.near && b.set) continue; b.near = near; b.set = true; b.far.visible = !near; for (const o of b.real) o.visible = near;
+    }
   }
   function takeExtra(x, root) {
     x.root.add(root); x.root.updateMatrixWorld(true); tuneMaterials(root); markShadows(root, true); const at = {}; for (const k of ['floors', 'overhead', 'colliders', 'doors', 'lids', 'taps']) at[k] = x[k].length; const wets = [];
@@ -294,14 +335,42 @@
       if (/^kit_/.test(n) && !/^kit_/.test(nodeName(o.parent))) x.kits.push(o);
       if (WET.test(n) && !WET.test(nodeName(o.parent))) wets.push(o);
       if (!o.isMesh) return;
+      if (/^col_shut_/.test(n)) (x.shuts = x.shuts || []).push(o);
       if (/^col_/.test(n)) { o.visible = false; x.colliders.push(o); x.floors.push(o); }
       else if (/^(floor_(?!joists)|stair_)/.test(n)) x.floors.push(o);
       if (/^(floor_|ceil_|roof_|fix_dw_frame)/.test(n)) x.overhead.push(o);
       if (/^lid_/.test(n)) x.lids.push(o);
       for (const m of [].concat(o.material)) m.side = T.DoubleSide; });
     for (const [, g, o] of x.slides || []) if (o.parent !== g) g.attach(o); for (const r of rolls) if (r.userData.slides !== undefined || x.doors.includes(r)) { r.userData.slides = (x.slides || []).filter(q => q[0] === nodeName(r)).map(q => q[1]); poseRoll(r); }
-    for (const o of wets) takeWet(x, o); takeUnits(x, root);
+    for (const o of wets) takeWet(x, o); takeUnits(x, root); takeClimbs(x, root);
+    for (const o of x.shuts || []) { const k = 'door_' + nodeName(o).slice(9), leaves = x.doors.filter(d => nodeName(d).startsWith(k)); for (const d of leaves) { d.userData.swing = 0.64; d.userData.shut = { block: o, leaves }; } }
     listExtra(x, at); if (x.kits.length) shopShelves(x);
+  }
+  // Ladders that stay where they are (Jake, 2026-12-29: "I couldn't use the ladder in the facility"). A tap on one climbs it, and a tap on it from up there comes back down. In the building's
+  // own meters: foot and top are where his feet go, land is where he steps off, to is what he turns to look at, deck is what he walks on up there.
+  const CLIMBS = {
+    shop: { furn_shop_ladder: { foot: [7.10, 0, -6.70], top: [6.27, 2.66, -6.70], land: [5.45, 2.66, -5.45], off: [7.45, 0, -6.70], say: 'Storage deck. Tap the ladder to go down', down: 'You are back on the shop floor' } },
+    strip_center: { fix_sc_roof_ladder: { roof: /^roof_sc_deck$/, say: 'On the roof. Tap the ladder to go down', down: 'You are back on the ground' } },
+  };
+  let climbing = null; const climbs = [];
+  function takeClimbs(x, root) {
+    const C = CLIMBS[x.root.name]; if (!C) return;
+    root.traverse(o => { const c = C[nodeName(o)]; if (c && !(o.parent && C[nodeName(o.parent)])) { o.userData.climbOf = { x, o, ...c };
+        if (c.roof) { const b = new T.Box3().setFromObject(o), a = x.root.worldToLocal(b.min.clone()), d = x.root.worldToLocal(b.max.clone()), X = (a.x + d.x) / 2, y = Math.max(a.y, d.y) - 1.05, z = Math.min(a.z, d.z); Object.assign(o.userData.climbOf, { foot: [X, 0, z - 0.42], top: [X, y - 0.1, z - 0.42], land: [X, y, z + 1.6], off: [X, 0, z - 0.9] }); }
+        o.updateMatrixWorld(true); const b = new T.Box3().setFromObject(o), s = b.getSize(new T.Vector3()).addScalar(0.06), m = new T.Mesh(new T.BoxGeometry(s.x, s.y, s.z), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false })); m.position.copy(o.worldToLocal(b.getCenter(new T.Vector3()))); m.name = 'climb_pad'; o.add(m); climbs.push(o); }      // between the rungs is the ladder too
+      if (o.isMesh) for (const k in C) if (C[k].roof && C[k].roof.test(nodeName(o))) x.floors.push(o); });
+  }
+  const climbUp = c => c.x.root.worldToLocal(pos.clone()).y - eye > c.top[1] - 0.6;
+  function climbTap(c) {
+    if (climbing) return ''; if (fly || seated()) return 'Get out first'; const up = !climbUp(c), W_ = q => c.x.root.localToWorld(new T.Vector3(...q)), a = W_(up ? c.off : c.land), from = pos.clone(); from.y -= eye;
+    if (Math.hypot(from.x - a.x, from.z - a.z) > 3.4) return 'Walk up to the ladder to climb it'; if (held) return 'You need both hands on the ladder. Set that down first';
+    eye = EYE; const L = up ? [from, W_(c.foot), W_(c.top), W_(c.land)] : [from, W_(c.top), W_(c.foot), W_(c.off)], g = floorBelow(L[3].x, L[3].z, L[3].y + 0.8); if (g !== null) L[3].y = g; const g2 = up ? null : floorBelow(L[2].x, L[2].z, L[2].y + 0.8); if (g2 !== null) L[2].y = g2;
+    const f = W_(c.foot), t = W_(c.land); climbing = { c, L, up, i: 0, t: 0, yaw: Math.atan2(f.x - t.x, f.z - t.z) }; if (c.roof) climbing.yaw = Math.atan2(f.x - t.x, f.z - t.z); return up ? 'Climbing. Keep three points on it' : 'Coming down';
+  }
+  function stepClimb(dt) {
+    const k = climbing; if (!k) return false; const a = k.L[k.i], b = k.L[k.i + 1], rung = k.i === 1, d = Math.max(0.05, a.distanceTo(b)); k.t += dt * (rung ? 1.15 : 1.9) / d; const t = Math.min(1, k.t); pos.lerpVectors(a, b, t); if (k.i === 2 && k.up) pos.y += Math.sin(t * Math.PI) * 0.18; pos.y += eye + (rung ? Math.abs(Math.sin(k.t * d / 0.305 * Math.PI)) * 0.03 : 0);
+    let w = k.yaw - yaw; w = Math.atan2(Math.sin(w), Math.cos(w)); yaw += w * Math.min(1, dt * 6); pitch += ((rung ? (k.up ? 0.25 : -0.45) : -0.12) - pitch) * Math.min(1, dt * 4);
+    if (t >= 1) { k.i++; k.t = 0; if (k.i > 2) { climbing = null; if (k.up) { labelEl.textContent = k.c.say; } else labelEl.textContent = k.c.down; labelEl.style.display = 'block'; } } return true;
   }
   // Water in the street's buildings (Jake, 2026-12-28: "no way for water to be in it, so it'd be good if that could be turned on"). It goes by the names the
   // builder gives (_lib/plumb_kit.py): tap_ and stop_ handles, flush_ handles, main_ for the whole building; stream_ and swirl_ are the water itself, hidden
@@ -381,7 +450,14 @@
   const ALT_MODEL = { whole_house_spd: { hide: ['hub_section', 'leds_dark', 'spd_body_section', 'spd_internals_burnt', 'spd_leads_loose', 'surge_bolt', 'surge_bolt_ground', 'ctx_can', 'ctx_wall'] }, kitchen_sink_ro: { file: 'kitchen_sink', show: ['ro_system', 'ro_tank', 'ro_tubing', 'ro_faucet', 'ro_feed_valve', 'ro_drain_saddle'], hide: ['deck_plug_ro'] } };
   const siteModel = n => { n = (ALT_MODEL[n] || {}).file || n; const has = f => placements.placements.some(p => p.model && p.model.replace(/^little\//, '') === f); return [n + '.glb', n + '_house.glb'].find(has) || n + '.glb'; };
   // is there water to it, is there power to it: at the house the house's, out here the building's
-  const wetOn = inst => { const q = inst && inst.userData.st; if (!q) return waterOn; const dead = {}; for (const o of q.x.taps) { const p = o.userData.tapOf; if (p.kind === 'stop' && q.ids.has(p.id)) { const d = dead[p.id] = dead[p.id] || {}; d[p.side] = d[p.side] || !p.on; } } return q.x.main && !Object.values(dead).some(d => d[''] || Object.values(d).every(Boolean)); };   // a sink with only its hot shut still runs cold
+  const STOPS = /^(stop_(hot|cold)_handle|angle_stop_handle)/;
+  const stopsShut = inst => { const A = inst && inst.userData.anim; if (A && A.state && A.state.stops_off && A.state.stops_off.open) return true; const s = inst && inst.userData.stops; return !!s && (s.n === 1 ? s.one : s.hot && s.cold); };
+  function stopTap(m, inst) {      // a stop turns a quarter and holds; with every stop on a fixture shut it has no water (Jake, 2026-12-29: "turn on any valve")
+    const k = STOPS.exec(nodeName(m)); if (!k) return null; const side = k[2] || 'one', s = inst.userData.stops = inst.userData.stops || { n: side === 'one' ? 1 : 2 }; s[side] = !s[side];
+    const h = m.userData.stopQ ? m : (m.userData.stopQ = m.quaternion.clone(), m); h.quaternion.copy(h.userData.stopQ); if (s[side]) h.quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 0, 1), Math.PI / 2));
+    refreshStreams(inst); showFlows(); shadowsDirty(); const dry = stopsShut(inst); return (side === 'one' ? 'Toilet stop: ' : side === 'hot' ? 'Hot stop: ' : 'Cold stop: ') + (s[side] ? 'closed' : 'open') + (dry ? '. No water to it now' : '');
+  }
+  const wetOn = inst => { const q = inst && inst.userData.st; if (!q) return waterOn && !stopsShut(inst); const dead = {}; for (const o of q.x.taps) { const p = o.userData.tapOf; if (p.kind === 'stop' && q.ids.has(p.id)) { const d = dead[p.id] = dead[p.id] || {}; d[p.side] = d[p.side] || !p.on; } } return q.x.main && !Object.values(dead).some(d => d[''] || Object.values(d).every(Boolean)); };   // a sink with only its hot shut still runs cold
   const brkKey = (q, k) => k + (q.suite ? ':' + q.suite : ''), brkOn = (inst, k) => { const q = inst && inst.userData.st; return q ? q.x.power[brkKey(q, k)] !== false : !!breakers[k]; };
   // a tank or a basin opened up: the street's grass runs on under every lot, and would be seen inside it. The ground is left out right over the hole, no more
   function openGround(q) {
@@ -654,7 +730,7 @@
   }
   // ---------------------------------------------------------------- the Views tab takes you to any building on the street
   const PLACES = { crawl: ['Crawl space house'], slab: ['Slab house'], double_wide: ['Double-wide', 9, -7, 0], convenience_store: ['Store', 12, 6.5, Math.PI], shop: ['Our shop', 9.1, -9, 0], single_wide: ['Single wide', 11, -8, 0], strip_center: ['Shopping center', 30, 9, Math.PI], townhome: ['Townhomes', 9, -9, 0],
-    old_house: ['Old house', 0, -9, 0], ranch_a: ['Cedar Ridge ranch', -1, -8, 0], walkout_a: ['Walkout basement', -1, -8, 0], big_house: ['Big house', -2, -14, 0] };
+    old_house: ['Old house', 0, -9, 0], ranch_a: ['Happy Lane ranch', -1, -8, 0], walkout_a: ['Walkout basement', -1, -8, 0], big_house: ['Big house', -2, -14, 0] };
   async function goPlace(k) {
     const p = PLACES[k]; if (!p || crossing) return; if (elev) return;
     if (!EXTRA[k]) { if (k !== CONFIG.foundation) { crossing = true; try { await switchFoundation(k); } finally { crossing = false; } } else goTo('spawn_door'); return; }
@@ -1553,7 +1629,7 @@
     for (const h of [STEP_UP, Math.min(1.2, eye - 0.2)]) { ray.set(new T.Vector3(from.x, from.y - eye + h, from.z), dir); ray.far = 0.45; if (ray.intersectObjects(colliders, false).length) return true; }
     return false;
   }
-  let last = performance.now();
+  let last = performance.now(), lastPic = last;
   // ---------------------------------------------------------------- what can not be seen is not drawn (2026-12-28)
   // Standing in the driveway the page drew every part of the panel, the toilets, the sinks and the crawl pipes through the walls: 3,345 draws
   // a picture, and a phone paid for all of them. What sits whole inside the house's walls is skipped while the eye is outside and well away,
@@ -1603,7 +1679,7 @@
   function step() {
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (ball) { ballStep(dt); stepDoors(dt); for (const m of mixers) m.update(dt); stepExplode(dt); stepAim(); renderer.render(scene, camera); requestAnimationFrame(step); return; }     // round 43: inside the drain
-    whichHouse(); nearExtra(); stepUnits(); shopStep();
+    whichHouse(); nearExtra(); stepStandIns(dt); stepUnits(); shopStep(); keepPace(now - lastPic); lastPic = now;
     const speed = (keys.ShiftLeft || keys.ShiftRight ? 5.5 : 2.6) * dt * (crawlOn ? 0.5 : 1);
     // Round 60 (Jake, on his phone: "I push to the left, it pushes me to the right"). The thumb stick was pressing the right keys. THIS
     // was mirrored: at yaw 0 you face -z and your right hand is +x, and (fwd.z, 0, -fwd.x) comes out as -x. So A and D and the
@@ -1611,7 +1687,8 @@
     // Measured before the fix: D held from x 0 went to x -0.79 with the camera's own right at +1.
     const fwd = new T.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), right = new T.Vector3(-fwd.z, 0, fwd.x);
     if (turnRate && !(elev && elev.orbit)) { yaw -= turnRate * dt; glide = null; }     // round 60: the thumb stick turning you; it takes a glide back, like walking does
-    if (glide && stepGlide(dt)) { /* round 60: the glide to a unit owns where you stand and where you look until it lands */ }
+    if (stepClimb(dt)) { /* on a ladder: it owns where he is and where he looks until he steps off */ }
+    else if (glide && stepGlide(dt)) { /* round 60: the glide to a unit owns where you stand and where you look until it lands */ }
     else if (elev && elev.orbit) orbitStep(speed); else {
     const mv = new T.Vector3();
     if (keys.KeyW) mv.add(fwd); if (keys.KeyS) mv.sub(fwd); if (keys.KeyD) mv.add(right); if (keys.KeyA) mv.sub(right);
@@ -2098,7 +2175,8 @@
   }
   function toggleDoor(d) {
     if (d.userData.garage) { garageDoor.target = garageDoor.target ? 0 : 1; for (const n of garageDoor.nodes) n.userData.open = garageDoor.target === 1; if (!doorAnim.includes(garageDoor)) doorAnim.push(garageDoor); return; }
-    const st = d.userData; st.open = !st.open; st.target = st.open ? st.dir * Math.PI * 0.5 : 0; if (!doorAnim.includes(d)) doorAnim.push(d); }
+    const st = d.userData; st.open = !st.open; st.target = st.open ? st.dir * Math.PI * (st.swing || 0.5) : 0; if (!doorAnim.includes(d)) doorAnim.push(d);
+    if (st.shut) { const up = st.shut.leaves.some(o => o.userData.open); if (st.open) for (const o of st.shut.leaves) if (!o.userData.open) toggleDoor(o); st.shut.block.layers.set(up ? 6 : 0); } }      // cellar doors: both leaves go up together, and the block that held him up is gone until both are down
   function stepDoors(dt) {
     stepTaps(dt); stepAppliances(dt); stepNotes();
     for (let i = doorAnim.length - 1; i >= 0; i--) {
@@ -2378,7 +2456,7 @@
   function fixtureKey(inst, clipName) { const pl = inst && inst.userData.pl; if (!pl) return null; const f = FIXTURES.find(x => x.socket === pl.socket && x.clips.indexOf(clipName) >= 0); return f ? f.key : null; }
   function syncFixtureFlows() {
     const want = new Set();
-    for (const inst of equip.children) { const pl = inst.userData.pl; if (!pl) continue; for (const f of FIXTURES) if (f.socket === pl.socket && waterOn && fixtureOpen(inst, f)) want.add(f.key); }
+    for (const inst of equip.children) { const pl = inst.userData.pl; if (!pl) continue; for (const f of FIXTURES) if (f.socket === pl.socket && wetOn(inst) && fixtureOpen(inst, f)) want.add(f.key); }
     let changed = false;
     for (const k of FIX_KEYS) if (want.has(k) !== running.has(k)) { changed = true; if (want.has(k)) running.add(k); else running.delete(k); }
     if (changed) showFlows();
@@ -4972,7 +5050,7 @@
     const REACH = 6; ray.far = (elev && elev.orbit) ? 80 : 15; pickNDC = null;
     // A click goes THROUGH the contents of a tank to the part under them, and through the tub's glass doors (round 17)
     const ndc_ = new T.Vector2(); { const v = ray.ray.origin.clone().add(ray.ray.direction).project(camera); ndc_.set(v.x, v.y); }
-    const hits = ray.intersectObjects([...equip.children, ...pipes.children, ...doors, ...lids, ...taps, ...shellMeshes()], true).filter(h => shownInTree(h.object) && !/^(water|bubbles|mix_arrows|airlift_spurt|scum|sludge|glass_doors)/.test(partName(h.object)));
+    const hits = ray.intersectObjects([...equip.children, ...pipes.children, ...doors, ...lids, ...taps, ...climbs, ...shellMeshes()], true).filter(h => shownInTree(h.object) && !/^(water|bubbles|mix_arrows|airlift_spurt|scum|sludge|glass_doors)/.test(partName(h.object)));
     // round 109: with the smoke test's fog showing at the leak, a tap on that fog (or on the part it comes out of) is the find
     if (smoke) { const sm = smokeLeakTap(hits); if (sm !== undefined) { labelEl.textContent = sm; labelEl.style.display = 'block'; return; } }
     if (held && (tool === 'apart' || held.view)) { const m = putBack(); if (!hits.length) { labelEl.textContent = m; labelEl.style.display = m ? 'block' : 'none'; return; } }     // round 30: with a part in your hands, the next click puts it back first; round 39: a viewed part too
@@ -4985,6 +5063,8 @@
     const say = t => { labelEl.textContent = plainSay(t, o); labelEl.style.display = t ? 'block' : 'none'; };
     { let q = o; while (q && !q.userData.shellOf && !q.userData.streetPanel) q = q.parent;
       if (q) { if (hits[0].distance > 4.5 || behindWall(hits[0])) { labelEl.style.display = 'none'; return; } return q.userData.shellOf ? void tapShell(q.userData.shellOf, ndc_) : say(streetPanel(q.userData.streetPanel)); } }
+    if (tool === 'look' && STOPS.test(nodeName(o)) && !(elev && elev.orbit)) { const u = unitOf(o); if (u && u.parent === equip && !u.userData.st && hits[0].distance < 3.2) return say(stopTap(o, u)); }
+    { let q = o; while (q && !q.userData.climbOf) q = q.parent; if (q && tool === 'look') { if (hits[0].distance > 5) { labelEl.style.display = 'none'; return; } return say(climbTap(q.userData.climbOf)); } }
     { let q = o; while (q && !q.userData.tapOf) q = q.parent; if (q && tool === 'look') { if (hits[0].distance > 3.2) { labelEl.style.display = 'none'; return; } return say(tapTurn(q.userData.tapOf)); } }
     if (!(elev && elev.orbit)) {
       // round 60, the working view: a click on a placed unit you are not standing at takes you in front of it and does nothing else
@@ -6590,7 +6670,7 @@
     await switchFoundation(other); const b = count(); await switchFoundation(f0); const c = count();
     return { start: f0, first: a, other: b, back: c, same: JSON.stringify(a) === JSON.stringify(c) };
   }
-  window.walk = { job: null, liftSwitch, discPull, pipeNode, shutoffValve, meterCover, over: false, heldMeter: () => meterObj, heldPliers: () => pliers, loadLike, unseen, hidList, hid: () => hid, waterOn: () => waterOn, camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, powered, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
+  window.walk = { loadFile: load, job: null, liftSwitch, discPull, pipeNode, shutoffValve, meterCover, over: false, heldMeter: () => meterObj, heldPliers: () => pliers, loadLike, unseen, hidList, hid: () => hid, waterOn: () => waterOn, camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, powered, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
     // round 90 verification: would a step from Blender (x, y) at the current eye height along (dx, dy) be stopped, and how many
     // colliders the walker has (the house's col_ walls and furniture must survive a reconfigure)
     blockedAt: (bx, by, dx, dy) => blocked(new T.Vector3(bx, pos.y, -by), new T.Vector3(dx, 0, -dy).normalize()), colliderCount: () => colliders.length,

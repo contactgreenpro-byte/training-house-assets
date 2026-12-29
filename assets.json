@@ -1,5 +1,5 @@
 {
- "published": "2026-12-29T00:22:39",
+ "published": "2026-12-29T01:57:39",
  "house": "r126tools",
  "note": "Take tools off the trucks and use them, ladders you can climb, a locator, and washers, dryers, ranges and pumps that run off their own breakers",
  "files": {
@@ -8,8 +8,8 @@
    "bytes": 349616
   },
   "app_shell.html": {
-   "v": "97dada0804",
-   "bytes": 149724
+   "v": "34044b5a54",
+   "bytes": 149754
   },
   "asset-shim.js": {
    "v": "d5ae3a2ead",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "e6d507871a",
-   "bytes": 663152
+   "v": "da8517a85b",
+   "bytes": 674659
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,20 +3600,20 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "73a364d661",
-   "bytes": 2362676
+   "v": "a81306541a",
+   "bytes": 2347891
   },
   "excavator.js": {
-   "v": "73a364d661",
-   "bytes": 2362676
+   "v": "a81306541a",
+   "bytes": 2347891
   },
   "convenience_store.glb": {
-   "v": "04a055513c",
-   "bytes": 2449572
+   "v": "bcd59caee2",
+   "bytes": 2447988
   },
   "convenience_store_inside.glb": {
-   "v": "8e3e857610",
-   "bytes": 2337800
+   "v": "44a6756a98",
+   "bytes": 2338092
   },
   "double_wide.glb": {
    "v": "ac4dc61cce",
@@ -3632,20 +3632,20 @@
    "bytes": 3224504
   },
   "shop.glb": {
-   "v": "85bcce15c4",
-   "bytes": 583972
+   "v": "361dbe057c",
+   "bytes": 585596
   },
   "shop_inside.glb": {
-   "v": "76cebbc6c4",
-   "bytes": 9550408
+   "v": "b1da3381cc",
+   "bytes": 9779836
   },
   "slab_house_outside.glb": {
    "v": "c749f61423",
    "bytes": 3120336
   },
   "shop_layout.json": {
-   "v": "343eb35a1b",
-   "bytes": 8781
+   "v": "e702acda8b",
+   "bytes": 8783
   },
   "slab_house_extras.glb": {
    "v": "0a89031636",
@@ -3660,12 +3660,12 @@
    "bytes": 4859344
   },
   "strip_center.glb": {
-   "v": "6ba40e487a",
-   "bytes": 1306024
+   "v": "1606f9be48",
+   "bytes": 1306348
   },
   "strip_center_inside.glb": {
-   "v": "9a1107c77e",
-   "bytes": 4045428
+   "v": "d4c416b560",
+   "bytes": 4045316
   },
   "townhome.glb": {
    "v": "ebcf74e88c",
@@ -3684,12 +3684,12 @@
    "bytes": 6646112
   },
   "old_house.glb": {
-   "v": "3e9671cdb3",
-   "bytes": 905804
+   "v": "ac58a80889",
+   "bytes": 924640
   },
   "old_house_inside.glb": {
-   "v": "87746d9739",
-   "bytes": 5562468
+   "v": "7ba4984a30",
+   "bytes": 5639140
   },
   "ridge_ranch.glb": {
    "v": "566f80eb0b",
@@ -3708,12 +3708,12 @@
    "bytes": 5162156
   },
   "second_street.glb": {
-   "v": "a069f6159f",
-   "bytes": 2200232
+   "v": "d098710605",
+   "bytes": 2193204
   },
   "street_units.json": {
-   "v": "40dc5706fb",
-   "bytes": 59214
+   "v": "384f3afc4e",
+   "bytes": 58914
   },
   "whole_house_spd.glb": {
    "v": "5cd39d6893",
@@ -3722,6 +3722,102 @@
   "gloves_rigged.glb": {
    "v": "409aa8f04b",
    "bytes": 312828
+  },
+  "big_house_far.glb": {
+   "v": "8955f378a3",
+   "bytes": 502412
+  },
+  "convenience_store_far.glb": {
+   "v": "44b5a418a5",
+   "bytes": 921404
+  },
+  "double_wide_far.glb": {
+   "v": "06ee5225d8",
+   "bytes": 350248
+  },
+  "old_house_far.glb": {
+   "v": "bd5cac3114",
+   "bytes": 464704
+  },
+  "ranch_b_far.glb": {
+   "v": "045f5d19db",
+   "bytes": 449060
+  },
+  "ridge_ranch_far.glb": {
+   "v": "c6523c1cfa",
+   "bytes": 449064
+  },
+  "ridge_walkout_far.glb": {
+   "v": "52cecca859",
+   "bytes": 370912
+  },
+  "second_street_far.glb": {
+   "v": "cbc28c590e",
+   "bytes": 1824652
+  },
+  "shop_far.glb": {
+   "v": "cc82a82871",
+   "bytes": 283308
+  },
+  "single_wide_far.glb": {
+   "v": "076027d9ef",
+   "bytes": 514372
+  },
+  "strip_center_far.glb": {
+   "v": "c66252ec66",
+   "bytes": 1182012
+  },
+  "townhome_far.glb": {
+   "v": "383c1a3821",
+   "bytes": 864660
+  },
+  "walkout_b_far.glb": {
+   "v": "9b40c92209",
+   "bytes": 370908
+  },
+  "yard_hvac1.glb": {
+   "v": "70dbb665f7",
+   "bytes": 342636
+  },
+  "yard_hvac2.glb": {
+   "v": "4f6beade1c",
+   "bytes": 341336
+  },
+  "yard_pull.glb": {
+   "v": "be8273a65a",
+   "bytes": 786956
+  },
+  "yard_tanker1.glb": {
+   "v": "96e61aa1e8",
+   "bytes": 1295656
+  },
+  "yard_tanker2.glb": {
+   "v": "ed418565b2",
+   "bytes": 1315648
+  },
+  "yard_truck.glb": {
+   "v": "86420e67bb",
+   "bytes": 442892
+  },
+  "yard_truck2.glb": {
+   "v": "6bd10727a6",
+   "bytes": 424008
+  },
+  "yard_truck3.glb": {
+   "v": "04ea48b765",
+   "bytes": 306860
+  },
+  "yard_truck4.glb": {
+   "v": "1800e43aee",
+   "bytes": 434196
+  },
+  "yard_vac.glb": {
+   "v": "a699d07384",
+   "bytes": 411824
+  },
+  "yard_van.glb": {
+   "v": "8b8580e6a6",
+   "bytes": 342328
   }
  },
  "menu_art": {
