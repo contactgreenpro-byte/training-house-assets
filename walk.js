@@ -406,7 +406,7 @@
   const WET = /^(tap|stop|flush|main|gasvalve|stream|swirl)_/, HANDLE = /^(tap|stop|flush|main|gasvalve)_(.+?)(?:_(h|c))?_a([xyz])$/, tapAnim = [], flushing = [];
   // in the shopping center each suite has its own heater: shut the water to it and that suite's hot is gone
   const HEATS = { sc_dental_heater: /^sc_dental/, sc_salon_heater: /^sc_(salon|shampoo|color)/, sc_tankless: /^sc_(three|pre_rinse|kitchen|pizza)/ };
-  const wetName = id => { const t = id.replace(/^(th|sw|sc|dw|oh|bh|rw|rr|ss|sh|cs|gr|ct|hs|fh|bf)_/, '').replace(/_/g, ' ').replace(/mens\b/, "men's"); return t[0].toUpperCase() + t.slice(1); };
+  const wetName = id => { const t = id.replace(/^(th|sw|sc|dw|oh|bh|rw|rr|ss|sh|cs|gr|ct|hs|fh|bf|ot)_/, '').replace(/_/g, ' ').replace(/mens\b/, "men's"); return t[0].toUpperCase() + t.slice(1); };
   function takeWet(x, o) {
     const n = nodeName(o), m = HANDLE.exec(n);
     if (!m) { o.visible = false; x.wet[n] = o; return; }
