@@ -3502,6 +3502,8 @@
       uf: { 'C-HERM': [40.0, 'the compressor side, 40 microfarads: what Copeland lists for the 2-1/2 ton scroll (ZP25K, Electrical Handbook)'],
             'C-FAN': [5.0, 'the fan side, 5 microfarads (the usual fan section; Rheem does not print it)'],
             'FAN-HERM': [4.4, 'HERM to FAN is the two sections in series, so it reads smaller than either. Read each one to C'] } },
+    // 2026-12-29: the can used to fall through to the plain "45 microfarad" line, which is the lift station's part and read good on a bad one
+    { model: /hvac_condenser/, part: /^capacitor$/, name: 'the capacitor can', uf: ['OL', 'the can is not a test point. Put the leads on the tabs on top: HERM to C, then FAN to C'], ohms: ['OL', 'the can is not a test point. Put the leads on the tabs on top'] },
     { model: /hvac_condenser/, name: 'the compressor', terms: [[/^comp_term_c$/, 'C'], [/^comp_term_s$/, 'S'], [/^comp_term_r$/, 'R']],
       ohms: { 'C-R': [0.98, 'the run winding, common to run: Copeland lists 0.98 ohms for the 2-1/2 ton scroll, give or take 10 percent'],
               'C-S': [1.78, 'the start winding, common to start: Copeland lists 1.78 ohms, give or take 10 percent'],
@@ -3553,6 +3555,10 @@
   function benchFor(o, at) {
     const nm = partName(o) || base(o.name); const inst = o.userData.inst || (typeof unitOf === 'function' ? unitOf(o) : null); const model = (inst && inst.userData.model) || '';
     { const gs_ = inst && GRAB_STATE.get(inst); if (gs_ && gs_.off && gs_.off[nm]) return null; }     // a lead in your pliers is not on anything
+    if (at && nm === 'capacitor' && /hvac_condenser/.test(model)) {     // a lead put down on top of the can goes to the tab it is nearest, within 2 cm: the tabs are a quarter inch wide
+      let best = null, bd = 0.02; const c_ = new THREE.Vector3(); inst.traverse(q => { const m_ = /^cap_tab_(herm|fan|c)$/.exec(q.name); if (!m_) return; new THREE.Box3().setFromObject(q).getCenter(c_); const d_ = c_.distanceTo(at); if (d_ < bd) { bd = d_; best = m_[1].toUpperCase(); } });
+      if (best) return { B: BENCH[0], term: best, key: model + '|' + BENCH[0].name, inst };
+    }
     for (const B of BENCH) { if (!B.model.test(model)) continue;
       if (B.terms) { for (const [re, t] of B.terms) if (re.test(nm)) return { B, term: t, key: model + '|' + B.name, inst }; }
       else if (B.part.test(nm) && (!B.hit || hitIn(o, at, B.hit))) return { B, term: null, key: model + '|' + B.name, inst, nm }; }
