@@ -444,6 +444,10 @@
     strip_center: { fix_sc_roof_ladder: { roof: /^roof_sc_deck$/, say: 'On the roof. Tap the ladder to go down', down: 'You are back on the ground' } },
     town_hall: { fix_ct_roof_ladder: { roof: /^roof_ct_deck$/, say: 'On the roof. Tap the ladder to go down', down: 'You are back on the ground' } },
     grocery: { fix_gr_roof_ladder: { roof: /^roof_gr_deck$/, say: 'On the roof. Tap the ladder to go down', down: 'You are back on the ground' } },
+    water_works: {
+      fix_wk_tower_ladder: { foot: [-12.5, 0.15, -26.58], top: [-12.5, 22.6, -26.58], land: [-12.5, 22.6, -27.95], off: [-12.5, 0.15, -25.0], say: 'On the tower balcony. Tap the ladder to go down', down: 'You are back in the tower base' },
+      fix_wk_vault_ladder: { foot: [7.5, -2.2, -10.75], top: [7.5, 0, -10.75], land: [7.5, 0, -12.0], off: [7.5, -2.2, -10.3], say: 'Out of the vault. Tap the ladder to go down', down: 'You are in the valve vault' },
+      fix_wk_well_pit_ladder: { foot: [-17, -4.4, -7.65], top: [-17, 0.12, -7.65], land: [-17, 0, -6.5], off: [-17, -4.4, -8.3], say: 'Out of the pit. Tap the ladder to go down', down: 'You are at the bottom, next to the well' } },
     fuel_yard: { fix_fy_tank_ladder: { foot: [2.95, 0.07, -3.05], top: [2.95, 3.42, -3.05], land: [2.95, 3.52, -4.30], off: [2.95, 0.08, -2.35], say: 'On top of the fuel tank. Tap the ladder to go down', down: 'You are back on the ground' } },
   };
   let climbing = null; const climbs = [];
@@ -472,7 +476,7 @@
   const WET = /^(tap|stop|flush|main|gasvalve|stream|swirl)_/, HANDLE = /^(tap|stop|flush|main|gasvalve)_(.+?)(?:_(h|c))?_a([xyz])$/, tapAnim = [], flushing = [];
   // in the shopping center each suite has its own heater: shut the water to it and that suite's hot is gone
   const HEATS = { sc_dental_heater: /^sc_dental/, sc_salon_heater: /^sc_(salon|shampoo|color)/, sc_tankless: /^sc_(three|pre_rinse|kitchen|pizza)/ };
-  const wetName = id => { const t = id.replace(/^(th|sw|sc|dw|oh|bh|rw|rr|ss|sh|cs|gr|ct|hs|fh|bf|ot|cx|bn|fy)_/, '').replace(/_/g, ' ').replace(/mens\b/, "men's"); return t[0].toUpperCase() + t.slice(1); };
+  const wetName = id => { const t = id.replace(/^(th|sw|sc|dw|oh|bh|rw|rr|ss|sh|cs|gr|ct|hs|fh|bf|ot|cx|bn|fy|wk|ww|hp|mn|pl|mv|cl|sz)_/, '').replace(/_/g, ' ').replace(/mens\b/, "men's"); return t[0].toUpperCase() + t.slice(1); };
   function takeWet(x, o) {
     const n = nodeName(o), m = HANDLE.exec(n);
     if (!m) { o.visible = false; x.wet[n] = o; return; }
