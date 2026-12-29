@@ -1,5 +1,5 @@
 {
- "published": "2026-12-28T22:15:20",
+ "published": "2026-12-28T22:27:40",
  "house": "r126tools",
  "note": "Take tools off the trucks and use them, ladders you can climb, a locator, and washers, dryers, ranges and pumps that run off their own breakers",
  "files": {
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "1d63a2a759",
-   "bytes": 659050
+   "v": "ad86971ef3",
+   "bytes": 659860
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,12 +3600,12 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "c075f8675c",
-   "bytes": 2244424
+   "v": "580581470c",
+   "bytes": 2244557
   },
   "excavator.js": {
-   "v": "c075f8675c",
-   "bytes": 2244424
+   "v": "580581470c",
+   "bytes": 2244557
   },
   "convenience_store.glb": {
    "v": "04a055513c",

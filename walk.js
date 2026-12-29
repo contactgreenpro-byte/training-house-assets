@@ -959,6 +959,13 @@
     }
     return out;
   }
+  /** A pump tank's lid was made to stand on edge beside a tank on a bench. In a yard that puts half of it in the ground, so here it tips on the way over and lies flat. */
+  function lidFlat(url, c) {
+    if (c.name !== 'lid_off' || !/pump_tank/.test(url || '')) return c;
+    for (const t of c.tracks) { if (!/^lid(_cracked|_section)?\.(position|quaternion)$/.test(t.name)) continue; const v = t.values, n = t.times.length, q0 = new T.Quaternion().fromArray(v, 0), q = new T.Quaternion();
+      for (let i = 0; i < n; i++) { const k = i / (n - 1), up = Math.sin(Math.PI * k); if (/position$/.test(t.name)) v[i * 3 + 1] = v[1] + up * 0.3 + k * 0.02; else { q.fromArray(v, i * 4); const r = q0.clone().slerp(q, k > 0 ? Math.min(1, up * 0.3) : 0); r.toArray(v, i * 4); } } }
+    return c;
+  }
   async function place(pl) {
     const sock = sockets[pl.socket]; if (!sock) { console.warn('no socket', pl.socket); return; }
     // round 98 progress hook: the unit about to arrive (stage equipment), and below, the count once it stands
@@ -968,7 +975,7 @@
     // (the layout was changed while the model was on its way: the new layout places its own)
     if (epoch !== placeEpoch) return;
     const inst = g.scene.clone(true); stampParts(g, inst); inst.userData.elevGroup = pl.elevation_group || null; tuneMaterials(inst); inst.userData.model = pl.slab_of || pl.stands_for || pl.model;     /* round 94: a Rheem unit stands for the old stand in's model name (links, clicks, add ons) */ inst.userData.socket = pl.socket;     // 2026-09-22: the socket tells the hall bath toilet from the master's for the show link
-    if (g.animations && g.animations.length) { const mixer = new T.AnimationMixer(inst); mixers.push(mixer); inst.userData.anim = { mixer, clips: oneAtATime(g.animations.map(c => c.clone())), state: {} }; }
+    if (g.animations && g.animations.length) { const mixer = new T.AnimationMixer(inst); mixers.push(mixer); inst.userData.anim = { mixer, clips: oneAtATime(g.animations.map(c => lidFlat(pl.model, c.clone()))), state: {} }; }
     // the shower's two streams belong to the valve AND the diverter (Jake: the diverter sends the water to the spout or the head),
     // so the page owns them: their scale tracks come out of the clips and showerStreams() below shows the one the diverter picks
     if (inst.userData.anim && /^shower\.glb$/.test(pl.model)) { for (const c of inst.userData.anim.clips) c.tracks = c.tracks.filter(t => !/^(shower_stream|spout_stream)\./.test(t.name)); inst.traverse(o => { if (o.isMesh && /^(shower_stream|spout_stream)$/.test(partName(o))) o.scale.setScalar(1); }); }
