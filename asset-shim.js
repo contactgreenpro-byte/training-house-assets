@@ -131,9 +131,9 @@
       bytesOf(r.url, step).then(function (buf) {
         if (!buf) return plain();
         // a copy that will not open is thrown away and downloaded again
-        me.parse(buf, me.resourcePath || me.path || r.url.slice(0, r.url.lastIndexOf('/') + 1), good, function () {
-          openShelf().then(function (c) { return c && c.delete(r.url); }).catch(function () { }).then(plain);
-        });
+        let again = false;
+        const anew = function () { if (again) return; again = true; openShelf().then(function (c) { return c && c.delete(r.url); }).catch(function () { }).then(plain); };
+        try { me.parse(buf, me.resourcePath || me.path || r.url.slice(0, r.url.lastIndexOf('/') + 1), good, anew); } catch (e) { anew(); }     // r128 throws on a file that is not a model
       });
     };
     L.prototype.__shimmed = true;
