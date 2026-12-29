@@ -333,7 +333,7 @@
     for (let i = T_.length - 1; i >= 0; i--) if (T_[i].position.x > 252 && T_[i].position.z < 14) { T_[i].parent.remove(T_[i]); T_.splice(i, 1); }      // our hill has its own woods
     // 2026-12-29: School Road, the ball fields and the school stand where these did; campus_land brings its own trees
     for (let i = T_.length - 1; i >= 0; i--) { const p = T_[i].position; if (p.x > -26 && p.x < 254 && p.z < -92 && p.z > -116 || p.x > 32 && p.x < 49 && p.z < -56 && p.z > -78) { T_[i].parent.remove(T_[i]); T_.splice(i, 1); } }
-    for (let i = T_.length - 1; i >= 0; i--) if (T_[i].position.z > 200) { T_[i].parent.remove(T_[i]); T_.splice(i, 1); }      // south_land's hill is over the line behind Second Street: one of them came up through the valve vault's floor
+    for (let i = T_.length - 1; i >= 0; i--) if (T_[i].position.z > 200 || T_[i].position.x > 78 && T_[i].position.z > 99) { T_[i].parent.remove(T_[i]); T_.splice(i, 1); }      // south_land's hill is over the line behind Second Street: one of them came up through the valve vault's floor
     if (T_.length < 2) return 0;
     root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), parts = o => { const l = []; o.traverse(q => { if (q.isMesh) l.push(q); }); return l; }, P0 = parts(T_[0]);
     P0.forEach((m, k) => { const im = new T.InstancedMesh(m.geometry, m.material, T_.length); im.name = 'site_far_trees'; im.frustumCulled = false; if (!k) im.userData.trunks = T_.map(o => [o.matrixWorld.elements[12], o.matrixWorld.elements[14]]);     // Comms makes the trunks solid to the excavator
@@ -394,7 +394,11 @@
     // 2026-12-29, Jake: "probably need water tower with the wells and pumps". south_land is the hill behind Second Street that it stands on; what it took the place of is out of second_street.glb (harness/cut_land.mjs)
     south_land: { x: 0, y: 0, up: 0, w: 0, land: true }, water_works: { x: 32, y: -232, up: 14.20, w: 50, yaw: 180 },
     // Jake: "a long driveway through woods and like a mountainous type feel ... a friggin' mansion up there", "behind the school ... a wastewater treatment plant". north_land is the mountain, both roads and their ground
-    north_land: { x: 0, y: 0, up: 0, w: 0, land: true }, mansion: { x: -50, y: 242, up: 26.5, w: 60, yaw: 180 }, wastewater: { x: 172, y: 212, up: -0.90, w: 90 } }, extras = {};
+    north_land: { x: 0, y: 0, up: 0, w: 0, land: true }, mansion: { x: -50, y: 242, up: 26.5, w: 60, yaw: 180 }, wastewater: { x: 172, y: 212, up: -0.90, w: 90 },
+    // Jake: "we need a tennis court, swimming pools at the school. I'd like a spa. Somewhere like uphill, like in the woods ... We need a movie theater ... a clinic, a doctor's office in the shopping center"
+    school_pools: { x: 231, y: 140, up: -0.88, w: 80 }, spa: { x: -58, y: -232, up: 11.90, w: 36 }, movie_theater: { x: 242, y: -138.4, up: -0.66, w: 48 },
+    // Jake: "We need probably a hospital", "a helicopter pad ... by the hospital wing helicopter". hospital_land is Hospital Drive off Second Street, both lots and the theater's ground
+    hospital_land: { x: 0, y: 0, up: 0, w: 0, land: true }, hospital: { x: 198, y: -172, up: -0.60, w: 60, yaw: 180 }, clinic: { x: 212, y: -65.92, up: -0.76, w: 60 } }, extras = {};
   const fileOf = n => (EXTRA[n] && EXTRA[n].file) || n, twins = {};
   // a file that stands twice is fetched once: the second takes a copy (the shapes are shared), its paint its own
   const loadFor = (n, part) => { const u = './' + fileOf(n) + part + '.glb', p = twins[u] || (twins[u] = load(u).then(g => ({ g, used: false })));
@@ -466,6 +470,8 @@
     shop: { furn_shop_ladder: { foot: [7.10, 0, -6.70], top: [6.27, 2.66, -6.70], land: [5.45, 2.66, -5.45], off: [7.45, 0, -6.70], say: 'Storage deck. Tap the ladder to go down', down: 'You are back on the shop floor' } },
     strip_center: { fix_sc_roof_ladder: { roof: /^roof_sc_deck$/, say: 'On the roof. Tap the ladder to go down', down: 'You are back on the ground' } },
     town_hall: { fix_ct_roof_ladder: { roof: /^roof_ct_deck$/, say: 'On the roof. Tap the ladder to go down', down: 'You are back on the ground' } },
+    hospital: { fix_hp_roof_ladder: { roof: /^roof_hp_deck$/, say: 'On the roof. Tap the ladder to go down', down: 'You are back on the ground' } },
+    movie_theater: { fix_mv_roof_ladder: { roof: /^roof_mv_deck$/, say: 'On the roof. Tap the ladder to go down', down: 'You are back on the ground' } },
     grocery: { fix_gr_roof_ladder: { roof: /^roof_gr_deck$/, say: 'On the roof. Tap the ladder to go down', down: 'You are back on the ground' } },
     water_works: {
       fix_wk_tower_ladder: { foot: [-12.5, 0.15, -26.58], top: [-12.5, 22.6, -26.58], land: [-12.5, 22.6, -27.95], off: [-12.5, 0.15, -25.0], say: 'On the tower balcony. Tap the ladder to go down', down: 'You are back in the tower base' },
@@ -865,7 +871,7 @@
   }
   // ---------------------------------------------------------------- the Views tab takes you to any building on the street
   const PLACES = { crawl: ['Crawl space house'], slab: ['Slab house'], double_wide: ['Double-wide', 9, -7, 0], convenience_store: ['Store', 12, 6.5, Math.PI], shop: ['Our shop', 9.1, -9, 0], office_trailer: ['Our office', 0, -8, 0], connexes: ['Our Connexes', 0, -11, 0], town_hall: ['Town hall', 0, -11, 0], high_school: ['High school', 0, -8, 0], field_house: ['Field house', 0, -8, 0], ball_fields: ['Football field', 0, -22, 0], single_wide: ['Single wide', 11, -8, 0], strip_center: ['Shopping center', 30, 9, Math.PI], grocery: ['Grocery store', 25, 9, Math.PI], townhome: ['Townhomes', 9, -9, 0],
-    old_house: ['Old house', 0, -9, 0], ranch_a: ['Happy Lane ranch', -1, -8, 0], walkout_a: ['Walkout basement', -1, -8, 0], big_house: ['Big house', -2, -14, 0], water_works: ['Water tower', 0, -9, 0], wastewater: ['Wastewater plant', 0, 6, 0], mansion: ['Mansion', 0, -18, 0] };
+    old_house: ['Old house', 0, -9, 0], ranch_a: ['Happy Lane ranch', -1, -8, 0], walkout_a: ['Walkout basement', -1, -8, 0], big_house: ['Big house', -2, -14, 0], water_works: ['Water tower', 0, -9, 0], wastewater: ['Wastewater plant', 0, 6, 0], mansion: ['Mansion', 0, -18, 0], school_pools: ['School pools', 0, -3, 0], spa: ['Day spa', 0, -8, 0], movie_theater: ['Movie theater', 0, -9, 0], clinic: ['Clinic', 14.6, 9, Math.PI], hospital: ['Hospital', 6, -9, 0] };
   async function goPlace(k) {
     const p = PLACES[k]; if (!p || elev) return; const me = goPlace.last = (goPlace.last || 0) + 1, clear = async () => { for (let i = 0; crossing && i < 200; i++) await new Promise(r => setTimeout(r, 100)); return !crossing && me === goPlace.last; }; if (!await clear()) return;      // pressed while the page swaps houses: it goes when that is done; the last one pressed counts
     if (!EXTRA[k]) { if (k !== CONFIG.foundation) { crossing = true; try { await switchFoundation(k); } finally { crossing = false; } } else goTo('spawn_door'); return; }

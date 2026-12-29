@@ -1,5 +1,5 @@
 {
- "published": "2026-12-29T08:22:01",
+ "published": "2026-12-29T08:25:10",
  "house": "r126tools",
  "note": "Take tools off the trucks and use them, ladders you can climb, a locator, and washers, dryers, ranges and pumps that run off their own breakers",
  "files": {
@@ -2276,8 +2276,8 @@
    "bytes": 692104
   },
   "walk.js": {
-   "v": "c237cfbe40",
-   "bytes": 697986
+   "v": "0474278dae",
+   "bytes": 699244
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3664,8 +3664,8 @@
    "bytes": 1363076
   },
   "strip_center_inside.glb": {
-   "v": "27d4e1acc1",
-   "bytes": 4855528
+   "v": "62ebb6d00e",
+   "bytes": 4634076
   },
   "townhome.glb": {
    "v": "f893c1cc7c",
@@ -3708,8 +3708,8 @@
    "bytes": 5910416
   },
   "second_street.glb": {
-   "v": "48dcd94e5f",
-   "bytes": 2638456
+   "v": "503cf21d0a",
+   "bytes": 2536000
   },
   "street_units.json": {
    "v": "817485eeff",
@@ -3752,8 +3752,8 @@
    "bytes": 416172
   },
   "second_street_far.glb": {
-   "v": "549be8046f",
-   "bytes": 1460736
+   "v": "853486c8e5",
+   "bytes": 1451088
   },
   "shop_far.glb": {
    "v": "b632342f2b",
@@ -3976,12 +3976,76 @@
    "bytes": 1544580
   },
   "north_land.glb": {
-   "v": "c15ce80f0e",
-   "bytes": 2560408
+   "v": "b2d7e6a7ff",
+   "bytes": 2553452
   },
   "north_land_far.glb": {
    "v": "2dcb02c09f",
    "bytes": 786400
+  },
+  "clinic.glb": {
+   "v": "a24d95fb21",
+   "bytes": 1497940
+  },
+  "clinic_far.glb": {
+   "v": "5319ba0870",
+   "bytes": 642768
+  },
+  "hospital.glb": {
+   "v": "8cc652b166",
+   "bytes": 1831140
+  },
+  "hospital_far.glb": {
+   "v": "c018102c68",
+   "bytes": 667872
+  },
+  "hospital_inside.glb": {
+   "v": "dcd935fda2",
+   "bytes": 5299948
+  },
+  "hospital_land.glb": {
+   "v": "019c19e245",
+   "bytes": 2533732
+  },
+  "hospital_land_far.glb": {
+   "v": "ab263bfb7b",
+   "bytes": 737636
+  },
+  "movie_theater.glb": {
+   "v": "c2ca70d268",
+   "bytes": 735984
+  },
+  "movie_theater_far.glb": {
+   "v": "2dc42a1a91",
+   "bytes": 370724
+  },
+  "movie_theater_inside.glb": {
+   "v": "309e5fbe23",
+   "bytes": 2831852
+  },
+  "school_pools.glb": {
+   "v": "62da6c868d",
+   "bytes": 1870844
+  },
+  "school_pools_far.glb": {
+   "v": "bbf4c9225e",
+   "bytes": 508576
+  },
+  "school_pools_inside.glb": {
+   "v": "eee6273dca",
+   "bytes": 2676952
+  },
+  "spa.glb": {
+   "v": "7d95a8f661",
+   "bytes": 2318548
+  },
+  "spa_far.glb": {
+   "v": "40b185706c",
+   "bytes": 815968
+  },
+  "spa_inside.glb": {
+   "v": "51cda420e3",
+   "bytes": 2841056
   }
  },
  "menu_art": {
