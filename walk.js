@@ -126,6 +126,14 @@
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
   { const c = sun.shadow.camera; c.left = -34; c.right = 34; c.top = 34; c.bottom = -34; c.near = 1; c.far = 170; sun.position.set(30, 60, 24).add(new T.Vector3(0, 0, -2)); sun.target.position.set(0, 0, -2); scene.add(sun.target); }
+  // 2026-12-29: a footing's top lay at the very height of the grass and the two flickered as a white strip along the wall, and a stoop's sides stopped level with it and let the sky through. Both go into the ground a little.
+  function footIn(root) {
+    root.updateMatrixWorld(true); const v = new T.Vector3(), low = [], sink = [];
+    root.traverse(o => { if (o.isMesh && /^fix_footing/.test(o.name)) sink.push(o); else if (o.isMesh && /^floor_(oh_)?(back_)?stoop/.test(o.name)) low.push(o); });
+    for (const o of sink) o.position.y -= 0.014;
+    for (const o of low) { const p = o.geometry.attributes.position; let m = 1e9; for (let i = 0; i < p.count; i++) m = Math.min(m, v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).y);
+      for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); if (v.y > m + 0.004) continue; v.y -= 0.05; o.worldToLocal(v); p.setXYZ(i, v.x, v.y, v.z); } p.needsUpdate = true; o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere(); }
+  }
   const SHADE_ON = /^(floor_(lot|driveway|walkway|walkup|sidewalk|street|patch_lawn|terrain|porch|stoop)|site_(mow|beds)|trim_(road|sidewalk))/;
   const SHADE_FROM = /^(roof|wall_1_main|wall_crawl_stem|site_(tree|shrub|forest)|fix_(van|mailbox|porch|column|rail)|trim_(eave|rake|porch|corner)|porch|rail|gable|fix_play|site_play)/;
   function markShadows(root, outdoors) {
@@ -687,7 +695,7 @@
       // round 98 progress hook: the app's loading screen reads window.__walkProgress (stage, file, counts; the shim adds the bytes). Nothing else changes.
       window.__walkProgress = { stage: files === HOUSE_FIRST ? 'house' : 'rest', file: f, filesDone: house.children.length, filesTotal: HOUSE_FIRST.length + HOUSE_REST.length + PIPE_FILES.length, bytesDone: 0, bytesTotal: 0 };
       status.textContent = 'loading ' + f; let g; try { g = await load('./' + f + '.glb'); } catch (e) { if (f === 'slab_house_extras') { console.warn('no ' + f); continue; } throw e; } const root = g.scene; root.name = f; house.add(root);     // the extras are dressing: the house never waits on them
- root.updateMatrixWorld(true); tuneMaterials(root); if (/house_site|house_floor1|house_attic|house_crawl|slab_house_slab/.test(f)) { cutLeaves(root); batchFar(root); markShadows(root, false); }
+ footIn(root); root.updateMatrixWorld(true); tuneMaterials(root); if (/house_site|house_floor1|house_attic|house_crawl|slab_house_slab/.test(f)) { cutLeaves(root); batchFar(root); markShadows(root, false); }
       if (f === 'slab_house_extras') markShadows(root, true);
       // 2026-09-25, the slab house: it shares the crawl house's furniture, less the two garage pieces it carries at its own garage slab's height
       if (f === 'house_furniture' && CONFIG.foundation === 'slab') root.traverse(o => { let p = o; while (p && p !== root) { if (/^furn_((tool_chest|shelving)_garage|garage_)/.test(p.name)) { o.userData.slabSkip = true; o.visible = false; break; } p = p.parent; } });
@@ -6264,6 +6272,8 @@
     e.proxy = new T.Mesh(new T.SphereGeometry(0.3, 10, 8), new T.MeshBasicMaterial({ visible: false })); e.proxy.position.copy(e.at).addScaledVector(e.dir, 0.18);
     // (the ball stays under it too, or the leak could be tapped from the other side)
     if (e.top !== undefined && e.proxy.position.y > e.top - 0.1) e.proxy.position.y = Math.max(e.at.y, e.top - 0.1);
+    // 2026-12-29: the fog stands about a metre tall, and a tap on the middle of it did nothing. The ball is stretched up over the plume, as far as what is over it allows
+    else if (!e.cab) { const lo = e.proxy.position.y - 0.3, hi = Math.min(e.at.y + 1.05, e.top === undefined ? 1e9 : e.top - 0.02); if (hi - lo > 0.6) { e.proxy.scale.y = (hi - lo) / 0.6; e.proxy.position.y = (hi + lo) / 2; } }
     scene.add(e.proxy); e.proxy.updateMatrixWorld(true);
     S.emit.push(e); S.leak = e;
     if (wisp) { wisp.d = e.d + 1.5; S.emit.push(wisp); e.wisp = wisp; }
