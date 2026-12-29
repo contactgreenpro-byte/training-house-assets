@@ -54,6 +54,48 @@
     return realFetch(input, init);
   };
 
+  // THE MODELS STAY ON THE PHONE (Jake, 2026-12-29: "loading is what we need to do"). The host lets a browser reuse a file for
+  // ten minutes only, so an hour later every one of a visit's hundred files was asked for again. Each model is kept in
+  // the browser's own Cache Storage under its full address, and the address carries the file's version, so a changed file has a
+  // new address and an old copy can never be shown. Comms' service worker leaves every cache named hpc-models-* alone.
+  // Anything that goes wrong here (a private window, no room, an old browser) falls back to the plain download.
+  const KEEP = 'hpc-models-house-1';
+  const kept = window.__kept = { hits: 0, saved: 0, failed: 0 };
+  let shelf = null;
+  function openShelf() {
+    if (shelf) return shelf;
+    try { shelf = window.caches ? window.caches.open(KEEP).catch(function () { return null; }) : Promise.resolve(null); } catch (e) { shelf = Promise.resolve(null); }
+    shelf.then(function (c) { if (c) setTimeout(function () { sweep(c); }, 60000); });
+    return shelf;
+  }
+  // copies of files that have since changed are taken off the phone
+  function sweep(c) {
+    const now = new Set(Object.values(window.__ASSETS || {})); if (now.size < 100) return;
+    c.keys().then(function (ks) { ks.forEach(function (k) { if (!now.has(k.url)) c.delete(k); }); }).catch(function () { });
+  }
+  function keepable(url) { return /^https?:\/\/[^?]+\.glb\?v=\w+$/i.test(url); }
+  // the file's bytes: off the phone when it is there, else downloaded and kept
+  function bytesOf(url, onProgress) {
+    return openShelf().then(function (c) {
+      if (!c) return null;
+      return c.match(url).catch(function () { return null; }).then(function (hit) {
+        if (hit) return hit.arrayBuffer().then(function (b) { kept.hits++; if (onProgress) onProgress({ loaded: b.byteLength, total: b.byteLength, lengthComputable: true }); return b; });
+        return realFetch(url).then(function (res) {
+          if (!res.ok || !res.body) return null;
+          const total = +res.headers.get('content-length') || 0;
+          c.put(url, res.clone()).then(function () { kept.saved++; }, function () { kept.failed++; });
+          const reader = res.body.getReader(), parts = []; let n = 0;
+          return (function more() {
+            return reader.read().then(function (q) {
+              if (!q.done) { parts.push(q.value); n += q.value.length; if (onProgress) onProgress({ loaded: n, total: total, lengthComputable: total >= n }); return more(); }
+              const all = new Uint8Array(n); let at = 0; for (const p of parts) { all.set(p, at); at += p.length; } return all.buffer;
+            });
+          })();
+        });
+      });
+    }).catch(function () { return null; });
+  }
+
   // every model. walk.js tries a model in three folders in turn and takes the first that loads; they all share one file
   // name, so the first try either finds the upload or fails fast without touching the network.
   function patchLoader() {
@@ -80,10 +122,19 @@
         const P = window.__walkProgress;
         if (P && P.file && rec.name.indexOf(P.file) === 0) { P.bytesDone = rec.loaded; if (rec.total) P.bytesTotal = rec.total; }
       };
-      return realLoad.call(this, r.url,
-        function (g) { rec.done = true; n.done++; if (onLoad) onLoad(g); },
-        function (ev) { bytes(ev); if (onProgress) onProgress(ev); },
-        function (e) { rec.failed = true; n.failed++; if (onError) onError(e); });
+      const me = this;
+      const good = function (g) { rec.done = true; n.done++; if (onLoad) onLoad(g); };
+      const step = function (ev) { bytes(ev); if (onProgress) onProgress(ev); };
+      const bad = function (e) { rec.failed = true; n.failed++; if (onError) onError(e); };
+      const plain = function () { realLoad.call(me, r.url, good, step, bad); };
+      if (!keepable(r.url)) return plain();
+      bytesOf(r.url, step).then(function (buf) {
+        if (!buf) return plain();
+        // a copy that will not open is thrown away and downloaded again
+        me.parse(buf, me.resourcePath || me.path || r.url.slice(0, r.url.lastIndexOf('/') + 1), good, function () {
+          openShelf().then(function (c) { return c && c.delete(r.url); }).catch(function () { }).then(plain);
+        });
+      });
     };
     L.prototype.__shimmed = true;
     return true;
