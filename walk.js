@@ -2548,7 +2548,7 @@
         // (a lift basin is a quarter of the plan area of a tank's pump chamber and its pump is twice the size: at 30 x its whole cycle was over in seven seconds, so it runs at 12 x)
         const k = (cfg.gain || (cfg.floats ? 12 : SIM_GAIN)) * 6.309e-5 / cfg.area_m2;
         S.level += k * gpmIn * dt; if (S.pumpOn) S.level -= k * (S.gpmNow !== undefined ? S.gpmNow : cfg.pump_gpm) * dt;     // round 78: a duplex basin says what it is really moving
-        S.level = Math.max(cfg.floor_z + 0.08, Math.min(cfg.rest_top_z + (cfg.floats ? 0.12 : 0.40), S.level));
+        S.level = Math.max(cfg.floor_z + 0.08, Math.min(Math.max(cfg.rest_top_z + (cfg.floats ? 0.12 : 0.40), cfg.floats ? -1e9 : Math.max(-1e9, ...S.floats.map(F => F.onZ + 0.05).filter(isFinite))), S.level));     // always room above the float, or the pump is never called
       }
       for (const o of S.waters) o.scale.y = (S.level - cfg.floor_z) / (cfg.rest_top_z - cfg.floor_z);
       // every float rides the surface on its tether: hanging until the water reaches it, straight up when the water is past its reach
