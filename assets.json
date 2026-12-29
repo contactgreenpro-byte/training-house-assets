@@ -1,5 +1,5 @@
 {
- "published": "2026-12-29T05:43:44",
+ "published": "2026-12-29T05:51:43",
  "house": "r126tools",
  "note": "Take tools off the trucks and use them, ladders you can climb, a locator, and washers, dryers, ranges and pumps that run off their own breakers",
  "files": {
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "c31be97c96",
-   "bytes": 682633
+   "v": "1cabb0da96",
+   "bytes": 682649
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3712,8 +3712,8 @@
    "bytes": 2193204
   },
   "street_units.json": {
-   "v": "83d05bcce7",
-   "bytes": 73433
+   "v": "67f8e523b3",
+   "bytes": 72966
   },
   "whole_house_spd.glb": {
    "v": "5cd39d6893",
@@ -3840,16 +3840,16 @@
    "bytes": 153660
   },
   "connexes.glb": {
-   "v": "44d81c6faa",
-   "bytes": 1326460
+   "v": "671d474797",
+   "bytes": 1139072
   },
   "connexes_far.glb": {
-   "v": "090323031c",
-   "bytes": 385892
+   "v": "74d092c792",
+   "bytes": 311288
   },
   "connexes_inside.glb": {
-   "v": "a08eea1d18",
-   "bytes": 4870840
+   "v": "933a975f37",
+   "bytes": 4792032
   },
   "facility.glb": {
    "v": "3015e36de4",
@@ -3896,16 +3896,16 @@
    "bytes": 1922548
   },
   "office_trailer.glb": {
-   "v": "213bff1b62",
-   "bytes": 940672
+   "v": "b7d9500c4a",
+   "bytes": 838572
   },
   "office_trailer_far.glb": {
-   "v": "e8d114a53f",
-   "bytes": 691228
+   "v": "a0b8d7dcf6",
+   "bytes": 598584
   },
   "office_trailer_inside.glb": {
-   "v": "6b703250b0",
-   "bytes": 1605796
+   "v": "bea9114663",
+   "bytes": 1540680
   },
   "campus_land.glb": {
    "v": "9a3ea79422",

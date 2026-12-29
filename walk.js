@@ -315,7 +315,7 @@
   // loads when you walk up to it (Jake, 2026-12-28: "They're just shells ... not until you approach the door") and rests when you are well away. From a driver's seat it takes pulling right in.
   const EXTRA = { double_wide: { x: 172, y: 0, up: 0.10, w: 18.3 }, convenience_store: { x: 165, y: -65.92, up: -0.76, w: 24 }, shop: { x: 327.09, y: 19.87, up: -0.86, w: 18.29, yaw: 69.49 },
     // our real place (store-wt/facility/scripts/fa_plan.py has every spot, turn and height)
-    facility: { x: 0, y: 0, up: 0, w: 0, land: true }, office_trailer: { x: 329.82, y: 76.08, up: -6.37, w: 17.4, yaw: 92 }, connexes: { x: 331.17, y: 134.17, up: -9.43, w: 27.8, yaw: 90 },
+    facility: { x: 0, y: 0, up: 0, w: 0, land: true }, office_trailer: { x: 329.82, y: 75.08, up: -6.37, w: 18.3, yaw: 92 }, connexes: { x: 331.17, y: 134.17, up: -9.43, w: 27.8, yaw: 90 },
     // 2026-12-29, Jake: "build a town hall, high school, football field, soccer fields, locker rooms". campus_land is School Road and the ground they all stand on
     campus_land: { x: 0, y: 0, up: 0, w: 0, land: true }, ball_fields: { x: 101, y: 117.5, up: -0.88, w: 0, land: true }, high_school: { x: 212, y: 86, up: -0.75, w: 92 }, field_house: { x: 102, y: 69, up: -0.73, w: 26 }, town_hall: { x: 78.5, y: 6, up: -0.45, w: 28 },
     // 2026-12-28, Jake: "beside the service station, let us put in a shopping center ... a townhome ... on the other side of the shop ... a single wide trailer home"
@@ -371,7 +371,7 @@
       for (const m of [].concat(o.material)) m.side = T.DoubleSide; });
     for (const [, g, o] of x.slides || []) if (o.parent !== g) g.attach(o); for (const r of rolls) if (r.userData.slides !== undefined || x.doors.includes(r)) { r.userData.slides = (x.slides || []).filter(q => q[0] === nodeName(r)).map(q => q[1]); poseRoll(r); }
     for (const o of wets) takeWet(x, o); takeUnits(x, root); takeClimbs(x, root);
-    for (const o of x.shuts || []) { const k = 'door_' + nodeName(o).slice(9), leaves = x.doors.filter(d => nodeName(d).startsWith(k)); for (const d of leaves) { d.userData.swing = /_cx_/.test(k) ? 1 : 0.64; d.userData.shut = { block: o, leaves }; } }
+    for (const o of x.shuts || []) { const k = 'door_' + nodeName(o).slice(9), leaves = x.doors.filter(d => nodeName(d).startsWith(k)); for (const d of leaves) { d.userData.swing = /_cx_.*cargo/.test(k) ? 1 : 0.64; d.userData.shut = { block: o, leaves }; } }
     listExtra(x, at); if (x.kits.length) shopShelves(x);
   }
   // Ladders that stay where they are (Jake, 2026-12-29: "I couldn't use the ladder in the facility"). A tap on one climbs it, and a tap on it from up there comes back down. In the building's
@@ -408,7 +408,7 @@
   const WET = /^(tap|stop|flush|main|gasvalve|stream|swirl)_/, HANDLE = /^(tap|stop|flush|main|gasvalve)_(.+?)(?:_(h|c))?_a([xyz])$/, tapAnim = [], flushing = [];
   // in the shopping center each suite has its own heater: shut the water to it and that suite's hot is gone
   const HEATS = { sc_dental_heater: /^sc_dental/, sc_salon_heater: /^sc_(salon|shampoo|color)/, sc_tankless: /^sc_(three|pre_rinse|kitchen|pizza)/ };
-  const wetName = id => { const t = id.replace(/^(th|sw|sc|dw|oh|bh|rw|rr|ss|sh|cs|gr|ct|hs|fh|bf|ot)_/, '').replace(/_/g, ' ').replace(/mens\b/, "men's"); return t[0].toUpperCase() + t.slice(1); };
+  const wetName = id => { const t = id.replace(/^(th|sw|sc|dw|oh|bh|rw|rr|ss|sh|cs|gr|ct|hs|fh|bf|ot|cx|bn|fy)_/, '').replace(/_/g, ' ').replace(/mens\b/, "men's"); return t[0].toUpperCase() + t.slice(1); };
   function takeWet(x, o) {
     const n = nodeName(o), m = HANDLE.exec(n);
     if (!m) { o.visible = false; x.wet[n] = o; return; }
