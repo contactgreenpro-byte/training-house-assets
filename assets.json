@@ -1,5 +1,5 @@
 {
- "published": "2026-12-29T04:44:26",
+ "published": "2026-12-29T04:55:37",
  "house": "r126tools",
  "note": "Take tools off the trucks and use them, ladders you can climb, a locator, and washers, dryers, ranges and pumps that run off their own breakers",
  "files": {
@@ -3600,12 +3600,12 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "efff05483e",
-   "bytes": 2346813
+   "v": "12c7c3cd97",
+   "bytes": 2346812
   },
   "excavator.js": {
-   "v": "efff05483e",
-   "bytes": 2346813
+   "v": "12c7c3cd97",
+   "bytes": 2346812
   },
   "convenience_store.glb": {
    "v": "bcd59caee2",
@@ -3776,48 +3776,48 @@
    "bytes": 370908
   },
   "yard_hvac1.glb": {
-   "v": "70dbb665f7",
-   "bytes": 342636
+   "v": "7626369c69",
+   "bytes": 853152
   },
   "yard_hvac2.glb": {
-   "v": "4f6beade1c",
-   "bytes": 341336
+   "v": "49601799d4",
+   "bytes": 863644
   },
   "yard_pull.glb": {
    "v": "be8273a65a",
    "bytes": 786956
   },
   "yard_tanker1.glb": {
-   "v": "96e61aa1e8",
-   "bytes": 1295656
+   "v": "612eb1565c",
+   "bytes": 1299960
   },
   "yard_tanker2.glb": {
-   "v": "ed418565b2",
-   "bytes": 1315648
+   "v": "0767e3971b",
+   "bytes": 1316652
   },
   "yard_truck.glb": {
-   "v": "86420e67bb",
-   "bytes": 442892
+   "v": "8f8f5866e4",
+   "bytes": 710784
   },
   "yard_truck2.glb": {
-   "v": "6bd10727a6",
-   "bytes": 424008
+   "v": "4d4e1a6321",
+   "bytes": 562520
   },
   "yard_truck3.glb": {
-   "v": "04ea48b765",
-   "bytes": 306860
+   "v": "8ea6dddbaf",
+   "bytes": 461648
   },
   "yard_truck4.glb": {
-   "v": "1800e43aee",
-   "bytes": 434196
+   "v": "53f96f84a2",
+   "bytes": 586832
   },
   "yard_vac.glb": {
    "v": "a699d07384",
    "bytes": 411824
   },
   "yard_van.glb": {
-   "v": "8b8580e6a6",
-   "bytes": 342328
+   "v": "fef36ba5cc",
+   "bytes": 861124
   },
   "grocery.glb": {
    "v": "01ce0e3775",
