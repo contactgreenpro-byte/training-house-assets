@@ -1,5 +1,5 @@
 {
- "published": "2026-12-29T07:23:07",
+ "published": "2026-12-29T07:43:10",
  "house": "r126tools",
  "note": "Take tools off the trucks and use them, ladders you can climb, a locator, and washers, dryers, ranges and pumps that run off their own breakers",
  "files": {
@@ -2276,8 +2276,8 @@
    "bytes": 692104
   },
   "walk.js": {
-   "v": "26fea7182b",
-   "bytes": 693489
+   "v": "8049fc9d22",
+   "bytes": 694541
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,12 +3600,12 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "c23c6c0f9d",
-   "bytes": 2350461
+   "v": "c60aacca38",
+   "bytes": 2350644
   },
   "excavator.js": {
-   "v": "c23c6c0f9d",
-   "bytes": 2350461
+   "v": "c60aacca38",
+   "bytes": 2350644
   },
   "convenience_store.glb": {
    "v": "2d515ad7f7",
@@ -3712,8 +3712,8 @@
    "bytes": 2638456
   },
   "street_units.json": {
-   "v": "67f8e523b3",
-   "bytes": 72966
+   "v": "817485eeff",
+   "bytes": 81066
   },
   "whole_house_spd.glb": {
    "v": "5cd39d6893",
@@ -3932,12 +3932,12 @@
    "bytes": 527333
   },
   "south_land.glb": {
-   "v": "3ca174e40a",
-   "bytes": 2999040
+   "v": "769071111b",
+   "bytes": 3042848
   },
   "south_land_far.glb": {
-   "v": "2ab04ec226",
-   "bytes": 892456
+   "v": "39e8a2ce40",
+   "bytes": 869780
   },
   "water_works.glb": {
    "v": "a99ad5d22d",
@@ -3950,6 +3950,30 @@
   "water_works_inside.glb": {
    "v": "7507529601",
    "bytes": 2288264
+  },
+  "mansion.glb": {
+   "v": "c934cfdd04",
+   "bytes": 4519320
+  },
+  "mansion_far.glb": {
+   "v": "d8714be074",
+   "bytes": 988524
+  },
+  "mansion_inside.glb": {
+   "v": "189a37490f",
+   "bytes": 6535972
+  },
+  "wastewater.glb": {
+   "v": "44f401eaaa",
+   "bytes": 2656368
+  },
+  "wastewater_far.glb": {
+   "v": "496ec07c2f",
+   "bytes": 1032608
+  },
+  "wastewater_inside.glb": {
+   "v": "1e720c83cc",
+   "bytes": 1544580
   }
  },
  "menu_art": {

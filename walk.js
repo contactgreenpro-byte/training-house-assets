@@ -391,7 +391,9 @@
     walkout_a: { x: 18, y: -171, up: 12.19, w: 15, yaw: 180, file: 'ridge_walkout' }, walkout_b: { x: -42, y: -171, up: 11.87, w: 15, yaw: 180, file: 'ridge_walkout', paint: { siding: 0x8a5a44, door: 0x23405c, shutter: 0x2a2420 } },
     ranch_b: { x: -12, y: -139, up: 12.63, w: 19, yaw: 0, file: 'ridge_ranch', paint: { siding: 0x6f7f6a, door: 0x7a2a22, shutter: 0x2c332b } }, big_house: { x: -110, y: -155, up: 11.13, w: 30, yaw: 90 },
     // 2026-12-29, Jake: "probably need water tower with the wells and pumps". south_land is the hill behind Second Street that it stands on; what it took the place of is out of second_street.glb (harness/cut_land.mjs)
-    south_land: { x: 0, y: 0, up: 0, w: 0, land: true }, water_works: { x: 32, y: -232, up: 14.20, w: 50, yaw: 180 } }, extras = {};
+    south_land: { x: 0, y: 0, up: 0, w: 0, land: true }, water_works: { x: 32, y: -232, up: 14.20, w: 50, yaw: 180 },
+    // TRYOUT: where these two go comes with north_land
+    mansion: { x: -15, y: 230, up: 20, w: 60 }, wastewater: { x: 200, y: 207.5, up: -1, w: 90 } }, extras = {};
   const fileOf = n => (EXTRA[n] && EXTRA[n].file) || n, twins = {};
   // a file that stands twice is fetched once: the second takes a copy (the shapes are shared), its paint its own
   const loadFor = (n, part) => { const u = './' + fileOf(n) + part + '.glb', p = twins[u] || (twins[u] = load(u).then(g => ({ g, used: false })));
@@ -421,6 +423,12 @@
       const near = far < (b.box ? (b.near ? 16 : 10) : (b.near ? 52 : 42)) && (pacing.v < (b.near ? 27 : 18)) || !!elev; if (near === b.near && b.set) continue; b.near = near; b.set = true; b.far.visible = !near; for (const o of b.real) o.visible = near;
     }
   }
+  // Machines that run: spin_<name>_ax, _ay or _az turns about that line of its builder's (Blender's: z is up). Only while he is close enough to see it
+  const SPEED = [[/clarifier/, 0.05], [/rotor_main/, 0], [/rotor_tail/, 0], [/motor/, 24], [/blower/, 15], [/pump/, 11], [/fan/, 9]];
+  function stepSpins(dt) {
+    for (const k in extras) { const L = extras[k].spins; if (!L || awayFrom(extras[k]) > 45) continue;
+      for (const o of L) { const n = nodeName(o), w = (SPEED.find(r => r[0].test(n)) || [0, 3])[1]; if (!w || o.visible === false) continue; const a = /_ax$/.test(n) ? 'x' : /_ay$/.test(n) ? 'z' : 'y'; o.rotation[a] = (o.rotation[a] + w * Math.min(dt, 0.05)) % (Math.PI * 2); o.updateMatrix(); o.updateMatrixWorld(true); } }
+  }
   function takeExtra(x, root) {
     x.root.add(root); x.root.updateMatrixWorld(true); tuneMaterials(root); markPlace(root, x.inside === root); shadowsDirty(); const at = {}; for (const k of ['floors', 'overhead', 'colliders', 'doors', 'lids', 'taps']) at[k] = x[k].length; const wets = [];
     root.traverse(o => { const n = nodeName(o);
@@ -428,6 +436,7 @@
       if (/^slide_roll_/.test(n) && !/^slide_roll_/.test(nodeName(o.parent))) { const g = new T.Group(); g.position.copy(o.position); o.parent.add(g); (x.slides = x.slides || []).push([n.replace(/^slide_/, 'door_'), g, o]); }
       if (/^kit_/.test(n) && !/^kit_/.test(nodeName(o.parent))) x.kits.push(o);
       if (WET.test(n) && !WET.test(nodeName(o.parent))) wets.push(o);
+      if (/^spin_/.test(n)) (x.spins = x.spins || []).push(o);
       if (!o.isMesh) return;
       if (/^col_shut_/.test(n)) (x.shuts = x.shuts || []).push(o);
       if (/^col_/.test(n)) { o.visible = false; x.colliders.push(o); x.floors.push(o); }
@@ -832,7 +841,7 @@
   }
   // ---------------------------------------------------------------- the Views tab takes you to any building on the street
   const PLACES = { crawl: ['Crawl space house'], slab: ['Slab house'], double_wide: ['Double-wide', 9, -7, 0], convenience_store: ['Store', 12, 6.5, Math.PI], shop: ['Our shop', 9.1, -9, 0], office_trailer: ['Our office', 0, -8, 0], connexes: ['Our Connexes', 0, -11, 0], town_hall: ['Town hall', 0, -11, 0], high_school: ['High school', 0, -8, 0], field_house: ['Field house', 0, -8, 0], ball_fields: ['Football field', 0, -22, 0], single_wide: ['Single wide', 11, -8, 0], strip_center: ['Shopping center', 30, 9, Math.PI], grocery: ['Grocery store', 25, 9, Math.PI], townhome: ['Townhomes', 9, -9, 0],
-    old_house: ['Old house', 0, -9, 0], ranch_a: ['Happy Lane ranch', -1, -8, 0], walkout_a: ['Walkout basement', -1, -8, 0], big_house: ['Big house', -2, -14, 0], water_works: ['Water tower', 0, -9, 0] };
+    old_house: ['Old house', 0, -9, 0], ranch_a: ['Happy Lane ranch', -1, -8, 0], walkout_a: ['Walkout basement', -1, -8, 0], big_house: ['Big house', -2, -14, 0], water_works: ['Water tower', 0, -9, 0], wastewater: ['Wastewater plant', 0, 6, 0], mansion: ['Mansion', 0, -18, 0] };
   async function goPlace(k) {
     const p = PLACES[k]; if (!p || crossing) return; if (elev) return;
     if (!EXTRA[k]) { if (k !== CONFIG.foundation) { crossing = true; try { await switchFoundation(k); } finally { crossing = false; } } else goTo('spawn_door'); return; }
@@ -1803,7 +1812,7 @@
   function step() {
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (ball) { ballStep(dt); stepDoors(dt); for (const m of mixers) m.update(dt); stepExplode(dt); stepAim(); renderer.render(scene, camera); requestAnimationFrame(step); return; }     // round 43: inside the drain
-    whichHouse(); nearExtra(); stepStandIns(dt); shadeStep(); dayStep(dt); stepHome(); stepUnits(); shopStep(); keepPace(now - lastPic); lastPic = now;
+    whichHouse(); nearExtra(); stepStandIns(dt); stepSpins(dt); shadeStep(); dayStep(dt); stepHome(); stepUnits(); shopStep(); keepPace(now - lastPic); lastPic = now;
     const speed = (keys.ShiftLeft || keys.ShiftRight ? 5.5 : 2.6) * dt * (crawlOn ? 0.5 : 1);
     // Round 60 (Jake, on his phone: "I push to the left, it pushes me to the right"). The thumb stick was pressing the right keys. THIS
     // was mirrored: at yaw 0 you face -z and your right hand is +x, and (fwd.z, 0, -fwd.x) comes out as -x. So A and D and the
