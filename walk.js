@@ -1233,13 +1233,13 @@
         const lab = (P.clips && P.clips[c.name]) || pretty(c.name); const on = state(A, c.name);
         const ownClip = c.tracks.some(t => mine.has(t.name.split('.')[0]));     // this clip moves the part you clicked
         const comp = ownClip ? here : componentOf(c.name, inst);
-        if (/^breaker_/.test(c.name)) { const key = c.name.slice(8); if (!BREAKER_LABEL[key]) continue; const st_ = inst.userData.st, on_ = st_ ? brkOn(inst, key) : breakers[key]; if (st_ && !st_.x.units.some(u => stBreaker(siteModel(u.model)) === key)) continue; acts.push([(on_ ? 'Breaker OFF: ' : 'Breaker ON: ') + (st_ ? brkWord(st_.x, key) : BREAKER_LABEL[key]), () => setBreaker(inst, key, !on_), 'Panel and breakers']); continue; }
+        if (/^breaker_/.test(c.name)) { const key = c.name.slice(8); if (!BREAKER_LABEL[key]) continue; (inst.userData.brkClips = inst.userData.brkClips || new Set()).add(key); const st_ = inst.userData.st, on_ = st_ ? brkOn(inst, key) : breakers[key]; if (st_ && !st_.x.units.some(u => stBreaker(siteModel(u.model)) === key)) continue; acts.push([(on_ ? 'Turn off: ' : 'Turn on: ') + (st_ ? brkWord(st_.x, key) : BREAKER_LABEL[key]) + ' breaker', () => setBreaker(inst, key, !on_), 'Panel and breakers']); continue; }
         if (CLIP_WORK.test(c.name)) acts.push([(on ? 'Stop it: ' : 'Run it: ') + lab, () => runWithFlow(inst, o, c.name, !on) || (lab + ': nothing ran'), comp]);
         else if (CLIP_REMOVE.test(c.name)) acts.push([(on ? 'Put back: ' : 'Take off: ') + lab, () => playNamed(inst, c.name, !on) && (lab + (on ? ' back' : ' off')), comp]);
         else acts.push([lab, () => playNamed(inst, c.name, !on) && lab, comp]);
       }
-      if (inst.userData.st && /electric_panel/.test(inst.userData.model || '')) { const x_ = inst.userData.st.x, seen_ = new Set(['hvac', 'wh', 'septic', 'ahu']);
-        for (const u of x_.units) { const k = stBreaker(siteModel(u.model)); if (!k || seen_.has(k)) continue; seen_.add(k); const key = brkKey(u, k), on_ = x_.power[key] !== false; acts.push([(on_ ? 'Breaker OFF: ' : 'Breaker ON: ') + brkWord(x_, k), () => streetBreaker(x_, key, k, !on_), 'Panel and breakers']); } }
+      if (inst.userData.st && /electric_panel/.test(inst.userData.model || '')) { const x_ = inst.userData.st.x, seen_ = new Set(['hvac', 'wh', 'septic', 'ahu', ...(inst.userData.brkClips || [])]);
+        for (const u of x_.units) { const k = stBreaker(siteModel(u.model)); if (!k || seen_.has(k)) continue; seen_.add(k); const key = brkKey(u, k), on_ = x_.power[key] !== false; acts.push([(on_ ? 'Turn off: ' : 'Turn on: ') + brkWord(x_, k) + ' breaker', () => streetBreaker(x_, key, k, !on_), 'Panel and breakers']); } }
       for (const [t, fn] of applianceActs(inst)) acts.push([t, fn, here]);
       const fks = [].concat(flowKeyFor(o) ? [flowKeyFor(o)] : [], (inst.userData.st ? null : PACK_FLOWS[pack]) || []).filter((v, i, arr) => arr.indexOf(v) === i && !FIX_KEYS.has(v));     // round 64: a fixture's water has no switch of its own, its Run buttons are the switch
       const FLOW_COMP = { faucet: 'Faucet and valve', disposal: 'Garbage disposal', tub: 'Faucet and valve', laundry: 'Washer' };
@@ -1301,7 +1301,7 @@
       if (/^(Add the|Remove the)/.test(lab)) return 'more';
       if (/^(Take off|Put back):|^(Open the wall|Close the wall|Lift the hatch|Put the hatch|Take the door off|Put the door back)/.test(lab)) return 'open';
       if (/^(Open|Shut) the (door|oven)$/.test(lab)) return 'open';
-      if (/^(Light the|Turn the burners|Run it|Stop it|Water on|Water off|Breaker|Ride|Run water|Hose bib|House water|Climb|Pull the ladder|Set point|Mode:|Fan:|Hold the|Back on)/.test(lab)) return 'use';
+      if (/^(Light the|Turn the burners|Run it|Stop it|Water on|Water off|Breaker|Turn (on|off): |Ride|Run water|Hose bib|House water|Climb|Pull the ladder|Set point|Mode:|Fan:|Hold the|Back on)/.test(lab)) return 'use';
       return /door|lid|cover|cap\b|panel|access|filter|drawer|hatch|\boff\b/i.test(lab) ? 'open' : 'use';
     };
     if (inst) acts.push(['What it is and what we check', () => { aboutUnit(inst, componentOf(nm, inst)); return false; }, 'unit']);
@@ -4325,7 +4325,7 @@
   }
   function downhillDir(R, s_) { const a = runPoint(R, s_ - 0.25), b = runPoint(R, s_ + 0.25); return b.y <= a.y + 0.001 ? 1 : -1; }
   // round 109: units that stand at a drain's end and are not a way into it (the smoke test's kit and plug, the sure vent)
-  const NO_BALL = /^(smoke_test_kit|test_plug|air_admittance_valve)/;
+  const NO_BALL = /^(smoke_test_kit|test_plug|air_admittance_valve)|(^|\/)(dryer|gas_dryer|electric_panel|surge_wh)(\.|$)/;
   function drainStartFor(o) {
     const inst = o && (o.userData.inst || unitOf(o)); if (!inst || !Object.keys(DRAINS).length) return null;
     const bb = new T.Box3(); inst.traverse(m => { if (m.isMesh && m.visible) bb.expandByObject(m); }); if (bb.isEmpty()) return null;
@@ -4371,6 +4371,7 @@
   }
   function startBall(o, hit) {
     const runs = drainRuns(); if (!runs.length) return 'no drain routes loaded';
+    if (NO_BALL.test(String((unitOf(o) || { userData: {} }).userData.model || ''))) return 'no drain starts here';
     let R = null, s0 = 0;
     const pname = base(o.name || ''); const direct = runs.find(r => r.name === pname || r.name === partName(o));
     if (direct) { R = direct; s0 = hit && hit.point ? projectOn(R, hit.point).s : 0; }
@@ -4453,7 +4454,8 @@
     let best = null;
     equip.children.forEach(u => { if (!u.visible) return; const bb = new T.Box3(); u.traverse(m => { if (m.isMesh && m.visible) bb.expandByObject(m); }); if (bb.isEmpty()) return; const d = bb.distanceToPoint(p); if (d < 0.6 && (!best || d < best.d)) best = { d, u, bb }; });
     if (ball && best) ball.tank = best;
-    return best ? pretty(best.u.userData.model) : 'the end of the pipe';
+    // the house drain comes out in the street, at the city's main
+    return best ? pretty(best.u.userData.model) : p.y < GRADE_Y - 0.6 && equip.children.some(u => u.visible && /sewer_line_city/.test(u.userData.model || '')) ? 'the city main' : 'the end of the pipe';
   }
   // Round 48 (Jake: "when I get inside of the Lee's or whatever septic system it is, I should be there, I should be able to see inside the
   // septic"): the ride does not stop at the tank wall, it carries you in. You land in the first chamber above the liquid and the drag looks
@@ -4642,8 +4644,8 @@
       const c = x.root.worldToLocal(b.getCenter(new T.Vector3())), at_ = (dx, dz) => x.root.localToWorld(new T.Vector3(c.x + dx, c.y, c.z + dz)), up_ = at_(0.95, 0), dn = at_(0.95, -0.9), deck = floorBelow(up_.x, up_.z, b.max.y + 1.2);
       if (deck === null || deck < b.min.y - 0.1) return 'there is no floor to stand on up there';
       eye = EYE; pitch = -0.1; const turn = Math.atan2(at_(1, 0).x - at_(0, 0).x, at_(1, 0).z - at_(0, 0).z);
-      if (pos.y < b.max.y + 0.6) { pos.set(up_.x, deck + EYE, up_.z); yaw = turn + Math.PI; return 'up the ladder: you are in the attic. Tap the ladder to go back down'; }
-      const g = floorBelow(dn.x, dn.z, b.min.y - 0.1); pos.set(dn.x, (g === null ? b.min.y - 2.45 : g) + EYE, dn.z); yaw = turn; return 'down the ladder'; }
+      if (pos.y < b.max.y + 0.6) { pos.set(up_.x, deck + EYE, up_.z); yaw = turn + Math.PI; return 'you are up in the attic. Tap the ladder to go back down'; }
+      const g = floorBelow(dn.x, dn.z, b.min.y - 0.1); pos.set(dn.x, (g === null ? b.min.y - 2.45 : g) + EYE, dn.z); yaw = turn; return 'you are back on the floor'; }
     const top = new T.Vector3(); (waypoints.wp_attic_hatch || inst).getWorldPosition(top);
     if (pos.y < top.y - 0.5) { pos.set(top.x, top.y + EYE, top.z); yaw = 0; pitch = 0; eye = EYE; return 'up the ladder: on the attic walkway over the garage, the hatch at your feet'; }
     const foot = new T.Vector3(); inst.getWorldPosition(foot);
@@ -4852,6 +4854,14 @@
       s = (/^(run|spin)$/.test(clip) ? (back ? 'stopped' : 'running') : CLIP_WORK.test(clip) ? lab + (back ? ': off' : ': on') : back ? lab + ': put back' : lab) + (m[4] ? '. ' + m[4] : ''); }
     s = s.replace(/\b[a-z0-9]+(?:_[a-z0-9]+)+\b/g, w => pretty(w)); s = u ? u + ': ' + s : s; return s.charAt(0).toUpperCase() + s.slice(1);
   }
+  // A tap between the rungs of an attic ladder that is down is a tap on the ladder, not on the wall behind it (2026-12-28)
+  function rungTap(near) {
+    let best = null; const m = new T.Matrix4(), r = new T.Ray(), at = new T.Vector3();
+    for (const u of equip.children) { if (!u.visible || !/attic_ladder/.test(u.userData.model || '') || !ladderDown(u)) continue;
+      u.traverse(o => { if (!o.isMesh || !/^ladder_sec/.test(nodeName(o)) || !shownInTree(o)) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        r.copy(ray.ray).applyMatrix4(m.copy(o.matrixWorld).invert()); if (!r.intersectBox(o.geometry.boundingBox, at)) return; at.applyMatrix4(o.matrixWorld); const d = at.distanceTo(ray.ray.origin); if (d < Math.min(near, 4.5) && (!best || d < best.distance)) best = { object: o, distance: d, point: at.clone() }; }); }
+    return best;
+  }
   function pick() {
     ray.setFromCamera(pickNDC || new T.Vector2(0, 0), camera);
     if (shopTap()) { pickNDC = null; labelEl.style.display = 'none'; return; }
@@ -4864,6 +4874,7 @@
     // round 109: with the smoke test's fog showing at the leak, a tap on that fog (or on the part it comes out of) is the find
     if (smoke) { const sm = smokeLeakTap(hits); if (sm !== undefined) { labelEl.textContent = sm; labelEl.style.display = 'block'; return; } }
     if (held && (tool === 'apart' || held.view)) { const m = putBack(); if (!hits.length) { labelEl.textContent = m; labelEl.style.display = m ? 'block' : 'none'; return; } }     // round 30: with a part in your hands, the next click puts it back first; round 39: a viewed part too
+    if (tool === 'look' && !/^ladder_/.test(hits.length ? nodeName(hits[0].object) : '')) { const rt_ = rungTap(hits.length ? hits[0].distance : 99); if (rt_) hits.unshift(rt_); }
     if (!hits.length) { labelEl.style.display = 'none'; return; }
     // r100a4zc: in check mode a tap on the unit being checked is the shell's (window.__checkTap: a part card, a panel off). It answers
     // with the line to show ('' for none), or undefined for anything that is not its own, which goes on as before
