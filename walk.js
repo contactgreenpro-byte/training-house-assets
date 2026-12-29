@@ -2814,7 +2814,8 @@
       if (u.parent === equip) for (const v of equip.children) if (v.visible && /septic|pump_tank|lift_station/.test(v.userData.model || '')) v.traverse(x => { if (x !== o && /^(riser|lid)(_|$)/.test(x.name) && !/bolt|gasket|crack|buried/.test(x.name) && x.visible && !(x.parent && x.parent === o)) { q.setFromObject(x); if (!q.isEmpty() && q.max.y > c.y - 0.6) { const e = q.getCenter(new T.Vector3()); if (e.distanceTo(c) > r) full.push([e.x, e.z, Math.max(q.max.x - q.min.x, q.max.z - q.min.z) / 2]); } } });
       let way = [1, 0], best = 1e9;
       if (full.length) for (const k of [1, 1.35, 1.8]) for (let a = 0; a < 12; a++) { const x = Math.cos(a * Math.PI / 6) * k, z = Math.sin(a * Math.PI / 6) * k; let over = 0; for (const [ex, ez, er] of full) over += Math.max(0, er + r + 0.03 - Math.hypot(c.x + x * d - ex, c.z + z * d - ez)); const s = over * 10 + (k - 1) + a * 0.004; if (s < best) { best = s; way = [x, z]; } }
-      o.position.add(new T.Vector3(way[0] * d, 0.02, way[1] * d));
+      const go = new T.Vector3(way[0] * d, 0.02, way[1] * d); if (full.length && o.parent) go.applyQuaternion(o.parent.getWorldQuaternion(new T.Quaternion()).invert());     // the tank can be turned in the yard
+      o.position.add(go);
     }
     return nm + ' (cover off)';
   }
