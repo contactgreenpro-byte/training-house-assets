@@ -2291,8 +2291,7 @@
    "yaw": 90,
    "hide": [
     "grass",
-    "spray_pattern",
-    "spray_tee_cap_b"
+    "spray_pattern"
    ],
    "config": "sewer=septic_spray|septic_spray_two_tank|septic_spray_trash|septic_spray_fiberglass_train",
    "arc": 360,

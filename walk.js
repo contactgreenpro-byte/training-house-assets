@@ -267,6 +267,8 @@
     // 2026-12-29: the grocery store took the ground two of them stood on: those go back to the line behind it
     for (const o of T_) if (o.position.x > 274 && o.position.z > 28 && o.position.z < 114) o.position.z += 42;
     for (let i = T_.length - 1; i >= 0; i--) if (T_[i].position.x > 252 && T_[i].position.z < 14) { T_[i].parent.remove(T_[i]); T_.splice(i, 1); }      // our hill has its own woods
+    // 2026-12-29: School Road, the ball fields and the school stand where these did; campus_land brings its own trees
+    for (let i = T_.length - 1; i >= 0; i--) { const p = T_[i].position; if (p.x > -26 && p.x < 254 && p.z < -92 && p.z > -116 || p.x > 32 && p.x < 49 && p.z < -56 && p.z > -78) { T_[i].parent.remove(T_[i]); T_.splice(i, 1); } }
     if (T_.length < 2) return 0;
     root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), parts = o => { const l = []; o.traverse(q => { if (q.isMesh) l.push(q); }); return l; }, P0 = parts(T_[0]);
     P0.forEach((m, k) => { const im = new T.InstancedMesh(m.geometry, m.material, T_.length); im.name = 'site_far_trees'; im.frustumCulled = false; if (!k) im.userData.trunks = T_.map(o => [o.matrixWorld.elements[12], o.matrixWorld.elements[14]]);     // Comms makes the trunks solid to the excavator
@@ -292,11 +294,11 @@
       if (!hit) return; const g = o.geometry = g0.clone(); g.setAttribute('position', new T.BufferAttribute(P, 3)); if (U) g.setAttribute('uv', new T.BufferAttribute(U, 2)); g.computeBoundingBox(); g.computeBoundingSphere(); });
   }
   // 2026-12-29 (Jake: "we'll actually recreate our full facility"): our real hill falls 32 feet behind the shop, and flat ground lay where it goes. The pieces east of x 256 and
-  // north of the street are taken out, whole ones by name and the two long ones by the triangle; facility.glb brings the real ground
+  // north of the street are taken out, whole ones by name and the two long ones by the triangle; facility.glb brings the real ground. The north curb and its white line go too: campus_land has them, open where School Road comes in
   const HILL_X = 256.5;
   function openHill(root) {
     root.updateMatrixWorld(true); const gone = [], v = new T.Vector3();
-    root.traverse(o => { const n = o.name || ''; if (/^(floor_lot_far_east2[en]|(floor|trim|site|fix|col)_(lot_|drive_)?sh_|fix_curb_far_e[23])/.test(n)) { gone.push(o); return; } if (!o.isMesh || !/^floor_(terrain_far_north2|lot_far_seam_n2)/.test(n)) return;
+    root.traverse(o => { const n = o.name || ''; if (/^(fix_curb_far_[wme]0|trim_road_far_[wme]3|floor_lot_far_east2[en]|(floor|trim|site|fix|col)_(lot_|drive_)?sh_|fix_curb_far_e[23])/.test(n)) { gone.push(o); return; } if (!o.isMesh || !/^floor_(terrain_far_north2|lot_far_seam_n2)/.test(n)) return;
       const g = o.geometry = o.geometry.clone(), p = g.attributes.position, I = g.index ? g.index.array : [...Array(p.count).keys()], K = []; for (let i = 0; i < I.length; i += 3) { let x = 0; for (let k = 0; k < 3; k++) x += v.fromBufferAttribute(p, I[i + k]).applyMatrix4(o.matrixWorld).x / 3; if (x < HILL_X) K.push(I[i], I[i + 1], I[i + 2]); } g.setIndex(K); });
     for (const o of gone) if (o.parent) o.parent.remove(o);
   }
@@ -315,7 +317,7 @@
     // our real place (store-wt/facility/scripts/fa_plan.py has every spot, turn and height)
     facility: { x: 0, y: 0, up: 0, w: 0, land: true }, office_trailer: { x: 329.82, y: 76.08, up: -6.37, w: 17.4, yaw: 92 }, connexes: { x: 331.17, y: 134.17, up: -9.43, w: 27.8, yaw: 90 },
     // 2026-12-29, Jake: "build a town hall, high school, football field, soccer fields, locker rooms". campus_land is School Road and the ground they all stand on
-    campus_land: { x: 0, y: 0, up: 0, w: 0, land: true }, ball_fields: { x: 101, y: 117.5, up: -0.88, w: 0, land: true }, high_school: { x: 206, y: 86, up: -0.75, w: 92 }, field_house: { x: 102, y: 69, up: -0.73, w: 26 }, town_hall: { x: 78.5, y: 6, up: -0.45, w: 28 },
+    campus_land: { x: 0, y: 0, up: 0, w: 0, land: true }, ball_fields: { x: 101, y: 117.5, up: -0.88, w: 0, land: true }, high_school: { x: 212, y: 86, up: -0.75, w: 92 }, field_house: { x: 102, y: 69, up: -0.73, w: 26 }, town_hall: { x: 78.5, y: 6, up: -0.45, w: 28 },
     // 2026-12-28, Jake: "beside the service station, let us put in a shopping center ... a townhome ... on the other side of the shop ... a single wide trailer home"
     strip_center: { x: 212, y: -65.92, up: -0.76, w: 60 }, townhome: { x: -112, y: 0, up: -0.80, w: 18.3 }, single_wide: { x: 208, y: 0, up: 0.10, w: 23.2 }, grocery: { x: 278, y: -62, up: -0.76, w: 50 },   // 2026-12-29, Jake: "build a town hall, high school, football field ... Yeah, grocery store"
     // 2026-12-28, Jake: "maybe you want to do 2nd Street, a turn ... topographical changes ... a small subdivision ... a really big house ... a really old house".
@@ -786,14 +788,22 @@
   // 2026-12-29: the house you came from was drawn whole, every pipe and cabinet, from the far end of the street (2.7 of 3.5 million triangles). From down the road it is its
   // light outside too. Only the drawing changes: what you stand on and walk into stays the real one's.
   const home = { f: '', hid: false, busy: false, off: [] };      // off: what was put out, to bring back just that (the street hangs in the house's own group and stays)
+  // what stands out in the yard stays: the swing set, the chairs and the grill, the condenser. What is in the rooms or down in the ground goes, and the small parts of what stays
+  const yardBox = new T.Box3(), yardSeen = new Set();
+  function homeOut() {
+    const off = o => { if (o.visible) { o.visible = false; home.off.push(o); } }, low = -0.65 + LOTS[CONFIG.foundation].up;
+    for (const o of house.children) if (o !== street) { if (!/_extras$/.test(o.name)) off(o); else if (!yardSeen.has(o)) { yardSeen.add(o); for (const c of o.children) if (!/_(yard|porch)_/.test(c.name)) off(c); } }
+    for (const o of equip.children) { if (yardSeen.has(o)) continue; yardSeen.add(o); const b = yardBox.setFromObject(o); if (b.isEmpty()) continue; const x = (b.min.x + b.max.x) / 2, z = (b.min.z + b.max.z) / 2;
+      if (x > -7.6 && x < 9.9 && z > -17 && z < 3.2 || b.max.y < low) off(o); else o.traverse(m => { if (!m.isMesh) return; const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius * m.matrixWorld.getMaxScaleOnAxis() < 0.1) off(m); }); }
+  }
   function stepHome() {
-    const f = CONFIG.foundation, show = () => { if (!home.hid) return; home.hid = false; for (const o of home.off) o.visible = true; home.off.length = 0; shadowsDirty(); };
+    const f = CONFIG.foundation, show = () => { if (!home.hid) return; home.hid = false; for (const o of home.off) o.visible = true; home.off.length = 0; yardSeen.clear(); shadowsDirty(); };
     if (home.f !== f) { show(); home.f = f; } if (crossing || !booted || !streetFloors.length) return show();
-    const d = Math.hypot(Math.max(Math.abs(pos.x) - 12, 0), Math.max(Math.abs(pos.z) - 12, 0)), far = !elev && !ball && !glide && d > (home.hid ? 40 : 50);
+    const ride = seated(), d = Math.hypot(Math.max(Math.abs(pos.x) - 19, 0), Math.max(pos.z - (ride ? 15.5 : 32), -46 - pos.z, 0)), far = !elev && !ball && !glide && d > (ride ? (home.hid ? 1 : 3) : home.hid ? 2 : 6);      // how far off its own lot you are, the street in front of it counted in unless you are driving by: School Road goes by just past the side yard
     if (!far) { if (home.hid) { show(); const r = outsides[f]; if (r) street.remove(r.root); } return; }
-    if (home.hid) for (const o of house.children) if (o !== street && o.visible) { o.visible = false; home.off.push(o); }      // a piece that came in after you left
+    if (home.hid) homeOut();      // a piece that came in after you left
     if (home.hid || home.busy) return; if (!outsides[f]) { home.busy = true; outsideOf(f).finally(() => { home.busy = false; }); return; }
-    street.add(outsides[f].root); outsides[f].root.updateMatrixWorld(true); home.hid = true; for (const o of [...house.children, pipes, equip]) if (o !== street && o.visible) { o.visible = false; home.off.push(o); } shadowsDirty();
+    street.add(outsides[f].root); outsides[f].root.updateMatrixWorld(true); home.hid = true; homeOut(); if (pipes.visible) { pipes.visible = false; home.off.push(pipes); } shadowsDirty();
   }
   // on foot past the creek: the house on that side is the one to have in full. Not while flying (or in a machine's seat), looking inside a pipe or gliding.
   function whichHouse() {

@@ -1,5 +1,5 @@
 {
- "published": "2026-12-29T04:24:12",
+ "published": "2026-12-29T04:44:26",
  "house": "r126tools",
  "note": "Take tools off the trucks and use them, ladders you can climb, a locator, and washers, dryers, ranges and pumps that run off their own breakers",
  "files": {
@@ -48,8 +48,8 @@
    "bytes": 480120
   },
   "drains.json": {
-   "v": "aa109c40f7",
-   "bytes": 12770
+   "v": "1439f0a905",
+   "bytes": 11275
   },
   "dryer.glb": {
    "v": "0c266ce22a",
@@ -156,8 +156,8 @@
    "bytes": 8988208
   },
   "house_site.glb": {
-   "v": "e63769c4f8",
-   "bytes": 9483052
+   "v": "b3d3d0f6ff",
+   "bytes": 9482972
   },
   "house_slab.glb": {
    "v": "e170461dbb",
@@ -420,8 +420,8 @@
    "bytes": 3796
   },
   "pipes_dwv__sewer__44c0ab5d.glb": {
-   "v": "cc71902bdb",
-   "bytes": 9524
+   "v": "e359f76e25",
+   "bytes": 9780
   },
   "pipes_dwv__sewer__5397f126.glb": {
    "v": "9f470793fa",
@@ -1344,8 +1344,8 @@
    "bytes": 13164
   },
   "placements.json": {
-   "v": "3a7d61ae04",
-   "bytes": 234017
+   "v": "83c10d3fe2",
+   "bytes": 227485
   },
   "playset.glb": {
    "v": "ef2b756173",
@@ -1464,8 +1464,8 @@
    "bytes": 27304
   },
   "slab_drains.json": {
-   "v": "e26c368c83",
-   "bytes": 14155
+   "v": "fff996c338",
+   "bytes": 12595
   },
   "slab_house_floor1.glb": {
    "v": "f0c3cb2833",
@@ -1480,8 +1480,8 @@
    "bytes": 415144
   },
   "slab_house_site.glb": {
-   "v": "dcaae52819",
-   "bytes": 9430328
+   "v": "e6c23927e2",
+   "bytes": 9430276
   },
   "slab_house_slab.glb": {
    "v": "725b1a8af4",
@@ -1588,8 +1588,8 @@
    "bytes": 3800
   },
   "slab_pipes_dwv__sewer__44c0ab5d.glb": {
-   "v": "b768c41c2e",
-   "bytes": 9556
+   "v": "a2ebb3506f",
+   "bytes": 9812
   },
   "slab_pipes_dwv__sewer__5397f126.glb": {
    "v": "53ed86a22a",
@@ -2276,8 +2276,8 @@
    "bytes": 1108804
   },
   "walk.js": {
-   "v": "f7d61a1e88",
-   "bytes": 680961
+   "v": "c31be97c96",
+   "bytes": 682633
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,12 +3600,12 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "7390c8542c",
-   "bytes": 2346810
+   "v": "efff05483e",
+   "bytes": 2346813
   },
   "excavator.js": {
-   "v": "7390c8542c",
-   "bytes": 2346810
+   "v": "efff05483e",
+   "bytes": 2346813
   },
   "convenience_store.glb": {
    "v": "bcd59caee2",
@@ -3906,6 +3906,14 @@
   "office_trailer_inside.glb": {
    "v": "6b703250b0",
    "bytes": 1605796
+  },
+  "campus_land.glb": {
+   "v": "9a3ea79422",
+   "bytes": 1435864
+  },
+  "campus_land_far.glb": {
+   "v": "228475a31e",
+   "bytes": 913704
   }
  },
  "menu_art": {
