@@ -264,9 +264,10 @@
     let team = null, id = 0; const wait = {};
     const hands = () => team || (team = (async () => {
       const at = n => (window.__resolveAsset ? window.__resolveAsset('./' + n).url : './' + n), get = window.__realFetch || fetch;
-      const [js, wasm] = await Promise.all([get(at('basis_transcoder.js')).then(r => r.text()), get(at('basis_transcoder.wasm')).then(r => r.arrayBuffer())]);
+      const good = r => { if (!r.ok) throw new Error('unpacker ' + r.status); return r; }, both = () => Promise.all([get(at('basis_transcoder.js')).then(good).then(r => r.text()), get(at('basis_transcoder.wasm')).then(good).then(r => r.arrayBuffer())]);
+      let got = null; for (let k = 1; !got; k++) { try { got = await both(); } catch (e) { if (k > 4) { team = null; throw e; } await new Promise(r => setTimeout(r, 700 * k)); } } const [js, wasm] = got;
       const u = URL.createObjectURL(new Blob([js, '\n', work], { type: 'text/javascript' }));
-      return [0, 1].map(() => { const w = new Worker(u); w.postMessage({ wasm }); w.onmessage = e => { const q = wait[e.data.id]; delete wait[e.data.id]; if (q) q(e.data); }; w.onerror = () => { for (const k in wait) { wait[k]({ bad: 'the thread stopped' }); delete wait[k]; } }; return w; });
+      return [0, 1].map(() => { const w = new Worker(u); w.postMessage({ wasm }); w.onmessage = e => { const q = wait[e.data.id]; delete wait[e.data.id]; if (q) q(e.data); }; w.onerror = () => { team = null; for (const k in wait) { wait[k]({ bad: 'the thread stopped' }); delete wait[k]; } }; return w; });
     })());
     const stats = { n: 0, bytes: 0, bad: 0, table };
     return { stats, load(url, done, _p, fail) {
@@ -372,7 +373,7 @@
     land_.traverse(o => { if (!o.isMesh) return; if (/^floor_/.test(nodeName(o))) streetFloors.push(o); if (o.userData.trunks) farTrees.push([o, o.userData.trunks.map(t => [t[0] - street.position.x, t[1]])]); for (const m of [].concat(o.material)) m.side = T.DoubleSide; });
     for (const o of streetFloors) floors.push(o);
     for (const f of Object.keys(LOTS)) if (f !== CONFIG.foundation) await outside(f, true);
-    bootDone.then(() => Object.keys(EXTRA).forEach(loadExtra)); shadowsDirty(); return true;
+    bootDone.then(() => { town.left = Object.keys(EXTRA); townNext(); }); shadowsDirty(); return true;
   }
   // What stands on the street and is never swapped (Jake 2026-12-28: a double-wide past the slab house, a store across from it, our shop at the end). x along the street, y back from the houses' own line, up over the crawl house's
   // floor. The shell is always there; the inside
@@ -401,8 +402,18 @@
     return p.then(t => { const root = t.used ? t.keep.clone(true) : t.g.scene; if (!t.used) { t.used = true; if (EXTRA[n].file) t.keep = t.g.scene.clone(true); }
       const P = EXTRA[n].paint; if (P) root.traverse(o => { if (!o.isMesh) return; const one = m => { const k = Object.keys(P).find(w => (m.name || '').startsWith('mat_paint_' + w)); if (!k) return m; const c = m.clone(); c.color.setHex(P[k]); c.color.convertSRGBToLinear(); return c; }; o.material = Array.isArray(o.material) ? o.material.map(one) : one(o.material); });
       return root; }); };
+  // 2026-12-29 (Jake: "nothing on the inside is rendering when i walk in"): all thirty-odd places were asked for at the same moment, and the inside of the one he was walking into waited its turn
+  // behind them. Now: the land, then the nearest, four at a time, and none is begun while an inside is on its way.
+  const town = { left: [], on: 0, hold: 0 };
+  function townNext(first) {
+    if (first) { const i = town.left.indexOf(first); if (i >= 0) { town.left.splice(i, 1); townGo(first); } return; }
+    const far = n => EXTRA[n].land ? -1 : Math.hypot(EXTRA[n].x - (pos.x - street.position.x), -EXTRA[n].y - pos.z);
+    while (town.left.length && town.on < 4 && !town.hold) { let b = 0; for (let i = 1; i < town.left.length; i++) if (far(town.left[i]) < far(town.left[b])) b = i; townGo(town.left.splice(b, 1)[0]); }
+  }
+  function townGo(n) { town.on++; loadExtra(n).catch(e => console.warn('place', n, e)).then(() => { town.on--; townNext(); }); }
+  // a download that fails is asked for again, not given up on
   async function loadExtra(n) {
-    let g; try { g = await loadFor(n, ''); } catch (e) { return; } await unitsLater;
+    let g; for (let k = 1; !g; k++) { try { g = await loadFor(n, ''); } catch (e) { if (k > 5) return; await new Promise(r => setTimeout(r, 1500 * k)); } } await unitsLater;
     const x = extras[n] = { root: new T.Group(), floors: [], overhead: [], colliders: [], doors: [], lids: [], kits: [], taps: [], wet: {}, units: [], panels: [], power: {}, main: true, inside: null, key: fileOf(n) }; x.root.name = n; x.root.position.set(EXTRA[n].x, EXTRA[n].up, -EXTRA[n].y); x.root.rotation.y = (EXTRA[n].yaw || 0) * Math.PI / 180; street.add(x.root); if (EXTRA[n].land) { x.land = true; cutLeaves(g); } takeExtra(x, g); shadowsDirty(); standIn(n, x, g);
   }
   // 2026-12-29 (Jake: "They're just shells. They're seen in the distance"): from down the street a building is one light piece (<name>_far.glb, harness/far_pack.mjs), and the real one is drawn when you
@@ -735,13 +746,26 @@
   // into the page's own tables; a house switch empties those, so it lists them all again
   function listExtra(x, from) { for (const [k, A] of [['floors', floors], ['overhead', overhead], ['colliders', colliders], ['doors', doors], ['lids', lids], ['taps', taps]]) A.push(...x[k].slice(from ? from[k] : 0)); }
   function nearExtra() {
-    if (!booted) return;
+    if (!booted) return; let wait_ = '';
     for (const n of Object.keys(extras)) { const x = extras[n]; if (x.land) continue; const NEAR = seated() ? 10 : 22, FAR = NEAR + 14, d = awayFrom(x);
-      if (d < NEAR && !x.inside) { x.inside = 'loading'; loadFor(n, '_inside').then(async g => { await unitsLater; x.inside = g; takeExtra(x, g); hangReal(x, g); shadowsDirty(); }, () => { }); }
+      if (d < 7 && !seated() && (x.inside === 'loading' || x.tries && !x.inside)) wait_ = n;
+      if (d < (seated() ? 16 : PHONE ? 30 : 45) && !x.inside && !(x.again > performance.now())) {
+        x.inside = 'loading'; town.hold++; const free = () => { town.hold--; townNext(); };
+        loadFor(n, '_inside').then(async g => { free(); await unitsLater; x.tries = 0; x.inside = g; takeExtra(x, g); hangReal(x, g); shadowsDirty(); }, e => { free(); x.inside = null; x.tries = (x.tries || 0) + 1; x.again = performance.now() + (/not uploaded/.test(e && e.message) ? 1e9 : Math.min(20000, 2000 * x.tries)); if (x.again > 1e9) x.tries = 0; });
+      }
       else if (x.inside && x.inside.isObject3D) { const v = d < (x.inside.visible ? FAR : NEAR); if (v !== x.inside.visible) { x.inside.visible = v; shadowsDirty(); } } }
+    comingIn(wait_);
     // the house itself, the same way: what is in its rooms is not drawn while you drive by or stand off down the street
     const H = house.children.filter(o => /^(house|slab_house)_(furniture|framing|garagefurn)$/.test(o.name)); if (!H.length) return;
     const dh = Math.max(-9 - pos.x, pos.x - 10, -17 - pos.z, pos.z - 4, 0), on = seated() ? dh < 4 : fly || dh < (H[0].visible ? 34 : 24); if (H[0].visible !== on || H.some(o => o.visible !== on)) { for (const o of H) o.visible = on; shadowsDirty(); }
+  }
+  // a small note while the inside of the place you stand at is still on its way
+  let coming = null;
+  function comingIn(n) {
+    if (!n) { if (coming && coming.style.display !== 'none') coming.style.display = 'none'; return; }
+    if (!coming) { coming = document.createElement('div'); coming.id = 'coming_in'; coming.style.cssText = 'position:fixed;left:50%;top:22%;transform:translateX(-50%);padding:10px 18px;border-radius:14px;background:rgba(16,18,22,.86);color:#F5F2EB;font:600 16px system-ui,sans-serif;pointer-events:none;z-index:40'; document.body.appendChild(coming); }
+    const F = (window.__loads || {}).files || []; let f = null; for (let i = F.length - 1; i >= 0 && !f; i--) if (F[i].name === fileOf(n) + '_inside.glb') f = F[i];
+    const t = 'Loading the inside' + (f && f.total ? ' ' + Math.min(99, Math.round(100 * f.loaded / f.total)) + '%' : ' ...'); if (coming.textContent !== t) coming.textContent = t; coming.style.display = 'block';
   }
   const seated = () => document.body.classList.contains('hp-seat');
   // metres from the walls of a building on the street, off its own roof
@@ -843,10 +867,10 @@
   const PLACES = { crawl: ['Crawl space house'], slab: ['Slab house'], double_wide: ['Double-wide', 9, -7, 0], convenience_store: ['Store', 12, 6.5, Math.PI], shop: ['Our shop', 9.1, -9, 0], office_trailer: ['Our office', 0, -8, 0], connexes: ['Our Connexes', 0, -11, 0], town_hall: ['Town hall', 0, -11, 0], high_school: ['High school', 0, -8, 0], field_house: ['Field house', 0, -8, 0], ball_fields: ['Football field', 0, -22, 0], single_wide: ['Single wide', 11, -8, 0], strip_center: ['Shopping center', 30, 9, Math.PI], grocery: ['Grocery store', 25, 9, Math.PI], townhome: ['Townhomes', 9, -9, 0],
     old_house: ['Old house', 0, -9, 0], ranch_a: ['Happy Lane ranch', -1, -8, 0], walkout_a: ['Walkout basement', -1, -8, 0], big_house: ['Big house', -2, -14, 0], water_works: ['Water tower', 0, -9, 0], wastewater: ['Wastewater plant', 0, 6, 0], mansion: ['Mansion', 0, -18, 0] };
   async function goPlace(k) {
-    const p = PLACES[k]; if (!p || crossing) return; if (elev) return;
+    const p = PLACES[k]; if (!p || elev) return; const me = goPlace.last = (goPlace.last || 0) + 1, clear = async () => { for (let i = 0; crossing && i < 200; i++) await new Promise(r => setTimeout(r, 100)); return !crossing && me === goPlace.last; }; if (!await clear()) return;      // pressed while the page swaps houses: it goes when that is done; the last one pressed counts
     if (!EXTRA[k]) { if (k !== CONFIG.foundation) { crossing = true; try { await switchFoundation(k); } finally { crossing = false; } } else goTo('spawn_door'); return; }
-    for (let i = 0; !extras[k] && i < 120; i++) await new Promise(r => setTimeout(r, 250));      // pressed before the street has come in: it waits for the building
-    if (!extras[k] || crossing) return; const E = EXTRA[k], L = LOTS[CONFIG.foundation]; glide = null; const ty = (E.yaw || 0) * Math.PI / 180; pos.set(E.x + p[1] * Math.cos(ty) - p[2] * Math.sin(ty) - L.x, E.up + L.up + EYE, -E.y - p[1] * Math.sin(ty) - p[2] * Math.cos(ty)); yaw = p[3] + ty; pitch = 0;
+    townNext(k); for (let i = 0; !extras[k] && i < 240; i++) await new Promise(r => setTimeout(r, 250));      // pressed before the street has come in: it waits for the building
+    if (!extras[k] || !await clear()) return; const E = EXTRA[k], L = LOTS[CONFIG.foundation]; glide = null; const ty = (E.yaw || 0) * Math.PI / 180; pos.set(E.x + p[1] * Math.cos(ty) - p[2] * Math.sin(ty) - L.x, E.up + L.up + EYE, -E.y - p[1] * Math.sin(ty) - p[2] * Math.cos(ty)); yaw = p[3] + ty; pitch = 0;
   }
   (() => { const pg = document.querySelector('[data-page="views"]'); if (!pg) return; const r = document.createElement('div'); r.className = 'row'; r.id = 'places'; for (const k of Object.keys(PLACES)) { const b = document.createElement('button'); b.textContent = PLACES[k][0]; b.onclick = () => goPlace(k); r.appendChild(b); } pg.appendChild(r); })();
   function placeStreet(f) {
