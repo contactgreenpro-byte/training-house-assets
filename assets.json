@@ -1,5 +1,5 @@
 {
- "published": "2026-12-29T06:42:26",
+ "published": "2026-12-29T06:48:46",
  "house": "r126tools",
  "note": "Take tools off the trucks and use them, ladders you can climb, a locator, and washers, dryers, ranges and pumps that run off their own breakers",
  "files": {
@@ -24,8 +24,8 @@
    "bytes": 409148
   },
   "atu_blower_panel.glb": {
-   "v": "11110b0527",
-   "bytes": 626876
+   "v": "86a601f6ca",
+   "bytes": 666956
   },
   "bath_vanity.glb": {
    "v": "2633a330d8",
@@ -72,8 +72,8 @@
    "bytes": 909808
   },
   "electric_tank_water_heater.glb": {
-   "v": "b0770d5eac",
-   "bytes": 1953196
+   "v": "0cabc0bebe",
+   "bytes": 1961528
   },
   "electric_tankless_water_heater.glb": {
    "v": "acc29236d0",
@@ -88,28 +88,28 @@
    "bytes": 41446
   },
   "flo_shutoff.glb": {
-   "v": "00042bce4d",
-   "bytes": 1126788
+   "v": "57b36fb369",
+   "bytes": 883256
   },
   "flo_shutoff_attic.glb": {
-   "v": "05a907f99c",
-   "bytes": 1154284
+   "v": "a13b5b016c",
+   "bytes": 910728
   },
   "flo_shutoff_softener.glb": {
-   "v": "ff12284dde",
-   "bytes": 1189516
+   "v": "31123d5e4e",
+   "bytes": 945964
   },
   "flo_shutoff_wall.glb": {
-   "v": "148729dd0a",
-   "bytes": 1260652
+   "v": "bcfd3b3694",
+   "bytes": 1017080
   },
   "flo_shutoff_wall_slab.glb": {
-   "v": "a1f25b5a9e",
-   "bytes": 1229536
+   "v": "15b740bb7b",
+   "bytes": 985964
   },
   "gas_tank_water_heater.glb": {
-   "v": "67057e42ab",
-   "bytes": 2355816
+   "v": "59bf54d4d6",
+   "bytes": 2364176
   },
   "gas_tankless_water_heater_condensing.glb": {
    "v": "4255f550db",
@@ -136,104 +136,104 @@
    "bytes": 400056
   },
   "house_attic.glb": {
-   "v": "fb6773c852",
-   "bytes": 109452
+   "v": "a19e57a80b",
+   "bytes": 38244
   },
   "house_crawl.glb": {
-   "v": "8b39e70194",
-   "bytes": 139676
+   "v": "0169d82992",
+   "bytes": 82404
   },
   "house_floor1.glb": {
-   "v": "6ffc7c421b",
-   "bytes": 1257260
+   "v": "faa99d1c20",
+   "bytes": 671120
   },
   "house_framing.glb": {
    "v": "1c9226ffa7",
    "bytes": 705080
   },
   "house_furniture.glb": {
-   "v": "aaca3f724d",
-   "bytes": 15669944
+   "v": "3130c36a38",
+   "bytes": 15181588
   },
   "house_site.glb": {
-   "v": "e9dedcceab",
-   "bytes": 7870964
+   "v": "79eacd3b96",
+   "bytes": 7846756
   },
   "house_slab.glb": {
    "v": "e170461dbb",
    "bytes": 4304
   },
   "hvac_air_handler_horizontal.glb": {
-   "v": "adefdd8767",
-   "bytes": 3176796
+   "v": "3ef40aeb24",
+   "bytes": 3210112
   },
   "hvac_air_handler_rheem_rh2ty36_house.glb": {
-   "v": "a000f4d50f",
-   "bytes": 2444404
+   "v": "344c25034b",
+   "bytes": 2237560
   },
   "hvac_air_handler_rheem_rh2vy36_house.glb": {
-   "v": "ff05260840",
-   "bytes": 2506232
+   "v": "73ae5d59ce",
+   "bytes": 2300808
   },
   "hvac_air_handler_upflow.glb": {
-   "v": "10e8e1edba",
-   "bytes": 2887176
+   "v": "963d7417cd",
+   "bytes": 2920480
   },
   "hvac_condenser_ac.glb": {
-   "v": "ad2fc775cc",
-   "bytes": 4271056
+   "v": "1ec40f404c",
+   "bytes": 3546680
   },
   "hvac_condenser_heatpump.glb": {
-   "v": "c1a4592de8",
-   "bytes": 5079704
+   "v": "1d15caba32",
+   "bytes": 4397136
   },
   "hvac_condenser_rheem_ra14ay36_house.glb": {
-   "v": "4a06ae7cc2",
-   "bytes": 2937308
+   "v": "c999653fcc",
+   "bytes": 2697988
   },
   "hvac_condenser_rheem_ra15ay36_house.glb": {
-   "v": "3589030984",
-   "bytes": 2552176
+   "v": "8096490686",
+   "bytes": 2312908
   },
   "hvac_condenser_rheem_rp14ay36_house.glb": {
-   "v": "088d8d7c33",
-   "bytes": 3485016
+   "v": "35bc5db27e",
+   "bytes": 3287096
   },
   "hvac_condenser_rheem_rp15ay36_house.glb": {
-   "v": "8489069823",
-   "bytes": 3571016
+   "v": "a72091210f",
+   "bytes": 3373108
   },
   "hvac_condenser_side_discharge_rd16ay36_house.glb": {
-   "v": "8c96fd5dac",
-   "bytes": 1697380
+   "v": "79b71ee098",
+   "bytes": 1458084
   },
   "hvac_condenser_side_discharge_rd18ay36_house.glb": {
-   "v": "e3c7ddac14",
-   "bytes": 1797448
+   "v": "2c766b4d5b",
+   "bytes": 1558156
   },
   "hvac_furnace_cond96.glb": {
-   "v": "ce053ac986",
-   "bytes": 2775028
+   "v": "a1c3bc45eb",
+   "bytes": 2812980
   },
   "hvac_furnace_rheem_r801t_house.glb": {
-   "v": "12430fae1c",
-   "bytes": 2545924
+   "v": "85e62217f9",
+   "bytes": 2580576
   },
   "hvac_furnace_rheem_r921t_house.glb": {
-   "v": "4d7f7dcda7",
-   "bytes": 2757784
+   "v": "85149668ba",
+   "bytes": 2792448
   },
   "hvac_furnace_rheem_r951v_house.glb": {
-   "v": "430e4181c3",
-   "bytes": 2579696
+   "v": "51c5795fc8",
+   "bytes": 2614444
   },
   "hvac_furnace_rheem_r98mv_house.glb": {
-   "v": "530c7f15f1",
-   "bytes": 2923136
+   "v": "5c4396af74",
+   "bytes": 2963488
   },
   "hvac_furnace_std80.glb": {
-   "v": "777601fa8a",
-   "bytes": 2758916
+   "v": "42458a7bde",
+   "bytes": 2796868
   },
   "hvac_minisplit.glb": {
    "v": "adf7affdb4",
@@ -244,8 +244,8 @@
    "bytes": 852420
   },
   "hvac_package_gaspack.glb": {
-   "v": "532f589df9",
-   "bytes": 2493612
+   "v": "f1c18c0f1d",
+   "bytes": 2531564
   },
   "hvac_surge.glb": {
    "v": "177546ae5f",
@@ -280,16 +280,16 @@
    "bytes": 133693
   },
   "kitchen_sink.glb": {
-   "v": "3312d45bd8",
-   "bytes": 1681760
+   "v": "ff2a6be95b",
+   "bytes": 1593064
   },
   "lift_station_duplex.glb": {
    "v": "84c3cf60aa",
    "bytes": 934436
   },
   "lift_station_duplex_panel.glb": {
-   "v": "f2c1e33c1c",
-   "bytes": 1594020
+   "v": "aa047b771d",
+   "bytes": 1628672
   },
   "lift_station_duplex_slab.glb": {
    "v": "a78f9fbab3",
@@ -336,8 +336,8 @@
    "bytes": 61108
   },
   "pipes_dwv__common.glb": {
-   "v": "feb2c4de89",
-   "bytes": 1183376
+   "v": "fc43cb6f14",
+   "bytes": 1223300
   },
   "pipes_dwv__sewer-city_gravity+city_lift+city_lift_duplex_and_commercial_lot-no.glb": {
    "v": "06c5564e6d",
@@ -348,68 +348,68 @@
    "bytes": 157508
   },
   "pipes_dwv__sewer-city_gravity_and_fault-belly.glb": {
-   "v": "52978097d7",
-   "bytes": 609620
+   "v": "6a624a49d7",
+   "bytes": 622644
   },
   "pipes_dwv__sewer-city_gravity_and_fault-none.glb": {
-   "v": "53a8c002ad",
-   "bytes": 251384
+   "v": "716c56b73d",
+   "bytes": 264408
   },
   "pipes_dwv__sewer-city_lift.glb": {
-   "v": "f06695ac18",
-   "bytes": 210336
+   "v": "63c6e63f7d",
+   "bytes": 223364
   },
   "pipes_dwv__sewer-city_lift_duplex.glb": {
-   "v": "ee4dc93303",
-   "bytes": 211196
+   "v": "142fd412ab",
+   "bytes": 237444
   },
   "pipes_dwv__sewer-septic_gravity.glb": {
-   "v": "ec66864b6b",
-   "bytes": 171316
+   "v": "9b593fd055",
+   "bytes": 184348
   },
   "pipes_dwv__sewer-septic_gravity_and_sludgehammer-yes.glb": {
    "v": "6c3e5c0794",
    "bytes": 20760
   },
   "pipes_dwv__sewer-septic_overland.glb": {
-   "v": "0e6cb71757",
-   "bytes": 218128
+   "v": "97c33baa39",
+   "bytes": 231160
   },
   "pipes_dwv__sewer-septic_overland_aquaklear.glb": {
-   "v": "821c41ced9",
-   "bytes": 186152
+   "v": "f7f1fe36b0",
+   "bytes": 199184
   },
   "pipes_dwv__sewer-septic_overland_fiberglass_train.glb": {
-   "v": "9e4612f46c",
-   "bytes": 55444
+   "v": "d322dc958f",
+   "bytes": 68468
   },
   "pipes_dwv__sewer-septic_overland_lee.glb": {
-   "v": "8c4ff24c7f",
-   "bytes": 39836
+   "v": "d02b24d1de",
+   "bytes": 52864
   },
   "pipes_dwv__sewer-septic_spray+septic_overland_lee.glb": {
-   "v": "c8b775c94e",
-   "bytes": 232472
+   "v": "dbc9e4b4a2",
+   "bytes": 245496
   },
   "pipes_dwv__sewer-septic_spray.glb": {
    "v": "0ee728d08e",
    "bytes": 44812
   },
   "pipes_dwv__sewer-septic_spray_fiberglass_train+septic_overland_fiberglass_train.glb": {
-   "v": "2a529aed96",
-   "bytes": 135300
+   "v": "0fbc7fd2f7",
+   "bytes": 148328
   },
   "pipes_dwv__sewer-septic_spray_fiberglass_train.glb": {
-   "v": "4edf951755",
-   "bytes": 87164
+   "v": "77a9528680",
+   "bytes": 100188
   },
   "pipes_dwv__sewer-septic_spray_trash.glb": {
-   "v": "62fd6d3cca",
-   "bytes": 205072
+   "v": "b57750927d",
+   "bytes": 218096
   },
   "pipes_dwv__sewer-septic_spray_two_tank.glb": {
-   "v": "c48846d3a6",
-   "bytes": 280920
+   "v": "932b9424e3",
+   "bytes": 293952
   },
   "pipes_dwv__sewer-septic_spray_with_panel.glb": {
    "v": "aabe148326",
@@ -436,20 +436,20 @@
    "bytes": 4108
   },
   "pipes_dwv__sewer__eff531ad.glb": {
-   "v": "5fa11e8331",
-   "bytes": 172260
+   "v": "79c1d11733",
+   "bytes": 185288
   },
   "pipes_dwv__softener-yes.glb": {
    "v": "ef9955b948",
    "bytes": 6420
   },
   "pipes_dwv__sump-no.glb": {
-   "v": "dc8ff99dd5",
-   "bytes": 21348
+   "v": "77fd930d90",
+   "bytes": 34604
   },
   "pipes_dwv__sump-yes.glb": {
-   "v": "6cea69336d",
-   "bytes": 354468
+   "v": "0848c80156",
+   "bytes": 380348
   },
   "pipes_dwv__water_heater-closet_gas_tank+closet_electric_tank.glb": {
    "v": "e91a4c0e91",
@@ -1468,20 +1468,20 @@
    "bytes": 12595
   },
   "slab_house_floor1.glb": {
-   "v": "f0c3cb2833",
-   "bytes": 1211940
+   "v": "6ecae563a1",
+   "bytes": 692420
   },
   "slab_house_framing.glb": {
    "v": "b7eb31bcaa",
    "bytes": 111204
   },
   "slab_house_garagefurn.glb": {
-   "v": "3ade8bcacd",
-   "bytes": 415144
+   "v": "9bfdce5058",
+   "bytes": 727132
   },
   "slab_house_site.glb": {
-   "v": "e6c23927e2",
-   "bytes": 9430276
+   "v": "b38f049fe4",
+   "bytes": 7794060
   },
   "slab_house_slab.glb": {
    "v": "725b1a8af4",
@@ -1496,8 +1496,8 @@
    "bytes": 61704
   },
   "slab_pipes_dwv__common.glb": {
-   "v": "ef796b6a71",
-   "bytes": 1355656
+   "v": "de5a510af3",
+   "bytes": 1395604
   },
   "slab_pipes_dwv__sewer-city_gravity+city_lift+city_lift_duplex_and_commercial_lot-no.glb": {
    "v": "554750e3d0",
@@ -1508,80 +1508,80 @@
    "bytes": 156036
   },
   "slab_pipes_dwv__sewer-city_gravity_and_fault-belly.glb": {
-   "v": "31de52c8e3",
-   "bytes": 579320
+   "v": "5c91fa2d14",
+   "bytes": 592344
   },
   "slab_pipes_dwv__sewer-city_gravity_and_fault-none.glb": {
-   "v": "379863c386",
-   "bytes": 222144
+   "v": "35b36b74d7",
+   "bytes": 235168
   },
   "slab_pipes_dwv__sewer-city_lift.glb": {
-   "v": "f865602785",
-   "bytes": 187056
+   "v": "e748c97085",
+   "bytes": 200088
   },
   "slab_pipes_dwv__sewer-city_lift_duplex.glb": {
-   "v": "965dbe3a53",
-   "bytes": 188860
+   "v": "edf1099ff4",
+   "bytes": 215108
   },
   "slab_pipes_dwv__sewer-septic_gravity.glb": {
-   "v": "8dbe0ad690",
-   "bytes": 150064
+   "v": "6d6aa04fac",
+   "bytes": 163100
   },
   "slab_pipes_dwv__sewer-septic_gravity_and_sludgehammer-yes.glb": {
    "v": "9674082656",
    "bytes": 20752
   },
   "slab_pipes_dwv__sewer-septic_overland.glb": {
-   "v": "6bf5a8afae",
-   "bytes": 224004
+   "v": "bc5d2d75de",
+   "bytes": 237032
   },
   "slab_pipes_dwv__sewer-septic_overland_aquaklear.glb": {
-   "v": "4ce2579e0f",
-   "bytes": 131948
+   "v": "1d1e09231e",
+   "bytes": 144984
   },
   "slab_pipes_dwv__sewer-septic_overland_fiberglass_train.glb": {
-   "v": "66bbf5f4b3",
-   "bytes": 55880
+   "v": "ef02f22cd7",
+   "bytes": 68904
   },
   "slab_pipes_dwv__sewer-septic_overland_lee+septic_spray.glb": {
    "v": "a734048a8a",
    "bytes": 14124
   },
   "slab_pipes_dwv__sewer-septic_overland_lee.glb": {
-   "v": "f6f7359f43",
-   "bytes": 40020
+   "v": "163a94dbaa",
+   "bytes": 53044
   },
   "slab_pipes_dwv__sewer-septic_spray+septic_overland_lee.glb": {
-   "v": "48a7722564",
-   "bytes": 187332
+   "v": "12dbe39d7e",
+   "bytes": 200356
   },
   "slab_pipes_dwv__sewer-septic_spray.glb": {
    "v": "175042ed7a",
    "bytes": 45108
   },
   "slab_pipes_dwv__sewer-septic_spray_fiberglass_train+septic_overland_fiberglass_train.glb": {
-   "v": "d960cc4685",
-   "bytes": 136840
+   "v": "bd0d5b880e",
+   "bytes": 149868
   },
   "slab_pipes_dwv__sewer-septic_spray_fiberglass_train.glb": {
-   "v": "6a1cf12e59",
-   "bytes": 87928
+   "v": "4dbe647ad0",
+   "bytes": 100952
   },
   "slab_pipes_dwv__sewer-septic_spray_trash.glb": {
-   "v": "d1708d8a03",
-   "bytes": 207816
+   "v": "37350949f4",
+   "bytes": 220840
   },
   "slab_pipes_dwv__sewer-septic_spray_two_tank.glb": {
-   "v": "e4168a3e64",
-   "bytes": 239152
+   "v": "dff59fd8a9",
+   "bytes": 252184
   },
   "slab_pipes_dwv__sewer-septic_spray_with_panel.glb": {
    "v": "6a1595fb2d",
    "bytes": 6616
   },
   "slab_pipes_dwv__sewer__20c39a35.glb": {
-   "v": "07f19d3e5a",
-   "bytes": 69120
+   "v": "fcfd341e38",
+   "bytes": 81776
   },
   "slab_pipes_dwv__sewer__2fe51efd.glb": {
    "v": "c076726926",
@@ -1608,12 +1608,12 @@
    "bytes": 12272
   },
   "slab_pipes_dwv__sewer__eff531ad.glb": {
-   "v": "e1ba17146a",
-   "bytes": 139864
+   "v": "82adc75448",
+   "bytes": 152900
   },
   "slab_pipes_dwv__sewer__fafaa492.glb": {
-   "v": "651974f30d",
-   "bytes": 69064
+   "v": "a096b2f6fc",
+   "bytes": 81720
   },
   "slab_pipes_dwv__softener-yes.glb": {
    "v": "b286b267dc",
@@ -2232,16 +2232,16 @@
    "bytes": 139104
   },
   "spray_pump_filter.glb": {
-   "v": "4f377fad41",
-   "bytes": 1013228
+   "v": "a09e661615",
+   "bytes": 741460
   },
   "sump_pump.glb": {
    "v": "8bb3524422",
    "bytes": 296572
   },
   "sweet_air.glb": {
-   "v": "d1414fcf51",
-   "bytes": 1744120
+   "v": "c5f46c184a",
+   "bytes": 1067976
   },
   "thermostat.glb": {
    "v": "030c60e7ed",
@@ -2272,8 +2272,8 @@
    "bytes": 1361384
   },
   "uni_lateral.glb": {
-   "v": "1c93901418",
-   "bytes": 1108804
+   "v": "514bcb4136",
+   "bytes": 692104
   },
   "walk.js": {
    "v": "315525cd8b",
@@ -2288,8 +2288,8 @@
    "bytes": 85928
   },
   "water_filter.glb": {
-   "v": "ff43e13d2d",
-   "bytes": 2061276
+   "v": "a208335532",
+   "bytes": 1636984
   },
   "water_softener.glb": {
    "v": "2b7372f616",
@@ -2312,8 +2312,8 @@
    "bytes": 19835
   },
   "flowsmart.glb": {
-   "v": "3b4423f1d2",
-   "bytes": 852300
+   "v": "47abc02121",
+   "bytes": 751952
   },
   "pipes_supply__water-city_filter_and_flowsmart-no.glb": {
    "v": "77c3f306ce",
@@ -2416,8 +2416,8 @@
    "bytes": 21392
   },
   "flowsmart_well.glb": {
-   "v": "7cfdc0a148",
-   "bytes": 621592
+   "v": "c63413f5bf",
+   "bytes": 521232
   },
   "pipes_supply__water-well_and_softener-no_and_flowsmart-yes_and_plumbing-cpvc.glb": {
    "v": "5f956e3ab3",
@@ -2512,52 +2512,52 @@
    "bytes": 142592
   },
   "pipes_dwv__fault-none+belly+vent_hole_wall+standpipe_no_trap+condensate_trap_dry.glb": {
-   "v": "d8bc1bd9b3",
-   "bytes": 20652
+   "v": "4e0afe382c",
+   "bytes": 34744
   },
   "pipes_dwv__fault-none+belly+vent_open_attic+standpipe_no_trap+condensate_trap_dry.glb": {
-   "v": "93e44f7ba1",
-   "bytes": 55136
+   "v": "3578c4f191",
+   "bytes": 69224
   },
   "pipes_dwv__fault-none+belly+vent_open_attic+vent_hole_wall+condensate_trap_dry.glb": {
-   "v": "a263480331",
-   "bytes": 190800
+   "v": "5b0c023058",
+   "bytes": 204060
   },
   "pipes_dwv__fault-standpipe_no_trap.glb": {
-   "v": "9ed0904dd9",
-   "bytes": 178608
+   "v": "cb03ffdcb9",
+   "bytes": 191868
   },
   "pipes_dwv__fault-vent_hole_wall.glb": {
-   "v": "06e971908d",
-   "bytes": 59984
+   "v": "e87cc8e2b5",
+   "bytes": 74072
   },
   "pipes_dwv__fault-vent_open_attic.glb": {
-   "v": "b65c7107a5",
-   "bytes": 31776
+   "v": "9c40fc5699",
+   "bytes": 45868
   },
   "pipes_dwv__hvac__8a89da3a.glb": {
-   "v": "f5b3c0291a",
-   "bytes": 41568
+   "v": "7dcdeb7454",
+   "bytes": 54224
   },
   "pipes_dwv__hvac__925191dc.glb": {
-   "v": "06a9cee37f",
-   "bytes": 70228
+   "v": "f1d04db55a",
+   "bytes": 82884
   },
   "pipes_dwv__kitchen_vent-aav.glb": {
-   "v": "8c0cd34d05",
-   "bytes": 179808
+   "v": "fefa51e582",
+   "bytes": 193064
   },
   "pipes_dwv__kitchen_vent-roof.glb": {
-   "v": "5057a7d302",
-   "bytes": 204420
+   "v": "ebf8fabc67",
+   "bytes": 217680
   },
   "pipes_dwv__sewer__046b9596.glb": {
    "v": "3fdcd8b1ce",
    "bytes": 108028
   },
   "pipes_dwv__sewer__80200d54.glb": {
-   "v": "50a3325561",
-   "bytes": 152524
+   "v": "074c98eba2",
+   "bytes": 165552
   },
   "pipes_hvac__dehumidifier__0972e0cf.glb": {
    "v": "f8cd409e1a",
@@ -2596,36 +2596,36 @@
    "bytes": 93136
   },
   "slab_pipes_dwv__fault-none+belly+vent_hole_wall+standpipe_no_trap+condensate_trap_dry.glb": {
-   "v": "d8bc1bd9b3",
-   "bytes": 20652
+   "v": "4e0afe382c",
+   "bytes": 34744
   },
   "slab_pipes_dwv__fault-none+belly+vent_open_attic+standpipe_no_trap+condensate_trap_dry.glb": {
-   "v": "93e44f7ba1",
-   "bytes": 55136
+   "v": "3578c4f191",
+   "bytes": 69224
   },
   "slab_pipes_dwv__fault-none+belly+vent_open_attic+vent_hole_wall+condensate_trap_dry.glb": {
-   "v": "5a9cd574eb",
-   "bytes": 188676
+   "v": "0ff8d3437c",
+   "bytes": 201936
   },
   "slab_pipes_dwv__fault-standpipe_no_trap.glb": {
-   "v": "580dbc4229",
-   "bytes": 176384
+   "v": "e214a3f0f5",
+   "bytes": 189644
   },
   "slab_pipes_dwv__fault-vent_hole_wall.glb": {
-   "v": "06e971908d",
-   "bytes": 59984
+   "v": "e87cc8e2b5",
+   "bytes": 74072
   },
   "slab_pipes_dwv__fault-vent_open_attic.glb": {
-   "v": "b65c7107a5",
-   "bytes": 31776
+   "v": "9c40fc5699",
+   "bytes": 45868
   },
   "slab_pipes_dwv__kitchen_vent-aav.glb": {
    "v": "ddf8b8e233",
    "bytes": 45152
   },
   "slab_pipes_dwv__kitchen_vent-roof.glb": {
-   "v": "ee9695159e",
-   "bytes": 72052
+   "v": "e3bc12a6e4",
+   "bytes": 85312
   },
   "slab_pipes_dwv__sewer__046b9596.glb": {
    "v": "eae1ba8ba9",
@@ -2640,12 +2640,12 @@
    "bytes": 28824
   },
   "slab_pipes_dwv__sewer__39d7f539.glb": {
-   "v": "96a37bd36c",
-   "bytes": 109096
+   "v": "e2f460ba29",
+   "bytes": 122356
   },
   "slab_pipes_dwv__sewer__80200d54.glb": {
-   "v": "ea29a4ee01",
-   "bytes": 106464
+   "v": "89ef20cd63",
+   "bytes": 119492
   },
   "slab_pipes_dwv__sewer__8edd5e9a.glb": {
    "v": "328bd05cd2",
@@ -2656,28 +2656,28 @@
    "bytes": 43900
   },
   "slab_pipes_dwv__sewer__acadec57.glb": {
-   "v": "573d1b1573",
-   "bytes": 109200
+   "v": "764376f818",
+   "bytes": 122460
   },
   "slab_pipes_dwv__sewer__ebde3d46.glb": {
-   "v": "4f926bb573",
-   "bytes": 105908
+   "v": "6599f1241b",
+   "bytes": 119168
   },
   "slab_pipes_dwv__sewer__f63ea71a.glb": {
-   "v": "19041d78ee",
-   "bytes": 105856
+   "v": "e6ee171d01",
+   "bytes": 119116
   },
   "slab_pipes_hvac__hvac__3083fbe4.glb": {
    "v": "ada7b39773",
    "bytes": 13724
   },
   "smoke_test_kit.glb": {
-   "v": "a793aa016b",
-   "bytes": 593652
+   "v": "2940b9e60f",
+   "bytes": 569900
   },
   "test_plug.glb": {
-   "v": "d0e72195fb",
-   "bytes": 194540
+   "v": "e497ae0c5d",
+   "bytes": 170552
   },
   "slab_smoke_test.json": {
    "v": "edd34b6e83",
@@ -3308,12 +3308,12 @@
    "bytes": 36956
   },
   "electric_tank_water_heater_closet.glb": {
-   "v": "0ba981aec5",
-   "bytes": 3038068
+   "v": "fcc1ad882c",
+   "bytes": 2001648
   },
   "gas_tank_water_heater_closet.glb": {
-   "v": "80bcad355e",
-   "bytes": 3442472
+   "v": "4d5e256398",
+   "bytes": 2406084
   },
   "pipes_hvac__dehumidifier__0972e0cf__r4zb.glb": {
    "v": "183f161602",
@@ -3608,40 +3608,40 @@
    "bytes": 2346810
   },
   "convenience_store.glb": {
-   "v": "bcd59caee2",
-   "bytes": 2447988
+   "v": "2d515ad7f7",
+   "bytes": 3178348
   },
   "convenience_store_inside.glb": {
-   "v": "44a6756a98",
-   "bytes": 2338092
+   "v": "4e9cc4d931",
+   "bytes": 3055144
   },
   "double_wide.glb": {
-   "v": "ac4dc61cce",
-   "bytes": 876472
+   "v": "88c1bd9be3",
+   "bytes": 896380
   },
   "double_wide_inside.glb": {
-   "v": "379a448bdf",
-   "bytes": 4514276
+   "v": "b5e2d2a322",
+   "bytes": 5130180
   },
   "house_outside.glb": {
-   "v": "23630a4e43",
-   "bytes": 3136568
+   "v": "1ca4888573",
+   "bytes": 3898804
   },
   "house_street.glb": {
-   "v": "26e5b3a39a",
-   "bytes": 2076736
+   "v": "3942a68fcb",
+   "bytes": 2058800
   },
   "shop.glb": {
-   "v": "361dbe057c",
-   "bytes": 585596
+   "v": "57a79a5f4a",
+   "bytes": 645064
   },
   "shop_inside.glb": {
-   "v": "b1da3381cc",
-   "bytes": 9779836
+   "v": "27da487eb5",
+   "bytes": 9962756
   },
   "slab_house_outside.glb": {
-   "v": "c749f61423",
-   "bytes": 3120336
+   "v": "4757ba4724",
+   "bytes": 3882576
   },
   "shop_layout.json": {
    "v": "e702acda8b",
@@ -3652,64 +3652,64 @@
    "bytes": 490456
   },
   "single_wide.glb": {
-   "v": "c0fd1c7ed0",
-   "bytes": 1248536
+   "v": "ca6191f62c",
+   "bytes": 1285912
   },
   "single_wide_inside.glb": {
-   "v": "a8f1fc11ea",
-   "bytes": 4859344
+   "v": "8bf68975a8",
+   "bytes": 5413184
   },
   "strip_center.glb": {
-   "v": "337a1e1097",
-   "bytes": 1298716
+   "v": "9f3bfb7b64",
+   "bytes": 1363076
   },
   "strip_center_inside.glb": {
-   "v": "04744988d3",
-   "bytes": 4045804
+   "v": "27d4e1acc1",
+   "bytes": 4855528
   },
   "townhome.glb": {
-   "v": "ebcf74e88c",
-   "bytes": 1437688
+   "v": "f893c1cc7c",
+   "bytes": 1515844
   },
   "townhome_inside.glb": {
-   "v": "81b221760e",
-   "bytes": 5275368
+   "v": "aabd350574",
+   "bytes": 6094248
   },
   "big_house.glb": {
-   "v": "cf5cd506c8",
-   "bytes": 1150516
+   "v": "88f8b9bf31",
+   "bytes": 1198296
   },
   "big_house_inside.glb": {
-   "v": "3e28ed317a",
-   "bytes": 6646112
+   "v": "a82ed1b074",
+   "bytes": 7612484
   },
   "old_house.glb": {
-   "v": "ac58a80889",
-   "bytes": 924640
+   "v": "e0e563cec1",
+   "bytes": 1237244
   },
   "old_house_inside.glb": {
-   "v": "7ba4984a30",
-   "bytes": 5639140
+   "v": "5067c866e3",
+   "bytes": 6230116
   },
   "ridge_ranch.glb": {
-   "v": "566f80eb0b",
-   "bytes": 680340
+   "v": "fe19b8a188",
+   "bytes": 725976
   },
   "ridge_ranch_inside.glb": {
-   "v": "6a1c427a21",
-   "bytes": 3457660
+   "v": "cd199f4f44",
+   "bytes": 3883980
   },
   "ridge_walkout.glb": {
-   "v": "3f1df980bc",
-   "bytes": 568200
+   "v": "0fb9393764",
+   "bytes": 627248
   },
   "ridge_walkout_inside.glb": {
-   "v": "4c0f86ebcf",
-   "bytes": 5162156
+   "v": "d86923f5c9",
+   "bytes": 5910416
   },
   "second_street.glb": {
-   "v": "d098710605",
-   "bytes": 2193204
+   "v": "bd19069a8d",
+   "bytes": 2712588
   },
   "street_units.json": {
    "v": "67f8e523b3",
@@ -3724,204 +3724,204 @@
    "bytes": 312828
   },
   "big_house_far.glb": {
-   "v": "8955f378a3",
-   "bytes": 502412
+   "v": "9dd759baa7",
+   "bytes": 534128
   },
   "convenience_store_far.glb": {
-   "v": "44b5a418a5",
-   "bytes": 921404
+   "v": "ae58fc1539",
+   "bytes": 979092
   },
   "double_wide_far.glb": {
-   "v": "06ee5225d8",
-   "bytes": 350248
+   "v": "ac4cdae92f",
+   "bytes": 361432
   },
   "old_house_far.glb": {
-   "v": "bd5cac3114",
-   "bytes": 464704
+   "v": "fc344dd94d",
+   "bytes": 545340
   },
   "ranch_b_far.glb": {
-   "v": "045f5d19db",
-   "bytes": 449060
+   "v": "f1cf38550a",
+   "bytes": 485504
   },
   "ridge_ranch_far.glb": {
-   "v": "c6523c1cfa",
-   "bytes": 449064
+   "v": "de913a3155",
+   "bytes": 485508
   },
   "ridge_walkout_far.glb": {
-   "v": "52cecca859",
-   "bytes": 370912
+   "v": "fd5f3769bc",
+   "bytes": 416172
   },
   "second_street_far.glb": {
-   "v": "cbc28c590e",
-   "bytes": 1824652
+   "v": "5670d64a89",
+   "bytes": 1848736
   },
   "shop_far.glb": {
-   "v": "cc82a82871",
-   "bytes": 283308
+   "v": "b632342f2b",
+   "bytes": 298240
   },
   "single_wide_far.glb": {
-   "v": "076027d9ef",
-   "bytes": 514372
+   "v": "ed63dcf114",
+   "bytes": 541584
   },
   "strip_center_far.glb": {
-   "v": "9c64ce4580",
-   "bytes": 1174740
+   "v": "1eee66b494",
+   "bytes": 1197632
   },
   "townhome_far.glb": {
-   "v": "383c1a3821",
-   "bytes": 864660
+   "v": "1ef440d2ea",
+   "bytes": 917872
   },
   "walkout_b_far.glb": {
-   "v": "9b40c92209",
-   "bytes": 370908
+   "v": "bb467fce35",
+   "bytes": 416168
   },
   "yard_hvac1.glb": {
-   "v": "7626369c69",
-   "bytes": 853152
+   "v": "f129c43ace",
+   "bytes": 1103832
   },
   "yard_hvac2.glb": {
-   "v": "49601799d4",
-   "bytes": 863644
+   "v": "08aaa5b18b",
+   "bytes": 1106560
   },
   "yard_pull.glb": {
-   "v": "be8273a65a",
-   "bytes": 786956
+   "v": "265e1b9282",
+   "bytes": 826936
   },
   "yard_tanker1.glb": {
-   "v": "612eb1565c",
-   "bytes": 1299960
+   "v": "1b343890d3",
+   "bytes": 1383428
   },
   "yard_tanker2.glb": {
-   "v": "0767e3971b",
-   "bytes": 1316652
+   "v": "dad9699d24",
+   "bytes": 1400488
   },
   "yard_truck.glb": {
-   "v": "8f8f5866e4",
-   "bytes": 710784
+   "v": "2730029d70",
+   "bytes": 782076
   },
   "yard_truck2.glb": {
-   "v": "4d4e1a6321",
-   "bytes": 562520
+   "v": "360154f952",
+   "bytes": 562232
   },
   "yard_truck3.glb": {
-   "v": "8ea6dddbaf",
-   "bytes": 461648
+   "v": "6dbb14ae9d",
+   "bytes": 456092
   },
   "yard_truck4.glb": {
-   "v": "53f96f84a2",
-   "bytes": 586832
+   "v": "a4833eab18",
+   "bytes": 635768
   },
   "yard_vac.glb": {
-   "v": "a699d07384",
-   "bytes": 411824
+   "v": "54e6ec00e6",
+   "bytes": 539352
   },
   "yard_van.glb": {
-   "v": "fef36ba5cc",
-   "bytes": 861124
+   "v": "9ed323bb4f",
+   "bytes": 1107720
   },
   "grocery.glb": {
-   "v": "01ce0e3775",
-   "bytes": 1062256
+   "v": "650b1b05a2",
+   "bytes": 1115868
   },
   "grocery_far.glb": {
-   "v": "216039a974",
-   "bytes": 739548
+   "v": "d8e044d6c3",
+   "bytes": 757680
   },
   "grocery_inside.glb": {
-   "v": "e618de4bb5",
-   "bytes": 5573952
+   "v": "bffd30dee8",
+   "bytes": 6374188
   },
   "ball_fields.glb": {
-   "v": "cb23811e96",
-   "bytes": 605224
+   "v": "e001c05f97",
+   "bytes": 624252
   },
   "ball_fields_far.glb": {
    "v": "e9ecb3e71b",
    "bytes": 153660
   },
   "connexes.glb": {
-   "v": "671d474797",
-   "bytes": 1139072
+   "v": "f7a809aeb8",
+   "bytes": 1452844
   },
   "connexes_far.glb": {
-   "v": "74d092c792",
-   "bytes": 311288
+   "v": "ce064011ae",
+   "bytes": 344720
   },
   "connexes_inside.glb": {
-   "v": "933a975f37",
-   "bytes": 4792032
+   "v": "a9bd040213",
+   "bytes": 4860708
   },
   "facility.glb": {
-   "v": "2c07747d8e",
-   "bytes": 1594632
+   "v": "bf68c2548c",
+   "bytes": 2076564
   },
   "facility_far.glb": {
-   "v": "985822e4a5",
-   "bytes": 952548
+   "v": "6d426bb8d4",
+   "bytes": 990040
   },
   "field_house.glb": {
-   "v": "8979f5b8e0",
-   "bytes": 174456
+   "v": "e22c534888",
+   "bytes": 191980
   },
   "field_house_far.glb": {
-   "v": "597744bc8d",
-   "bytes": 104524
+   "v": "bc6897ea9a",
+   "bytes": 118372
   },
   "field_house_inside.glb": {
-   "v": "ead88d9eaa",
-   "bytes": 1260740
+   "v": "d6a27f2c53",
+   "bytes": 1301752
   },
   "high_school.glb": {
-   "v": "9a816b38ed",
-   "bytes": 867636
+   "v": "fd6c4aa96a",
+   "bytes": 887336
   },
   "high_school_far.glb": {
-   "v": "9e9cfca6a4",
-   "bytes": 1012456
+   "v": "a7903f5497",
+   "bytes": 1029248
   },
   "high_school_inside.glb": {
-   "v": "2c136cc9ac",
-   "bytes": 3321240
+   "v": "172e635c05",
+   "bytes": 3446836
   },
   "town_hall.glb": {
-   "v": "6a4a697a01",
-   "bytes": 675768
+   "v": "6080b51293",
+   "bytes": 695536
   },
   "town_hall_far.glb": {
-   "v": "d671f28873",
-   "bytes": 531056
+   "v": "22ff52f0a8",
+   "bytes": 548036
   },
   "town_hall_inside.glb": {
-   "v": "8cb314d4c7",
-   "bytes": 1922548
+   "v": "1c6563302d",
+   "bytes": 1989964
   },
   "office_trailer.glb": {
-   "v": "46f55c37c4",
-   "bytes": 758652
+   "v": "53c1e7e807",
+   "bytes": 985628
   },
   "office_trailer_far.glb": {
-   "v": "c28b491fa0",
-   "bytes": 551068
+   "v": "45a1f4c797",
+   "bytes": 608872
   },
   "office_trailer_inside.glb": {
-   "v": "a6657da436",
-   "bytes": 1537672
+   "v": "5019189c29",
+   "bytes": 1793220
   },
   "campus_land.glb": {
-   "v": "9a3ea79422",
-   "bytes": 1435864
+   "v": "4e07f1ad6d",
+   "bytes": 1758072
   },
   "campus_land_far.glb": {
-   "v": "228475a31e",
-   "bytes": 913704
+   "v": "182a8b3059",
+   "bytes": 934444
   },
   "fuel_yard.glb": {
-   "v": "87fcff8925",
-   "bytes": 819184
+   "v": "3ed61cb94e",
+   "bytes": 1010096
   },
   "fuel_yard_far.glb": {
-   "v": "a6348b05c2",
-   "bytes": 286568
+   "v": "766e2cc13d",
+   "bytes": 316228
   },
   "basis_transcoder.js": {
    "v": "25247a3057",
