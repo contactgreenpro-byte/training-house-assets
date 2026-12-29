@@ -1,5 +1,5 @@
 {
- "published": "2026-12-29T08:30:30",
+ "published": "2026-12-29T09:12:45",
  "house": "r126tools",
  "note": "Take tools off the trucks and use them, ladders you can climb, a locator, and washers, dryers, ranges and pumps that run off their own breakers",
  "files": {
@@ -320,8 +320,8 @@
    "bytes": 598472
   },
   "parts.json": {
-   "v": "eb80366381",
-   "bytes": 145270
+   "v": "18697abf3e",
+   "bytes": 144172
   },
   "pipes.json": {
    "v": "32158dbd5c",
@@ -2276,8 +2276,8 @@
    "bytes": 692104
   },
   "walk.js": {
-   "v": "aa8f4737dc",
-   "bytes": 700414
+   "v": "b4e6ab1802",
+   "bytes": 702814
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,12 +3600,12 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "d49e28da3a",
-   "bytes": 2350711
+   "v": "9d2335f672",
+   "bytes": 2350748
   },
   "excavator.js": {
-   "v": "d49e28da3a",
-   "bytes": 2350711
+   "v": "9d2335f672",
+   "bytes": 2350748
   },
   "convenience_store.glb": {
    "v": "2d515ad7f7",
@@ -3628,8 +3628,8 @@
    "bytes": 3898804
   },
   "house_street.glb": {
-   "v": "3942a68fcb",
-   "bytes": 2058800
+   "v": "d95968f5a9",
+   "bytes": 2088280
   },
   "shop.glb": {
    "v": "57a79a5f4a",
@@ -3708,8 +3708,8 @@
    "bytes": 5910416
   },
   "second_street.glb": {
-   "v": "503cf21d0a",
-   "bytes": 2536000
+   "v": "182d085eac",
+   "bytes": 2538212
   },
   "street_units.json": {
    "v": "817485eeff",
@@ -3752,8 +3752,8 @@
    "bytes": 416172
   },
   "second_street_far.glb": {
-   "v": "853486c8e5",
-   "bytes": 1451088
+   "v": "7d797f97d7",
+   "bytes": 1434176
   },
   "shop_far.glb": {
    "v": "b632342f2b",
@@ -3908,12 +3908,12 @@
    "bytes": 1793084
   },
   "campus_land.glb": {
-   "v": "5299f0ee4e",
-   "bytes": 1762704
+   "v": "d190445c3e",
+   "bytes": 1718688
   },
   "campus_land_far.glb": {
-   "v": "8b16691d1b",
-   "bytes": 917848
+   "v": "0a9fd7a072",
+   "bytes": 907944
   },
   "fuel_yard.glb": {
    "v": "3ed61cb94e",
@@ -3976,8 +3976,8 @@
    "bytes": 1544580
   },
   "north_land.glb": {
-   "v": "b2d7e6a7ff",
-   "bytes": 2553452
+   "v": "b2a3eba790",
+   "bytes": 2555592
   },
   "north_land_far.glb": {
    "v": "2dcb02c09f",
@@ -4000,16 +4000,16 @@
    "bytes": 667872
   },
   "hospital_inside.glb": {
-   "v": "dcd935fda2",
-   "bytes": 5299948
+   "v": "37e963d27d",
+   "bytes": 5305320
   },
   "hospital_land.glb": {
-   "v": "019c19e245",
-   "bytes": 2533732
+   "v": "5f428dfd87",
+   "bytes": 2561056
   },
   "hospital_land_far.glb": {
-   "v": "ab263bfb7b",
-   "bytes": 737636
+   "v": "5ebd7443c5",
+   "bytes": 737848
   },
   "movie_theater.glb": {
    "v": "c2ca70d268",
@@ -4046,6 +4046,10 @@
   "spa_inside.glb": {
    "v": "51cda420e3",
    "bytes": 2841056
+  },
+  "street_mains.glb": {
+   "v": "e70339f184",
+   "bytes": 1405912
   }
  },
  "menu_art": {

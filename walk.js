@@ -401,7 +401,7 @@
     // Jake: "we need a tennis court, swimming pools at the school. I'd like a spa. Somewhere like uphill, like in the woods ... We need a movie theater ... a clinic, a doctor's office in the shopping center"
     school_pools: { x: 231, y: 140, up: -0.88, w: 80 }, spa: { x: -58, y: -232, up: 11.90, w: 36 }, movie_theater: { x: 242, y: -138.4, up: -0.66, w: 48 },
     // Jake: "We need probably a hospital", "a helicopter pad ... by the hospital wing helicopter". hospital_land is Hospital Drive off Second Street, both lots and the theater's ground
-    hospital_land: { x: 0, y: 0, up: 0, w: 0, land: true }, hospital: { x: 198, y: -172, up: -0.60, w: 60, yaw: 180 }, clinic: { x: 212, y: -65.92, up: -0.76, w: 60 } }, extras = {};
+    hospital_land: { x: 0, y: 0, up: 0, w: 0, land: true }, street_mains: { x: 0, y: 0, up: 0, w: 0, land: true }, hospital: { x: 198, y: -172, up: -0.60, w: 60, yaw: 180 }, clinic: { x: 212, y: -65.92, up: -0.76, w: 60 } }, extras = {};
   const fileOf = n => (EXTRA[n] && EXTRA[n].file) || n, twins = {};
   // a file that stands twice is fetched once: the second takes a copy (the shapes are shared), its paint its own
   const loadFor = (n, part) => { const u = './' + fileOf(n) + part + '.glb', p = twins[u] || (twins[u] = load(u).then(g => ({ g, used: false })));
@@ -443,7 +443,26 @@
   }
   // Machines that run: spin_<name>_ax, _ay or _az turns about that line of its builder's (Blender's: z is up). Only while he is close enough to see it
   const SPEED = [[/clarifier/, 0.05], [/rotor_main/, 0], [/rotor_tail/, 0], [/motor/, 24], [/blower/, 15], [/pump/, 11], [/fan/, 9]];
+  // The helicopter on the hospital's pad: a tap on it starts it, another shuts it down. The blades come up to speed and run down the way they do, over some seconds
+  function takeHeli(x, root) {
+    const M = root.getObjectByName('fix_hp_heli_rotor_main'), R = root.getObjectByName('fix_hp_heli_rotor_tail'); if (!M) return; const h = x.heli = { M, R, on: false, w: 0 };
+    const run = () => { h.on = !h.on; return h.on ? 'Helicopter: starting up. Stay clear of the tail. Tap it to shut it down' : 'Helicopter: shut down, blades slowing. Tap it to start it'; };
+    for (const n of ['fix_hp_heli_rotor_main', 'fix_hp_heli_rotor_tail', 'fix_hp_heli_body', 'fix_hp_heli_skids']) { const o = root.getObjectByName(n); if (o) { o.userData.climbOf = { x, o, run }; climbs.push(o); } }
+  }
+  function stepHeli(h, dt) {
+    const to = h.on ? 26 : 0; if (!h.on && !h.w) return; dt = Math.min(dt, 0.05); h.w += Math.sign(to - h.w) * Math.min(Math.abs(to - h.w), dt * (h.on ? 3.2 : 2.4));
+    h.M.rotation.y = (h.M.rotation.y + h.w * dt) % (Math.PI * 2); h.M.updateMatrix(); h.M.updateMatrixWorld(true); if (h.R) { h.R.rotation.x = (h.R.rotation.x + h.w * 2.2 * dt) % (Math.PI * 2); h.R.updateMatrix(); h.R.updateMatrixWorld(true); }
+  }
+  // The water and sewer mains (Jake: "the pipes all laid under the streets"): drawn when there is something to see them through, the ground turned off or an excavator at work. The stretch in front of the
+  // house you are in is the house's own
+  let mainsAre = '', mainsOut = false;
+  function stepMains() {
+    const x = extras.street_mains; if (!x || !x.mains) return; const on = !groundOn || mainsOut, k = on + CONFIG.foundation; if (k === mainsAre) return; mainsAre = k;
+    for (const o of x.mains) o.visible = on && !new RegExp('_at_' + CONFIG.foundation).test(o.name);
+  }
   function stepSpins(dt) {
+    stepMains();
+    for (const k in extras) if (extras[k].heli) stepHeli(extras[k].heli, dt);
     for (const k in extras) { const L = extras[k].spins; if (!L || awayFrom(extras[k]) > 45) continue;
       for (const o of L) { const n = nodeName(o), w = (SPEED.find(r => r[0].test(n)) || [0, 3])[1]; if (!w || o.visible === false) continue; const a = /_ax$/.test(n) ? 'x' : /_ay$/.test(n) ? 'z' : 'y'; o.rotation[a] = (o.rotation[a] + w * Math.min(dt, 0.05)) % (Math.PI * 2); o.updateMatrix(); o.updateMatrixWorld(true); } }
   }
@@ -463,7 +482,7 @@
       if (/^lid_/.test(n)) x.lids.push(o);
       for (const m of [].concat(o.material)) m.side = T.DoubleSide; });
     for (const [, g, o] of x.slides || []) if (o.parent !== g) g.attach(o); for (const r of rolls) if (r.userData.slides !== undefined || x.doors.includes(r)) { r.userData.slides = (x.slides || []).filter(q => q[0] === nodeName(r)).map(q => q[1]); poseRoll(r); }
-    for (const o of wets) takeWet(x, o); takeUnits(x, root); takeClimbs(x, root);
+    for (const o of wets) takeWet(x, o); takeUnits(x, root); takeClimbs(x, root); if (x.key === 'hospital') takeHeli(x, root); if (x.key === 'street_mains') { x.mains = []; root.traverse(o => { if (o.isMesh && /^pipe_sm/.test(o.name)) x.mains.push(o); }); mainsAre = ''; }
     for (const o of x.shuts || []) { const k = 'door_' + nodeName(o).slice(9), leaves = x.doors.filter(d => nodeName(d).startsWith(k)); for (const d of leaves) { d.userData.swing = /_cx_.*cargo/.test(k) ? 1 : 0.64; d.userData.shut = { block: o, leaves }; } }
     listExtra(x, at); if (x.kits.length) shopShelves(x);
   }
@@ -491,7 +510,7 @@
       if (o.isMesh) for (const k in C) if (C[k].roof && C[k].roof.test(nodeName(o))) x.floors.push(o); });
   }
   const climbUp = c => c.x.root.worldToLocal(pos.clone()).y - eye > c.top[1] - 0.6;
-  function climbTap(c) {
+  function climbTap(c) { if (c.run) return c.run();
     if (climbing) return ''; if (fly || seated()) return 'Get out first'; const up = !climbUp(c), W_ = q => c.x.root.localToWorld(new T.Vector3(...q)), a = W_(up ? c.off : c.land), from = pos.clone(); from.y -= eye;
     if (Math.hypot(from.x - a.x, from.z - a.z) > 3.4) return 'Walk up to the ladder to climb it'; if (held) return 'You need both hands on the ladder. Set that down first';
     eye = EYE; const L = up ? [from, W_(c.foot), W_(c.top), W_(c.land)] : [from, W_(c.top), W_(c.foot), W_(c.off)], g = floorBelow(L[3].x, L[3].z, L[3].y + 0.8); if (g !== null) L[3].y = g; const g2 = up ? null : floorBelow(L[2].x, L[2].z, L[2].y + 0.8); if (g2 !== null) L[2].y = g2;
@@ -874,7 +893,7 @@
   }
   // ---------------------------------------------------------------- the Views tab takes you to any building on the street
   const PLACES = { crawl: ['Crawl space house'], slab: ['Slab house'], double_wide: ['Double-wide', 9, -7, 0], convenience_store: ['Store', 12, 6.5, Math.PI], shop: ['Our shop', 9.1, -9, 0], office_trailer: ['Our office', 0, -8, 0], connexes: ['Our Connexes', 0, -11, 0], town_hall: ['Town hall', 0, -11, 0], high_school: ['High school', 0, -8, 0], field_house: ['Field house', 0, -8, 0], ball_fields: ['Football field', 0, -22, 0], single_wide: ['Single wide', 11, -8, 0], strip_center: ['Shopping center', 30, 9, Math.PI], grocery: ['Grocery store', 25, 9, Math.PI], townhome: ['Townhomes', 9, -9, 0],
-    old_house: ['Old house', 0, -9, 0], ranch_a: ['Happy Lane ranch', -1, -8, 0], walkout_a: ['Walkout basement', -1, -8, 0], big_house: ['Big house', -2, -14, 0], water_works: ['Water tower', 0, -9, 0], wastewater: ['Wastewater plant', 0, 6, 0], mansion: ['Mansion', 0, -18, 0], school_pools: ['School pools', 0, -3, 0], spa: ['Day spa', 0, -8, 0], movie_theater: ['Movie theater', 0, -9, 0], clinic: ['Clinic', 14.6, 9, Math.PI], hospital: ['Hospital', 6, -9, 0] };
+    old_house: ['Old house', 0, -9, 0], ranch_a: ['Happy Lane ranch', -1, -8, 0], walkout_a: ['Walkout basement', -1, -8, 0], big_house: ['Big house', -2, -14, 0], water_works: ['Water tower', 0, -9, 0], wastewater: ['Wastewater plant', 0, 6, 0], mansion: ['Mansion', 0, -18, 0], school_pools: ['School pools', 0, -3, 0], spa: ['Day spa', 0, -8, 0], movie_theater: ['Movie theater', 0, -9, 0], clinic: ['Clinic', 50.5, 9, Math.PI], hospital: ['Hospital', 6, -9, 0] };
   async function goPlace(k) {
     const p = PLACES[k]; if (!p || elev) return; const me = goPlace.last = (goPlace.last || 0) + 1, clear = async () => { for (let i = 0; crossing && i < 200; i++) await new Promise(r => setTimeout(r, 100)); return !crossing && me === goPlace.last; }; if (!await clear()) return;      // pressed while the page swaps houses: it goes when that is done; the last one pressed counts
     if (!EXTRA[k]) { if (k !== CONFIG.foundation) { crossing = true; try { await switchFoundation(k); } finally { crossing = false; } } else goTo('spawn_door'); return; }
@@ -1345,6 +1364,7 @@
   const EXTRA_PACKS = { sweet_air: { name: 'Sweet Air vent filter', labels: { chamber: 'Carbon canister. It sits on top of the vent pipe, outside, above the roof', cap: 'Twist cap. Turn it to OPEN and lift it off', vent_lid: 'Vented lid over the carbon',
     carbon: 'Activated carbon. It soaks up the sewer gas smell', carbon_spent: 'Spent carbon. Time for a fresh charge', bottom_grid: 'Grid that holds the carbon up', label: 'Sweet Air label' } } };
   function plainId(id) {
+    if (/^lid_sm_/.test(id)) return /^lid_sm_sewer/.test(id) ? 'Sewer manhole cover' : 'Water valve box lid';
     for (const [re, lab] of HOUSE_WORDS) { const m = re.exec(id); if (!m) continue;
       const rest = id.slice(m[0].length).split('_').filter(Boolean).filter(w => !/^\d+$/.test(w)).map(w => w in PLACE_WORDS ? PLACE_WORDS[w] : w).filter(Boolean).join(' ').replace(/master bedroom (bath|closet)/, 'master $1');
       return rest ? lab + ' (' + rest + ')' : lab; }
@@ -3062,7 +3082,7 @@
     while (o.isMesh && o.parent && /^lid_/.test(nodeName(o.parent))) o = o.parent;   // a lid made of several materials comes off in one piece
     const nm = nodeName(o); if (!/_lid$|^lid_/.test(nm)) return null;
     const home = plugs.get(o);
-    if (home) { o.position.copy(home); plugs.delete(o); return nm + ' (back on)'; }
+    if (home) { o.position.copy(home); plugs.delete(o); return (/^lid_sm_/.test(nm) ? plainId(nm) : nm) + ' (back on)'; }
     plugs.set(o, o.position.clone());
     const w = new T.Box3().setFromObject(o).getSize(new T.Vector3());
     if (/grease/.test(nm)) o.position.add(new T.Vector3(0, 0.02, w.z * 1.1));     // the trap's lids stand in a row: one laid beside the next would cover its hole
@@ -3076,7 +3096,7 @@
       const go = new T.Vector3(way[0] * d, 0.02, way[1] * d); if (full.length && o.parent) go.applyQuaternion(o.parent.getWorldQuaternion(new T.Quaternion()).invert());     // the tank can be turned in the yard
       o.position.add(go);
     }
-    return nm + ' (cover off)';
+    return (/^lid_sm_/.test(nm) ? plainId(nm) : nm) + ' (cover off)';
   }
   // ---------------------------------------------------------------- the house shutoff and the meter cover (Jake 2026-09-13)
   // "the valve needs to be in the default on position, and it can be turned off: water off to the house." The ball valve
@@ -6839,7 +6859,7 @@
     await switchFoundation(other); const b = count(); await switchFoundation(f0); const c = count();
     return { start: f0, first: a, other: b, back: c, same: JSON.stringify(a) === JSON.stringify(c) };
   }
-  window.walk = { loadFile: load, packed: packed.stats, redoShade: shadowsDirty, sunLook: { renderer, sun, sky, scene, redo: shadowsDirty, day: DAY }, job: null, liftSwitch, discPull, pipeNode, shutoffValve, meterCover, over: false, heldMeter: () => meterObj, heldPliers: () => pliers, loadLike, unseen, hidList, hid: () => hid, waterOn: () => waterOn, camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, powered, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
+  window.walk = { mains: on => { mainsOut = !!on; }, loadFile: load, packed: packed.stats, redoShade: shadowsDirty, sunLook: { renderer, sun, sky, scene, redo: shadowsDirty, day: DAY }, job: null, liftSwitch, discPull, pipeNode, shutoffValve, meterCover, over: false, heldMeter: () => meterObj, heldPliers: () => pliers, loadLike, unseen, hidList, hid: () => hid, waterOn: () => waterOn, camOn, camInfo, stay: false, tapTurn, taps, units: { standUp, sitDown, tapShell, step: stepUnits, panel: streetPanel, breaker: streetBreaker, UNITS }, toggleDoor, street, LOTS, extras, shop: { shop, take: shopTake, add: shopNew, put: shopPut, cancel: shopCancel, away: shopAway, undo: shopUndo, fits: shopFits, mode: shopMode, text: shopText }, goPlace, switchFoundation, selfTestFoundation, pipeParts: () => [...pipeParts], pipeGroups: () => PIPE_GROUPS, fits, foundationSet, plantSims, waters, stepFlow, syncFixtureFlows, syncPlant, running, startBall, endBall, ballRoll, ball: () => ball, loadAll, selfTestAll, snap, explodeUnit, unexplode, blown: () => blown, takeMeter, meter: () => meter, meterDial, meterSetFn, meterPull, takePliers, pliersDown, grabClick, clampTest, grabState, grabFault, grabMarkShow, grabMarks: () => grabMarks, pliers: () => pliers, inHand: () => inHand, pending: () => PEND.length, takeApart, putBack, held: () => held, breakers, powered, setBreaker, ladderClimb, selfTest, openPanel, viewPart, lookAction, playNamed, systemRun, unitRunClip, scene, camera, pos, fixtures, pool, updateLights, flows, toggleFlow, elevation, pick, partName, sockets, waypoints, equip, pipes, house, goTo, doors, toggleDoor, stepDoors, playClipFor, toggleCutaway, pipeCutaway, hasSection, plugOff, cutPipes, plugs, setView: (y, p) => { yaw = y; pitch = p || 0; }, setFly: f => { fly = f; document.getElementById('fly').classList.toggle('on', f); },
     // round 90 verification: would a step from Blender (x, y) at the current eye height along (dx, dy) be stopped, and how many
     // colliders the walker has (the house's col_ walls and furniture must survive a reconfigure)
     blockedAt: (bx, by, dx, dy) => blocked(new T.Vector3(bx, pos.y, -by), new T.Vector3(dx, 0, -dy).normalize()), colliderCount: () => colliders.length,

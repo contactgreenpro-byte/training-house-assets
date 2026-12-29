@@ -1253,6 +1253,8 @@
   "uf_": "UF cable. Direct burial cable feeding the pump.",
   "sub_": "Thermostat sub base. The terminals the thermostat wires land on: R power, C common, W heat, Y cool, G fan.",
   "lid_": "Lid. The cover over a tank access.",
+  "lid_sm_sewer_": "Sewer manhole cover. Down there the sewer main runs through a channel in the floor. Never climb in: sewer gas can knock you out in one breath.",
+  "lid_sm_valve_": "Water valve box lid. The street's gate valve is under it. A long tee key turns it from up here.",
   "riser_": "Riser. Brings an access up to grade.",
   "flo_": "Part of the Flo automatic shutoff valve.",
   "hoa_": "Hand Off Auto switch. Hand runs the pump now, Off stops it, Auto lets the floats run it.",
