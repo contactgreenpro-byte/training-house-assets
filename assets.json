@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T14:36:59",
+ "published": "2026-12-30T14:45:35",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4064,8 +4064,8 @@
    "bytes": 2352132
   },
   "town_walk.js": {
-   "v": "052640a867",
-   "bytes": 504650
+   "v": "b4e4437197",
+   "bytes": 508579
   },
   "town_index.html": {
    "v": "34079f3939",
@@ -6896,8 +6896,8 @@
    "bytes": 110777
   },
   "xray_town.js": {
-   "v": "ea17ced771",
-   "bytes": 20128
+   "v": "392fa32b01",
+   "bytes": 20376
   },
   "xray_where.json": {
    "v": "4bf9e62b15",
