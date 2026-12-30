@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T10:44:13",
+ "published": "2026-12-30T10:58:26",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4064,8 +4064,8 @@
    "bytes": 2352132
   },
   "town_walk.js": {
-   "v": "cf440a0af2",
-   "bytes": 501285
+   "v": "6912a55c8c",
+   "bytes": 503449
   },
   "town_index.html": {
    "v": "34079f3939",
@@ -4162,6 +4162,26 @@
   "og_cars_1_2_far.glb": {
    "v": "22fbd2fee4",
    "bytes": 160
+  },
+  "town_hospital_inside_core.glb": {
+   "v": "04c7738779",
+   "bytes": 418280
+  },
+  "town_hospital_inside_ground.glb": {
+   "v": "c1e432cb45",
+   "bytes": 1911132
+  },
+  "town_hospital_inside_plant.glb": {
+   "v": "1c0b902138",
+   "bytes": 1097360
+  },
+  "town_hospital_inside_upper.glb": {
+   "v": "215e1c6033",
+   "bytes": 1810860
+  },
+  "town_hospital_rooms.json": {
+   "v": "9055afe624",
+   "bytes": 1418
   },
   "town_high_school.glb": {
    "v": "9d1ddcbb16",
@@ -5972,8 +5992,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "5d461054bf",
-   "bytes": 103621
+   "v": "4bef96a2e4",
+   "bytes": 103663
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",

@@ -1,0 +1,16 @@
+{"always":["core"],
+"zones":{
+"stairs":{"box":[-5.28,13.06,-0.5,-2.07,19.78,9.4],"show":[]},
+"upper":{"box":[-10.1,3.9,4.2,22.1,28.0,9.4],"show":["upper"]},
+"plant_west":{"box":[-10.05,16.55,-0.5,-2.07,27.9,4.4],"show":["plant"]},
+"plant_east":{"box":[-2.08,19.07,-0.5,9.53,27.9,4.4],"show":["plant"]},
+"ground":{"box":[-37.1,3.9,-0.5,22.1,28.0,4.4],"show":["ground"]},
+"back_yard":{"box":[-13,27.9,-0.5,13,48,4],"show":["plant"]},
+"outside":{"box":[-70,-30,-0.5,60,70,40],"show":["ground"]}},
+"also":[
+{"doors":["door_hp_plant_hall_1","door_hp_plant_hall_2_outside","door_hp_pipe_space_back"],"show":["ground","plant"],"in":["ground","plant_west","plant_east","back_yard","outside"]},
+{"doors":["door_hp_service_back","door_hp_kitchen_back","door_hp_helipad_1","door_hp_helipad_2_outside","door_hp_emergency_1_outside","door_hp_emergency_2","door_hp_east_outside","door_hp_entrance_1_outside","door_hp_entrance_2"],"show":["ground"],"in":["ground","plant_west","plant_east","back_yard","outside"]},
+{"doors":["door_roll_hp_plant","door_hp_plant_back_1","door_hp_plant_back_2_outside","door_hp_gas_room","door_hp_electrical"],"show":["plant"],"in":["ground","plant_west","plant_east","back_yard","outside"]},
+{"doors":["door_hp_stairs"],"show":["ground"],"in":["stairs","ground","outside"]},
+{"doors":["door_hp_stairs_up"],"show":["upper"],"in":["stairs","upper"]}],
+"blinds":{"blind_hp_upper":1,"blind_hp_ground":1}}
