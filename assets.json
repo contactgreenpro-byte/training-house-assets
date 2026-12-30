@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T15:59:53",
+ "published": "2026-12-30T16:29:16",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -5136,16 +5136,16 @@
    "bytes": 58552
   },
   "oo_1_2.glb": {
-   "v": "68914ed614",
-   "bytes": 310044
+   "v": "10c12eff48",
+   "bytes": 310300
   },
   "oo_1_2_far.glb": {
    "v": "7388a03638",
    "bytes": 48904
   },
   "oo_1_3.glb": {
-   "v": "eacca13282",
-   "bytes": 257664
+   "v": "7bf02ecf2c",
+   "bytes": 261512
   },
   "oo_1_3_far.glb": {
    "v": "a141e16d7c",
@@ -5200,28 +5200,28 @@
    "bytes": 57156
   },
   "oo_2_2.glb": {
-   "v": "acc478d643",
-   "bytes": 353176
+   "v": "5c05c8c573",
+   "bytes": 353368
   },
   "oo_2_2_far.glb": {
-   "v": "56c79edc66",
-   "bytes": 61956
+   "v": "586fc84ad1",
+   "bytes": 64864
   },
   "oo_2_3.glb": {
-   "v": "53c3faad18",
-   "bytes": 308376
+   "v": "14253eb6d4",
+   "bytes": 308620
   },
   "oo_2_3_far.glb": {
    "v": "52dc3cd29a",
    "bytes": 38212
   },
   "oo_2_4.glb": {
-   "v": "2c3784f297",
-   "bytes": 502912
+   "v": "089c673e0e",
+   "bytes": 473536
   },
   "oo_2_4_far.glb": {
-   "v": "27bd77810d",
-   "bytes": 41872
+   "v": "39d8246d66",
+   "bytes": 42884
   },
   "oo_2_5.glb": {
    "v": "225b7f46f9",
@@ -5276,8 +5276,8 @@
    "bytes": 328992
   },
   "oo_3_6_far.glb": {
-   "v": "7c8a1802cd",
-   "bytes": 34660
+   "v": "b5bd435530",
+   "bytes": 36780
   },
   "oo_3_7.glb": {
    "v": "27d6db0436",
@@ -5356,8 +5356,8 @@
    "bytes": 677820
   },
   "oo_5_3_far.glb": {
-   "v": "3e35e888e0",
-   "bytes": 69584
+   "v": "d65480bfa2",
+   "bytes": 72612
   },
   "oo_5_4.glb": {
    "v": "a601ff352f",
@@ -5472,8 +5472,8 @@
    "bytes": 60976
   },
   "oo_7_2.glb": {
-   "v": "e23b508397",
-   "bytes": 259192
+   "v": "cd1fadaf54",
+   "bytes": 259260
   },
   "oo_7_2_far.glb": {
    "v": "c37a2cf375",
@@ -5608,8 +5608,8 @@
    "bytes": 173960
   },
   "oo_mains_B4.glb": {
-   "v": "5953c8081a",
-   "bytes": 382640
+   "v": "48de9a6e76",
+   "bytes": 382644
   },
   "oo_mains_B5.glb": {
    "v": "86b7791ac3",
@@ -6100,12 +6100,12 @@
    "bytes": 30979
   },
   "trees_2_3.json": {
-   "v": "25552aa636",
-   "bytes": 20298
+   "v": "562a1c5911",
+   "bytes": 20267
   },
   "trees_2_4.json": {
-   "v": "cd884a2467",
-   "bytes": 17396
+   "v": "0baab2a7bd",
+   "bytes": 16742
   },
   "trees_2_5.json": {
    "v": "a9b1aba709",
