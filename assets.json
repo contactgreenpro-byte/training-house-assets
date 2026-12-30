@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T12:32:41",
+ "published": "2026-12-30T12:40:03",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -6004,8 +6004,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "a7efaf3af9",
-   "bytes": 106403
+   "v": "74a1def345",
+   "bytes": 106707
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
@@ -6972,16 +6972,16 @@
    "bytes": 498140
   },
   "oca_ventress.glb": {
-   "v": "8c6ba7bea2",
-   "bytes": 516592
+   "v": "9f655f5bca",
+   "bytes": 527852
   },
   "oca_ventress_far.glb": {
    "v": "c9a8ad9ac8",
    "bytes": 67260
   },
   "ost_east.glb": {
-   "v": "df64def9d0",
-   "bytes": 1004888
+   "v": "3546701129",
+   "bytes": 1004964
   },
   "ost_east_far.glb": {
    "v": "c5323a39d0",
@@ -7000,8 +7000,8 @@
    "bytes": 1025012
   },
   "ost_north.glb": {
-   "v": "3733d2e320",
-   "bytes": 655432
+   "v": "141a490836",
+   "bytes": 655416
   },
   "ost_north_far.glb": {
    "v": "f493f58fce",
@@ -7028,8 +7028,8 @@
    "bytes": 5156
   },
   "ost_west.glb": {
-   "v": "8b7434249f",
-   "bytes": 857072
+   "v": "292a15e05e",
+   "bytes": 857760
   },
   "ost_west_far.glb": {
    "v": "bfc851702c",
@@ -7350,6 +7350,18 @@
   "owg_works_far.glb": {
    "v": "8a4b80419c",
    "bytes": 3124
+  },
+  "oca_kit_v.glb": {
+   "v": "de9d9e1a9e",
+   "bytes": 215876
+  },
+  "oca_ventress_hall.glb": {
+   "v": "48670ee98b",
+   "bytes": 574356
+  },
+  "oca_ventress_rest.glb": {
+   "v": "99a74eb93a",
+   "bytes": 607608
   }
  },
  "menu_art": {
