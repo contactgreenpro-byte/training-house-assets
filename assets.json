@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T11:38:23",
+ "published": "2026-12-30T11:45:42",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4184,8 +4184,8 @@
    "bytes": 1418
   },
   "town_high_school.glb": {
-   "v": "9d1ddcbb16",
-   "bytes": 900828
+   "v": "12151d3abc",
+   "bytes": 958660
   },
   "town_high_school_far.glb": {
    "v": "69353ba501",
@@ -5992,8 +5992,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "22f1c739a7",
-   "bytes": 105577
+   "v": "3b22456095",
+   "bytes": 105769
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
@@ -7178,6 +7178,102 @@
   "ll_w4_far.glb": {
    "v": "88c899b715",
    "bytes": 80080
+  },
+  "town_high_school_inside_boys1.glb": {
+   "v": "a6a17ce548",
+   "bytes": 299656
+  },
+  "town_high_school_inside_boys2.glb": {
+   "v": "f30e9782ae",
+   "bytes": 300624
+  },
+  "town_high_school_inside_cafe.glb": {
+   "v": "54fb9dc3f1",
+   "bytes": 213628
+  },
+  "town_high_school_inside_chase1.glb": {
+   "v": "423eea3829",
+   "bytes": 171240
+  },
+  "town_high_school_inside_chase2.glb": {
+   "v": "2da6b90951",
+   "bytes": 171488
+  },
+  "town_high_school_inside_class2.glb": {
+   "v": "d4cea3f8ef",
+   "bytes": 227896
+  },
+  "town_high_school_inside_core.glb": {
+   "v": "97244c8663",
+   "bytes": 115636
+  },
+  "town_high_school_inside_girls1.glb": {
+   "v": "ca526c0d90",
+   "bytes": 326292
+  },
+  "town_high_school_inside_girls2.glb": {
+   "v": "9911880d96",
+   "bytes": 327136
+  },
+  "town_high_school_inside_gym.glb": {
+   "v": "c8ae6e7186",
+   "bytes": 313400
+  },
+  "town_high_school_inside_hall.glb": {
+   "v": "707bd3e6a0",
+   "bytes": 260532
+  },
+  "town_high_school_inside_halleast.glb": {
+   "v": "091c6119c1",
+   "bytes": 212988
+  },
+  "town_high_school_inside_hallwest.glb": {
+   "v": "4d96d3235d",
+   "bytes": 147820
+  },
+  "town_high_school_inside_kitchen.glb": {
+   "v": "608bbebe6c",
+   "bytes": 492076
+  },
+  "town_high_school_inside_lobby.glb": {
+   "v": "c3cfcc4414",
+   "bytes": 257344
+  },
+  "town_high_school_inside_mech.glb": {
+   "v": "ac52e3f935",
+   "bytes": 476668
+  },
+  "town_high_school_inside_mechwall.glb": {
+   "v": "f612416cc0",
+   "bytes": 2868
+  },
+  "town_high_school_inside_room102.glb": {
+   "v": "2f7e4b3428",
+   "bytes": 126044
+  },
+  "town_high_school_inside_science.glb": {
+   "v": "cac1c69b09",
+   "bytes": 473120
+  },
+  "town_high_school_inside_stairs.glb": {
+   "v": "22987610bb",
+   "bytes": 126044
+  },
+  "town_high_school_inside_upper.glb": {
+   "v": "3adf12f31a",
+   "bytes": 197472
+  },
+  "town_high_school_inside_uppereast.glb": {
+   "v": "6f63a49d3b",
+   "bytes": 86348
+  },
+  "town_high_school_inside_upperwest.glb": {
+   "v": "4c61d3104d",
+   "bytes": 72912
+  },
+  "town_high_school_rooms.json": {
+   "v": "c5049781f1",
+   "bytes": 5651
   }
  },
  "menu_art": {
