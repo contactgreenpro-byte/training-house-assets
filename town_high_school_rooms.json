@@ -1,4 +1,4 @@
-{"always":["core","mechwall"],
+{"always":["core"],
 "zones":{
 "mechback":{"box":[-28.06,44.95,-0.5,-24.3,47.9,2.1],"show":["mech","stairs","hall"]},
 "footwest":{"box":[-28.1,39.5,-0.5,-24.35,40.5,3.6],"show":["hall","hallwest","halleast","lobby","stairs"]},
