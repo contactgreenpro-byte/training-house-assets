@@ -674,7 +674,7 @@
      "No sediment trap: the drip leg belongs below the shutoff, before the flex. Debris goes into the valve instead."
     ],
     "gas_flex_connector": [
-     "Old uncoated brass flex: recalled, cracks at the flare. Replace with a coated stainless connector."
+     "Old uncoated brass flex: the ends can crack off and leak gas. Do not move the heater to look. Shut the gas and replace it."
     ],
     "gas_shutoff_valve": [
      "Shutoff seized or missing: the homeowner cannot isolate this appliance in an emergency."
@@ -1990,7 +1990,7 @@
      "Tube empty. Nothing has been disinfected since the last tablet went. Load septic tablets (calcium hypochlorite) and note it."
     ],
     "chlor_pool_tablets": [
-     "Pool tablets in the tube. Trichlor is the wrong chemistry and gasses off in a closed tank. Pull them, ventilate, load septic tablets."
+     "Pool tablets in the tube. Trichlor is the wrong chemistry and gasses off in a closed tank. Air it out, pull them with gloves, clean the tube, then load septic tablets. Never let the two touch."
     ],
     "pump": [
      "Call the pump in HAND and clamp the amps. Running is not the same as pumping: watch the level in the pump room drop.",

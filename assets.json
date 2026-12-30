@@ -1,7 +1,7 @@
 {
- "published": "2026-12-29T09:28:17",
- "house": "r126tools",
- "note": "Take tools off the trucks and use them, ladders you can climb, a locator, and washers, dryers, ranges and pumps that run off their own breakers",
+ "published": "2026-12-29T23:31:31",
+ "house": "r127safe",
+ "note": "Safer words in the AC, lift station, leak, water heater and smell jobs, and on six parts cards",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -260,16 +260,16 @@
    "bytes": 1443384
   },
   "index.html": {
-   "v": "71e98b388d",
-   "bytes": 43755
+   "v": "9e6c5cfc73",
+   "bytes": 43754
   },
   "induct_purifier.glb": {
    "v": "1a2cebb5af",
    "bytes": 335628
   },
   "info.json": {
-   "v": "8f3da5b10b",
-   "bytes": 256091
+   "v": "eed0f94059",
+   "bytes": 256174
   },
   "inter-latin.woff2": {
    "v": "f11d729bb0",
@@ -320,8 +320,8 @@
    "bytes": 598472
   },
   "parts.json": {
-   "v": "18697abf3e",
-   "bytes": 144172
+   "v": "4079c547e2",
+   "bytes": 144287
   },
   "pipes.json": {
    "v": "32158dbd5c",
@@ -2276,8 +2276,8 @@
    "bytes": 692104
   },
   "walk.js": {
-   "v": "c7bf3bec1e",
-   "bytes": 703273
+   "v": "2a66af1790",
+   "bytes": 703326
   },
   "washer.glb": {
    "v": "7e04f19827",
@@ -3600,12 +3600,12 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "9d2335f672",
-   "bytes": 2350748
+   "v": "a6537dc1bb",
+   "bytes": 2351559
   },
   "excavator.js": {
-   "v": "9d2335f672",
-   "bytes": 2350748
+   "v": "a6537dc1bb",
+   "bytes": 2351559
   },
   "convenience_store.glb": {
    "v": "2d515ad7f7",

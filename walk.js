@@ -3554,7 +3554,7 @@
     if (U && /capacitor/.test(nm)) {
       const st = grabState(inst), P = powerCheck(inst, U);
       if (P.stop) { grabFlash(true); return 'BANG: you laid the pliers across a LIVE capacitor and shorted it out. ' + P.why + ' On a real one that is a welded pair of pliers and a face full of sparks.'; }
-      if (!st.discharged) { st.discharged = true; grabFlash(false); return 'SNAP: the capacitor discharges across the pliers. That is the one it had left in it. Now the leads are safe to pull.'; }
+      if (!st.discharged) { st.discharged = true; grabFlash(false); return 'SNAP: that is the charge it had left in it. On a real one use a bleed resistor, then meter zero volts on both sides before you pull a lead.'; }
       return 'already discharged: it reads zero volts across the tabs';
     }
     const g = grabPart(o);
@@ -3574,7 +3574,7 @@
     if (P.charged) {
       grabFlash(true);
       grabState(inst).discharged = true;
-      return 'POP. It is dead at the breaker and at the disconnect, and it STILL bit you: ' + (U.power.charge_note || 'a run capacitor holds its charge') + '. Short the tabs with the pliers before you touch a lead. It is discharged now.';
+      return 'POP. It is dead at the breaker and at the disconnect, and it STILL bit you: ' + (U.power.charge_note || 'a run capacitor holds its charge') + '. On a real one, bleed it with a resistor and meter zero volts before you touch a lead. It is discharged now.';
     }
     return leadOff(g, at);
   }
