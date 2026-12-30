@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T07:42:37",
+ "published": "2026-12-30T07:56:59",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4420,20 +4420,20 @@
    "bytes": 803220
   },
   "og_0_0.glb": {
-   "v": "0bfdb4f2ff",
-   "bytes": 464336
+   "v": "dd7e176ce4",
+   "bytes": 466556
   },
   "og_0_0_far.glb": {
    "v": "2364b113d4",
    "bytes": 38624
   },
   "og_0_1.glb": {
-   "v": "98d7b26188",
-   "bytes": 878976
+   "v": "6b220ec0d4",
+   "bytes": 883752
   },
   "og_0_1_far.glb": {
-   "v": "38038d04b2",
-   "bytes": 53872
+   "v": "b50c7e8af5",
+   "bytes": 54028
   },
   "og_0_2.glb": {
    "v": "547c179285",
@@ -4444,28 +4444,28 @@
    "bytes": 50268
   },
   "og_0_3.glb": {
-   "v": "548e957b10",
-   "bytes": 539604
+   "v": "ec8bfe5fc7",
+   "bytes": 533240
   },
   "og_0_3_far.glb": {
-   "v": "18b0b24a06",
-   "bytes": 35300
+   "v": "369439ba9b",
+   "bytes": 35016
   },
   "og_0_4.glb": {
-   "v": "eae08cf22d",
-   "bytes": 639156
+   "v": "2f7652dd37",
+   "bytes": 640240
   },
   "og_0_4_far.glb": {
    "v": "a40fe7dda4",
    "bytes": 48736
   },
   "og_1_0.glb": {
-   "v": "5056c41b7d",
-   "bytes": 818028
+   "v": "b72450668e",
+   "bytes": 822344
   },
   "og_1_0_far.glb": {
-   "v": "b050d477bd",
-   "bytes": 49948
+   "v": "6859e270cb",
+   "bytes": 50028
   },
   "og_1_1.glb": {
    "v": "a9182e9f7a",
@@ -4484,28 +4484,28 @@
    "bytes": 49240
   },
   "og_1_3.glb": {
-   "v": "ee3d599c31",
-   "bytes": 719872
+   "v": "dafae6aef4",
+   "bytes": 719192
   },
   "og_1_3_far.glb": {
-   "v": "ff64d0d443",
-   "bytes": 43044
+   "v": "35d7e83c54",
+   "bytes": 42892
   },
   "og_1_4.glb": {
-   "v": "5eea36d675",
-   "bytes": 624004
+   "v": "902b86524b",
+   "bytes": 627884
   },
   "og_1_4_far.glb": {
-   "v": "06ac5eec94",
-   "bytes": 44292
+   "v": "e3b1230a05",
+   "bytes": 44268
   },
   "og_2_0.glb": {
-   "v": "0654495956",
-   "bytes": 706732
+   "v": "0a1923e164",
+   "bytes": 709092
   },
   "og_2_0_far.glb": {
-   "v": "83a460fa41",
-   "bytes": 42952
+   "v": "82f858d3bb",
+   "bytes": 42968
   },
   "og_2_1.glb": {
    "v": "983ad5a4b6",
@@ -4524,16 +4524,16 @@
    "bytes": 56656
   },
   "og_2_3.glb": {
-   "v": "fb611c2fe3",
-   "bytes": 912472
+   "v": "656103f761",
+   "bytes": 919992
   },
   "og_2_3_far.glb": {
-   "v": "2d28fa79d0",
-   "bytes": 57576
+   "v": "2810fe6de2",
+   "bytes": 57528
   },
   "og_2_4.glb": {
-   "v": "20f076fe47",
-   "bytes": 597596
+   "v": "5f7cf04694",
+   "bytes": 599168
   },
   "og_2_4_far.glb": {
    "v": "0e84484955",
