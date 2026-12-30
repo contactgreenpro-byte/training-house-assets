@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T09:50:32",
+ "published": "2026-12-30T10:02:08",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -6872,8 +6872,12 @@
    "bytes": 19561
   },
   "xray_where.json": {
-   "v": "3a016b17eb",
-   "bytes": 26447
+   "v": "f2235a032a",
+   "bytes": 26461
+  },
+  "xp_oe_magnolia.json": {
+   "v": "d96971937f",
+   "bytes": 40522
   }
  },
  "menu_art": {
