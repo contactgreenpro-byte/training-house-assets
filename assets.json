@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T09:10:39",
+ "published": "2026-12-30T09:21:36",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -3632,19 +3632,19 @@
    "bytes": 2088280
   },
   "shop.glb": {
-   "v": "57a79a5f4a",
+   "v": "fb6d842f93",
    "bytes": 645064
   },
   "shop_inside.glb": {
-   "v": "27da487eb5",
-   "bytes": 9962756
+   "v": "60e7dc567a",
+   "bytes": 9899276
   },
   "slab_house_outside.glb": {
    "v": "4757ba4724",
    "bytes": 3882576
   },
   "shop_layout.json": {
-   "v": "e702acda8b",
+   "v": "6066d4b4f9",
    "bytes": 8783
   },
   "slab_house_extras.glb": {
@@ -3840,16 +3840,16 @@
    "bytes": 153660
   },
   "connexes.glb": {
-   "v": "f7a809aeb8",
-   "bytes": 1452844
+   "v": "097f4dc1b4",
+   "bytes": 1453468
   },
   "connexes_far.glb": {
-   "v": "ce064011ae",
-   "bytes": 344720
+   "v": "c48f6a2e0f",
+   "bytes": 344784
   },
   "connexes_inside.glb": {
-   "v": "a9bd040213",
-   "bytes": 4860708
+   "v": "6d5ff61533",
+   "bytes": 4847636
   },
   "facility.glb": {
    "v": "af07fd8e29",
@@ -3908,8 +3908,8 @@
    "bytes": 607152
   },
   "office_trailer_inside.glb": {
-   "v": "90403e36b1",
-   "bytes": 1793084
+   "v": "ce65c779c8",
+   "bytes": 1792644
   },
   "campus_land.glb": {
    "v": "d190445c3e",
@@ -3920,12 +3920,12 @@
    "bytes": 907944
   },
   "fuel_yard.glb": {
-   "v": "3ed61cb94e",
-   "bytes": 1010096
+   "v": "b8b4e6dd96",
+   "bytes": 1010116
   },
   "fuel_yard_far.glb": {
-   "v": "766e2cc13d",
-   "bytes": 316228
+   "v": "c2a79fd0db",
+   "bytes": 316232
   },
   "basis_transcoder.js": {
    "v": "25247a3057",
@@ -4116,12 +4116,12 @@
    "bytes": 999580
   },
   "facility_ox.glb": {
-   "v": "a2096a4a4a",
-   "bytes": 2451392
+   "v": "fb85e49bed",
+   "bytes": 2451548
   },
   "facility_ox_far.glb": {
-   "v": "ca28ee6521",
-   "bytes": 646792
+   "v": "6e298f8360",
+   "bytes": 646860
   },
   "town_lot_gate.glb": {
    "v": "f4b2a22b05",
