@@ -424,7 +424,15 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var setupEl = $('setup');
-  function say(t, err) { $('bstatus').textContent = t; $('bstatus').className = err ? 'err' : ''; }
+  // ?town=oxford (walk.js, OX): one town and one place to start, so there is no house to pick. Plain words until the owner names the town
+  var TOWN = [window, window.parent].some(function (w) { try { return w.__hpTown === 'oxford' || new URLSearchParams(w.location.search).get('town') === 'oxford'; } catch (e) { return false; } });
+  if (TOWN) {
+    document.querySelector('#setup h1').textContent = 'Welcome to town';
+    document.querySelector('#setup .sub').textContent = 'You start at our shop, beside the highway. Drive, walk or ride the dirt bike from there.';
+    $('enter').textContent = 'Start'; $('bstatus').textContent = 'Getting the town ready...';
+    var hide = document.createElement('style'); hide.textContent = '#setup h2, #presets, #choices, #hb, #go, [data-tab="layout"] { display: none !important; }'; document.head.appendChild(hide);
+  }
+  function say(t, err) { if (TOWN) t = t.replace('House is ready', 'The town is ready').replace(/^Building the house/, 'Getting the town ready'); $('bstatus').textContent = t; $('bstatus').className = err ? 'err' : ''; }
 
   // The app's house, which is not quite the walk page's own starting layout. Jake, 2026-09-19: "city sewer gravity as
   // default, and water softener no as default". Everything not named here is the walk page's own default.
@@ -501,6 +509,7 @@
 
   function start(map, show) {
     if (window.__ASSETS) return;
+    if (TOWN) for (var own in map) if (/^town_/.test(own)) map[own.slice(5)] = map[own];     // the town's own copy of a file goes before the street's
     window.__ASSETS = map;
     HB.sizes(map);
     // Show mode: the parent named one thing to land on. The setup screen is never seen, the job's layout is built, and
@@ -858,9 +867,11 @@
       $('build').classList.add('ready');
       $('enter').disabled = false;
       hpReady();
+      if (TOWN) { inTown(0); return; }     // one place to start: he goes straight in
       if (SHOW || CHECK) enterHouse();     // no Enter tap in show mode (or check mode, r100a4zc): the link opened the door
     })();
   }
+  function inTown(n) { enterHouse(); if (!inHouse && n < 60) setTimeout(function () { inTown(n + 1); }, 500); }
   // r99b: the menu's status line is for while the house is still arriving ("ready: 56 sockets, 12 models placed" is not for a
   // tech); body.hp-ready hides it (index.html). Set the moment watch() sees the house ready, then kept in step with the line
   // itself by an observer, no timer, so a rebuild from the House layout screen shows its progress and hides it again after.
