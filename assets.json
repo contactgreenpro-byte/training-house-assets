@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T08:13:35",
+ "published": "2026-12-30T08:15:41",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4151,6 +4151,10 @@
    "v": "9e55900803",
    "bytes": 1352116
   },
+  "otk_kit.glb": {
+   "v": "5e2acc2551",
+   "bytes": 444356
+  },
   "town_high_school.glb": {
    "v": "9d1ddcbb16",
    "bytes": 900828
@@ -4320,16 +4324,16 @@
    "bytes": 653004
   },
   "oe_depot.glb": {
-   "v": "0cd8114f1f",
-   "bytes": 394220
+   "v": "30c27d2a1c",
+   "bytes": 396976
   },
   "oe_depot_far.glb": {
-   "v": "21d770a07e",
+   "v": "3f498fd2fb",
    "bytes": 25876
   },
   "oe_diner.glb": {
-   "v": "8ff8a8c5f2",
-   "bytes": 336196
+   "v": "e70b1bb0d3",
+   "bytes": 339172
   },
   "oe_diner_far.glb": {
    "v": "e520f7e3eb",
@@ -4420,8 +4424,8 @@
    "bytes": 77124
   },
   "oe_wash_house.glb": {
-   "v": "6dfd0980b9",
-   "bytes": 216404
+   "v": "ffd8cbef39",
+   "bytes": 218544
   },
   "oe_wash_house_far.glb": {
    "v": "b9fc42b8a8",
@@ -4748,52 +4752,52 @@
    "bytes": 38568
   },
   "ol_north_a.glb": {
-   "v": "dde5297dda",
-   "bytes": 1316920
+   "v": "57e9d36851",
+   "bytes": 1319880
   },
   "ol_north_a_far.glb": {
-   "v": "78232df422",
-   "bytes": 92416
+   "v": "77cbaaa7a3",
+   "bytes": 92044
   },
   "ol_north_b.glb": {
-   "v": "b4d5a8724c",
-   "bytes": 926824
+   "v": "56adde1da4",
+   "bytes": 938584
   },
   "ol_north_b_far.glb": {
-   "v": "b3bc2a4527",
-   "bytes": 91524
+   "v": "202568eeeb",
+   "bytes": 91196
   },
   "ol_north_c.glb": {
-   "v": "20a9789dc7",
-   "bytes": 1097688
+   "v": "3b3241e38d",
+   "bytes": 1104560
   },
   "ol_north_c_far.glb": {
-   "v": "78af06fa75",
-   "bytes": 93232
+   "v": "194611e43c",
+   "bytes": 93468
   },
   "ol_north_d.glb": {
-   "v": "245ebb869d",
-   "bytes": 689932
+   "v": "2f8c427a1e",
+   "bytes": 689876
   },
   "ol_north_d_far.glb": {
-   "v": "2ba7ad82df",
-   "bytes": 78232
+   "v": "96bc5d289e",
+   "bytes": 78128
   },
   "ol_nw_a.glb": {
-   "v": "ef99020a87",
-   "bytes": 949012
+   "v": "b0bc6627e7",
+   "bytes": 970964
   },
   "ol_nw_a_far.glb": {
-   "v": "b6ddeaa2fd",
-   "bytes": 129748
+   "v": "13a9b0c2e4",
+   "bytes": 129956
   },
   "ol_nw_b.glb": {
-   "v": "b8f2df1ded",
-   "bytes": 414724
+   "v": "97e5232e38",
+   "bytes": 420384
   },
   "ol_nw_b_far.glb": {
-   "v": "1c89ac01f3",
-   "bytes": 51968
+   "v": "386fb5580c",
+   "bytes": 51980
   },
   "ol_nw_c.glb": {
    "v": "2645651779",
@@ -4804,20 +4808,20 @@
    "bytes": 105792
   },
   "ol_se_a.glb": {
-   "v": "9358e3ccea",
-   "bytes": 861896
+   "v": "be0221998d",
+   "bytes": 868764
   },
   "ol_se_a_far.glb": {
-   "v": "1c617f2fe7",
-   "bytes": 181316
+   "v": "9209074bf6",
+   "bytes": 181552
   },
   "ol_se_b.glb": {
-   "v": "acff5e4533",
-   "bytes": 1502224
+   "v": "1ab6c9315c",
+   "bytes": 1527196
   },
   "ol_se_b_far.glb": {
-   "v": "13ec85c76a",
-   "bytes": 135604
+   "v": "6428a5143e",
+   "bytes": 135648
   },
   "ol_se_c.glb": {
    "v": "d7a39eb3d2",
@@ -4828,12 +4832,12 @@
    "bytes": 112620
   },
   "ol_se_d.glb": {
-   "v": "c44d05af5e",
-   "bytes": 382896
+   "v": "1603b168be",
+   "bytes": 386948
   },
   "ol_se_d_far.glb": {
-   "v": "176c9f69f5",
-   "bytes": 42244
+   "v": "84336592e5",
+   "bytes": 42236
   },
   "ol_se_e.glb": {
    "v": "debffd6bef",
@@ -4844,20 +4848,20 @@
    "bytes": 48440
   },
   "ol_se_f.glb": {
-   "v": "325ea56979",
-   "bytes": 598676
+   "v": "42f21125b8",
+   "bytes": 603712
   },
   "ol_se_f_far.glb": {
-   "v": "bc7e8dd95e",
-   "bytes": 80388
+   "v": "5b4674ed2a",
+   "bytes": 80488
   },
   "ol_side_a.glb": {
-   "v": "1795c95f7c",
-   "bytes": 1536068
+   "v": "fd0e1e278a",
+   "bytes": 1536492
   },
   "ol_side_a_far.glb": {
-   "v": "473ef88646",
-   "bytes": 195496
+   "v": "9331c3a54b",
+   "bytes": 194780
   },
   "ol_side_b.glb": {
    "v": "aab6bce028",
@@ -4868,28 +4872,28 @@
    "bytes": 37300
   },
   "ol_side_c.glb": {
-   "v": "081bca8ab3",
-   "bytes": 1176320
+   "v": "5cb56722f5",
+   "bytes": 1191992
   },
   "ol_side_c_far.glb": {
-   "v": "a04b532130",
-   "bytes": 129696
+   "v": "931af6931b",
+   "bytes": 129748
   },
   "ol_side_d.glb": {
-   "v": "f8595f95a2",
-   "bytes": 828164
+   "v": "9a4e3db50c",
+   "bytes": 835200
   },
   "ol_side_d_far.glb": {
-   "v": "fc992dfa55",
-   "bytes": 102280
+   "v": "84b3e220b3",
+   "bytes": 102504
   },
   "ol_side_e.glb": {
-   "v": "16d856f8e8",
-   "bytes": 399380
+   "v": "cc68e3898f",
+   "bytes": 405268
   },
   "ol_side_e_far.glb": {
-   "v": "b19513fb1a",
-   "bytes": 37256
+   "v": "1fab1e2765",
+   "bytes": 37460
   },
   "ol_signs.glb": {
    "v": "4de67624cd",
@@ -4900,59 +4904,59 @@
    "bytes": 2222144
   },
   "ol_south_a.glb": {
-   "v": "48e78f7931",
-   "bytes": 882728
+   "v": "3a3c3e395b",
+   "bytes": 883448
   },
   "ol_south_a_far.glb": {
-   "v": "361b8923b0",
-   "bytes": 62992
+   "v": "314e7737b6",
+   "bytes": 62528
   },
   "ol_south_b.glb": {
-   "v": "a15af1a848",
-   "bytes": 974440
+   "v": "98ffc9daf9",
+   "bytes": 977968
   },
   "ol_south_b_far.glb": {
-   "v": "c74192ec4b",
-   "bytes": 102832
+   "v": "aecefa83c4",
+   "bytes": 102824
   },
   "ol_south_c.glb": {
-   "v": "584d4f9cbb",
-   "bytes": 757496
+   "v": "3c4711d804",
+   "bytes": 764012
   },
   "ol_south_c_far.glb": {
-   "v": "4a61e9692f",
-   "bytes": 66820
+   "v": "badcf5f193",
+   "bytes": 67544
   },
   "ol_south_d.glb": {
-   "v": "544089779b",
-   "bytes": 870948
+   "v": "6460bf5879",
+   "bytes": 879352
   },
   "ol_south_d_far.glb": {
-   "v": "64decdbb96",
+   "v": "1b72ae4893",
    "bytes": 84976
   },
   "ol_south_e.glb": {
-   "v": "e770693c7a",
-   "bytes": 1215548
+   "v": "573f9fddfc",
+   "bytes": 1229220
   },
   "ol_south_e_far.glb": {
-   "v": "400bef82b6",
-   "bytes": 151756
+   "v": "68ad5f274b",
+   "bytes": 151708
   },
   "ol_south_f.glb": {
-   "v": "fb66cca598",
-   "bytes": 770244
+   "v": "5c8ae97ba1",
+   "bytes": 774644
   },
   "ol_south_f_far.glb": {
-   "v": "90bd1d6a44",
-   "bytes": 46496
+   "v": "95afe16196",
+   "bytes": 46500
   },
   "ol_sw_a.glb": {
-   "v": "11b4068030",
-   "bytes": 737788
+   "v": "529ff45d00",
+   "bytes": 742048
   },
   "ol_sw_a_far.glb": {
-   "v": "a1e49904ce",
+   "v": "e65428d540",
    "bytes": 75604
   },
   "ol_west_a.glb": {
@@ -4964,12 +4968,12 @@
    "bytes": 71804
   },
   "ol_west_b.glb": {
-   "v": "229e214308",
-   "bytes": 1023236
+   "v": "0992e019dd",
+   "bytes": 1032576
   },
   "ol_west_b_far.glb": {
-   "v": "628398d714",
-   "bytes": 69840
+   "v": "a32fb4b466",
+   "bytes": 71112
   },
   "ol_west_c.glb": {
    "v": "30593d7ca3",
@@ -4980,35 +4984,35 @@
    "bytes": 131276
   },
   "ol_west_d.glb": {
-   "v": "e5c700d06f",
-   "bytes": 639064
+   "v": "e4ae475a97",
+   "bytes": 648484
   },
   "ol_west_d_far.glb": {
-   "v": "72b268fb49",
-   "bytes": 44636
+   "v": "2eeaf15399",
+   "bytes": 44836
   },
   "ol_west_e.glb": {
-   "v": "5409191729",
-   "bytes": 815520
+   "v": "7a61ca0069",
+   "bytes": 830340
   },
   "ol_west_e_far.glb": {
-   "v": "d3f439aa25",
-   "bytes": 109608
+   "v": "1dfef56237",
+   "bytes": 109516
   },
   "ol_west_f.glb": {
-   "v": "359f99aefc",
-   "bytes": 679176
+   "v": "1ffe7bcd39",
+   "bytes": 683672
   },
   "ol_west_f_far.glb": {
-   "v": "3d86ea79d7",
-   "bytes": 63528
+   "v": "21d566e422",
+   "bytes": 63516
   },
   "ol_west_g.glb": {
-   "v": "295a21ba73",
-   "bytes": 785412
+   "v": "963455b911",
+   "bytes": 792204
   },
   "ol_west_g_far.glb": {
-   "v": "72d95e4eb9",
+   "v": "511a7be9de",
    "bytes": 56304
   },
   "oo_0_0.glb": {
@@ -5960,8 +5964,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "6a86804609",
-   "bytes": 76648
+   "v": "cc085453b3",
+   "bytes": 76971
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
