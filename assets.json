@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T11:45:42",
+ "published": "2026-12-30T11:45:48",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -3664,8 +3664,8 @@
    "bytes": 1364132
   },
   "strip_center_inside.glb": {
-   "v": "62ebb6d00e",
-   "bytes": 4634076
+   "v": "1157f171da",
+   "bytes": 4634080
   },
   "townhome.glb": {
    "v": "f893c1cc7c",
@@ -3956,12 +3956,12 @@
    "bytes": 2288264
   },
   "mansion.glb": {
-   "v": "c934cfdd04",
-   "bytes": 4519320
+   "v": "ff7e7e7a75",
+   "bytes": 4519340
   },
   "mansion_far.glb": {
-   "v": "d8714be074",
-   "bytes": 988524
+   "v": "ec4bb899f7",
+   "bytes": 988540
   },
   "mansion_inside.glb": {
    "v": "189a37490f",
