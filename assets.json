@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T12:05:06",
+ "published": "2026-12-30T12:19:59",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4164,8 +4164,8 @@
    "bytes": 160
   },
   "town_hospital_inside_core.glb": {
-   "v": "04c7738779",
-   "bytes": 418280
+   "v": "23fc11b233",
+   "bytes": 427980
   },
   "town_hospital_inside_ground.glb": {
    "v": "c1e432cb45",
@@ -4180,8 +4180,8 @@
    "bytes": 1810860
   },
   "town_hospital_rooms.json": {
-   "v": "9055afe624",
-   "bytes": 1418
+   "v": "f67b28a551",
+   "bytes": 1438
   },
   "town_high_school.glb": {
    "v": "12151d3abc",
@@ -7272,8 +7272,8 @@
    "bytes": 72912
   },
   "town_high_school_rooms.json": {
-   "v": "c5049781f1",
-   "bytes": 5651
+   "v": "6aa40d52d7",
+   "bytes": 5643
   },
   "xp_oca_lyceum.json": {
    "v": "61e7778c49",

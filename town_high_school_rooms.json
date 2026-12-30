@@ -41,7 +41,7 @@
 {"doors":["door_hs_mech_yard_1","door_hs_mech_yard_2_outside"],"show":["mech","stairs","hall"],"in":["mech","mechback","outside"]},
 {"doors":["door_hs_gym_1","door_hs_gym_2_outside"],"show":["gym","hall","halleast"],"in":["gym","hall","correast","outside"]},
 {"doors":["door_hs_gym_court_1","door_hs_gym_court_2_outside","door_hs_gym_east_1_outside","door_hs_gym_east_2"],"show":["gym","hall"],"in":["gym","front","outside"]},
-{"doors":["door_hs_cafeteria_1","door_hs_cafeteria_2_outside"],"show":["cafe","hall","hallwest"],"in":["cafe","front","hall","corrwest","boys1","chase1","girls1","outside"]},
+{"doors":["door_hs_cafeteria_1","door_hs_cafeteria_2_outside"],"show":["cafe","hall","hallwest"],"in":["cafe","hall","corrwest","boys1","chase1","girls1","outside"]},
 {"doors":["door_hs_caf_court_1_outside","door_hs_caf_court_2"],"show":["cafe","kitchen","hall"],"in":["cafe","front","outside"]},
 {"doors":["door_hs_kitchen","door_hs_kitchen_dock_outside","door_hs_kitchen_pipes_outside"],"show":["kitchen","cafe","hall"],"in":["cafe","kitchen","front","outside"]},
 {"doors":["door_hs_hall_west_1","door_hs_hall_west_2_outside","door_hs_hall_east_1_outside","door_hs_hall_east_2"],"show":["hall","hallwest","halleast","lobby"],"in":["outside"]},
