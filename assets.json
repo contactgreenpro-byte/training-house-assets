@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T04:10:42",
+ "published": "2026-12-30T04:12:38",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -3660,8 +3660,8 @@
    "bytes": 5413184
   },
   "strip_center.glb": {
-   "v": "9f3bfb7b64",
-   "bytes": 1363076
+   "v": "b389375eb2",
+   "bytes": 1363472
   },
   "strip_center_inside.glb": {
    "v": "62ebb6d00e",
@@ -3968,8 +3968,8 @@
    "bytes": 6535972
   },
   "wastewater.glb": {
-   "v": "44f401eaaa",
-   "bytes": 2656368
+   "v": "acb308a07f",
+   "bytes": 2658112
   },
   "wastewater_far.glb": {
    "v": "496ec07c2f",
@@ -4040,8 +4040,8 @@
    "bytes": 2676952
   },
   "spa.glb": {
-   "v": "7d95a8f661",
-   "bytes": 2318548
+   "v": "ffcde93155",
+   "bytes": 2318680
   },
   "spa_far.glb": {
    "v": "40b185706c",
@@ -4088,8 +4088,8 @@
    "bytes": 114827
   },
   "town_ball_fields.glb": {
-   "v": "c418a385d2",
-   "bytes": 622700
+   "v": "197127dffb",
+   "bytes": 647856
   },
   "town_ball_fields_far.glb": {
    "v": "7ddbcee325",
@@ -4123,9 +4123,17 @@
    "v": "ca28ee6521",
    "bytes": 646792
   },
+  "town_lot_gate.glb": {
+   "v": "f4b2a22b05",
+   "bytes": 239580
+  },
+  "town_single_wide.glb": {
+   "v": "72ac0386ca",
+   "bytes": 1356892
+  },
   "town_high_school.glb": {
-   "v": "247ba32a84",
-   "bytes": 889312
+   "v": "9d1ddcbb16",
+   "bytes": 900828
   },
   "town_high_school_far.glb": {
    "v": "69353ba501",
