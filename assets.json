@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T10:02:08",
+ "published": "2026-12-30T10:15:43",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -5824,20 +5824,20 @@
    "bytes": 2584
   },
   "oq_court_base_inside.glb": {
-   "v": "f4bbb6ae88",
-   "bytes": 653072
+   "v": "23d8fc4aae",
+   "bytes": 653020
   },
   "oq_court_inside.glb": {
-   "v": "f250652f68",
-   "bytes": 2180300
+   "v": "d220c078ad",
+   "bytes": 2172476
   },
   "oq_court_up.glb": {
    "v": "2728959155",
    "bytes": 9632
   },
   "oq_court_up_inside.glb": {
-   "v": "feb59af4c6",
-   "bytes": 2019420
+   "v": "7b0dc5bfc3",
+   "bytes": 2023104
   },
   "oq_courthouse.glb": {
    "v": "1addff6c88",
@@ -5956,8 +5956,8 @@
    "bytes": 21948
   },
   "owd_water_dept_inside.glb": {
-   "v": "577db751ec",
-   "bytes": 2316572
+   "v": "d28dc9c776",
+   "bytes": 2325556
   },
   "owd_yard.glb": {
    "v": "614bdad889",
@@ -5972,8 +5972,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "773f30db3b",
-   "bytes": 77792
+   "v": "9130a68479",
+   "bytes": 77574
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
