@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T12:21:06",
+ "published": "2026-12-30T12:32:41",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -3884,8 +3884,8 @@
    "bytes": 3446836
   },
   "town_map.json": {
-   "v": "780f8279ec",
-   "bytes": 49806
+   "v": "b159810a66",
+   "bytes": 50005
   },
   "town_hall.glb": {
    "v": "6080b51293",
@@ -4848,8 +4848,8 @@
    "bytes": 105792
   },
   "ol_se_a.glb": {
-   "v": "be0221998d",
-   "bytes": 868764
+   "v": "c6d02f3a60",
+   "bytes": 868748
   },
   "ol_se_a_far.glb": {
    "v": "9209074bf6",
@@ -6004,8 +6004,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "c720df603b",
-   "bytes": 105888
+   "v": "a7efaf3af9",
+   "bytes": 106403
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
@@ -7152,8 +7152,8 @@
    "bytes": 81408
   },
   "ll_e4.glb": {
-   "v": "11b77ee82d",
-   "bytes": 1423244
+   "v": "fd57e9ea38",
+   "bytes": 1428744
   },
   "ll_e4_far.glb": {
    "v": "276c358d6d",
@@ -7184,8 +7184,8 @@
    "bytes": 56732
   },
   "ll_w4.glb": {
-   "v": "2d535e0aef",
-   "bytes": 1104868
+   "v": "49dbdfd135",
+   "bytes": 1138864
   },
   "ll_w4_far.glb": {
    "v": "88c899b715",
@@ -7326,6 +7326,30 @@
   "xp_owp_treat.json": {
    "v": "535a3ab203",
    "bytes": 3496
+  },
+  "owg_inlet.glb": {
+   "v": "17a07b7312",
+   "bytes": 86384
+  },
+  "owg_lagoon.glb": {
+   "v": "8fad259cf1",
+   "bytes": 301188
+  },
+  "owg_lagoon_far.glb": {
+   "v": "2ea165aab4",
+   "bytes": 5200
+  },
+  "owg_signs.glb": {
+   "v": "4626e09a8b",
+   "bytes": 305292
+  },
+  "owg_works.glb": {
+   "v": "53d5b648ab",
+   "bytes": 181832
+  },
+  "owg_works_far.glb": {
+   "v": "8a4b80419c",
+   "bytes": 3124
   }
  },
  "menu_art": {
