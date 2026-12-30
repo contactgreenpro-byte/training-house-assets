@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T10:38:26",
+ "published": "2026-12-30T10:44:13",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -6351,10 +6351,6 @@
    "v": "908cc6ea9d",
    "bytes": 29894
   },
-  "xp_ocp_main.json": {
-   "v": "c2521ffec7",
-   "bytes": 32593
-  },
   "xp_ocp_marigold.json": {
    "v": "c4558b923f",
    "bytes": 33936
@@ -6872,8 +6868,8 @@
    "bytes": 19561
   },
   "xray_where.json": {
-   "v": "f2235a032a",
-   "bytes": 26461
+   "v": "8ac7d8a702",
+   "bytes": 26556
   },
   "xp_oe_magnolia.json": {
    "v": "d96971937f",
@@ -7082,6 +7078,22 @@
   "owp_treat_inside.glb": {
    "v": "c87ae5e2e2",
    "bytes": 130780
+  },
+  "xp_connexes.json": {
+   "v": "9c5cd82fcf",
+   "bytes": 4781
+  },
+  "xp_facility.json": {
+   "v": "e5a9175404",
+   "bytes": 6807
+  },
+  "xp_office_trailer.json": {
+   "v": "7103bd8c1f",
+   "bytes": 6516
+  },
+  "xp_shop.json": {
+   "v": "b1a99c6d8c",
+   "bytes": 9309
   }
  },
  "menu_art": {
