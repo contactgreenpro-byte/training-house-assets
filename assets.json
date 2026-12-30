@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T10:28:42",
+ "published": "2026-12-30T10:33:50",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4064,8 +4064,8 @@
    "bytes": 2352132
   },
   "town_walk.js": {
-   "v": "c0e0d755f7",
-   "bytes": 499736
+   "v": "cf440a0af2",
+   "bytes": 501285
   },
   "town_index.html": {
    "v": "34079f3939",
@@ -5972,8 +5972,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "76da9617b1",
-   "bytes": 77871
+   "v": "42ea2f1700",
+   "bytes": 77937
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
@@ -6288,12 +6288,12 @@
    "bytes": 10760
   },
   "town_water_works.glb": {
-   "v": "cae81b4eac",
-   "bytes": 1814952
+   "v": "9c7cc14a59",
+   "bytes": 1767608
   },
   "town_water_works_far.glb": {
-   "v": "457984bc89",
-   "bytes": 380464
+   "v": "9cbd0b8be3",
+   "bytes": 427512
   },
   "oe_magnolia_inside.glb": {
    "v": "ec28da8974",
@@ -6882,6 +6882,38 @@
   "ls5_lift_station_duplex.glb": {
    "v": "a04049eb76",
    "bytes": 825976
+  },
+  "flow_lift_station.json": {
+   "v": "0b848fe323",
+   "bytes": 12826
+  },
+  "flow_ohi_b118.json": {
+   "v": "1cd167b378",
+   "bytes": 35383
+  },
+  "flow_ost_north_inside.json": {
+   "v": "1bf3ef51d5",
+   "bytes": 35021
+  },
+  "flow_ouw_core.json": {
+   "v": "09c9be664a",
+   "bytes": 35835
+  },
+  "flow_owp_core.json": {
+   "v": "2298fff141",
+   "bytes": 31239
+  },
+  "flow_water_works.json": {
+   "v": "5e29e55e68",
+   "bytes": 48442
+  },
+  "town_flow.js": {
+   "v": "4cd984d624",
+   "bytes": 65051
+  },
+  "town_water_works_inside.glb": {
+   "v": "07f0151042",
+   "bytes": 1717100
   }
  },
  "menu_art": {
