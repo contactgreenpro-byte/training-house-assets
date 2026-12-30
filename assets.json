@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T16:29:16",
+ "published": "2026-12-30T17:25:23",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -3884,8 +3884,8 @@
    "bytes": 3446836
   },
   "town_map.json": {
-   "v": "c711bd41f5",
-   "bytes": 51382
+   "v": "bd3f843bb0",
+   "bytes": 51468
   },
   "town_hall.glb": {
    "v": "6080b51293",
@@ -4063,9 +4063,25 @@
    "v": "c345315f2f",
    "bytes": 2352132
   },
+  "hr_home.glb": {
+   "v": "38afe5074e",
+   "bytes": 551956
+  },
+  "hr_home_far.glb": {
+   "v": "30cfe340b2",
+   "bytes": 55572
+  },
+  "hr_home_inside.glb": {
+   "v": "e03b84b32a",
+   "bytes": 2636108
+  },
+  "xp_hr_home.json": {
+   "v": "b6be7a95df",
+   "bytes": 32802
+  },
   "town_walk.js": {
-   "v": "b4e4437197",
-   "bytes": 508579
+   "v": "ccd267f9e8",
+   "bytes": 508955
   },
   "town_index.html": {
    "v": "34079f3939",
@@ -6004,8 +6020,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "af0f681359",
-   "bytes": 112650
+   "v": "6100d78791",
+   "bytes": 119187
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
@@ -6896,8 +6912,8 @@
    "bytes": 20591
   },
   "xray_where.json": {
-   "v": "eba4cd8f74",
-   "bytes": 30123
+   "v": "dae3a88ae3",
+   "bytes": 30149
   },
   "xp_oe_magnolia.json": {
    "v": "ca2283760e",
