@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T10:58:26",
+ "published": "2026-12-30T11:09:01",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -6884,8 +6884,8 @@
    "bytes": 107122
   },
   "xray_town.js": {
-   "v": "b354920d84",
-   "bytes": 19561
+   "v": "fb9bc92677",
+   "bytes": 20029
   },
   "xray_where.json": {
    "v": "8ac7d8a702",
