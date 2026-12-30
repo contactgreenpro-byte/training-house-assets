@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T03:54:14",
+ "published": "2026-12-30T04:10:42",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -3884,8 +3884,8 @@
    "bytes": 3446836
   },
   "town_map.json": {
-   "v": "3b778a3466",
-   "bytes": 48611
+   "v": "7a0d67be26",
+   "bytes": 46490
   },
   "town_hall.glb": {
    "v": "6080b51293",
