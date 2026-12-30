@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T09:21:39",
+ "published": "2026-12-30T09:25:28",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -3884,8 +3884,8 @@
    "bytes": 3446836
   },
   "town_map.json": {
-   "v": "08af10a2b9",
-   "bytes": 47826
+   "v": "bd7148b583",
+   "bytes": 47912
   },
   "town_hall.glb": {
    "v": "6080b51293",
@@ -4320,16 +4320,16 @@
    "bytes": 45240
   },
   "oe_car_lot.glb": {
-   "v": "b7de950452",
-   "bytes": 600932
+   "v": "c7985c0df5",
+   "bytes": 603312
   },
   "oe_car_lot_far.glb": {
    "v": "8af69389d9",
    "bytes": 148188
   },
   "oe_car_lot_inside.glb": {
-   "v": "be3692e129",
-   "bytes": 653004
+   "v": "54c31d34a1",
+   "bytes": 642200
   },
   "oe_depot.glb": {
    "v": "30c27d2a1c",
@@ -4348,64 +4348,64 @@
    "bytes": 71488
   },
   "oe_diner_inside.glb": {
-   "v": "dd115e6d2f",
-   "bytes": 1125824
+   "v": "4b4a83475a",
+   "bytes": 1130380
   },
   "oe_farm.glb": {
-   "v": "0c16b08d21",
-   "bytes": 587124
+   "v": "3b38717cfe",
+   "bytes": 600988
   },
   "oe_farm_far.glb": {
    "v": "3de3ee4b87",
    "bytes": 38964
   },
   "oe_fire.glb": {
-   "v": "0950788d5b",
-   "bytes": 342932
+   "v": "50fbda997c",
+   "bytes": 345724
   },
   "oe_fire_far.glb": {
    "v": "c44f3a05fb",
    "bytes": 55292
   },
   "oe_fire_inside.glb": {
-   "v": "3a717de58d",
-   "bytes": 1890060
+   "v": "f34da4c57f",
+   "bytes": 1869720
   },
   "oe_food_plant.glb": {
-   "v": "c9034c8aa5",
-   "bytes": 1375992
+   "v": "f05e89c3b2",
+   "bytes": 1384352
   },
   "oe_food_plant_far.glb": {
-   "v": "2bf07c74c7",
-   "bytes": 109160
+   "v": "982e7190e8",
+   "bytes": 109076
   },
   "oe_hotel_inside.glb": {
-   "v": "1eecf54364",
-   "bytes": 2117620
+   "v": "42bc884e96",
+   "bytes": 2139160
   },
   "oe_jail_inside.glb": {
-   "v": "898b981d52",
-   "bytes": 1863284
+   "v": "4947993fdd",
+   "bytes": 1890840
   },
   "oe_laundromat.glb": {
-   "v": "c06ea2e3ea",
-   "bytes": 245844
+   "v": "24c021498d",
+   "bytes": 248108
   },
   "oe_laundromat_far.glb": {
    "v": "fb35c20f62",
    "bytes": 37664
   },
   "oe_laundromat_inside.glb": {
-   "v": "60c1cc0dbf",
-   "bytes": 1641020
+   "v": "80058138e3",
+   "bytes": 1642900
   },
   "oe_police_inside.glb": {
-   "v": "62c5302425",
-   "bytes": 2148220
+   "v": "d280891d24",
+   "bytes": 2213728
   },
   "oe_signs.glb": {
-   "v": "ac2db57470",
-   "bytes": 2811336
+   "v": "382eb55fce",
+   "bytes": 2811112
   },
   "oe_signs2.glb": {
    "v": "984b1c35c1",
@@ -4424,8 +4424,8 @@
    "bytes": 626916
   },
   "oe_truck_stop.glb": {
-   "v": "01c3968612",
-   "bytes": 869932
+   "v": "7ad5a6f020",
+   "bytes": 913916
   },
   "oe_truck_stop_far.glb": {
    "v": "04a2666656",
@@ -4440,8 +4440,8 @@
    "bytes": 14928
   },
   "oe_wash_house_inside.glb": {
-   "v": "2b6777523e",
-   "bytes": 803220
+   "v": "49490ae356",
+   "bytes": 806416
   },
   "og_0_0.glb": {
    "v": "dd7e176ce4",
@@ -4460,12 +4460,12 @@
    "bytes": 54028
   },
   "og_0_2.glb": {
-   "v": "ded0ee82ed",
-   "bytes": 812096
+   "v": "12d0f79fcf",
+   "bytes": 812200
   },
   "og_0_2_far.glb": {
-   "v": "b8a94b39f9",
-   "bytes": 49492
+   "v": "f40686f78b",
+   "bytes": 49488
   },
   "og_0_3.glb": {
    "v": "ec8bfe5fc7",
@@ -4968,12 +4968,12 @@
    "bytes": 75604
   },
   "ol_west_a.glb": {
-   "v": "1a4ab1f301",
-   "bytes": 897204
+   "v": "a5cef67c90",
+   "bytes": 912392
   },
   "ol_west_a_far.glb": {
-   "v": "379d54f3ec",
-   "bytes": 71804
+   "v": "d7ec174870",
+   "bytes": 72764
   },
   "ol_west_b.glb": {
    "v": "0992e019dd",
@@ -5972,8 +5972,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "82496d01c7",
-   "bytes": 77370
+   "v": "773f30db3b",
+   "bytes": 77792
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
@@ -6294,6 +6294,14 @@
   "town_water_works_far.glb": {
    "v": "457984bc89",
    "bytes": 380464
+  },
+  "oe_magnolia_inside.glb": {
+   "v": "ec28da8974",
+   "bytes": 1719096
+  },
+  "oe_signs6.glb": {
+   "v": "55548bd894",
+   "bytes": 554844
   }
  },
  "menu_art": {
