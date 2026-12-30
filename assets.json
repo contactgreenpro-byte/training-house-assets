@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T14:59:11",
+ "published": "2026-12-30T15:13:39",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -6320,12 +6320,12 @@
    "bytes": 10760
   },
   "town_water_works.glb": {
-   "v": "696004be51",
-   "bytes": 1819196
+   "v": "c1c29b9c0f",
+   "bytes": 1842956
   },
   "town_water_works_far.glb": {
-   "v": "9cbd0b8be3",
-   "bytes": 427512
+   "v": "d71fec8ea3",
+   "bytes": 454880
   },
   "oe_magnolia_inside.glb": {
    "v": "ec28da8974",
@@ -6932,8 +6932,8 @@
    "bytes": 48850
   },
   "town_flow.js": {
-   "v": "1f45e09c37",
-   "bytes": 66660
+   "v": "e9a55fb5e0",
+   "bytes": 68445
   },
   "town_water_works_inside.glb": {
    "v": "192ba9aed7",
@@ -7324,8 +7324,8 @@
    "bytes": 3496
   },
   "owg_inlet.glb": {
-   "v": "17a07b7312",
-   "bytes": 86384
+   "v": "24a5e722f2",
+   "bytes": 102324
   },
   "owg_lagoon.glb": {
    "v": "8fad259cf1",
@@ -7578,6 +7578,10 @@
   "xp_owg_lagoon.json": {
    "v": "f077445ac3",
    "bytes": 6317
+  },
+  "flow_owg_works.json": {
+   "v": "f2e316d2ff",
+   "bytes": 15840
   }
  },
  "menu_art": {
