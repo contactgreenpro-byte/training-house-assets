@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T13:04:17",
+ "published": "2026-12-30T13:20:26",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -6932,12 +6932,12 @@
    "bytes": 31239
   },
   "flow_water_works.json": {
-   "v": "3e6bac3963",
-   "bytes": 48622
+   "v": "724c950fb0",
+   "bytes": 48850
   },
   "town_flow.js": {
-   "v": "4c311f7b03",
-   "bytes": 66149
+   "v": "1f45e09c37",
+   "bytes": 66660
   },
   "town_water_works_inside.glb": {
    "v": "192ba9aed7",
@@ -7052,8 +7052,8 @@
    "bytes": 392008
   },
   "owp_kit.glb": {
-   "v": "7eb8573ab2",
-   "bytes": 1040376
+   "v": "f33920acee",
+   "bytes": 1054528
   },
   "owp_control.glb": {
    "v": "b0fe8ba602",
@@ -7064,24 +7064,24 @@
    "bytes": 513832
   },
   "owp_core.glb": {
-   "v": "575f832e16",
-   "bytes": 2371312
+   "v": "769dc05aea",
+   "bytes": 2881276
   },
   "owp_core_far.glb": {
    "v": "4edeffb580",
    "bytes": 33564
   },
   "owp_eq.glb": {
-   "v": "a48af5d1ab",
-   "bytes": 381768
+   "v": "d0a56ee60e",
+   "bytes": 443360
   },
   "owp_eq_far.glb": {
    "v": "bb3494b61b",
    "bytes": 4120
   },
   "owp_lagoon.glb": {
-   "v": "127c6fc56c",
-   "bytes": 322720
+   "v": "eeeee12c83",
+   "bytes": 376848
   },
   "owp_lagoon_far.glb": {
    "v": "6f2eff01ca",
@@ -7092,15 +7092,15 @@
    "bytes": 7912
   },
   "owp_lift_inside.glb": {
-   "v": "81e543db22",
-   "bytes": 198912
+   "v": "28c7d25c57",
+   "bytes": 198900
   },
   "owp_power.glb": {
    "v": "6db04aba33",
    "bytes": 7988
   },
   "owp_power_inside.glb": {
-   "v": "a32800094a",
+   "v": "8552cc4fb8",
    "bytes": 184908
   },
   "owp_treat.glb": {
