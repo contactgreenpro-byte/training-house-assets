@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T08:37:24",
+ "published": "2026-12-30T09:10:39",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -3608,12 +3608,12 @@
    "bytes": 206980
   },
   "convenience_store.glb": {
-   "v": "2d515ad7f7",
-   "bytes": 3178348
+   "v": "2ee521acda",
+   "bytes": 3179364
   },
   "convenience_store_inside.glb": {
-   "v": "4e9cc4d931",
-   "bytes": 3055144
+   "v": "605f200562",
+   "bytes": 3055432
   },
   "double_wide.glb": {
    "v": "88c1bd9be3",
@@ -3660,8 +3660,8 @@
    "bytes": 5413184
   },
   "strip_center.glb": {
-   "v": "b389375eb2",
-   "bytes": 1363472
+   "v": "84d97e158c",
+   "bytes": 1364132
   },
   "strip_center_inside.glb": {
    "v": "62ebb6d00e",
@@ -3728,8 +3728,8 @@
    "bytes": 534128
   },
   "convenience_store_far.glb": {
-   "v": "ae58fc1539",
-   "bytes": 979092
+   "v": "51125922b7",
+   "bytes": 979104
   },
   "double_wide_far.glb": {
    "v": "ac4cdae92f",
@@ -3764,8 +3764,8 @@
    "bytes": 541584
   },
   "strip_center_far.glb": {
-   "v": "1eee66b494",
-   "bytes": 1197632
+   "v": "7dfbc91534",
+   "bytes": 1198296
   },
   "townhome_far.glb": {
    "v": "1ef440d2ea",
@@ -3820,16 +3820,16 @@
    "bytes": 1125636
   },
   "grocery.glb": {
-   "v": "650b1b05a2",
-   "bytes": 1115868
+   "v": "1c1ee3187c",
+   "bytes": 1116524
   },
   "grocery_far.glb": {
-   "v": "d8e044d6c3",
-   "bytes": 757680
+   "v": "3dcc20ab6a",
+   "bytes": 757704
   },
   "grocery_inside.glb": {
-   "v": "bffd30dee8",
-   "bytes": 6374188
+   "v": "f4918b503f",
+   "bytes": 6380048
   },
   "ball_fields.glb": {
    "v": "e001c05f97",
@@ -3988,12 +3988,12 @@
    "bytes": 786400
   },
   "clinic.glb": {
-   "v": "a24d95fb21",
-   "bytes": 1497940
+   "v": "04035942a0",
+   "bytes": 1497988
   },
   "clinic_far.glb": {
-   "v": "5319ba0870",
-   "bytes": 642768
+   "v": "c119916571",
+   "bytes": 642808
   },
   "hospital.glb": {
    "v": "8cc652b166",
@@ -4016,28 +4016,28 @@
    "bytes": 737848
   },
   "movie_theater.glb": {
-   "v": "c2ca70d268",
-   "bytes": 735984
+   "v": "f19aba870e",
+   "bytes": 736472
   },
   "movie_theater_far.glb": {
-   "v": "2dc42a1a91",
-   "bytes": 370724
+   "v": "5fc05975ef",
+   "bytes": 370752
   },
   "movie_theater_inside.glb": {
-   "v": "309e5fbe23",
-   "bytes": 2831852
+   "v": "501b8760af",
+   "bytes": 2831860
   },
   "school_pools.glb": {
-   "v": "62da6c868d",
-   "bytes": 1870844
+   "v": "bb053685e0",
+   "bytes": 1870860
   },
   "school_pools_far.glb": {
-   "v": "bbf4c9225e",
-   "bytes": 508576
+   "v": "b72372055a",
+   "bytes": 508584
   },
   "school_pools_inside.glb": {
-   "v": "eee6273dca",
-   "bytes": 2676952
+   "v": "9a2d8f0cd3",
+   "bytes": 2676988
   },
   "spa.glb": {
    "v": "ffcde93155",
@@ -4096,16 +4096,16 @@
    "bytes": 151232
   },
   "data_center.glb": {
-   "v": "504da1965f",
-   "bytes": 1243968
+   "v": "028654b197",
+   "bytes": 1249944
   },
   "data_center_far.glb": {
    "v": "427f97394a",
    "bytes": 431704
   },
   "data_center_inside.glb": {
-   "v": "1ab8afe753",
-   "bytes": 3629064
+   "v": "9dbc9a87c1",
+   "bytes": 3630800
   },
   "town_facility.glb": {
    "v": "be2ee36928",
