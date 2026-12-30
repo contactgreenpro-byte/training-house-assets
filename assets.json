@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T07:28:14",
+ "published": "2026-12-30T07:42:37",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4056,16 +4056,16 @@
    "bytes": 1405912
   },
   "town_excavator.js": {
-   "v": "b67576a651",
-   "bytes": 2430750
+   "v": "942e503b3d",
+   "bytes": 2431581
   },
   "excavator_street.js": {
    "v": "c345315f2f",
    "bytes": 2352132
   },
   "town_walk.js": {
-   "v": "170581bcee",
-   "bytes": 497387
+   "v": "ec9665e380",
+   "bytes": 497476
   },
   "town_index.html": {
    "v": "34079f3939",
