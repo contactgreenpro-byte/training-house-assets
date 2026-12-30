@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T17:25:45",
+ "published": "2026-12-30T17:30:17",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -6020,8 +6020,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "6100d78791",
-   "bytes": 119187
+   "v": "71728eb62e",
+   "bytes": 119343
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
@@ -7524,12 +7524,12 @@
    "bytes": 459892
   },
   "oca_library.glb": {
-   "v": "207fa4239c",
-   "bytes": 665404
+   "v": "7415dfaaff",
+   "bytes": 675928
   },
   "oca_library_far.glb": {
-   "v": "fa4f3b6352",
-   "bytes": 106008
+   "v": "ca838a31d2",
+   "bytes": 106252
   },
   "oca_union.glb": {
    "v": "3d1a17c974",
@@ -7598,6 +7598,34 @@
   "flow_owg_works.json": {
    "v": "f2e316d2ff",
    "bytes": 15840
+  },
+  "oca_kit_l.glb": {
+   "v": "b93918719c",
+   "bytes": 301428
+  },
+  "oca_library_inside_core.glb": {
+   "v": "02b2fcbf40",
+   "bytes": 168584
+  },
+  "oca_library_inside_mech.glb": {
+   "v": "322493e6c5",
+   "bytes": 370960
+  },
+  "oca_library_inside_read.glb": {
+   "v": "47f6987aac",
+   "bytes": 186192
+  },
+  "oca_library_inside_rest.glb": {
+   "v": "0e00312a1d",
+   "bytes": 254300
+  },
+  "oca_library_inside_stacks.glb": {
+   "v": "1b0129c26d",
+   "bytes": 206216
+  },
+  "oca_library_rooms.json": {
+   "v": "0a67e4d553",
+   "bytes": 1324
   }
  },
  "menu_art": {
