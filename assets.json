@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T12:04:06",
+ "published": "2026-12-30T12:05:06",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4148,8 +4148,8 @@
    "bytes": 3252
   },
   "ohi_b118_inside.glb": {
-   "v": "9e55900803",
-   "bytes": 1352116
+   "v": "5a8ea0a8c1",
+   "bytes": 1352524
   },
   "otk_kit.glb": {
    "v": "5e2acc2551",
@@ -6308,8 +6308,8 @@
    "bytes": 10760
   },
   "town_water_works.glb": {
-   "v": "9c7cc14a59",
-   "bytes": 1767608
+   "v": "696004be51",
+   "bytes": 1819196
   },
   "town_water_works_far.glb": {
    "v": "9cbd0b8be3",
@@ -6904,8 +6904,8 @@
    "bytes": 12826
   },
   "flow_ohi_b118.json": {
-   "v": "1cd167b378",
-   "bytes": 35383
+   "v": "770a8d0ce9",
+   "bytes": 36021
   },
   "flow_ost_north_inside.json": {
    "v": "1bf3ef51d5",
@@ -6920,16 +6920,16 @@
    "bytes": 31239
   },
   "flow_water_works.json": {
-   "v": "5e29e55e68",
-   "bytes": 48442
+   "v": "3e6bac3963",
+   "bytes": 48622
   },
   "town_flow.js": {
-   "v": "4cd984d624",
-   "bytes": 65051
+   "v": "4c311f7b03",
+   "bytes": 66149
   },
   "town_water_works_inside.glb": {
-   "v": "07f0151042",
-   "bytes": 1717100
+   "v": "192ba9aed7",
+   "bytes": 1714752
   },
   "oca_kit.glb": {
    "v": "c66c1799e7",
