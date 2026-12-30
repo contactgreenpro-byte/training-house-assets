@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T03:22:03",
+ "published": "2026-12-30T03:47:38",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4404,20 +4404,20 @@
    "bytes": 803220
   },
   "og_0_0.glb": {
-   "v": "338ca600ee",
-   "bytes": 464824
+   "v": "0bfdb4f2ff",
+   "bytes": 464336
   },
   "og_0_0_far.glb": {
-   "v": "b639528c16",
-   "bytes": 38692
+   "v": "2364b113d4",
+   "bytes": 38624
   },
   "og_0_1.glb": {
-   "v": "e974575092",
-   "bytes": 879600
+   "v": "98d7b26188",
+   "bytes": 878976
   },
   "og_0_1_far.glb": {
-   "v": "3e5a276ccf",
-   "bytes": 53892
+   "v": "38038d04b2",
+   "bytes": 53872
   },
   "og_0_2.glb": {
    "v": "547c179285",
@@ -4428,28 +4428,28 @@
    "bytes": 50268
   },
   "og_0_3.glb": {
-   "v": "7b79ba096c",
-   "bytes": 539552
+   "v": "548e957b10",
+   "bytes": 539604
   },
   "og_0_3_far.glb": {
-   "v": "b7c1df7da2",
-   "bytes": 35360
+   "v": "18b0b24a06",
+   "bytes": 35300
   },
   "og_0_4.glb": {
-   "v": "f90e252036",
-   "bytes": 639468
+   "v": "eae08cf22d",
+   "bytes": 639156
   },
   "og_0_4_far.glb": {
-   "v": "9f0dddd6a1",
-   "bytes": 48784
+   "v": "a40fe7dda4",
+   "bytes": 48736
   },
   "og_1_0.glb": {
-   "v": "aaba8869fa",
-   "bytes": 818652
+   "v": "5056c41b7d",
+   "bytes": 818028
   },
   "og_1_0_far.glb": {
-   "v": "93112607f7",
-   "bytes": 49976
+   "v": "b050d477bd",
+   "bytes": 49948
   },
   "og_1_1.glb": {
    "v": "a9182e9f7a",
@@ -4468,28 +4468,28 @@
    "bytes": 49240
   },
   "og_1_3.glb": {
-   "v": "ff8a174e81",
-   "bytes": 719172
+   "v": "ee3d599c31",
+   "bytes": 719872
   },
   "og_1_3_far.glb": {
-   "v": "09a5a828b7",
-   "bytes": 43084
+   "v": "ff64d0d443",
+   "bytes": 43044
   },
   "og_1_4.glb": {
-   "v": "36137be4d7",
-   "bytes": 624148
+   "v": "5eea36d675",
+   "bytes": 624004
   },
   "og_1_4_far.glb": {
-   "v": "ea4ed4c204",
-   "bytes": 44248
+   "v": "06ac5eec94",
+   "bytes": 44292
   },
   "og_2_0.glb": {
-   "v": "c9e1feb237",
-   "bytes": 706796
+   "v": "0654495956",
+   "bytes": 706732
   },
   "og_2_0_far.glb": {
-   "v": "e271081611",
-   "bytes": 42972
+   "v": "83a460fa41",
+   "bytes": 42952
   },
   "og_2_1.glb": {
    "v": "983ad5a4b6",
@@ -4508,28 +4508,28 @@
    "bytes": 56656
   },
   "og_2_3.glb": {
-   "v": "058645a197",
-   "bytes": 912356
+   "v": "fb611c2fe3",
+   "bytes": 912472
   },
   "og_2_3_far.glb": {
-   "v": "5f4c821141",
-   "bytes": 57604
+   "v": "2d28fa79d0",
+   "bytes": 57576
   },
   "og_2_4.glb": {
-   "v": "1874cafd6a",
-   "bytes": 597540
+   "v": "20f076fe47",
+   "bytes": 597596
   },
   "og_2_4_far.glb": {
-   "v": "7eff90f29f",
-   "bytes": 40196
+   "v": "0e84484955",
+   "bytes": 40228
   },
   "og_kit.glb": {
    "v": "1e8a9689cf",
    "bytes": 879104
   },
   "og_mains.glb": {
-   "v": "8fd72f3891",
-   "bytes": 1538472
+   "v": "d860cfca1e",
+   "bytes": 1554264
   },
   "oh_adams.glb": {
    "v": "f3ca77d4ef",
