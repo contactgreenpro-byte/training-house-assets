@@ -39,7 +39,6 @@
 {"n":"oq_park","kind":"building","box":[48,-23.7,84.1,16.6],"far":true},
 {"n":"oq_south_east","kind":"building","box":[-44.8,-117.4,51.7,-63.7],"far":true},
 {"n":"oq_south_west","kind":"building","box":[-99.1,-101.1,-20.6,-51],"far":true},
-{"n":"oq_tower","kind":"building","box":[-7.8,-7.8,7.8,7.8],"far":true},
 {"n":"oq_west_north","kind":"building","box":[-114.4,-5.6,-49.8,45.7],"far":true},
 {"n":"oq_west_south","kind":"building","box":[-105.7,-43.8,-54.4,2.1],"far":true},
 {"n":"ol_north_a","kind":"building","box":[-32.8,103.5,17.7,181.4],"far":true},

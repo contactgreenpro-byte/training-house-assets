@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T02:31:08",
+ "published": "2026-12-30T03:22:03",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -3883,6 +3883,10 @@
    "v": "172e635c05",
    "bytes": 3446836
   },
+  "town_map.json": {
+   "v": "3b778a3466",
+   "bytes": 48611
+  },
   "town_hall.glb": {
    "v": "6080b51293",
    "bytes": 695536
@@ -4052,8 +4056,8 @@
    "bytes": 1405912
   },
   "town_excavator.js": {
-   "v": "c0c805edab",
-   "bytes": 2398942
+   "v": "95fd6f3834",
+   "bytes": 2423543
   },
   "excavator_street.js": {
    "v": "c345315f2f",
@@ -5928,8 +5932,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "2f519b1552",
-   "bytes": 68799
+   "v": "c2c1e737e8",
+   "bytes": 68726
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
