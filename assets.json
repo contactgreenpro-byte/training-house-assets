@@ -1,7 +1,7 @@
 {
- "published": "2026-12-29T23:31:31",
- "house": "r127safe",
- "note": "Safer words in the AC, lift station, leak, water heater and smell jobs, and on six parts cards",
+ "published": "2026-12-30T00:39:28",
+ "house": "r128vans",
+ "note": "The vans back wheel wells, and whole tires on every parked van and truck",
  "files": {
   "air_quality_monitor.glb": {
    "v": "786ae84dd4",
@@ -3600,12 +3600,12 @@
    "bytes": 113326
   },
   "excavator_test.js": {
-   "v": "a6537dc1bb",
-   "bytes": 2351559
+   "v": "301157fb4d",
+   "bytes": 2351979
   },
   "excavator.js": {
-   "v": "a6537dc1bb",
-   "bytes": 2351559
+   "v": "301157fb4d",
+   "bytes": 2351979
   },
   "convenience_store.glb": {
    "v": "2d515ad7f7",
@@ -3776,12 +3776,12 @@
    "bytes": 416168
   },
   "yard_hvac1.glb": {
-   "v": "f129c43ace",
-   "bytes": 1103832
+   "v": "0b4e3b6c35",
+   "bytes": 1122364
   },
   "yard_hvac2.glb": {
-   "v": "08aaa5b18b",
-   "bytes": 1106560
+   "v": "c8a1d8ab0a",
+   "bytes": 1126280
   },
   "yard_pull.glb": {
    "v": "265e1b9282",
@@ -3796,28 +3796,28 @@
    "bytes": 1400488
   },
   "yard_truck.glb": {
-   "v": "2730029d70",
-   "bytes": 782076
+   "v": "201cd7ef63",
+   "bytes": 776992
   },
   "yard_truck2.glb": {
-   "v": "360154f952",
-   "bytes": 562232
+   "v": "48ec251e76",
+   "bytes": 551724
   },
   "yard_truck3.glb": {
-   "v": "6dbb14ae9d",
-   "bytes": 456092
+   "v": "2fab0aa2ad",
+   "bytes": 440268
   },
   "yard_truck4.glb": {
-   "v": "a4833eab18",
-   "bytes": 635768
+   "v": "0a545bb3c5",
+   "bytes": 626132
   },
   "yard_vac.glb": {
    "v": "54e6ec00e6",
    "bytes": 539352
   },
   "yard_van.glb": {
-   "v": "9ed323bb4f",
-   "bytes": 1107720
+   "v": "ca0303150a",
+   "bytes": 1125636
   },
   "grocery.glb": {
    "v": "650b1b05a2",
