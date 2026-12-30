@@ -3852,6 +3852,46 @@
    }
   },
   {
+   "socket": "sock_ox_tank_ls5",
+   "file": "site",
+   "pack": "lift_station_duplex",
+   "model": "ls5_lift_station_duplex.glb",
+   "yaw": 0,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "hide": [
+    "grass",
+    "grass_section",
+    "soil",
+    "soil_section",
+    "sewer_line",
+    "force_main"
+   ],
+   "config": "town=lift_station_5",
+   "alternate": true,
+   "show": [
+    "water_fill"
+   ],
+   "note": "Lift station 5 of the town. Only the town asks for this model, through the tanks list of oxford.json; the setting in config is one no house has, so the old street never places it.",
+   "section_set": {
+    "pairs": {
+     "basin": "basin_section",
+     "water_fill": "water_fill_section"
+    },
+    "also_hide": [
+     "lid_rim",
+     "lid_gasket_rim",
+     "lid_bolt_3",
+     "lid_bolt_4",
+     "lid_bolt_5",
+     "lid_bolt_6"
+    ]
+   }
+  },
+  {
    "socket": "sock_lift_back",
    "file": "site",
    "pack": "lift_station_duplex",
