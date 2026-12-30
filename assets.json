@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T09:30:44",
+ "published": "2026-12-30T09:31:14",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4064,8 +4064,8 @@
    "bytes": 2352132
   },
   "town_walk.js": {
-   "v": "5b218a3a78",
-   "bytes": 498454
+   "v": "33e65db6fa",
+   "bytes": 498981
   },
   "town_index.html": {
    "v": "34079f3939",
@@ -6314,6 +6314,566 @@
   "town_hospital_inside.glb": {
    "v": "396f09d14c",
    "bytes": 4045908
+  },
+  "xp_data_center.json": {
+   "v": "b1bcdf376a",
+   "bytes": 152261
+  },
+  "xp_hospital.json": {
+   "v": "7fa89154ed",
+   "bytes": 201726
+  },
+  "xp_nuclear_plant.json": {
+   "v": "db90700e18",
+   "bytes": 77183
+  },
+  "xp_ocp_apts.json": {
+   "v": "794f94b9e5",
+   "bytes": 119625
+  },
+  "xp_ocp_chapel.json": {
+   "v": "7f480a4569",
+   "bytes": 11990
+  },
+  "xp_ocp_dorm_new.json": {
+   "v": "6dc9636df9",
+   "bytes": 54561
+  },
+  "xp_ocp_dorm_old.json": {
+   "v": "027e87c189",
+   "bytes": 65485
+  },
+  "xp_ocp_larkspur.json": {
+   "v": "d2b7501baf",
+   "bytes": 33910
+  },
+  "xp_ocp_library.json": {
+   "v": "908cc6ea9d",
+   "bytes": 29894
+  },
+  "xp_ocp_main.json": {
+   "v": "c2521ffec7",
+   "bytes": 32593
+  },
+  "xp_ocp_marigold.json": {
+   "v": "c4558b923f",
+   "bytes": 33936
+  },
+  "xp_ocp_plant.json": {
+   "v": "e316d089b5",
+   "bytes": 11827
+  },
+  "xp_ocp_science.json": {
+   "v": "13e6733581",
+   "bytes": 39490
+  },
+  "xp_ocp_union.json": {
+   "v": "c59822437f",
+   "bytes": 30079
+  },
+  "xp_oe_car_lot.json": {
+   "v": "db79a10c54",
+   "bytes": 20530
+  },
+  "xp_oe_depot.json": {
+   "v": "d3076a0728",
+   "bytes": 18585
+  },
+  "xp_oe_diner.json": {
+   "v": "06dd58ca59",
+   "bytes": 38746
+  },
+  "xp_oe_farm.json": {
+   "v": "5462fd2d45",
+   "bytes": 15793
+  },
+  "xp_oe_fire.json": {
+   "v": "202b1e6d35",
+   "bytes": 57983
+  },
+  "xp_oe_food_plant.json": {
+   "v": "ec401ea777",
+   "bytes": 64802
+  },
+  "xp_oe_hotel.json": {
+   "v": "b0b6b88e9c",
+   "bytes": 63756
+  },
+  "xp_oe_jail.json": {
+   "v": "513a74b2ab",
+   "bytes": 65144
+  },
+  "xp_oe_police.json": {
+   "v": "9526c3df58",
+   "bytes": 37459
+  },
+  "xp_oe_truck_stop.json": {
+   "v": "716f75118c",
+   "bytes": 42139
+  },
+  "xp_oe_wash_house.json": {
+   "v": "3cdb6f5dd5",
+   "bytes": 43763
+  },
+  "xp_og_0_0.json": {
+   "v": "abbe1ab6a1",
+   "bytes": 66972
+  },
+  "xp_og_0_1.json": {
+   "v": "e0644466aa",
+   "bytes": 83258
+  },
+  "xp_og_0_2.json": {
+   "v": "20875ddb5c",
+   "bytes": 102156
+  },
+  "xp_og_0_3.json": {
+   "v": "41ee6cffb9",
+   "bytes": 11708
+  },
+  "xp_og_0_4.json": {
+   "v": "efff6c72b4",
+   "bytes": 67448
+  },
+  "xp_og_1_0.json": {
+   "v": "9779ebb914",
+   "bytes": 68994
+  },
+  "xp_og_1_1.json": {
+   "v": "f4321ef59d",
+   "bytes": 68111
+  },
+  "xp_og_1_2.json": {
+   "v": "2323252b09",
+   "bytes": 80029
+  },
+  "xp_og_1_3.json": {
+   "v": "7eb0c45fe2",
+   "bytes": 45168
+  },
+  "xp_og_1_4.json": {
+   "v": "c918cf116a",
+   "bytes": 71519
+  },
+  "xp_og_2_0.json": {
+   "v": "6aee7d44a9",
+   "bytes": 55946
+  },
+  "xp_og_2_1.json": {
+   "v": "16a1d0934e",
+   "bytes": 67791
+  },
+  "xp_og_2_2.json": {
+   "v": "3cafb5b39d",
+   "bytes": 74072
+  },
+  "xp_og_2_3.json": {
+   "v": "e019677423",
+   "bytes": 68507
+  },
+  "xp_og_2_4.json": {
+   "v": "10ea8ef38f",
+   "bytes": 57428
+  },
+  "xp_ohi_b118.json": {
+   "v": "f4dd61eb41",
+   "bytes": 24546
+  },
+  "xp_ol_north_a.json": {
+   "v": "c11c53b917",
+   "bytes": 101923
+  },
+  "xp_ol_north_b.json": {
+   "v": "144f898793",
+   "bytes": 22147
+  },
+  "xp_ol_north_c.json": {
+   "v": "86f29d2073",
+   "bytes": 67480
+  },
+  "xp_ol_north_d.json": {
+   "v": "67ede387e0",
+   "bytes": 27449
+  },
+  "xp_ol_nw_a.json": {
+   "v": "6d7fcb12e9",
+   "bytes": 94721
+  },
+  "xp_ol_nw_b.json": {
+   "v": "31928b8777",
+   "bytes": 39030
+  },
+  "xp_ol_nw_c.json": {
+   "v": "f8161cddda",
+   "bytes": 85848
+  },
+  "xp_ol_se_a.json": {
+   "v": "703b1d91e3",
+   "bytes": 18606
+  },
+  "xp_ol_se_b.json": {
+   "v": "80e7c5cfdb",
+   "bytes": 137506
+  },
+  "xp_ol_se_c.json": {
+   "v": "ff5dce1d22",
+   "bytes": 41873
+  },
+  "xp_ol_se_d.json": {
+   "v": "d3a6ecd501",
+   "bytes": 32261
+  },
+  "xp_ol_se_e.json": {
+   "v": "25fe010c24",
+   "bytes": 31781
+  },
+  "xp_ol_se_f.json": {
+   "v": "ad24beba5e",
+   "bytes": 57870
+  },
+  "xp_ol_side_a.json": {
+   "v": "528ec75d70",
+   "bytes": 73654
+  },
+  "xp_ol_side_b.json": {
+   "v": "fc3481e0d8",
+   "bytes": 5660
+  },
+  "xp_ol_side_c.json": {
+   "v": "9ed956a866",
+   "bytes": 95148
+  },
+  "xp_ol_side_d.json": {
+   "v": "0d466b39c4",
+   "bytes": 54526
+  },
+  "xp_ol_side_e.json": {
+   "v": "8f359f57bb",
+   "bytes": 36291
+  },
+  "xp_ol_south_a.json": {
+   "v": "138ea0097b",
+   "bytes": 51817
+  },
+  "xp_ol_south_b.json": {
+   "v": "d9d5bfe7d7",
+   "bytes": 62341
+  },
+  "xp_ol_south_c.json": {
+   "v": "0432a9195b",
+   "bytes": 49717
+  },
+  "xp_ol_south_d.json": {
+   "v": "6d08c79572",
+   "bytes": 73911
+  },
+  "xp_ol_south_e.json": {
+   "v": "f71c3d5970",
+   "bytes": 50235
+  },
+  "xp_ol_south_f.json": {
+   "v": "1b9da3eb92",
+   "bytes": 43364
+  },
+  "xp_ol_sw_a.json": {
+   "v": "630888d4dc",
+   "bytes": 54836
+  },
+  "xp_ol_west_a.json": {
+   "v": "8cf51da4ee",
+   "bytes": 46614
+  },
+  "xp_ol_west_b.json": {
+   "v": "348315ded9",
+   "bytes": 56037
+  },
+  "xp_ol_west_c.json": {
+   "v": "77eaa3d49c",
+   "bytes": 103650
+  },
+  "xp_ol_west_d.json": {
+   "v": "ec5ef7ce4a",
+   "bytes": 53866
+  },
+  "xp_ol_west_e.json": {
+   "v": "6fbfc81f8b",
+   "bytes": 68508
+  },
+  "xp_ol_west_f.json": {
+   "v": "72b971e7bd",
+   "bytes": 44382
+  },
+  "xp_ol_west_g.json": {
+   "v": "385cb12c9d",
+   "bytes": 36790
+  },
+  "xp_oo_0_2.json": {
+   "v": "e96a179600",
+   "bytes": 14684
+  },
+  "xp_oo_0_3.json": {
+   "v": "fdbac10faa",
+   "bytes": 16367
+  },
+  "xp_oo_0_4.json": {
+   "v": "9dba88e630",
+   "bytes": 16998
+  },
+  "xp_oo_0_5.json": {
+   "v": "4537e97ad8",
+   "bytes": 5301
+  },
+  "xp_oo_0_6.json": {
+   "v": "c2593071ff",
+   "bytes": 10056
+  },
+  "xp_oo_0_7.json": {
+   "v": "10a81ffc2a",
+   "bytes": 781
+  },
+  "xp_oo_1_1.json": {
+   "v": "3e7d9b3704",
+   "bytes": 5327
+  },
+  "xp_oo_1_2.json": {
+   "v": "93714b9cbd",
+   "bytes": 26499
+  },
+  "xp_oo_1_3.json": {
+   "v": "dd125ef55e",
+   "bytes": 12860
+  },
+  "xp_oo_1_4.json": {
+   "v": "a899d5e8c2",
+   "bytes": 34190
+  },
+  "xp_oo_1_5.json": {
+   "v": "ff62e6ee59",
+   "bytes": 4656
+  },
+  "xp_oo_1_6.json": {
+   "v": "5356465efc",
+   "bytes": 41533
+  },
+  "xp_oo_1_7.json": {
+   "v": "80f0352097",
+   "bytes": 864
+  },
+  "xp_oo_2_0.json": {
+   "v": "257da72d34",
+   "bytes": 3224
+  },
+  "xp_oo_2_1.json": {
+   "v": "2a309e6027",
+   "bytes": 11807
+  },
+  "xp_oo_2_2.json": {
+   "v": "a6be02e057",
+   "bytes": 28418
+  },
+  "xp_oo_2_3.json": {
+   "v": "717ad483fd",
+   "bytes": 28347
+  },
+  "xp_oo_2_4.json": {
+   "v": "c4c6a0a167",
+   "bytes": 71144
+  },
+  "xp_oo_2_5.json": {
+   "v": "82db46ab7d",
+   "bytes": 11945
+  },
+  "xp_oo_2_6.json": {
+   "v": "b206bd4dbd",
+   "bytes": 41883
+  },
+  "xp_oo_2_7.json": {
+   "v": "5a7a62cfd2",
+   "bytes": 1596
+  },
+  "xp_oo_3_0.json": {
+   "v": "1ad97b233f",
+   "bytes": 1850
+  },
+  "xp_oo_3_1.json": {
+   "v": "b34257dba1",
+   "bytes": 7734
+  },
+  "xp_oo_3_2.json": {
+   "v": "f686abffc5",
+   "bytes": 49656
+  },
+  "xp_oo_3_6.json": {
+   "v": "226990e0ed",
+   "bytes": 41875
+  },
+  "xp_oo_4_0.json": {
+   "v": "ec978bae61",
+   "bytes": 5426
+  },
+  "xp_oo_4_1.json": {
+   "v": "b4964256e3",
+   "bytes": 12310
+  },
+  "xp_oo_4_2.json": {
+   "v": "1ff57af4f8",
+   "bytes": 29669
+  },
+  "xp_oo_4_6.json": {
+   "v": "cc9a73cfbb",
+   "bytes": 50246
+  },
+  "xp_oo_4_7.json": {
+   "v": "27dd6019fc",
+   "bytes": 7948
+  },
+  "xp_oo_5_0.json": {
+   "v": "ef86fcce56",
+   "bytes": 2794
+  },
+  "xp_oo_5_1.json": {
+   "v": "096b35bafd",
+   "bytes": 11739
+  },
+  "xp_oo_5_2.json": {
+   "v": "97cb02cb5c",
+   "bytes": 27351
+  },
+  "xp_oo_5_3.json": {
+   "v": "e68644a888",
+   "bytes": 73809
+  },
+  "xp_oo_5_4.json": {
+   "v": "9d611bdbb0",
+   "bytes": 70570
+  },
+  "xp_oo_5_5.json": {
+   "v": "53a86ad887",
+   "bytes": 72530
+  },
+  "xp_oo_5_6.json": {
+   "v": "4899b70c79",
+   "bytes": 70742
+  },
+  "xp_oo_5_7.json": {
+   "v": "d331da865d",
+   "bytes": 8365
+  },
+  "xp_oo_6_1.json": {
+   "v": "b00087c433",
+   "bytes": 5458
+  },
+  "xp_oo_6_2.json": {
+   "v": "379845a68a",
+   "bytes": 22724
+  },
+  "xp_oo_6_3.json": {
+   "v": "32dbf3de7e",
+   "bytes": 13848
+  },
+  "xp_oo_6_4.json": {
+   "v": "dfcecebf8d",
+   "bytes": 14848
+  },
+  "xp_oo_6_5.json": {
+   "v": "c249913d47",
+   "bytes": 17731
+  },
+  "xp_oo_6_6.json": {
+   "v": "da5fcc15d8",
+   "bytes": 23944
+  },
+  "xp_oo_6_7.json": {
+   "v": "5a355a58c8",
+   "bytes": 9068
+  },
+  "xp_oo_7_0.json": {
+   "v": "3d9de85ac2",
+   "bytes": 979
+  },
+  "xp_oo_7_1.json": {
+   "v": "9718ae970f",
+   "bytes": 11706
+  },
+  "xp_oo_7_2.json": {
+   "v": "b59c375379",
+   "bytes": 12515
+  },
+  "xp_oo_7_5.json": {
+   "v": "d4b4c1469b",
+   "bytes": 3276
+  },
+  "xp_oo_7_6.json": {
+   "v": "4c2663a62e",
+   "bytes": 10215
+  },
+  "xp_oo_7_7.json": {
+   "v": "975957e0e5",
+   "bytes": 3451
+  },
+  "xp_oo_8_1.json": {
+   "v": "c973cc7995",
+   "bytes": 7103
+  },
+  "xp_oo_8_2.json": {
+   "v": "23bec89f88",
+   "bytes": 10755
+  },
+  "xp_oo_8_3.json": {
+   "v": "1c2f6a89bb",
+   "bytes": 2816
+  },
+  "xp_oo_w1c.json": {
+   "v": "863a817020",
+   "bytes": 1562
+  },
+  "xp_oo_w2c.json": {
+   "v": "6c46a3fe68",
+   "bytes": 6086
+  },
+  "xp_oq_cistern.json": {
+   "v": "9d166a6667",
+   "bytes": 56568
+  },
+  "xp_oq_city_hall.json": {
+   "v": "e744f583e5",
+   "bytes": 48342
+  },
+  "xp_oq_court.json": {
+   "v": "9c149ddb58",
+   "bytes": 63355
+  },
+  "xp_oq_park.json": {
+   "v": "b9ee9d5750",
+   "bytes": 7145
+  },
+  "xp_oq_tower.json": {
+   "v": "18d28c1d4a",
+   "bytes": 2374
+  },
+  "xp_owd_water_dept.json": {
+   "v": "3621a5c0c3",
+   "bytes": 30812
+  },
+  "xp_owd_yard.json": {
+   "v": "49f260bc8f",
+   "bytes": 2722
+  },
+  "xp_water_works.json": {
+   "v": "ca281ecd3b",
+   "bytes": 42845
+  },
+  "xray_core.js": {
+   "v": "caa1299527",
+   "bytes": 107122
+  },
+  "xray_town.js": {
+   "v": "b354920d84",
+   "bytes": 19561
+  },
+  "xray_where.json": {
+   "v": "3a016b17eb",
+   "bytes": 26447
   }
  },
  "menu_art": {
