@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T15:18:11",
+ "published": "2026-12-30T15:59:53",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -6004,8 +6004,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "954a4f4268",
-   "bytes": 112622
+   "v": "af0f681359",
+   "bytes": 112650
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
@@ -6968,8 +6968,8 @@
    "bytes": 498140
   },
   "oca_ventress.glb": {
-   "v": "9f655f5bca",
-   "bytes": 527852
+   "v": "0acee7f66f",
+   "bytes": 528812
   },
   "oca_ventress_far.glb": {
    "v": "c9a8ad9ac8",
@@ -7352,12 +7352,12 @@
    "bytes": 215876
   },
   "oca_ventress_hall.glb": {
-   "v": "48670ee98b",
-   "bytes": 574356
+   "v": "84ab318f08",
+   "bytes": 589192
   },
   "oca_ventress_rest.glb": {
-   "v": "99a74eb93a",
-   "bytes": 607608
+   "v": "a0b647b867",
+   "bytes": 607424
   },
   "nuclear_plant_hall.glb": {
    "v": "5f8c14e65e",
