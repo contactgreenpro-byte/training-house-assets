@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T18:05:44",
+ "published": "2026-12-30T18:44:28",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -6380,7 +6380,7 @@
    "bytes": 119031
   },
   "xp_ocp_chapel.json": {
-   "v": "f2e13c8411",
+   "v": "a828c1479c",
    "bytes": 11969
   },
   "xp_ocp_dorm_new.json": {
@@ -6388,7 +6388,7 @@
    "bytes": 53878
   },
   "xp_ocp_dorm_old.json": {
-   "v": "5be08b783e",
+   "v": "a46c2aba36",
    "bytes": 65516
   },
   "xp_ocp_larkspur.json": {
@@ -6396,7 +6396,7 @@
    "bytes": 33533
   },
   "xp_ocp_library.json": {
-   "v": "e4ac2c58e6",
+   "v": "9821704c87",
    "bytes": 29646
   },
   "xp_ocp_marigold.json": {
@@ -6404,7 +6404,7 @@
    "bytes": 33551
   },
   "xp_ocp_plant.json": {
-   "v": "8eb50f83c2",
+   "v": "f134ce26b2",
    "bytes": 11816
   },
   "xp_ocp_science.json": {
@@ -6460,11 +6460,11 @@
    "bytes": 66972
   },
   "xp_og_0_1.json": {
-   "v": "e0644466aa",
+   "v": "03b226be15",
    "bytes": 83258
   },
   "xp_og_0_2.json": {
-   "v": "20875ddb5c",
+   "v": "b421e7d18d",
    "bytes": 102156
   },
   "xp_og_0_3.json": {
@@ -6472,7 +6472,7 @@
    "bytes": 11708
   },
   "xp_og_0_4.json": {
-   "v": "efff6c72b4",
+   "v": "ad079b16b2",
    "bytes": 67448
   },
   "xp_og_1_0.json": {
@@ -6680,16 +6680,16 @@
    "bytes": 26499
   },
   "xp_oo_1_3.json": {
-   "v": "dd125ef55e",
+   "v": "ba5b42f21f",
    "bytes": 12860
   },
   "xp_oo_1_4.json": {
-   "v": "a899d5e8c2",
-   "bytes": 34190
+   "v": "af09646cc9",
+   "bytes": 34042
   },
   "xp_oo_1_5.json": {
-   "v": "ff62e6ee59",
-   "bytes": 4656
+   "v": "e093a90fee",
+   "bytes": 4658
   },
   "xp_oo_1_6.json": {
    "v": "5356465efc",
@@ -6708,20 +6708,20 @@
    "bytes": 11807
   },
   "xp_oo_2_2.json": {
-   "v": "a6be02e057",
-   "bytes": 28418
+   "v": "d85749a147",
+   "bytes": 28410
   },
   "xp_oo_2_3.json": {
    "v": "717ad483fd",
    "bytes": 28347
   },
   "xp_oo_2_4.json": {
-   "v": "c4c6a0a167",
-   "bytes": 71144
+   "v": "06b91e611e",
+   "bytes": 77798
   },
   "xp_oo_2_5.json": {
-   "v": "82db46ab7d",
-   "bytes": 11945
+   "v": "d0c935dc1a",
+   "bytes": 13146
   },
   "xp_oo_2_6.json": {
    "v": "b206bd4dbd",
@@ -6740,12 +6740,12 @@
    "bytes": 7734
   },
   "xp_oo_3_2.json": {
-   "v": "f686abffc5",
-   "bytes": 49656
+   "v": "925cdf1d59",
+   "bytes": 49739
   },
   "xp_oo_3_6.json": {
-   "v": "226990e0ed",
-   "bytes": 41875
+   "v": "0c0c8ced9c",
+   "bytes": 41883
   },
   "xp_oo_4_0.json": {
    "v": "ec978bae61",
@@ -6780,7 +6780,7 @@
    "bytes": 27351
   },
   "xp_oo_5_3.json": {
-   "v": "e68644a888",
+   "v": "96c6039dd4",
    "bytes": 73809
   },
   "xp_oo_5_4.json": {
@@ -6788,8 +6788,8 @@
    "bytes": 70570
   },
   "xp_oo_5_5.json": {
-   "v": "53a86ad887",
-   "bytes": 72530
+   "v": "87225b67b1",
+   "bytes": 74576
   },
   "xp_oo_5_6.json": {
    "v": "4899b70c79",
@@ -6832,16 +6832,16 @@
    "bytes": 979
   },
   "xp_oo_7_1.json": {
-   "v": "9718ae970f",
-   "bytes": 11706
+   "v": "a8c7c0d6e8",
+   "bytes": 11685
   },
   "xp_oo_7_2.json": {
    "v": "b59c375379",
    "bytes": 12515
   },
   "xp_oo_7_5.json": {
-   "v": "d4b4c1469b",
-   "bytes": 3276
+   "v": "4b710016bc",
+   "bytes": 3201
   },
   "xp_oo_7_6.json": {
    "v": "4c2663a62e",
@@ -6852,8 +6852,8 @@
    "bytes": 3451
   },
   "xp_oo_8_1.json": {
-   "v": "c973cc7995",
-   "bytes": 7103
+   "v": "61e0667c7d",
+   "bytes": 7062
   },
   "xp_oo_8_2.json": {
    "v": "23bec89f88",
@@ -6904,16 +6904,16 @@
    "bytes": 42842
   },
   "xray_core.js": {
-   "v": "4324d91fd1",
-   "bytes": 113129
+   "v": "60834bf2c2",
+   "bytes": 116521
   },
   "xray_town.js": {
-   "v": "433dc982e7",
-   "bytes": 20591
+   "v": "695baef2ab",
+   "bytes": 22093
   },
   "xray_where.json": {
-   "v": "dae3a88ae3",
-   "bytes": 30149
+   "v": "18b9fe646a",
+   "bytes": 36177
   },
   "xp_oe_magnolia.json": {
    "v": "ca2283760e",
@@ -7540,8 +7540,8 @@
    "bytes": 30476
   },
   "xp_high_school.json": {
-   "v": "2d22484738",
-   "bytes": 89816
+   "v": "b01f47da95",
+   "bytes": 89847
   },
   "xp_ll_e1.json": {
    "v": "b9c0303c56",
@@ -7630,6 +7630,18 @@
   "oo_airfield.glb": {
    "v": "571ef56c2e",
    "bytes": 187468
+  },
+  "xp_grocery.json": {
+   "v": "bc107a4106",
+   "bytes": 44359
+  },
+  "xp_oe_laundromat.json": {
+   "v": "86395ac51e",
+   "bytes": 58208
+  },
+  "xp_strip_center.json": {
+   "v": "8593c904bc",
+   "bytes": 114827
   }
  },
  "menu_art": {
