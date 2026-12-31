@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T21:32:03",
+ "published": "2026-12-30T22:04:01",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4080,8 +4080,8 @@
    "bytes": 33022
   },
   "town_walk.js": {
-   "v": "dd728c4361",
-   "bytes": 512169
+   "v": "8d0a69ac94",
+   "bytes": 513543
   },
   "town_index.html": {
    "v": "34079f3939",
