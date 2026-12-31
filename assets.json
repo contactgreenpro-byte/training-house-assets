@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T22:04:01",
+ "published": "2026-12-30T22:47:29",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4080,7 +4080,7 @@
    "bytes": 33022
   },
   "town_walk.js": {
-   "v": "a638bbb757",
+   "v": "f2680fe308",
    "bytes": 520980
   },
   "town_index.html": {
@@ -5228,20 +5228,20 @@
    "bytes": 57156
   },
   "oo_2_2.glb": {
-   "v": "5c05c8c573",
-   "bytes": 353368
+   "v": "304e58e2c6",
+   "bytes": 352972
   },
   "oo_2_2_far.glb": {
-   "v": "586fc84ad1",
-   "bytes": 64864
+   "v": "60b5b307b5",
+   "bytes": 66468
   },
   "oo_2_3.glb": {
-   "v": "14253eb6d4",
-   "bytes": 308620
+   "v": "5a338b86de",
+   "bytes": 307488
   },
   "oo_2_3_far.glb": {
-   "v": "52dc3cd29a",
-   "bytes": 38212
+   "v": "a45bb2eb42",
+   "bytes": 40408
   },
   "oo_2_4.glb": {
    "v": "089c673e0e",
@@ -5300,12 +5300,12 @@
    "bytes": 56496
   },
   "oo_3_6.glb": {
-   "v": "d38fdc75da",
-   "bytes": 328992
+   "v": "5964ce61b8",
+   "bytes": 317484
   },
   "oo_3_6_far.glb": {
-   "v": "b5bd435530",
-   "bytes": 36780
+   "v": "518f1ea1aa",
+   "bytes": 36412
   },
   "oo_3_7.glb": {
    "v": "27d6db0436",
@@ -5356,12 +5356,12 @@
    "bytes": 42164
   },
   "oo_5_0.glb": {
-   "v": "5b6990656a",
-   "bytes": 156308
+   "v": "b777b9cd98",
+   "bytes": 158312
   },
   "oo_5_0_far.glb": {
-   "v": "079b62ff38",
-   "bytes": 47944
+   "v": "65006449e0",
+   "bytes": 50404
   },
   "oo_5_1.glb": {
    "v": "cc96cd02bf",
@@ -5636,12 +5636,12 @@
    "bytes": 173960
   },
   "oo_mains_B4.glb": {
-   "v": "48de9a6e76",
+   "v": "0fcb5d3b5d",
    "bytes": 382644
   },
   "oo_mains_B5.glb": {
-   "v": "a3b11e7cf0",
-   "bytes": 570440
+   "v": "4233d90659",
+   "bytes": 570436
   },
   "oo_sk_e0.glb": {
    "v": "659e0abdbb",
@@ -6032,8 +6032,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "462a7cdb70",
-   "bytes": 126217
+   "v": "50036eb541",
+   "bytes": 126737
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
@@ -6132,8 +6132,8 @@
    "bytes": 20267
   },
   "trees_2_4.json": {
-   "v": "0baab2a7bd",
-   "bytes": 16742
+   "v": "2b1772a950",
+   "bytes": 14951
   },
   "trees_2_5.json": {
    "v": "a9b1aba709",
@@ -6160,8 +6160,8 @@
    "bytes": 25188
   },
   "trees_3_6.json": {
-   "v": "38d37b16f4",
-   "bytes": 12482
+   "v": "6985676b88",
+   "bytes": 12231
   },
   "trees_3_7.json": {
    "v": "c5c013c22b",
@@ -6440,7 +6440,7 @@
    "bytes": 15793
   },
   "xp_oe_fire.json": {
-   "v": "533d5991d7",
+   "v": "ec5c999b96",
    "bytes": 57975
   },
   "xp_oe_food_plant.json": {
@@ -6484,7 +6484,7 @@
    "bytes": 11708
   },
   "xp_og_0_4.json": {
-   "v": "9f76dff9c8",
+   "v": "4ec3a65c22",
    "bytes": 67449
   },
   "xp_og_1_0.json": {
@@ -6504,8 +6504,8 @@
    "bytes": 45168
   },
   "xp_og_1_4.json": {
-   "v": "cb1008cbe4",
-   "bytes": 71520
+   "v": "e02ec3c560",
+   "bytes": 71521
   },
   "xp_og_2_0.json": {
    "v": "6aee7d44a9",
@@ -6736,7 +6736,7 @@
    "bytes": 13146
   },
   "xp_oo_2_6.json": {
-   "v": "d0993dbe2d",
+   "v": "9d27469b56",
    "bytes": 41883
   },
   "xp_oo_2_7.json": {
@@ -6756,8 +6756,8 @@
    "bytes": 49739
   },
   "xp_oo_3_6.json": {
-   "v": "ccdf797d24",
-   "bytes": 42526
+   "v": "5f63376b44",
+   "bytes": 42723
   },
   "xp_oo_4_0.json": {
    "v": "ec978bae61",
@@ -6772,7 +6772,7 @@
    "bytes": 29669
   },
   "xp_oo_4_6.json": {
-   "v": "d60ff6e006",
+   "v": "4bd3be5a10",
    "bytes": 50246
   },
   "xp_oo_4_7.json": {
@@ -6904,15 +6904,15 @@
    "bytes": 2374
   },
   "xp_owd_water_dept.json": {
-   "v": "55020f253b",
+   "v": "1a4c354e84",
    "bytes": 30868
   },
   "xp_owd_yard.json": {
-   "v": "26c13cd637",
+   "v": "62a6b183a4",
    "bytes": 2722
   },
   "xp_water_works.json": {
-   "v": "8ec597792c",
+   "v": "a17a39e503",
    "bytes": 42842
   },
   "xray_core.js": {
@@ -6924,8 +6924,8 @@
    "bytes": 24151
   },
   "xray_where.json": {
-   "v": "5dbb0bfee7",
-   "bytes": 36693
+   "v": "660e63cf69",
+   "bytes": 36726
   },
   "xp_oe_magnolia.json": {
    "v": "afd180b5d0",
@@ -7692,44 +7692,56 @@
    "bytes": 123744
   },
   "mb_craftsman.glb": {
-   "v": "4e0024cdbb",
-   "bytes": 531312
+   "v": "74234aea85",
+   "bytes": 531072
   },
   "mb_craftsman_far.glb": {
-   "v": "cd8fc2a8f5",
-   "bytes": 14828
+   "v": "ef2ff6cd86",
+   "bytes": 14852
   },
   "mb_craftsman_inside.glb": {
    "v": "72416fcb2f",
    "bytes": 2232604
   },
   "mb_ranch.glb": {
-   "v": "09801ef556",
-   "bytes": 496620
+   "v": "89fccf593b",
+   "bytes": 499508
   },
   "mb_ranch_far.glb": {
-   "v": "8a5c3d655c",
-   "bytes": 10124
+   "v": "37240179ce",
+   "bytes": 11980
   },
   "mb_split.glb": {
-   "v": "1284901c75",
-   "bytes": 573564
+   "v": "64fffe4c12",
+   "bytes": 573036
   },
   "mb_split_far.glb": {
-   "v": "2283fb91fc",
-   "bytes": 18816
+   "v": "5acf113fd7",
+   "bytes": 18660
   },
   "xp_mb_craftsman.json": {
-   "v": "e2ff2044ae",
+   "v": "59e4f9ef55",
    "bytes": 19043
   },
   "xp_mb_ranch.json": {
-   "v": "cd6ec0ac0f",
+   "v": "74358b577b",
    "bytes": 11295
   },
   "xp_mb_split.json": {
-   "v": "fc83f562d0",
+   "v": "496e5710ae",
    "bytes": 14953
+  },
+  "mb_cottage.glb": {
+   "v": "7fce865705",
+   "bytes": 575588
+  },
+  "mb_cottage_far.glb": {
+   "v": "970c228466",
+   "bytes": 15724
+  },
+  "xp_mb_cottage.json": {
+   "v": "b46e75be27",
+   "bytes": 13159
   }
  },
  "menu_art": {
