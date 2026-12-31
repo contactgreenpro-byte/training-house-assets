@@ -4080,8 +4080,8 @@
    "bytes": 33022
   },
   "town_walk.js": {
-   "v": "8d0a69ac94",
-   "bytes": 513543
+   "v": "a638bbb757",
+   "bytes": 520980
   },
   "town_index.html": {
    "v": "34079f3939",
@@ -4172,8 +4172,8 @@
    "bytes": 444356
   },
   "og_cars_1_2.glb": {
-   "v": "d4c46d4fb2",
-   "bytes": 213116
+   "v": "29911c9dc3",
+   "bytes": 20460
   },
   "og_cars_1_2_far.glb": {
    "v": "22fbd2fee4",
@@ -4210,6 +4210,18 @@
   "town_lowroom_rooms.json": {
    "v": "dd2f9910d7",
    "bytes": 12519
+  },
+  "cars.json": {
+   "v": "4a83f3b753",
+   "bytes": 13804
+  },
+  "mc_kit.glb": {
+   "v": "9a3e306383",
+   "bytes": 440600
+  },
+  "mc_kit_near.glb": {
+   "v": "ea1086f3e9",
+   "bytes": 1703924
   },
   "town_high_school.glb": {
    "v": "12151d3abc",
@@ -4368,44 +4380,44 @@
    "bytes": 45240
   },
   "oe_car_lot.glb": {
-   "v": "c7985c0df5",
-   "bytes": 603312
+   "v": "34f852b68f",
+   "bytes": 423016
   },
   "oe_car_lot_far.glb": {
-   "v": "8af69389d9",
-   "bytes": 148188
+   "v": "27c566c70b",
+   "bytes": 48676
   },
   "oe_car_lot_inside.glb": {
-   "v": "54c31d34a1",
-   "bytes": 642200
+   "v": "75ea3db6d8",
+   "bytes": 634396
   },
   "oe_depot.glb": {
-   "v": "30c27d2a1c",
-   "bytes": 396976
+   "v": "6d112b77d5",
+   "bytes": 389052
   },
   "oe_depot_far.glb": {
    "v": "3f498fd2fb",
    "bytes": 25876
   },
   "oe_diner.glb": {
-   "v": "e70b1bb0d3",
-   "bytes": 339172
+   "v": "f982cdcc32",
+   "bytes": 315856
   },
   "oe_diner_far.glb": {
-   "v": "e520f7e3eb",
-   "bytes": 71488
+   "v": "ea5544c747",
+   "bytes": 64624
   },
   "oe_diner_inside.glb": {
    "v": "4b4a83475a",
    "bytes": 1130380
   },
   "oe_farm.glb": {
-   "v": "3b38717cfe",
-   "bytes": 600988
+   "v": "6eb7b9e8d3",
+   "bytes": 602224
   },
   "oe_farm_far.glb": {
-   "v": "3de3ee4b87",
-   "bytes": 38964
+   "v": "c8a819d686",
+   "bytes": 37452
   },
   "oe_fire.glb": {
    "v": "50fbda997c",
@@ -4420,12 +4432,12 @@
    "bytes": 1869720
   },
   "oe_food_plant.glb": {
-   "v": "f05e89c3b2",
-   "bytes": 1384352
+   "v": "9eaf31f9ca",
+   "bytes": 1228480
   },
   "oe_food_plant_far.glb": {
-   "v": "982e7190e8",
-   "bytes": 109076
+   "v": "63697d693f",
+   "bytes": 82712
   },
   "oe_hotel_inside.glb": {
    "v": "42bc884e96",
@@ -4448,8 +4460,8 @@
    "bytes": 1642900
   },
   "oe_police_inside.glb": {
-   "v": "d280891d24",
-   "bytes": 2213728
+   "v": "bbc4218627",
+   "bytes": 2268888
   },
   "oe_signs.glb": {
    "v": "382eb55fce",
@@ -4472,12 +4484,12 @@
    "bytes": 626916
   },
   "oe_truck_stop.glb": {
-   "v": "7ad5a6f020",
-   "bytes": 913916
+   "v": "c41d8a0cf0",
+   "bytes": 704596
   },
   "oe_truck_stop_far.glb": {
-   "v": "04a2666656",
-   "bytes": 77124
+   "v": "d745b9991d",
+   "bytes": 45064
   },
   "oe_wash_house.glb": {
    "v": "ffd8cbef39",
@@ -6020,8 +6032,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "ccd2cbff6d",
-   "bytes": 126196
+   "v": "462a7cdb70",
+   "bytes": 126217
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
