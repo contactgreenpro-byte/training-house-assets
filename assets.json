@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T20:12:15",
+ "published": "2026-12-30T20:14:04",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -6944,12 +6944,12 @@
    "bytes": 35046
   },
   "flow_water_works.json": {
-   "v": "724c950fb0",
-   "bytes": 48850
+   "v": "09e7f1347a",
+   "bytes": 56779
   },
   "town_flow.js": {
-   "v": "8c16510190",
-   "bytes": 68556
+   "v": "aa801e8cbd",
+   "bytes": 70604
   },
   "town_water_works_inside.glb": {
    "v": "192ba9aed7",
@@ -7674,6 +7674,10 @@
   "oca_union_rooms.json": {
    "v": "8292822a58",
    "bytes": 1359
+  },
+  "town_water_street.glb": {
+   "v": "1e56c98832",
+   "bytes": 123744
   }
  },
  "menu_art": {
