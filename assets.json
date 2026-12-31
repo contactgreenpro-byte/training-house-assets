@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T21:01:08",
+ "published": "2026-12-30T21:17:42",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4080,8 +4080,8 @@
    "bytes": 33022
   },
   "town_walk.js": {
-   "v": "6bcafc4e71",
-   "bytes": 512161
+   "v": "dd728c4361",
+   "bytes": 512169
   },
   "town_index.html": {
    "v": "34079f3939",
@@ -6020,8 +6020,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "9f07a70767",
-   "bytes": 119639
+   "v": "ccd2cbff6d",
+   "bytes": 126196
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
@@ -6148,8 +6148,8 @@
    "bytes": 25188
   },
   "trees_3_6.json": {
-   "v": "37380487fb",
-   "bytes": 12697
+   "v": "38d37b16f4",
+   "bytes": 12482
   },
   "trees_3_7.json": {
    "v": "c5c013c22b",
@@ -6428,7 +6428,7 @@
    "bytes": 15793
   },
   "xp_oe_fire.json": {
-   "v": "1c69dfec7b",
+   "v": "533d5991d7",
    "bytes": 57975
   },
   "xp_oe_food_plant.json": {
@@ -6472,8 +6472,8 @@
    "bytes": 11708
   },
   "xp_og_0_4.json": {
-   "v": "ad079b16b2",
-   "bytes": 67448
+   "v": "9f76dff9c8",
+   "bytes": 67449
   },
   "xp_og_1_0.json": {
    "v": "9779ebb914",
@@ -6492,8 +6492,8 @@
    "bytes": 45168
   },
   "xp_og_1_4.json": {
-   "v": "c918cf116a",
-   "bytes": 71519
+   "v": "cb1008cbe4",
+   "bytes": 71520
   },
   "xp_og_2_0.json": {
    "v": "6aee7d44a9",
@@ -6724,7 +6724,7 @@
    "bytes": 13146
   },
   "xp_oo_2_6.json": {
-   "v": "5ac47fdf5e",
+   "v": "d0993dbe2d",
    "bytes": 41883
   },
   "xp_oo_2_7.json": {
@@ -6744,8 +6744,8 @@
    "bytes": 49739
   },
   "xp_oo_3_6.json": {
-   "v": "0c0c8ced9c",
-   "bytes": 41883
+   "v": "ccdf797d24",
+   "bytes": 42526
   },
   "xp_oo_4_0.json": {
    "v": "ec978bae61",
@@ -6760,7 +6760,7 @@
    "bytes": 29669
   },
   "xp_oo_4_6.json": {
-   "v": "cc9a73cfbb",
+   "v": "d60ff6e006",
    "bytes": 50246
   },
   "xp_oo_4_7.json": {
@@ -6892,15 +6892,15 @@
    "bytes": 2374
   },
   "xp_owd_water_dept.json": {
-   "v": "462eedf61d",
+   "v": "55020f253b",
    "bytes": 30868
   },
   "xp_owd_yard.json": {
-   "v": "49f260bc8f",
+   "v": "26c13cd637",
    "bytes": 2722
   },
   "xp_water_works.json": {
-   "v": "e3af2b03b1",
+   "v": "8ec597792c",
    "bytes": 42842
   },
   "xray_core.js": {
@@ -6912,8 +6912,8 @@
    "bytes": 24151
   },
   "xray_where.json": {
-   "v": "6820a52864",
-   "bytes": 36624
+   "v": "5dbb0bfee7",
+   "bytes": 36693
   },
   "xp_oe_magnolia.json": {
    "v": "afd180b5d0",
@@ -7678,6 +7678,46 @@
   "town_water_street.glb": {
    "v": "1e56c98832",
    "bytes": 123744
+  },
+  "mb_craftsman.glb": {
+   "v": "4e0024cdbb",
+   "bytes": 531312
+  },
+  "mb_craftsman_far.glb": {
+   "v": "cd8fc2a8f5",
+   "bytes": 14828
+  },
+  "mb_craftsman_inside.glb": {
+   "v": "72416fcb2f",
+   "bytes": 2232604
+  },
+  "mb_ranch.glb": {
+   "v": "09801ef556",
+   "bytes": 496620
+  },
+  "mb_ranch_far.glb": {
+   "v": "8a5c3d655c",
+   "bytes": 10124
+  },
+  "mb_split.glb": {
+   "v": "1284901c75",
+   "bytes": 573564
+  },
+  "mb_split_far.glb": {
+   "v": "2283fb91fc",
+   "bytes": 18816
+  },
+  "xp_mb_craftsman.json": {
+   "v": "e2ff2044ae",
+   "bytes": 19043
+  },
+  "xp_mb_ranch.json": {
+   "v": "cd6ec0ac0f",
+   "bytes": 11295
+  },
+  "xp_mb_split.json": {
+   "v": "fc83f562d0",
+   "bytes": 14953
   }
  },
  "menu_art": {
