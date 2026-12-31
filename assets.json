@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T20:46:27",
+ "published": "2026-12-30T20:50:29",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4076,8 +4076,8 @@
    "bytes": 2636108
   },
   "xp_hr_home.json": {
-   "v": "b6be7a95df",
-   "bytes": 32802
+   "v": "4f17172ad6",
+   "bytes": 33022
   },
   "town_walk.js": {
    "v": "6bcafc4e71",
@@ -6908,16 +6908,16 @@
    "bytes": 116556
   },
   "xray_town.js": {
-   "v": "695baef2ab",
-   "bytes": 22093
+   "v": "42f4bc874d",
+   "bytes": 24151
   },
   "xray_where.json": {
-   "v": "c42419b1b0",
-   "bytes": 36580
+   "v": "6820a52864",
+   "bytes": 36624
   },
   "xp_oe_magnolia.json": {
-   "v": "ca2283760e",
-   "bytes": 40519
+   "v": "afd180b5d0",
+   "bytes": 40598
   },
   "ls5_lift_station_duplex.glb": {
    "v": "a04049eb76",
@@ -7300,24 +7300,24 @@
    "bytes": 5632
   },
   "xp_oca_lyceum.json": {
-   "v": "597a0c145e",
-   "bytes": 44552
+   "v": "72d8e1a113",
+   "bytes": 44948
   },
   "xp_ost_north.json": {
    "v": "d7539f9ae1",
    "bytes": 75862
   },
   "xp_ouw_core.json": {
-   "v": "a68281978c",
-   "bytes": 24038
+   "v": "9b4907a294",
+   "bytes": 24237
   },
   "xp_owp_control.json": {
    "v": "273730abde",
    "bytes": 8119
   },
   "xp_owp_core.json": {
-   "v": "b79d0fc7ee",
-   "bytes": 22525
+   "v": "4aad3e9513",
+   "bytes": 22909
   },
   "xp_owp_eq.json": {
    "v": "51e014dc5f",
@@ -7576,20 +7576,20 @@
    "bytes": 3998
   },
   "xp_nuclear_unit3.json": {
-   "v": "c2e046e8ee",
-   "bytes": 86599
+   "v": "572f0fb02c",
+   "bytes": 86339
   },
   "xp_oca_library.json": {
-   "v": "4649be5d13",
-   "bytes": 49028
+   "v": "d5291cc250",
+   "bytes": 49324
   },
   "xp_oca_union.json": {
-   "v": "05fa96312b",
-   "bytes": 3212
+   "v": "589386d791",
+   "bytes": 66700
   },
   "xp_oca_ventress.json": {
-   "v": "a833b12476",
-   "bytes": 35915
+   "v": "6fd7b27df6",
+   "bytes": 36160
   },
   "xp_owg_lagoon.json": {
    "v": "f077445ac3",
