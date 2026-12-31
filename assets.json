@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T20:50:29",
+ "published": "2026-12-30T21:01:08",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -5184,12 +5184,12 @@
    "bytes": 40228
   },
   "oo_1_6.glb": {
-   "v": "351e5768d0",
-   "bytes": 256808
+   "v": "30a55bdaaa",
+   "bytes": 276952
   },
   "oo_1_6_far.glb": {
-   "v": "f3d8bad1c6",
-   "bytes": 34228
+   "v": "22eba25dff",
+   "bytes": 34496
   },
   "oo_1_7.glb": {
    "v": "7aacacdf21",
@@ -6020,8 +6020,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "de6259060d",
-   "bytes": 119627
+   "v": "9f07a70767",
+   "bytes": 119639
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
@@ -6096,8 +6096,8 @@
    "bytes": 17769
   },
   "trees_1_6.json": {
-   "v": "84d8e07396",
-   "bytes": 18478
+   "v": "0afc3b2015",
+   "bytes": 18245
   },
   "trees_1_7.json": {
    "v": "89c56fb880",
@@ -7628,8 +7628,8 @@
    "bytes": 1324
   },
   "oo_airfield.glb": {
-   "v": "571ef56c2e",
-   "bytes": 187468
+   "v": "73c9eae49a",
+   "bytes": 201480
   },
   "xp_grocery.json": {
    "v": "bc107a4106",
