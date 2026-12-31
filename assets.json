@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T21:17:42",
+ "published": "2026-12-30T21:32:03",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -4112,16 +4112,16 @@
    "bytes": 151232
   },
   "data_center.glb": {
-   "v": "028654b197",
-   "bytes": 1249944
+   "v": "9ceb10ba40",
+   "bytes": 1270836
   },
   "data_center_far.glb": {
    "v": "427f97394a",
    "bytes": 431704
   },
   "data_center_inside.glb": {
-   "v": "9dbc9a87c1",
-   "bytes": 3630800
+   "v": "186e68b4af",
+   "bytes": 3693392
   },
   "town_facility.glb": {
    "v": "be2ee36928",
@@ -7376,7 +7376,7 @@
    "bytes": 607424
   },
   "nuclear_plant_hall.glb": {
-   "v": "001195f3c5",
+   "v": "b51e80083b",
    "bytes": 407984
   },
   "nuclear_plant_hall_far.glb": {
@@ -7388,19 +7388,19 @@
    "bytes": 1107128
   },
   "nuclear_plant_office.glb": {
-   "v": "ce3647f98a",
-   "bytes": 271736
+   "v": "e8be9d0a3d",
+   "bytes": 272816
   },
   "nuclear_plant_office_far.glb": {
    "v": "b0df046a87",
    "bytes": 144500
   },
   "nuclear_plant_office_inside.glb": {
-   "v": "1e2ebc3ebb",
-   "bytes": 547932
+   "v": "94eb197051",
+   "bytes": 547912
   },
   "nuclear_plant_pump.glb": {
-   "v": "0772515009",
+   "v": "4f34d3a591",
    "bytes": 324300
   },
   "nuclear_plant_pump_far.glb": {
@@ -7408,8 +7408,8 @@
    "bytes": 116412
   },
   "nuclear_plant_pump_inside.glb": {
-   "v": "2b123b850f",
-   "bytes": 299016
+   "v": "cdcdc0a6bc",
+   "bytes": 299060
   },
   "nuclear_plant_towers.glb": {
    "v": "5e9e613d77",
@@ -7436,36 +7436,36 @@
    "bytes": 108680
   },
   "nuclear_unit3_hall.glb": {
-   "v": "2d2722c8a0",
-   "bytes": 189592
+   "v": "ee6f27240d",
+   "bytes": 191976
   },
   "nuclear_unit3_hall_far.glb": {
-   "v": "aa27fc590e",
-   "bytes": 98884
+   "v": "c9afed41b0",
+   "bytes": 98768
   },
   "nuclear_unit3_hall_inside.glb": {
-   "v": "0555c8372b",
-   "bytes": 1324820
+   "v": "e5798e2f1a",
+   "bytes": 1324816
   },
   "nuclear_unit3_inside.glb": {
    "v": "b237c13fce",
    "bytes": 7944
   },
   "nuclear_unit3_river.glb": {
-   "v": "a84cd57d8b",
-   "bytes": 94316
+   "v": "2018301985",
+   "bytes": 94308
   },
   "nuclear_unit3_river_far.glb": {
-   "v": "b9aa5ba414",
-   "bytes": 53296
+   "v": "59cebd391d",
+   "bytes": 53292
   },
   "nuclear_unit3_river_inside.glb": {
-   "v": "271ea63a5f",
+   "v": "3836182bea",
    "bytes": 269928
   },
   "nuclear_unit3_sky.glb": {
-   "v": "1413cf3ba6",
-   "bytes": 555208
+   "v": "6316a29eb1",
+   "bytes": 555064
   },
   "nuclear_unit3_tower.glb": {
    "v": "80a1e72dcf",
@@ -7476,27 +7476,27 @@
    "bytes": 360956
   },
   "nuclear_unit3_visitor.glb": {
-   "v": "85a9c452eb",
-   "bytes": 544384
+   "v": "901b7f4451",
+   "bytes": 547196
   },
   "nuclear_unit3_visitor_far.glb": {
-   "v": "4f819a7ee0",
-   "bytes": 210860
+   "v": "d756b9ad87",
+   "bytes": 210784
   },
   "nuclear_unit3_visitor_inside.glb": {
-   "v": "ab66e86f3d",
-   "bytes": 1096192
+   "v": "a3c103ab20",
+   "bytes": 1096168
   },
   "nuclear_unit3_water.glb": {
-   "v": "b042da0bbc",
-   "bytes": 424232
+   "v": "c9d14528c2",
+   "bytes": 424192
   },
   "nuclear_unit3_water_far.glb": {
-   "v": "e1be4c3078",
-   "bytes": 263672
+   "v": "120610a587",
+   "bytes": 263640
   },
   "nuclear_unit3_water_inside.glb": {
-   "v": "170f245305",
+   "v": "b6f12ea9e8",
    "bytes": 1150876
   },
   "nuclear_unit3_yard.glb": {
@@ -7508,16 +7508,16 @@
    "bytes": 78792
   },
   "town_nuclear_plant.glb": {
-   "v": "a319719979",
-   "bytes": 543408
+   "v": "a017f99f48",
+   "bytes": 545080
   },
   "town_nuclear_plant_far.glb": {
    "v": "501f5d39b8",
    "bytes": 210488
   },
   "town_nuclear_plant_inside.glb": {
-   "v": "14ea7f7f78",
-   "bytes": 1709240
+   "v": "9984260ca4",
+   "bytes": 1709908
   },
   "town_nuclear_plant_sky.glb": {
    "v": "4c34ca9d9c",
