@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T17:30:17",
+ "published": "2026-12-30T18:05:44",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -5120,20 +5120,20 @@
    "bytes": 54944
   },
   "oo_0_6.glb": {
-   "v": "ebf559e9ce",
-   "bytes": 132860
+   "v": "77413e6dc6",
+   "bytes": 141408
   },
   "oo_0_6_far.glb": {
-   "v": "52a0df4cb5",
-   "bytes": 32052
+   "v": "191ef57bed",
+   "bytes": 33304
   },
   "oo_0_7.glb": {
-   "v": "43c667e649",
-   "bytes": 43436
+   "v": "059ca67233",
+   "bytes": 46944
   },
   "oo_0_7_far.glb": {
-   "v": "6b7e352eae",
-   "bytes": 26564
+   "v": "34e1c5338d",
+   "bytes": 27896
   },
   "oo_1_0.glb": {
    "v": "f932d8913a",
@@ -5184,20 +5184,20 @@
    "bytes": 40228
   },
   "oo_1_6.glb": {
-   "v": "deded626f0",
-   "bytes": 251996
+   "v": "351e5768d0",
+   "bytes": 256808
   },
   "oo_1_6_far.glb": {
-   "v": "6132677a82",
-   "bytes": 32192
+   "v": "f3d8bad1c6",
+   "bytes": 34228
   },
   "oo_1_7.glb": {
-   "v": "763c25f81a",
-   "bytes": 43888
+   "v": "7aacacdf21",
+   "bytes": 47852
   },
   "oo_1_7_far.glb": {
-   "v": "d40b26ca27",
-   "bytes": 37156
+   "v": "b0bdb6b328",
+   "bytes": 37768
   },
   "oo_2_0.glb": {
    "v": "cb2950a097",
@@ -5256,12 +5256,12 @@
    "bytes": 57376
   },
   "oo_2_7.glb": {
-   "v": "d03e265d2a",
-   "bytes": 149544
+   "v": "b7b0b724b6",
+   "bytes": 158248
   },
   "oo_2_7_far.glb": {
-   "v": "76fbadf075",
-   "bytes": 37280
+   "v": "a78d5c75dc",
+   "bytes": 39088
   },
   "oo_3_0.glb": {
    "v": "8cfc770153",
@@ -5628,8 +5628,8 @@
    "bytes": 382644
   },
   "oo_mains_B5.glb": {
-   "v": "86b7791ac3",
-   "bytes": 555412
+   "v": "a3b11e7cf0",
+   "bytes": 570440
   },
   "oo_sk_e0.glb": {
    "v": "659e0abdbb",
@@ -6020,8 +6020,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "71728eb62e",
-   "bytes": 119343
+   "v": "ddfde02ae8",
+   "bytes": 119466
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
@@ -6068,8 +6068,8 @@
    "bytes": 19594
   },
   "trees_0_7.json": {
-   "v": "41c378ddf3",
-   "bytes": 8258
+   "v": "efd7afe41c",
+   "bytes": 8134
   },
   "trees_1_0.json": {
    "v": "dd4ef5c05e",
@@ -6100,8 +6100,8 @@
    "bytes": 18478
   },
   "trees_1_7.json": {
-   "v": "b382e4d96c",
-   "bytes": 11536
+   "v": "89c56fb880",
+   "bytes": 11505
   },
   "trees_2_0.json": {
    "v": "3897aaa548",
@@ -6132,8 +6132,8 @@
    "bytes": 29642
   },
   "trees_2_7.json": {
-   "v": "ddb6283f2c",
-   "bytes": 15535
+   "v": "1746264803",
+   "bytes": 15311
   },
   "trees_3_0.json": {
    "v": "9fc0e5b20e",
@@ -7626,6 +7626,10 @@
   "oca_library_rooms.json": {
    "v": "0a67e4d553",
    "bytes": 1324
+  },
+  "oo_airfield.glb": {
+   "v": "571ef56c2e",
+   "bytes": 187468
   }
  },
  "menu_art": {
