@@ -1,5 +1,5 @@
 {
- "published": "2026-12-30T18:44:28",
+ "published": "2026-12-30T20:12:15",
  "house": "r128vans",
  "note": "Work on the page behind the start screen",
  "files": {
@@ -6020,8 +6020,8 @@
    "bytes": 2064884
   },
   "oxford.json": {
-   "v": "ddfde02ae8",
-   "bytes": 119466
+   "v": "de6259060d",
+   "bytes": 119627
   },
   "pole_banner_logo.glb": {
    "v": "3282ab3aab",
@@ -7532,12 +7532,12 @@
    "bytes": 106252
   },
   "oca_union.glb": {
-   "v": "3d1a17c974",
-   "bytes": 335760
+   "v": "a8380e3ded",
+   "bytes": 350988
   },
   "oca_union_far.glb": {
-   "v": "4932d64025",
-   "bytes": 30476
+   "v": "ad0cab79d7",
+   "bytes": 30768
   },
   "xp_high_school.json": {
    "v": "b01f47da95",
@@ -7600,28 +7600,28 @@
    "bytes": 15840
   },
   "oca_kit_l.glb": {
-   "v": "b93918719c",
-   "bytes": 301428
+   "v": "e468b1041f",
+   "bytes": 407116
   },
   "oca_library_inside_core.glb": {
-   "v": "02b2fcbf40",
-   "bytes": 168584
+   "v": "e973171c8d",
+   "bytes": 232768
   },
   "oca_library_inside_mech.glb": {
-   "v": "322493e6c5",
-   "bytes": 370960
+   "v": "5573b6a48c",
+   "bytes": 386328
   },
   "oca_library_inside_read.glb": {
-   "v": "47f6987aac",
-   "bytes": 186192
+   "v": "a0a773dfeb",
+   "bytes": 236436
   },
   "oca_library_inside_rest.glb": {
-   "v": "0e00312a1d",
-   "bytes": 254300
+   "v": "cc25dd1b81",
+   "bytes": 258884
   },
   "oca_library_inside_stacks.glb": {
-   "v": "1b0129c26d",
-   "bytes": 206216
+   "v": "616af100f5",
+   "bytes": 225364
   },
   "oca_library_rooms.json": {
    "v": "0a67e4d553",
@@ -7642,6 +7642,38 @@
   "xp_strip_center.json": {
    "v": "8593c904bc",
    "bytes": 114827
+  },
+  "oca_kit_u.glb": {
+   "v": "9b6b783abd",
+   "bytes": 439404
+  },
+  "oca_union_inside_core.glb": {
+   "v": "c0525e2215",
+   "bytes": 283256
+  },
+  "oca_union_inside_court.glb": {
+   "v": "f7048b43b9",
+   "bytes": 549412
+  },
+  "oca_union_inside_dish.glb": {
+   "v": "a4897de15b",
+   "bytes": 103256
+  },
+  "oca_union_inside_kit.glb": {
+   "v": "c0777e0bf2",
+   "bytes": 186992
+  },
+  "oca_union_inside_mech.glb": {
+   "v": "96c092ec23",
+   "bytes": 211260
+  },
+  "oca_union_inside_rest.glb": {
+   "v": "8023519fb2",
+   "bytes": 262592
+  },
+  "oca_union_rooms.json": {
+   "v": "8292822a58",
+   "bytes": 1359
   }
  },
  "menu_art": {
